@@ -1,0 +1,39 @@
+---
+interface Props {
+  slug: string;
+  title: string;
+  description: string;
+  bairro: string;
+  regiao: string;
+  gratuito: boolean;
+}
+
+const { slug, title, description, bairro, regiao, gratuito } = Astro.props;
+---
+
+<article
+  data-card
+  data-regiao={regiao}
+  data-gratuito={gratuito ? 'true' : 'false'}
+  data-texto={`${title} ${bairro} ${description}`.toLowerCase()}
+  class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-sky-300"
+>
+  <a href={`/${slug}`} class="block">
+    <div class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-sky-700">
+      <span>{bairro}</span>
+      {gratuito && (
+        <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">
+          Gratuito
+        </span>
+      )}
+    </div>
+
+    <h2 class="text-lg font-bold leading-snug text-slate-900">
+      {title}
+    </h2>
+
+    <p class="mt-1.5 line-clamp-2 text-sm text-slate-600">
+      {description}
+    </p>
+  </a>
+</article>

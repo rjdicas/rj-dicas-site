@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CartaoServico from '../components/CartaoServico.astro';
+import EmbedReel from '../components/EmbedReel.astro';
+
+export async function getStaticPaths() {
+  const dicas = await getCollection('dicas');
+  return dicas.map((dica) => ({
+    params: { slug: dica.id },
+    props: { dica },
+  }));
+}
+
+const { dica } = Astro.props;
+const { Content } = await render(dica);
+---
+
+<BaseLayout title={dica.data.title} description={dica.data.description}>
+  <article>
+    <div class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-sky-700">
+      <span>{dica.data.bairro}</span>
+      {dica.data.gratuito && (
+        <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">
+          Gratuito
+        </span>
+      )}
+    </div>
+
+    <h1 class="text-2xl font-extrabold leading-tight text-slate-900 sm:text-3xl">
+      {dica.data.title}
+    </h1>
+
+    <CartaoServico {...dica.data.servico} />
+
+    {dica.data.reelUrl && (
+      <EmbedReel url={dica.data.reelUrl} titulo={dica.data.title} />
+    )}
+
+    <div class="space-y-4 text-base leading-relaxed text-slate-700 [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-slate-900">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

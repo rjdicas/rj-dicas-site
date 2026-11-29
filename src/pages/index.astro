@@ -1,0 +1,133 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CardDica from '../components/CardDica.astro';
+
+const todasAsDicas = await getCollection('dicas');
+const dicasOrdenadas = todasAsDicas.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const filtros = [
+  { id: 'todos', label: 'Todos' },
+  { id: 'gratis', label: 'Gratuitos' },
+  { id: 'zona-sul', label: 'Zona Sul' },
+  { id: 'centro', label: 'Centro' },
+  { id: 'barra-zona-oeste', label: 'Barra & Oeste' },
+  { id: 'zona-norte', label: 'Zona Norte' },
+  { id: 'arredores', label: 'Arredores' },
+];
+---
+
+<BaseLayout
+  title="RJ Dicas — O que fazer no Rio de Janeiro"
+  description="Roteiros práticos, passeios gratuitos, mirantes e dicas por bairro no Rio de Janeiro."
+>
+  <section class="mb-6">
+    <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+      O que fazer no Rio hoje?
+    </h1>
+    <p class="mt-1 text-sm text-slate-600">
+      Busque por bairro, passeio ou filtre pelo estilo do seu rolê.
+    </p>
+
+    <!-- Campo de busca rápida -->
+    <div class="mt-4">
+      <input
+        id="busca-input"
+        type="search"
+        placeholder="Ex: Santa Teresa, mirante, museu..."
+        class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base text-slate-900 placeholder-slate-400 shadow-sm focus:border-sky-500 focus:outline-none"
+      />
+    </div>
+
+    <!-- Chips deslizáveis no celular -->
+    <div id="filtros-container" class="mt-3 flex gap-2 overflow-x-auto pb-2">
+      {filtros.map((filtro, index) => (
+        <button
+          type="button"
+          data-filtro={filtro.id}
+          class:list={[
+            'shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold transition',
+            index === 0
+              ? 'bg-sky-600 text-white'
+              : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100',
+          ]}
+        >
+          {filtro.label}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <!-- Lista de dicas -->
+  <section id="lista-dicas" class="space-y-3">
+    {dicasOrdenadas.map((dica) => (
+      <CardDica
+        slug={dica.id}
+        title={dica.data.title}
+        description={dica.data.description}
+        bairro={dica.data.bairro}
+        regiao={dica.data.regiao}
+        gratuito={dica.data.gratuito}
+      />
+    ))}
+  </section>
+
+  <p id="sem-resultados" class="hidden py-8 text-center text-sm text-slate-500">
+    Nenhuma dica encontrada com esse filtro.
+  </p>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('busca-input') as HTMLInputElement;
+  const botoes = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-card]');
+  const vazio = document.getElementById('sem-resultados');
+
+  let filtroAtivo = 'todos';
+
+  function atualizarLista() {
+    const termo = input.value.trim().toLowerCase();
+    let visiveis = 0;
+
+    cards.forEach((card) => {
+      const texto = card.dataset.texto || '';
+      const regiao = card.dataset.regiao || '';
+      const gratuito = card.dataset.gratuito === 'true';
+
+      const bateTexto = !termo || texto.includes(termo);
+      const bateFiltro =
+        filtroAtivo === 'todos' ||
+        (filtroAtivo === 'gratis' && gratuito) ||
+        regiao === filtroAtivo;
+
+      if (bateTexto && bateFiltro) {
+        card.classList.remove('hidden');
+        visiveis++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    vazio?.classList.toggle('hidden', visiveis > 0);
+  }
+
+  input?.addEventListener('input', atualizarLista);
+
+  botoes.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filtroAtivo = btn.dataset.filtro || 'todos';
+
+      botoes.forEach((b) => {
+        b.classList.remove('bg-sky-600', 'text-white');
+        b.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-700');
+      });
+
+      btn.classList.remove('border', 'border-slate-200', 'bg-white', 'text-slate-700');
+      btn.classList.add('bg-sky-600', 'text-white');
+
+      atualizarLista();
+    });
+  });
+</script>

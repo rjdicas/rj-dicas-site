@@ -1,0 +1,45 @@
+---
+interface Props {
+  endereco: string;
+  horario: string;
+  ingresso: string;
+  transporte: string;
+  mapsUrl: string;
+}
+
+const { endereco, horario, ingresso, transporte, mapsUrl } = Astro.props;
+---
+
+<aside class="my-6 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 shadow-sm">
+  <h2 class="mb-3 text-sm font-bold uppercase tracking-wider text-sky-900">
+    Serviço Rápido
+  </h2>
+
+  <dl class="space-y-2.5 text-sm text-slate-700">
+    <div>
+      <dt class="font-semibold text-slate-900">Endereço</dt>
+      <dd>{endereco}</dd>
+    </div>
+    <div>
+      <dt class="font-semibold text-slate-900">Horário</dt>
+      <dd>{horario}</dd>
+    </div>
+    <div>
+      <dt class="font-semibold text-slate-900">Ingresso</dt>
+      <dd>{ingresso}</dd>
+    </div>
+    <div>
+      <dt class="font-semibold text-slate-900">Como chegar</dt>
+      <dd>{transporte}</dd>
+    </div>
+  </dl>
+
+  <a
+    href={mapsUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="mt-4 block w-full rounded-xl bg-sky-600 py-3 text-center text-sm font-bold text-white shadow-sm transition hover:bg-sky-700"
+  >
+    Abrir rota no Google Maps
+  </a>
+</aside>
