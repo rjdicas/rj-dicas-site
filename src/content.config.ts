@@ -3,28 +3,35 @@ import { glob } from 'astro/loaders';
 
 const dicas = defineCollection({
   loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/dicas' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    pubDate: z.coerce.date(),
-    regiao: z.enum([
-      'zona-sul',
-      'centro',
-      'barra-zona-oeste',
-      'zona-norte',
-      'arredores',
-    ]),
-    bairro: z.string(),
-    gratuito: z.boolean().default(false),
-    servico: z.object({
-      endereco: z.string(),
-      horario: z.string(),
-      ingresso: z.string(),
-      transporte: z.string(),
-      mapsUrl: z.string().url(),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string(),
+      pubDate: z.coerce.date(),
+      cover: image().optional(),
+      coverAlt: z.string().optional(),
+      regiao: z.enum([
+        'zona-sul',
+        'centro',
+        'barra-zona-oeste',
+        'zona-norte',
+        'arredores',
+      ]),
+      bairro: z.string(),
+      gratuito: z.boolean().default(false),
+      pertoMetro: z.boolean().default(false),
+      diaDeChuva: z.boolean().default(false),
+      comCriancas: z.boolean().default(false),
+      porDoSol: z.boolean().default(false),
+      servico: z.object({
+        endereco: z.string(),
+        horario: z.string(),
+        ingresso: z.string(),
+        transporte: z.string(),
+        mapsUrl: z.string().url(),
+      }),
+      reelUrl: z.string().url().optional(),
     }),
-    reelUrl: z.string().url().optional(),
-  }),
 });
 
 export const collections = { dicas };

@@ -1,1 +1,10 @@
 @import "tailwindcss";
+
+/* Esconde a barra de rolagem nos chips de filtro mantendo o scroll no celular */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

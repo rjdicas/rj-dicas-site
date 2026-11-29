@@ -1,0 +1,157 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Edite aqui seus números reais e canais de contato comercial
+const contato = {
+  email: 'contato.rj.dicas@gmail.com',
+  whatsappNumero: '5521999999999', // Coloque seu DDI + DDD + número (só dígitos)
+  whatsappMensagem: 'Olá! Vi o Mídia Kit do Dicas Rio e gostaria de saber mais sobre parcerias.',
+};
+
+const metricas = [
+  { valor: '100% Carioca', label: 'Foco em turismo, lazer e cultura no RJ' },
+  { valor: '5 Canais', label: 'Instagram, TikTok, YouTube, Threads e X' },
+  { valor: 'SEO + Vídeo', label: 'Alcance imediato nas redes + buscas no Google' },
+  { valor: 'Público Ativo', label: 'Moradores e turistas decidindo o que fazer hoje' },
+];
+
+const formatos = [
+  {
+    titulo: 'Combo Vídeo Vertical + Guia no Site',
+    destaque: 'Mais procurado',
+    descricao:
+      'Produção de vídeo dinâmico (Reels, TikTok e YouTube Shorts) mostrando a experiência real, somado a um artigo permanente no dicasrio.com.br com endereço, horários e link direto para reserva ou Google Maps.',
+  },
+  {
+    titulo: 'Sequência de Stories com Link Direto',
+    destaque: 'Conversão rápida',
+    descricao:
+      'Cobertura espontânea no local com bastidores, informações práticas de preço e acesso, e chamada direta para o site, WhatsApp ou página de ingressos do parceiro.',
+  },
+  {
+    titulo: 'Destaque em Roteiros & Listas por Bairro',
+    destaque: 'Tráfego contínuo',
+    descricao:
+      'Inclusão do seu restaurante, café, hotel ou atração nos nossos guias temáticos (ex.: "Onde comer em Santa Teresa" ou "O que fazer no Centro"), gerando visitas qualificadas o ano inteiro.',
+  },
+];
+
+const canais = [
+  { rede: 'Instagram', arroba: '@rj.dicas', url: 'https://instagram.com/rj.dicas' },
+  { rede: 'TikTok', arroba: '@rj.dicas', url: 'https://tiktok.com/@rj.dicas' },
+  { rede: 'YouTube', arroba: '@RJDicas', url: 'https://youtube.com/@RJDicas' },
+  { rede: 'Threads', arroba: '@rj.dicas', url: 'https://threads.net/@rj.dicas' },
+  { rede: 'X', arroba: '@RJDicasOficial', url: 'https://x.com/RJDicasOficial' },
+];
+
+const whatsappUrl = `https://wa.me/${contato.whatsappNumero}?text=${encodeURIComponent(contato.whatsappMensagem)}`;
+---
+
+<BaseLayout
+  title="Mídia Kit & Parcerias — Dicas Rio (@rj.dicas)"
+  description="Divulgue sua marca, restaurante, hotel ou atração turística no Dicas Rio e nas redes sociais @rj.dicas."
+>
+  <!-- Hero Comercial ocupando toda a largura -->
+  <section class="mb-8 rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-6 text-white shadow-sm sm:p-10">
+    <span class="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold tracking-wide text-amber-300">
+      Mídia Kit • Parcerias & Publis
+    </span>
+    <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">
+      Conecte sua marca a quem está procurando o que fazer no Rio
+    </h1>
+    <p class="mt-3 text-sm leading-relaxed text-blue-100 sm:text-base">
+      O <strong>Dicas Rio</strong> (@rj.dicas) une vídeos curtos de alta retenção nas redes sociais com um guia prático pesquisável no Google — levando moradores e turistas direto até a porta do seu negócio.
+    </p>
+  </section>
+
+  <!-- Diferenciais / Números -->
+  <section class="mb-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {metricas.map((item) => (
+      <div class="rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-5 shadow-sm">
+        <p class="text-xl font-extrabold text-blue-950">{item.valor}</p>
+        <p class="mt-1 text-sm text-slate-600">{item.label}</p>
+      </div>
+    ))}
+  </section>
+
+  <!-- Formatos de Divulgação -->
+  <section class="mb-10">
+    <div class="mb-5">
+      <h2 class="text-xl font-extrabold text-blue-950 sm:text-2xl">
+        Formatos de Parceria
+      </h2>
+      <p class="mt-1 text-sm text-slate-600">
+        Projetos sob medida para restaurantes, cafés, hotéis, passeios guiados, eventos e marcas locais.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      {formatos.map((formato) => (
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-amber-400">
+          <div>
+            <span class="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-900">
+              {formato.destaque}
+            </span>
+            <h3 class="mt-3 text-lg font-extrabold text-slate-900">
+              {formato.titulo}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">
+              {formato.descricao}
+            </p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Ecossistema de Canais -->
+  <section class="mb-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-lg font-extrabold text-blue-950">
+      Presença Multiplataforma
+    </h2>
+    <p class="mt-1 text-sm text-slate-600">
+      Um único conteúdo adaptado para cada formato, ampliando o alcance orgânico da sua marca:
+    </p>
+
+    <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {canais.map((canal) => (
+        <a
+          href={canal.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center transition hover:border-amber-400 hover:bg-amber-50"
+        >
+          <p class="text-xs font-bold uppercase tracking-wide text-blue-900">{canal.rede}</p>
+          <p class="mt-0.5 text-sm font-semibold text-slate-700">{canal.arroba}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Chamada Final para Contato -->
+  <section class="rounded-2xl border-2 border-amber-400 bg-blue-950 p-6 text-center text-white shadow-sm sm:p-8">
+    <h2 class="text-xl font-extrabold sm:text-2xl">
+      Vamos divulgar o seu espaço ou experiência no Rio?
+    </h2>
+    <p class="mx-auto mt-2 max-w-xl text-sm text-blue-100">
+      Entre em contato para receber nossa tabela de valores atualizada, métricas detalhadas de audiência e propostas personalizadas.
+    </p>
+
+    <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-blue-950 shadow-sm transition hover:bg-amber-300 sm:w-auto"
+      >
+        Falar no WhatsApp Comercial
+      </a>
+      <a
+        href={`mailto:${contato.email}?subject=${encodeURIComponent('Parceria Comercial — Dicas Rio')}`}
+        class="w-full rounded-xl border border-blue-700 bg-blue-900 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-800 sm:w-auto"
+      >
+        Enviar e-mail ({contato.email})
+      </a>
+    </div>
+  </section>
+</BaseLayout>
