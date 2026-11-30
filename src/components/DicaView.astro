@@ -1,0 +1,118 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CartaoServico from './CartaoServico.astro';
+import EmbedReel from './EmbedReel.astro';
+import CardDica from './CardDica.astro';
+import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
+
+interface Props {
+  dica: CollectionEntry<'dicas'>;
+  relacionadas: CollectionEntry<'dicas'>[];
+  lang?: Lang;
+}
+
+const { dica, relacionadas, lang = DEFAULT_LANG } = Astro.props;
+const { Content } = await render(dica);
+const t = UI[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={dica.data.title}
+  description={dica.data.description}
+  image={dica.data.cover?.src}
+>
+  <article>
+    <header class="mb-6">
+      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wide text-sky-700">
+        <span>{dica.data.bairro}</span>
+        {dica.data.gratuito && (
+          <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">
+            {t.badges.free}
+          </span>
+        )}
+        {dica.data.pertoMetro && (
+          <span class="rounded-full bg-blue-100 px-2.5 py-0.5 text-blue-900">
+            {t.badges.metro}
+          </span>
+        )}
+        {dica.data.porDoSol && (
+          <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-amber-900">
+            {t.badges.sunset}
+          </span>
+        )}
+      </div>
+
+      <h1 class="text-2xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
+        {dica.data.title}
+      </h1>
+    </header>
+
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+      <div class="order-2 space-y-4 text-base leading-relaxed text-slate-700 lg:order-1 lg:col-span-8 [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:text-slate-900 [&_li]:ml-5 [&_li]:list-disc">
+        {dica.data.cover && (
+          <div class="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
+            <Image
+              src={dica.data.cover}
+              alt={dica.data.coverAlt || dica.data.title}
+              width={900}
+              height={506}
+              loading="eager"
+              class="aspect-video w-full object-cover"
+            />
+          </div>
+        )}
+
+        <Content />
+      </div>
+
+      <div class="order-1 lg:order-2 lg:col-span-4">
+        <div class="[&>aside]:mt-0">
+          <CartaoServico {...dica.data.servico} lang={lang} />
+        </div>
+
+        {dica.data.reelUrl && (
+          <EmbedReel url={dica.data.reelUrl} titulo={dica.data.title} lang={lang} />
+        )}
+      </div>
+    </div>
+  </article>
+
+  {relacionadas.length > 0 && (
+    <section class="mt-12 border-t border-slate-200 pt-8">
+      <div class="mb-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-sky-700">
+          {t.related.eyebrow}
+        </span>
+        <h2 class="mt-1 text-xl font-extrabold text-blue-950 sm:text-2xl">
+          {t.related.heading}
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {relacionadas.map((rel) => {
+          const slugLimpo = rel.id.replace(`${lang}/`, '');
+          return (
+            <CardDica
+              slug={slugLimpo}
+              lang={lang}
+              title={rel.data.title}
+              description={rel.data.description}
+              bairro={rel.data.bairro}
+              regiao={rel.data.regiao}
+              gratuito={rel.data.gratuito}
+              pertoMetro={rel.data.pertoMetro}
+              diaDeChuva={rel.data.diaDeChuva}
+              comCriancas={rel.data.comCriancas}
+              porDoSol={rel.data.porDoSol}
+              cover={rel.data.cover}
+              coverAlt={rel.data.coverAlt}
+            />
+          );
+        })}
+      </div>
+    </section>
+  )}
+</BaseLayout>

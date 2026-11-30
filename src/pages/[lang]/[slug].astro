@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import DicaView from '../../components/DicaView.astro';
+import type { Lang } from '../../i18n/ui';
+
+export async function getStaticPaths() {
+  const todasAsDicas = await getCollection('dicas');
+  const idiomas: Lang[] = ['en', 'es', 'fr'];
+
+  return idiomas.flatMap((lang) => {
+    const dicasDoIdioma = todasAsDicas.filter((d) => d.id.startsWith(`${lang}/`));
+
+    return dicasDoIdioma.map((dica) => {
+      const outras = dicasDoIdioma.filter((d) => d.id !== dica.id);
+      const mesmoBairro = outras.filter(
+        (d) => d.data.bairro.toLowerCase() === dica.data.bairro.toLowerCase()
+      );
+      const mesmaRegiao = outras.filter(
+        (d) =>
+          d.data.regiao === dica.data.regiao &&
+          d.data.bairro.toLowerCase() !== dica.data.bairro.toLowerCase()
+      );
+
+      return {
+        params: {
+          lang,
+          slug: dica.id.replace(`${lang}/`, ''),
+        },
+        props: {
+          lang,
+          dica,
+          relacionadas: [...mesmoBairro, ...mesmaRegiao].slice(0, 3),
+        },
+      };
+    });
+  });
+}
+
+const { lang, dica, relacionadas } = Astro.props;
+---
+
+<DicaView dica={dica} relacionadas={relacionadas} lang={lang} />

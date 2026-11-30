@@ -1,0 +1,16 @@
+---
+import MidiaKitView from '../../components/MidiaKitView.astro';
+import type { Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return [
+    { params: { lang: 'en' } },
+    { params: { lang: 'es' } },
+    { params: { lang: 'fr' } },
+  ];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+---
+
+<MidiaKitView lang={lang} />

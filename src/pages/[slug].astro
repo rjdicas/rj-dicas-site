@@ -1,16 +1,13 @@
 ---
-import { getCollection, render } from 'astro:content';
-import { Image } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import CartaoServico from '../components/CartaoServico.astro';
-import EmbedReel from '../components/EmbedReel.astro';
-import CardDica from '../components/CardDica.astro';
+import { getCollection } from 'astro:content';
+import DicaView from '../components/DicaView.astro';
 
 export async function getStaticPaths() {
   const todasAsDicas = await getCollection('dicas');
+  const dicasPt = todasAsDicas.filter((d) => d.id.startsWith('pt/'));
 
-  return todasAsDicas.map((dica) => {
-    const outras = todasAsDicas.filter((d) => d.id !== dica.id);
+  return dicasPt.map((dica) => {
+    const outras = dicasPt.filter((d) => d.id !== dica.id);
     const mesmoBairro = outras.filter(
       (d) => d.data.bairro.toLowerCase() === dica.data.bairro.toLowerCase()
     );
@@ -20,110 +17,17 @@ export async function getStaticPaths() {
         d.data.bairro.toLowerCase() !== dica.data.bairro.toLowerCase()
     );
 
-    const relacionadas = [...mesmoBairro, ...mesmaRegiao].slice(0, 3);
-
     return {
-      params: { slug: dica.id },
-      props: { dica, relacionadas },
+      params: { slug: dica.id.replace('pt/', '') },
+      props: {
+        dica,
+        relacionadas: [...mesmoBairro, ...mesmaRegiao].slice(0, 3),
+      },
     };
   });
 }
 
 const { dica, relacionadas } = Astro.props;
-const { Content } = await render(dica);
 ---
 
-<BaseLayout
-  title={dica.data.title}
-  description={dica.data.description}
-  image={dica.data.cover?.src}
->
-  <article>
-    <header class="mb-6">
-      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wide text-sky-700">
-        <span>{dica.data.bairro}</span>
-        {dica.data.gratuito && (
-          <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">
-            Gratuito
-          </span>
-        )}
-        {dica.data.pertoMetro && (
-          <span class="rounded-full bg-blue-100 px-2.5 py-0.5 text-blue-900">
-            Perto do Metrô
-          </span>
-        )}
-        {dica.data.porDoSol && (
-          <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-amber-900">
-            Pôr do Sol
-          </span>
-        )}
-      </div>
-
-      <h1 class="text-2xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
-        {dica.data.title}
-      </h1>
-    </header>
-
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-      <div class="order-2 space-y-4 text-base leading-relaxed text-slate-700 lg:order-1 lg:col-span-8 [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:text-slate-900 [&_li]:ml-5 [&_li]:list-disc">
-        {dica.data.cover && (
-          <div class="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
-            <Image
-              src={dica.data.cover}
-              alt={dica.data.coverAlt || dica.data.title}
-              width={900}
-              height={506}
-              loading="eager"
-              class="aspect-video w-full object-cover"
-            />
-          </div>
-        )}
-
-        <Content />
-      </div>
-
-      <div class="order-1 lg:order-2 lg:col-span-4">
-        <div class="[&>aside]:mt-0">
-          <CartaoServico {...dica.data.servico} />
-        </div>
-
-        {dica.data.reelUrl && (
-          <EmbedReel url={dica.data.reelUrl} titulo={dica.data.title} />
-        )}
-      </div>
-    </div>
-  </article>
-
-  <!-- Seção automática: Combine com este passeio -->
-  {relacionadas.length > 0 && (
-    <section class="mt-12 border-t border-slate-200 pt-8">
-      <div class="mb-5">
-        <span class="text-xs font-bold uppercase tracking-wider text-sky-700">
-          Roteiro pela região
-        </span>
-        <h2 class="mt-1 text-xl font-extrabold text-blue-950 sm:text-2xl">
-          Combine com este passeio
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {relacionadas.map((rel) => (
-          <CardDica
-            slug={rel.id}
-            title={rel.data.title}
-            description={rel.data.description}
-            bairro={rel.data.bairro}
-            regiao={rel.data.regiao}
-            gratuito={rel.data.gratuito}
-            pertoMetro={rel.data.pertoMetro}
-            diaDeChuva={rel.data.diaDeChuva}
-            comCriancas={rel.data.comCriancas}
-            porDoSol={rel.data.porDoSol}
-            cover={rel.data.cover}
-            coverAlt={rel.data.coverAlt}
-          />
-        ))}
-      </div>
-    </section>
-  )}
-</BaseLayout>
+<DicaView dica={dica} relacionadas={relacionadas} lang="pt" />

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { UI, DEFAULT_LANG, getLocalizedPath, type Lang } from '../i18n/ui';
 
 interface Props {
   slug: string;
@@ -15,6 +16,7 @@ interface Props {
   porDoSol?: boolean;
   cover?: ImageMetadata;
   coverAlt?: string;
+  lang?: Lang;
 }
 
 const {
@@ -30,7 +32,11 @@ const {
   porDoSol = false,
   cover,
   coverAlt,
+  lang = DEFAULT_LANG,
 } = Astro.props;
+
+const t = UI[lang].badges;
+const href = getLocalizedPath(`/${slug}`, lang);
 ---
 
 <article
@@ -44,7 +50,7 @@ const {
   data-texto={`${title} ${bairro} ${description}`.toLowerCase()}
   class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-amber-400 hover:shadow-md"
 >
-  <a href={`/${slug}`} class="flex h-full flex-col">
+  <a href={href} class="flex h-full flex-col">
     {cover && (
       <div class="aspect-video w-full overflow-hidden bg-slate-100">
         <Image
@@ -62,17 +68,17 @@ const {
         <span>{bairro}</span>
         {gratuito && (
           <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">
-            Gratuito
+            {t.free}
           </span>
         )}
         {pertoMetro && (
           <span class="rounded-full bg-blue-100 px-2.5 py-0.5 text-blue-900">
-            Perto do Metrô
+            {t.metro}
           </span>
         )}
         {porDoSol && (
           <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-amber-900">
-            Pôr do Sol
+            {t.sunset}
           </span>
         )}
       </div>

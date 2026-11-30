@@ -1,0 +1,164 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CardDica from './CardDica.astro';
+import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = UI[lang];
+
+const todasAsDicas = await getCollection('dicas');
+const dicasDoIdioma = todasAsDicas
+  .filter((dica) => dica.id.startsWith(`${lang}/`))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const filtros = [
+  { id: 'todos', label: t.filters.todos },
+  { id: 'gratis', label: t.filters.gratis },
+  { id: 'metro', label: t.filters.metro },
+  { id: 'chuva', label: t.filters.chuva },
+  { id: 'criancas', label: t.filters.criancas },
+  { id: 'pordosol', label: t.filters.pordosol },
+  { id: 'zona-sul', label: t.filters['zona-sul'] },
+  { id: 'centro', label: t.filters.centro },
+  { id: 'barra-zona-oeste', label: t.filters['barra-zona-oeste'] },
+  { id: 'zona-norte', label: t.filters['zona-norte'] },
+  { id: 'arredores', label: t.filters.arredores },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={`Dicas Rio — ${t.siteTagline}`}
+  description={t.siteDescription}
+>
+  <section class="mb-6 rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-5 text-white shadow-sm sm:p-8">
+    <span class="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold tracking-wide text-amber-300">
+      {t.heroBadge}
+    </span>
+    <h1 class="mt-2.5 text-2xl font-extrabold tracking-tight sm:text-4xl">
+      {t.heroTitle}
+    </h1>
+    <p class="mt-2 text-sm text-blue-100 sm:text-base">
+      {t.heroSubtitle}
+    </p>
+
+    <div class="mt-5">
+      <input
+        id="busca-input"
+        type="search"
+        placeholder={t.searchPlaceholder}
+        class="w-full rounded-xl border-2 border-transparent bg-white px-4 py-3 text-base text-slate-900 placeholder-slate-400 shadow-sm focus:border-amber-400 focus:outline-none"
+      />
+    </div>
+  </section>
+
+  <div id="filtros-container" class="mb-6 flex flex-nowrap gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0">
+    {filtros.map((filtro, index) => (
+      <button
+        type="button"
+        data-filtro={filtro.id}
+        class:list={[
+          'shrink-0 rounded-full px-4 py-1.5 text-sm font-bold transition',
+          index === 0
+            ? 'bg-blue-900 text-amber-300 shadow-sm'
+            : 'border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50',
+        ]}
+      >
+        {filtro.label}
+      </button>
+    ))}
+  </div>
+
+  <section id="lista-dicas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    {dicasDoIdioma.map((dica) => {
+      const slugLimpo = dica.id.replace(`${lang}/`, '');
+      return (
+        <CardDica
+          slug={slugLimpo}
+          lang={lang}
+          title={dica.data.title}
+          description={dica.data.description}
+          bairro={dica.data.bairro}
+          regiao={dica.data.regiao}
+          gratuito={dica.data.gratuito}
+          pertoMetro={dica.data.pertoMetro}
+          diaDeChuva={dica.data.diaDeChuva}
+          comCriancas={dica.data.comCriancas}
+          porDoSol={dica.data.porDoSol}
+          cover={dica.data.cover}
+          coverAlt={dica.data.coverAlt}
+        />
+      );
+    })}
+  </section>
+
+  <p id="sem-resultados" class="hidden py-12 text-center text-sm text-slate-500">
+    {t.noResults}
+  </p>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('busca-input') as HTMLInputElement;
+  const botoes = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-card]');
+  const vazio = document.getElementById('sem-resultados');
+
+  let filtroAtivo = 'todos';
+
+  function atualizarLista() {
+    const termo = input.value.trim().toLowerCase();
+    let visiveis = 0;
+
+    cards.forEach((card) => {
+      const texto = card.dataset.texto || '';
+      const regiao = card.dataset.regiao || '';
+      const gratuito = card.dataset.gratuito === 'true';
+      const metro = card.dataset.metro === 'true';
+      const chuva = card.dataset.chuva === 'true';
+      const criancas = card.dataset.criancas === 'true';
+      const pordosol = card.dataset.pordosol === 'true';
+
+      const bateTexto = !termo || texto.includes(termo);
+      const bateFiltro =
+        filtroAtivo === 'todos' ||
+        (filtroAtivo === 'gratis' && gratuito) ||
+        (filtroAtivo === 'metro' && metro) ||
+        (filtroAtivo === 'chuva' && chuva) ||
+        (filtroAtivo === 'criancas' && criancas) ||
+        (filtroAtivo === 'pordosol' && pordosol) ||
+        regiao === filtroAtivo;
+
+      if (bateTexto && bateFiltro) {
+        card.classList.remove('hidden');
+        visiveis++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    vazio?.classList.toggle('hidden', visiveis > 0);
+  }
+
+  input?.addEventListener('input', atualizarLista);
+
+  botoes.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filtroAtivo = btn.dataset.filtro || 'todos';
+
+      botoes.forEach((b) => {
+        b.classList.remove('bg-blue-900', 'text-amber-300', 'shadow-sm');
+        b.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-700');
+      });
+
+      btn.classList.remove('border', 'border-slate-200', 'bg-white', 'text-slate-700');
+      btn.classList.add('bg-blue-900', 'text-amber-300', 'shadow-sm');
+
+      atualizarLista();
+    });
+  });
+</script>

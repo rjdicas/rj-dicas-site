@@ -1,13 +1,15 @@
 ---
+import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
+
 interface Props {
   url: string;
   titulo?: string;
+  lang?: Lang;
 }
 
-const { url, titulo = 'Vídeo do passeio no Instagram' } = Astro.props;
+const { url, titulo, lang = DEFAULT_LANG } = Astro.props;
+const t = UI[lang].reel;
 
-// Extrai o código do Reel/Post de URLs como:
-// https://www.instagram.com/reel/CODIGO/ ou https://www.instagram.com/rj.dicas/reel/CODIGO/
 const match = url.match(/\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
 const codigo = match ? match[2] : null;
 const embedUrl = codigo ? `https://www.instagram.com/reel/${codigo}/embed/` : null;
@@ -18,7 +20,7 @@ const embedUrl = codigo ? `https://www.instagram.com/reel/${codigo}/embed/` : nu
     <div class="w-full max-w-[340px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <iframe
         src={embedUrl}
-        title={titulo}
+        title={titulo || t.fallbackTitle}
         class="h-[560px] w-full border-0"
         loading="lazy"
         allowtransparency="true"
@@ -32,7 +34,7 @@ const embedUrl = codigo ? `https://www.instagram.com/reel/${codigo}/embed/` : nu
       rel="noopener noreferrer"
       class="mt-2.5 text-xs font-semibold text-sky-700 hover:underline"
     >
-      Abrir vídeo no app do Instagram ↗
+      {t.openApp}
     </a>
   </section>
 )}

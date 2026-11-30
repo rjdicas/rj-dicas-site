@@ -17,7 +17,7 @@ except ImportError:
 
 # Caminhos do projeto Astro
 BASE_DIR = Path(__file__).resolve().parent
-DICAS_DIR = BASE_DIR / "src" / "content" / "dicas"
+DICAS_BASE_DIR = BASE_DIR / "src" / "content" / "dicas"
 ASSETS_DIR = BASE_DIR / "src" / "assets" / "dicas"
 CONFIG_FILE = BASE_DIR / ".publicador_config.json"
 
@@ -27,6 +27,12 @@ REGIOES = [
     ("Barra & Zona Oeste", "barra-zona-oeste"),
     ("Zona Norte", "zona-norte"),
     ("Arredores (Niterói / Serra / Lagos)", "arredores"),
+]
+
+IDIOMAS_TRADUCAO = [
+    ("en", "Inglês (en-US)"),
+    ("es", "Espanhol (es-ES)"),
+    ("fr", "Francês (fr-FR)"),
 ]
 
 
@@ -46,9 +52,9 @@ class PublicadorDicasApp(ctk.CTk):
         ctk.set_appearance_mode("light")
         ctk.set_default_color_theme("blue")
 
-        self.title("Publicador Dicas Rio — @rj.dicas")
-        self.geometry("1040x780")
-        self.minsize(920, 680)
+        self.title("Publicador Dicas Rio — @rj.dicas (PT / EN / ES / FR)")
+        self.geometry("1080x810")
+        self.minsize(940, 700)
 
         self.caminho_imagem: Path | None = None
         self.api_key = self._carregar_api_key()
@@ -88,7 +94,7 @@ class PublicadorDicasApp(ctk.CTk):
 
         ctk.CTkLabel(
             header,
-            text="• Publicador Automático de Roteiros",
+            text="• Publicador Multilíngue (PT • EN • ES • FR)",
             font=ctk.CTkFont(size=14),
             text_color="#E2E8F0",
         ).pack(side="left")
@@ -96,7 +102,7 @@ class PublicadorDicasApp(ctk.CTk):
         ctk.CTkButton(
             header,
             text="Chave API Gemini (IA)",
-            width=160,
+            width=165,
             height=32,
             fg_color="#1E3A8A",
             hover_color="#1D4ED8",
@@ -120,7 +126,7 @@ class PublicadorDicasApp(ctk.CTk):
             text_color="#172554",
         ).pack(anchor="w", padx=16, pady=(14, 10))
 
-        self.ent_titulo = self._criar_campo(col_esq, "Título SEO (ex: Parque das Ruínas: horários e como chegar)*")
+        self.ent_titulo = self._criar_campo(col_esq, "Título SEO em Português (ex: Parque das Ruínas: horários e como chegar)*")
         self.ent_titulo.bind("<KeyRelease>", self._atualizar_slug_auto)
 
         # Linha Slug + Data
@@ -248,7 +254,7 @@ class PublicadorDicasApp(ctk.CTk):
 
         ctk.CTkLabel(
             top_ia,
-            text="Roteiro do Reel / Anotações (para gerar texto com IA)",
+            text="Roteiro do Reel / Anotações (para gerar texto em PT)",
             font=ctk.CTkFont(size=12, weight="bold"),
             text_color="#854D0E",
         ).pack(side="left")
@@ -265,7 +271,7 @@ class PublicadorDicasApp(ctk.CTk):
         )
         self.btn_gerar_ia.pack(side="right")
 
-        self.txt_roteiro = ctk.CTkTextbox(frame_ia, height=85, font=ctk.CTkFont(size=12))
+        self.txt_roteiro = ctk.CTkTextbox(frame_ia, height=75, font=ctk.CTkFont(size=12))
         self.txt_roteiro.pack(fill="x", padx=10, pady=(0, 10))
 
         # Meta Description
@@ -274,11 +280,11 @@ class PublicadorDicasApp(ctk.CTk):
         # Corpo do Artigo Markdown
         ctk.CTkLabel(
             col_dir,
-            text="Corpo do Artigo (Markdown)*",
+            text="Corpo do Artigo em Português (Markdown)*",
             font=ctk.CTkFont(size=12, weight="bold"),
         ).pack(anchor="w", padx=16, pady=(6, 2))
 
-        self.txt_conteudo = ctk.CTkTextbox(col_dir, height=230, font=ctk.CTkFont(size=13))
+        self.txt_conteudo = ctk.CTkTextbox(col_dir, height=205, font=ctk.CTkFont(size=13))
         self.txt_conteudo.insert(
             "1.0",
             "Introdução curta sobre o passeio.\n\n"
@@ -288,7 +294,22 @@ class PublicadorDicasApp(ctk.CTk):
             "* **Dica 1:** \n"
             "* **Combine com:** \n",
         )
-        self.txt_conteudo.pack(fill="both", expand=True, padx=16, pady=(0, 14))
+        self.txt_conteudo.pack(fill="both", expand=True, padx=16, pady=(0, 10))
+
+        # Opção de Tradução Automática Multilíngue
+        frame_trad = ctk.CTkFrame(col_dir, fg_color="#EFF6FF", border_width=1, border_color="#93C5FD", corner_radius=10)
+        frame_trad.pack(fill="x", padx=16, pady=(0, 14))
+
+        self.var_traduzir = ctk.BooleanVar(value=True)
+        ctk.CTkCheckBox(
+            frame_trad,
+            text="Traduzir e criar automaticamente versões em Inglês (EN), Espanhol (ES) e Francês (FR) via Gemini",
+            variable=self.var_traduzir,
+            font=ctk.CTkFont(size=12, weight="bold"),
+            text_color="#1E3A8A",
+            checkbox_width=18,
+            checkbox_height=18,
+        ).pack(anchor="w", padx=12, pady=10)
 
         # ================= BARRA INFERIOR DE AÇÕES =================
         footer = ctk.CTkFrame(self, fg_color="white", corner_radius=0, height=64)
@@ -297,7 +318,7 @@ class PublicadorDicasApp(ctk.CTk):
 
         self.lbl_status = ctk.CTkLabel(
             footer,
-            text="Pronto para criar nova dica.",
+            text="Pronto para criar nova dica multilíngue.",
             font=ctk.CTkFont(size=13),
             text_color="#334155",
         )
@@ -423,6 +444,64 @@ Responda EXATAMENTE neste formato JSON (sem crases markdown em volta):
         finally:
             self.btn_gerar_ia.configure(state="normal", text="Gerar Artigo SEO com IA")
 
+    def _traduzir_dados(self, dados_pt: dict) -> dict | None:
+        if not TEM_GEMINI or not self.api_key:
+            return None
+
+        prompt = f"""
+Você é um editor de turismo internacional do guia Dicas Rio (Rio de Janeiro).
+Traduza e adapte naturalmente os campos abaixo do Português para Inglês (en), Espanhol (es) e Francês (fr).
+Regras importantes:
+- Mantenha nomes próprios de lugares famosos do Rio reconhecíveis (ex: Santa Teresa, Copacabana, Pão de Açúcar / Sugarloaf Mountain / Pan de Azúcar / Pain de Sucre).
+- Mantenha a estrutura Markdown (## subtítulos, * listas, **negrito**) intacta.
+- Mantenha o endereço postal brasileiro legível para motoristas de aplicativo, traduzindo apenas complementos se necessário.
+
+Conteúdo original em Português:
+{json.dumps(dados_pt, ensure_ascii=False, indent=2)}
+
+Responda EXATAMENTE neste formato JSON (sem crases markdown em volta):
+{{
+  "en": {{
+    "title": "...",
+    "description": "...",
+    "coverAlt": "...",
+    "bairro": "...",
+    "horario": "...",
+    "ingresso": "...",
+    "transporte": "...",
+    "markdown": "..."
+  }},
+  "es": {{
+    "title": "...",
+    "description": "...",
+    "coverAlt": "...",
+    "bairro": "...",
+    "horario": "...",
+    "ingresso": "...",
+    "transporte": "...",
+    "markdown": "..."
+  }},
+  "fr": {{
+    "title": "...",
+    "description": "...",
+    "coverAlt": "...",
+    "bairro": "...",
+    "horario": "...",
+    "ingresso": "...",
+    "transporte": "...",
+    "markdown": "..."
+  }}
+}}
+"""
+        client = genai.Client(api_key=self.api_key)
+        resp = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+        )
+        texto_resp = resp.text.strip()
+        texto_resp = re.sub(r"^```json\s*|\s*```$", "", texto_resp)
+        return json.loads(texto_resp)
+
     def _converter_imagem_webp(self, slug: str) -> str | None:
         if not self.caminho_imagem or not self.caminho_imagem.exists():
             return None
@@ -438,54 +517,25 @@ Responda EXATAMENTE neste formato JSON (sem crases markdown em volta):
             img = img.resize((largura_max, nova_altura), Image.LANCZOS)
 
         img.save(destino, "WEBP", quality=85)
-        return f"../../assets/dicas/{slug}.webp"
+        return f"../../../assets/dicas/{slug}.webp"
 
-    def _salvar_e_publicar(self, fazer_push: bool):
-        titulo = self.ent_titulo.get().strip()
-        slug = gerar_slug(self.ent_slug.get().strip())
-        data_pub = self.ent_data.get().strip()
-        regiao_label = self.combo_regiao.get()
-        regiao_id = dict(REGIOES).get(regiao_label, "zona-sul")
-        bairro = self.ent_bairro.get().strip()
-        desc = self.ent_desc.get().strip()
-        endereco = self.ent_endereco.get().strip()
-        horario = self.ent_horario.get().strip()
-        ingresso = self.ent_ingresso.get().strip()
-        transporte = self.ent_transporte.get().strip()
-        maps_url = self.ent_maps.get().strip()
-        reel_url = self.ent_reel.get().strip()
-        cover_alt = self.ent_cover_alt.get().strip() or titulo
-        corpo = self.txt_conteudo.get("1.0", "end").strip()
-
-        obrigatorios = [titulo, slug, data_pub, bairro, desc, endereco, horario, ingresso, transporte, maps_url, corpo]
-        if any(not campo for campo in obrigatorios):
-            messagebox.showwarning("Campos obrigatórios", "Preencha todos os campos marcados com * antes de salvar.")
-            return
-
-        if not maps_url.startswith("http"):
-            messagebox.showwarning("Link inválido", "O link do Google Maps deve começar com https://")
-            return
-
-        if reel_url and "/share/" in reel_url:
-            messagebox.showwarning(
-                "Link de Reel encurtado",
-                "Links '/share/' do app não funcionam no player.\nAbra o link no navegador primeiro e copie a URL final contendo '/reel/CODIGO/'.",
-            )
-            return
-
-        DICAS_DIR.mkdir(parents=True, exist_ok=True)
-        arquivo_mdx = DICAS_DIR / f"{slug}.mdx"
-
-        if arquivo_mdx.exists():
-            if not messagebox.askyesno("Sobrescrever?", f"Já existe uma dica com o slug '{slug}.mdx'. Deseja substituir?"):
-                return
-
-        try:
-            cover_relativo = self._converter_imagem_webp(slug)
-        except Exception as e:
-            messagebox.showerror("Erro na imagem", f"Falha ao processar a foto de capa:\n{e}")
-            return
-
+    def _montar_conteudo_mdx(
+        self,
+        titulo: str,
+        desc: str,
+        data_pub: str,
+        cover_relativo: str | None,
+        cover_alt: str,
+        regiao_id: str,
+        bairro: str,
+        endereco: str,
+        horario: str,
+        ingresso: str,
+        transporte: str,
+        maps_url: str,
+        reel_url: str,
+        corpo: str,
+    ) -> str:
         linhas_yaml = [
             "---",
             f'title: "{escapar_yaml(titulo)}"',
@@ -521,31 +571,161 @@ Responda EXATAMENTE neste formato JSON (sem crases markdown em volta):
             corpo,
             "",
         ])
+        return "\n".join(linhas_yaml)
 
-        arquivo_mdx.write_text("\n".join(linhas_yaml), encoding="utf-8")
+    def _salvar_e_publicar(self, fazer_push: bool):
+        titulo = self.ent_titulo.get().strip()
+        slug = gerar_slug(self.ent_slug.get().strip())
+        data_pub = self.ent_data.get().strip()
+        regiao_label = self.combo_regiao.get()
+        regiao_id = dict(REGIOES).get(regiao_label, "zona-sul")
+        bairro = self.ent_bairro.get().strip()
+        desc = self.ent_desc.get().strip()
+        endereco = self.ent_endereco.get().strip()
+        horario = self.ent_horario.get().strip()
+        ingresso = self.ent_ingresso.get().strip()
+        transporte = self.ent_transporte.get().strip()
+        maps_url = self.ent_maps.get().strip()
+        reel_url = self.ent_reel.get().strip()
+        cover_alt = self.ent_cover_alt.get().strip() or titulo
+        corpo = self.txt_conteudo.get("1.0", "end").strip()
+
+        obrigatorios = [titulo, slug, data_pub, bairro, desc, endereco, horario, ingresso, transporte, maps_url, corpo]
+        if any(not campo for campo in obrigatorios):
+            messagebox.showwarning("Campos obrigatórios", "Preencha todos os campos marcados com * antes de salvar.")
+            return
+
+        if not maps_url.startswith("http"):
+            messagebox.showwarning("Link inválido", "O link do Google Maps deve começar com https://")
+            return
+
+        if reel_url and "/share/" in reel_url:
+            messagebox.showwarning(
+                "Link de Reel encurtado",
+                "Links '/share/' do app não funcionam no player.\nAbra o link no navegador primeiro e copie a URL final contendo '/reel/CODIGO/'.",
+            )
+            return
+
+        pasta_pt = DICAS_BASE_DIR / "pt"
+        pasta_pt.mkdir(parents=True, exist_ok=True)
+        arquivo_pt = pasta_pt / f"{slug}.mdx"
+
+        if arquivo_pt.exists():
+            if not messagebox.askyesno("Sobrescrever?", f"Já existe uma dica com o slug '{slug}.mdx'. Deseja substituir?"):
+                return
+
+        try:
+            cover_relativo = self._converter_imagem_webp(slug)
+        except Exception as e:
+            messagebox.showerror("Erro na imagem", f"Falha ao processar a foto de capa:\n{e}")
+            return
+
+        # Se não selecionou imagem nova mas já existe .webp com esse slug, reaproveita
+        if not cover_relativo and (ASSETS_DIR / f"{slug}.webp").exists():
+            cover_relativo = f"../../../assets/dicas/{slug}.webp"
+
+        conteudo_pt = self._montar_conteudo_mdx(
+            titulo=titulo,
+            desc=desc,
+            data_pub=data_pub,
+            cover_relativo=cover_relativo,
+            cover_alt=cover_alt,
+            regiao_id=regiao_id,
+            bairro=bairro,
+            endereco=endereco,
+            horario=horario,
+            ingresso=ingresso,
+            transporte=transporte,
+            maps_url=maps_url,
+            reel_url=reel_url,
+            corpo=corpo,
+        )
+        arquivo_pt.write_text(conteudo_pt, encoding="utf-8")
+        idiomas_salvos = ["pt"]
+
+        # Tradução automática para EN, ES e FR
+        if self.var_traduzir.get():
+            if not TEM_GEMINI or not self.api_key:
+                messagebox.showwarning(
+                    "Chave Gemini ausente",
+                    "A versão em Português foi salva, mas configure sua chave API do Gemini no topo para traduzir automaticamente para EN, ES e FR.",
+                )
+            else:
+                self.lbl_status.configure(text="Traduzindo automaticamente para Inglês, Espanhol e Francês...")
+                self.update()
+                try:
+                    traducoes = self._traduzir_dados({
+                        "title": titulo,
+                        "description": desc,
+                        "coverAlt": cover_alt,
+                        "bairro": bairro,
+                        "horario": horario,
+                        "ingresso": ingresso,
+                        "transporte": transporte,
+                        "markdown": corpo,
+                    })
+                    if traducoes:
+                        for codigo_lang in ["en", "es", "fr"]:
+                            item = traducoes.get(codigo_lang)
+                            if not item:
+                                continue
+                            pasta_lang = DICAS_BASE_DIR / codigo_lang
+                            pasta_lang.mkdir(parents=True, exist_ok=True)
+                            conteudo_lang = self._montar_conteudo_mdx(
+                                titulo=item.get("title", titulo),
+                                desc=item.get("description", desc),
+                                data_pub=data_pub,
+                                cover_relativo=cover_relativo,
+                                cover_alt=item.get("coverAlt", cover_alt),
+                                regiao_id=regiao_id,
+                                bairro=item.get("bairro", bairro),
+                                endereco=endereco,
+                                horario=item.get("horario", horario),
+                                ingresso=item.get("ingresso", ingresso),
+                                transporte=item.get("transporte", transporte),
+                                maps_url=maps_url,
+                                reel_url=reel_url,
+                                corpo=item.get("markdown", corpo),
+                            )
+                            (pasta_lang / f"{slug}.mdx").write_text(conteudo_lang, encoding="utf-8")
+                            idiomas_salvos.append(codigo_lang)
+                except Exception as e:
+                    messagebox.showerror(
+                        "Erro na tradução",
+                        f"A dica em Português foi salva, mas houve erro ao traduzir:\n{e}",
+                    )
+
+        lista_idiomas_str = ", ".join(i.upper() for i in idiomas_salvos)
 
         if not fazer_push:
-            self.lbl_status.configure(text=f"Salvo localmente em src/content/dicas/{slug}.mdx")
-            messagebox.showinfo("Salvo!", f"Dica salva em:\n{arquivo_mdx.name}")
+            self.lbl_status.configure(text=f"Salvo localmente ({lista_idiomas_str}): {slug}.mdx")
+            messagebox.showinfo("Salvo!", f"Dica salva nos idiomas: {lista_idiomas_str}")
             return
 
         self.lbl_status.configure(text="Enviando para o GitHub / Cloudflare Pages...")
         self.update()
 
         try:
-            subprocess.run(["git", "add", "."], cwd=BASE_DIR, check=True)
-            subprocess.run(["git", "commit", "-m", f"Publica dica: {titulo}"], cwd=BASE_DIR, check=True)
-            subprocess.run(["git", "push"], cwd=BASE_DIR, check=True)
-            self.lbl_status.configure(text=f"Publicado com sucesso! No ar em ~1 min: /{slug}")
+            subprocess.run(["git", "add", "."], cwd=BASE_DIR, check=True, capture_output=True, text=True)
+            subprocess.run(["git", "commit", "-m", f"Publica dica ({lista_idiomas_str}): {titulo}"], cwd=BASE_DIR, check=True, capture_output=True, text=True)
+            subprocess.run(["git", "pull", "--rebase"], cwd=BASE_DIR, check=True, capture_output=True, text=True)
+            subprocess.run(["git", "push"], cwd=BASE_DIR, check=True, capture_output=True, text=True)
+            self.lbl_status.configure(text=f"Publicado ({lista_idiomas_str})! No ar em ~1 min: /{slug}")
             messagebox.showinfo(
                 "Publicado!",
-                f"Arquivo criado e enviado para o GitHub!\n\nO Cloudflare Pages atualizará o site em ~1 minuto na URL:\n/{slug}",
+                f"Dica publicada nos idiomas: {lista_idiomas_str}\n\n"
+                f"URLs geradas:\n"
+                f"• /{slug}\n"
+                f"• /en/{slug}\n"
+                f"• /es/{slug}\n"
+                f"• /fr/{slug}",
             )
         except subprocess.CalledProcessError as e:
-            self.lbl_status.configure(text="Arquivo salvo, mas houve erro no Git Push.")
+            detalhe = e.stderr or e.stdout or str(e)
+            self.lbl_status.configure(text="Arquivos salvos, mas houve erro no Git Push.")
             messagebox.showerror(
                 "Erro no Git",
-                f"O arquivo .mdx foi salvo localmente, mas o envio ao GitHub falhou:\n{e}",
+                f"Os arquivos foram salvos localmente ({lista_idiomas_str}), mas o envio ao GitHub falhou:\n\n{detalhe}",
             )
 
 
