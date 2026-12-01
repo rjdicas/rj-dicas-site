@@ -25,7 +25,7 @@ const {
 } = Astro.props;
 
 const t = UI[lang];
-const fallbackSite = 'https://rj-dicas-site.pages.dev';
+const fallbackSite = 'https://dicasrio.com.br';
 const siteBase = Astro.site || fallbackSite;
 const canonicalURL = new URL(Astro.url.pathname, siteBase);
 const ogImageURL = new URL(image, siteBase);
