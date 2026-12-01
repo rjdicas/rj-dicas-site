@@ -16,6 +16,26 @@ interface Props {
 const { dica, relacionadas, lang = DEFAULT_LANG } = Astro.props;
 const { Content } = await render(dica);
 const t = UI[lang];
+
+const siteBase = Astro.site || 'https://dicasrio.com.br';
+const schemaAttraction = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: dica.data.title,
+  description: dica.data.description,
+  url: new URL(Astro.url.pathname, siteBase).toString(),
+  isAccessibleForFree: dica.data.gratuito,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: dica.data.servico.endereco,
+    addressLocality: 'Rio de Janeiro',
+    addressRegion: 'RJ',
+    addressCountry: 'BR',
+  },
+  ...(dica.data.cover && {
+    image: new URL(dica.data.cover.src, siteBase).toString(),
+  }),
+};
 ---
 
 <BaseLayout
@@ -24,6 +44,12 @@ const t = UI[lang];
   description={dica.data.description}
   image={dica.data.cover?.src}
 >
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(schemaAttraction)}
+  />
+
   <article>
     <header class="mb-6">
       <div class="mb-2 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wide text-sky-700">

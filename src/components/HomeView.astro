@@ -97,9 +97,16 @@ const filtros = [
     })}
   </section>
 
-  <p id="sem-resultados" class="hidden py-12 text-center text-sm text-slate-500">
-    {t.noResults}
-  </p>
+  <div id="sem-resultados" class="hidden py-12 text-center">
+    <p class="text-sm text-slate-500">{t.noResults}</p>
+    <button
+      id="limpar-filtros-btn"
+      type="button"
+      class="mt-3 rounded-full bg-blue-900 px-4 py-1.5 text-xs font-bold text-amber-300 shadow-sm transition hover:bg-blue-800"
+    >
+      {t.filters.todos}
+    </button>
+  </div>
 </BaseLayout>
 
 <script>
@@ -107,8 +114,23 @@ const filtros = [
   const botoes = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
   const cards = document.querySelectorAll<HTMLElement>('[data-card]');
   const vazio = document.getElementById('sem-resultados');
+  const limparBtn = document.getElementById('limpar-filtros-btn');
 
   let filtroAtivo = 'todos';
+
+  function ativarBotao(filtroId: string) {
+    filtroAtivo = filtroId;
+    botoes.forEach((b) => {
+      const ativo = b.dataset.filtro === filtroId;
+      b.classList.toggle('bg-blue-900', ativo);
+      b.classList.toggle('text-amber-300', ativo);
+      b.classList.toggle('shadow-sm', ativo);
+      b.classList.toggle('border', !ativo);
+      b.classList.toggle('border-slate-200', !ativo);
+      b.classList.toggle('bg-white', !ativo);
+      b.classList.toggle('text-slate-700', !ativo);
+    });
+  }
 
   function atualizarLista() {
     const termo = input.value.trim().toLowerCase();
@@ -148,17 +170,14 @@ const filtros = [
 
   botoes.forEach((btn) => {
     btn.addEventListener('click', () => {
-      filtroAtivo = btn.dataset.filtro || 'todos';
-
-      botoes.forEach((b) => {
-        b.classList.remove('bg-blue-900', 'text-amber-300', 'shadow-sm');
-        b.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-700');
-      });
-
-      btn.classList.remove('border', 'border-slate-200', 'bg-white', 'text-slate-700');
-      btn.classList.add('bg-blue-900', 'text-amber-300', 'shadow-sm');
-
+      ativarBotao(btn.dataset.filtro || 'todos');
       atualizarLista();
     });
+  });
+
+  limparBtn?.addEventListener('click', () => {
+    if (input) input.value = '';
+    ativarBotao('todos');
+    atualizarLista();
   });
 </script>

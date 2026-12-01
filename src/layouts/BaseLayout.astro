@@ -84,6 +84,8 @@ const redesSociais = [
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
+
+    <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased">
     <header class="sticky top-0 z-10 border-b border-blue-900 bg-blue-950 text-white shadow-sm">
