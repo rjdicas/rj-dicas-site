@@ -13,6 +13,7 @@ from PIL import Image
 
 try:
     from google import genai
+    from google.genai import types
     TEM_GEMINI = True
 except ImportError:
     TEM_GEMINI = False
@@ -23,7 +24,11 @@ DICAS_BASE_DIR = BASE_DIR / "src" / "content" / "dicas"
 ASSETS_DIR = BASE_DIR / "src" / "assets" / "dicas"
 CONFIG_FILE = BASE_DIR / ".publicador_config.json"
 
-GEMINI_MODEL = "gemini-3.8-flash"
+GEMINI_MODELS = [
+    "gemini-2.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-3.8-flash",
+]
 
 REGIOES = [
     ("Zona Sul", "zona-sul"),
@@ -80,11 +85,12 @@ class PublicadorDicasApp(ctk.CTk):
         ctk.set_default_color_theme("blue")
 
         self.title("Publicador Dicas Rio — @rj.dicas (PT / EN / ES / FR)")
-        self.geometry("1120x840")
+        self.geometry("1140x840")
         self.minsize(960, 720)
 
         self.caminho_imagem: Path | None = None
         self.pub_date_original: str | None = None
+        self.traducoes_importadas: dict | None = None
         self.api_key = self._carregar_api_key()
 
         self._construir_interface()
@@ -108,22 +114,29 @@ class PublicadorDicasApp(ctk.CTk):
             encoding="utf-8",
         )
 
-    def _chamar_gemini_seguro(self, prompt: str, timeout_seg: int = 55, tentativas: int = 4) -> str:
-        client = genai.Client(api_key=self.api_key)
-
-        def _executar():
-            resp = client.models.generate_content(
-                model=GEMINI_MODEL,
-                contents=prompt,
-            )
-            return resp.text.strip()
+    def _chamar_gemini_seguro(self, prompt: str, timeout_seg: int = 45, tentativas: int = 6) -> str:
+        client = genai.Client(
+            api_key=self.api_key,
+            http_options=types.HttpOptions(
+                retry_options=types.HttpRetryOptions(attempts=1)
+            ),
+        )
 
         ultimo_erro = None
         for tentativa in range(1, tentativas + 1):
+            modelo_atual = GEMINI_MODELS[(tentativa - 1) % len(GEMINI_MODELS)]
             self.lbl_status.configure(
-                text=f"Consultando Gemini IA (tentativa {tentativa}/{tentativas})..."
+                text=f"Consultando Gemini ({modelo_atual} — tentativa {tentativa}/{tentativas})..."
             )
             self.update()
+
+            def _executar(modelo=modelo_atual):
+                resp = client.models.generate_content(
+                    model=modelo,
+                    contents=prompt,
+                )
+                return resp.text.strip()
+
             executor = ThreadPoolExecutor(max_workers=1)
             futuro = executor.submit(_executar)
             try:
@@ -136,9 +149,9 @@ class PublicadorDicasApp(ctk.CTk):
             except Exception as e:
                 ultimo_erro = e
                 executor.shutdown(wait=False, cancel_futures=True)
-                time.sleep(3)
+                time.sleep(1)
 
-        raise RuntimeError(f"O servidor do Gemini não respondeu após {tentativas} tentativas: {ultimo_erro}")
+        raise RuntimeError(f"Não foi possível obter resposta após {tentativas} tentativas: {ultimo_erro}")
 
     def _construir_interface(self):
         # Barra superior com identidade Dicas Rio
@@ -162,23 +175,35 @@ class PublicadorDicasApp(ctk.CTk):
 
         ctk.CTkButton(
             header,
-            text="Chave API Gemini (IA)",
-            width=165,
+            text="Chave API Gemini",
+            width=140,
             height=32,
             fg_color="#1E3A8A",
             hover_color="#1D4ED8",
             command=self._configurar_chave_ia,
-        ).pack(side="right", padx=(8, 20))
+        ).pack(side="right", padx=(6, 20))
 
         ctk.CTkButton(
             header,
             text="Nova Dica (Limpar)",
-            width=145,
+            width=140,
             height=32,
             fg_color="#334155",
             hover_color="#475569",
             command=self._limpar_formulario,
         ).pack(side="right", padx=4)
+
+        ctk.CTkButton(
+            header,
+            text="Colar Pacote JSON (1 Clique)",
+            width=210,
+            height=32,
+            fg_color="#FACC15",
+            hover_color="#EAB308",
+            text_color="#172554",
+            font=ctk.CTkFont(size=12, weight="bold"),
+            command=self._importar_pacote_json,
+        ).pack(side="right", padx=6)
 
         # Barra de carregamento de dicas existentes para edição/expansão
         barra_edit = ctk.CTkFrame(self, fg_color="#E2E8F0", corner_radius=0, height=44)
@@ -228,7 +253,7 @@ class PublicadorDicasApp(ctk.CTk):
             text_color="#172554",
         ).pack(anchor="w", padx=16, pady=(14, 10))
 
-        self.ent_titulo = self._criar_campo(col_esq, "Título SEO em Português (ex: Escadaria Selarón: vale a pena? Guia completo)*")
+        self.ent_titulo = self._criar_campo(col_esq, "Título SEO em Português (ex: Cristo Redentor: vale a pena? Guia completo)*")
         self.ent_titulo.bind("<KeyRelease>", self._atualizar_slug_auto)
 
         # Linha Slug + Data
@@ -270,7 +295,7 @@ class PublicadorDicasApp(ctk.CTk):
 
         f_bairro = ctk.CTkFrame(row_loc, fg_color="transparent")
         f_bairro.grid(row=0, column=1, sticky="ew", padx=(6, 0))
-        ctk.CTkLabel(f_bairro, text="Bairro* (ex: Santa Teresa / Lapa)", font=ctk.CTkFont(size=12, weight="bold")).pack(anchor="w")
+        ctk.CTkLabel(f_bairro, text="Bairro* (ex: Cosme Velho)", font=ctk.CTkFont(size=12, weight="bold")).pack(anchor="w")
         self.ent_bairro = ctk.CTkEntry(f_bairro, height=34)
         self.ent_bairro.pack(fill="x")
 
@@ -395,15 +420,16 @@ class PublicadorDicasApp(ctk.CTk):
         frame_trad.pack(fill="x", padx=16, pady=(0, 14))
 
         self.var_traduzir = ctk.BooleanVar(value=True)
-        ctk.CTkCheckBox(
+        self.chk_traduzir = ctk.CTkCheckBox(
             frame_trad,
-            text="Traduzir e atualizar automaticamente versões em Inglês (EN), Espanhol (ES) e Francês (FR)",
+            text="Publicar também versões em Inglês (EN), Espanhol (ES) e Francês (FR)",
             variable=self.var_traduzir,
             font=ctk.CTkFont(size=12, weight="bold"),
             text_color="#1E3A8A",
             checkbox_width=18,
             checkbox_height=18,
-        ).pack(anchor="w", padx=12, pady=10)
+        )
+        self.chk_traduzir.pack(anchor="w", padx=12, pady=10)
 
         # ================= BARRA INFERIOR DE AÇÕES =================
         footer = ctk.CTkFrame(self, fg_color="white", corner_radius=0, height=64)
@@ -412,7 +438,7 @@ class PublicadorDicasApp(ctk.CTk):
 
         self.lbl_status = ctk.CTkLabel(
             footer,
-            text="Pronto para criar ou expandir guias multilíngues.",
+            text="Pronto! Copie um pacote JSON do chat e clique em 'Colar Pacote JSON (1 Clique)'.",
             font=ctk.CTkFont(size=13),
             text_color="#334155",
         )
@@ -447,6 +473,80 @@ class PublicadorDicasApp(ctk.CTk):
         entry = ctk.CTkEntry(parent, height=34)
         entry.pack(fill="x", padx=16, pady=(0, 4))
         return entry
+
+    def _importar_pacote_json(self):
+        try:
+            bruto = self.clipboard_get().strip()
+        except Exception:
+            messagebox.showwarning("Área de transferência vazia", "Copie o bloco JSON gerado no chat antes de clicar aqui.")
+            return
+
+        bruto = re.sub(r"^```json\s*|\s*```$", "", bruto).strip()
+        try:
+            pacote = json.loads(bruto)
+        except Exception as e:
+            messagebox.showerror(
+                "JSON inválido",
+                f"O texto copiado não é um pacote JSON válido.\nCopie o bloco inteiro e tente novamente.\n\nDetalhe: {e}",
+            )
+            return
+
+        pt = pacote.get("pt", pacote)
+        slug = gerar_slug(pacote.get("slug") or pt.get("slug") or pt.get("title", ""))
+        arquivo_existente = DICAS_BASE_DIR / "pt" / f"{slug}.mdx"
+
+        pub_orig = None
+        if arquivo_existente.exists():
+            yaml_antigo = arquivo_existente.read_text(encoding="utf-8").split("---", 2)[1]
+            pub_orig = extrair_valor_yaml(yaml_antigo, "pubDate") or None
+
+        self._limpar_formulario()
+        self.pub_date_original = pub_orig
+
+        self.ent_slug.insert(0, slug)
+        self.ent_titulo.insert(0, pt.get("title", ""))
+        self.ent_desc.insert(0, pt.get("description", "")[:160])
+        self.ent_bairro.insert(0, pt.get("bairro", ""))
+        self.ent_cover_alt.insert(0, pt.get("coverAlt", ""))
+        self.ent_endereco.insert(0, pt.get("endereco") or pacote.get("endereco", ""))
+        self.ent_horario.insert(0, pt.get("horario", ""))
+        self.ent_ingresso.insert(0, pt.get("ingresso", ""))
+        self.ent_transporte.insert(0, pt.get("transporte", ""))
+        self.ent_maps.insert(0, pt.get("mapsUrl") or pacote.get("mapsUrl", ""))
+        self.ent_reel.insert(0, pt.get("reelUrl") or pacote.get("reelUrl", ""))
+
+        regiao_id = pacote.get("regiao") or pt.get("regiao", "zona-sul")
+        mapa_inverso = {r[1]: r[0] for r in REGIOES}
+        if regiao_id in mapa_inverso:
+            self.combo_regiao.set(mapa_inverso[regiao_id])
+
+        self.var_gratuito.set(bool(pacote.get("gratuito", pt.get("gratuito", False))))
+        self.var_metro.set(bool(pacote.get("pertoMetro", pt.get("pertoMetro", False))))
+        self.var_chuva.set(bool(pacote.get("diaDeChuva", pt.get("diaDeChuva", False))))
+        self.var_criancas.set(bool(pacote.get("comCriancas", pt.get("comCriancas", False))))
+        self.var_pordosol.set(bool(pacote.get("porDoSol", pt.get("porDoSol", False))))
+
+        if pt.get("markdown"):
+            self.txt_conteudo.delete("1.0", "end")
+            self.txt_conteudo.insert("1.0", pt["markdown"])
+
+        if (ASSETS_DIR / f"{slug}.webp").exists():
+            self.lbl_imagem.configure(text=f"Capa atual mantida ({slug}.webp)", text_color="#15803D")
+
+        if any(k in pacote for k in ("en", "es", "fr")):
+            self.traducoes_importadas = {
+                k: pacote[k] for k in ("en", "es", "fr") if k in pacote
+            }
+            self.var_traduzir.set(True)
+            self.chk_traduzir.configure(
+                text="Publicar também versões em Inglês (EN), Espanhol (ES) e Francês (FR) [Prontas do pacote!]"
+            )
+            self.lbl_status.configure(
+                text=f"Pacote '{slug}' preenchido com PT + EN + ES + FR prontos! Revise e publique."
+            )
+        else:
+            self.traducoes_importadas = None
+            self.lbl_status.configure(text=f"Pacote '{slug}' preenchido! Revise e publique.")
 
     def _atualizar_lista_dicas_existentes(self):
         pasta_pt = DICAS_BASE_DIR / "pt"
@@ -508,10 +608,14 @@ class PublicadorDicasApp(ctk.CTk):
 
         self.txt_conteudo.delete("1.0", "end")
         self.txt_conteudo.insert("1.0", corpo_md)
-        self.lbl_status.configure(text=f"Editando '{nome_arquivo}'. Use a IA para expandir ou salve diretamente.")
+        self.lbl_status.configure(text=f"Editando '{nome_arquivo}'.")
 
     def _limpar_formulario(self):
         self.pub_date_original = None
+        self.traducoes_importadas = None
+        self.chk_traduzir.configure(
+            text="Publicar também versões em Inglês (EN), Espanhol (ES) e Francês (FR)"
+        )
         for campo in (
             self.ent_titulo,
             self.ent_slug,
@@ -588,7 +692,7 @@ class PublicadorDicasApp(ctk.CTk):
             return
 
         self.btn_gerar_ia.configure(state="disabled", text="Gerando guia...")
-        self.lbl_status.configure(text="Gerando guia completo (600–900 palavras) com Gemini...")
+        self.lbl_status.configure(text="Gerando guia completo (650–900 palavras) com Gemini...")
         self.update()
 
         contexto_dados = (
@@ -634,7 +738,7 @@ Responda EXATAMENTE neste formato JSON (sem crases markdown em volta):
 }}
 """
         try:
-            texto_resp = self._chamar_gemini_seguro(prompt, timeout_seg=60, tentativas=4)
+            texto_resp = self._chamar_gemini_seguro(prompt, timeout_seg=45, tentativas=6)
             texto_resp = re.sub(r"^```json\s*|\s*```$", "", texto_resp)
             dados = json.loads(texto_resp)
 
@@ -652,6 +756,7 @@ Responda EXATAMENTE neste formato JSON (sem crases markdown em volta):
                 self.txt_conteudo.delete("1.0", "end")
                 self.txt_conteudo.insert("1.0", dados["markdown"])
 
+            self.traducoes_importadas = None
             qtd_palavras = len(dados.get("markdown", "").split())
             self.lbl_status.configure(text=f"Guia gerado com sucesso ({qtd_palavras} palavras)! Revise antes de publicar.")
         except Exception as e:
@@ -710,7 +815,7 @@ Responda EXATAMENTE neste formato JSON (sem crases markdown em volta):
   }}
 }}
 """
-        texto_resp = self._chamar_gemini_seguro(prompt, timeout_seg=75, tentativas=4)
+        texto_resp = self._chamar_gemini_seguro(prompt, timeout_seg=60, tentativas=6)
         texto_resp = re.sub(r"^```json\s*|\s*```$", "", texto_resp)
         return json.loads(texto_resp)
 
@@ -862,58 +967,61 @@ Responda EXATAMENTE neste formato JSON (sem crases markdown em volta):
         arquivo_pt.write_text(conteudo_pt, encoding="utf-8")
         idiomas_salvos = ["pt"]
 
-        # Tradução automática para EN, ES e FR
+        # Tradução automática para EN, ES e FR (usa o pacote importado se existir, sem chamar API)
         if self.var_traduzir.get():
-            if not TEM_GEMINI or not self.api_key:
-                messagebox.showwarning(
-                    "Chave Gemini ausente",
-                    "A versão em Português foi salva, mas configure sua chave API do Gemini no topo para traduzir automaticamente para EN, ES e FR.",
-                )
-            else:
-                self.lbl_status.configure(text="Traduzindo guia completo para Inglês, Espanhol e Francês...")
-                self.update()
-                try:
-                    traducoes = self._traduzir_dados({
-                        "title": titulo,
-                        "description": desc,
-                        "coverAlt": cover_alt,
-                        "bairro": bairro,
-                        "horario": horario,
-                        "ingresso": ingresso,
-                        "transporte": transporte,
-                        "markdown": corpo,
-                    })
-                    if traducoes:
-                        for codigo_lang in ["en", "es", "fr"]:
-                            item = traducoes.get(codigo_lang)
-                            if not item:
-                                continue
-                            pasta_lang = DICAS_BASE_DIR / codigo_lang
-                            pasta_lang.mkdir(parents=True, exist_ok=True)
-                            conteudo_lang = self._montar_conteudo_mdx(
-                                titulo=item.get("title", titulo),
-                                desc=item.get("description", desc),
-                                data_pub=data_pub,
-                                data_atualizacao=data_atualizacao,
-                                cover_relativo=cover_relativo,
-                                cover_alt=item.get("coverAlt", cover_alt),
-                                regiao_id=regiao_id,
-                                bairro=item.get("bairro", bairro),
-                                endereco=endereco,
-                                horario=item.get("horario", horario),
-                                ingresso=item.get("ingresso", ingresso),
-                                transporte=item.get("transporte", transporte),
-                                maps_url=maps_url,
-                                reel_url=reel_url,
-                                corpo=item.get("markdown", corpo),
-                            )
-                            (pasta_lang / f"{slug}.mdx").write_text(conteudo_lang, encoding="utf-8")
-                            idiomas_salvos.append(codigo_lang)
-                except Exception as e:
-                    messagebox.showerror(
-                        "Erro na tradução",
-                        f"A dica em Português foi salva, mas houve erro ao traduzir:\n{e}",
+            traducoes = self.traducoes_importadas
+            if not traducoes:
+                if not TEM_GEMINI or not self.api_key:
+                    messagebox.showwarning(
+                        "Chave Gemini ausente",
+                        "A versão em Português foi salva, mas configure sua chave API ou importe um pacote JSON com traduções.",
                     )
+                else:
+                    self.lbl_status.configure(text="Traduzindo guia completo para Inglês, Espanhol e Francês...")
+                    self.update()
+                    try:
+                        traducoes = self._traduzir_dados({
+                            "title": titulo,
+                            "description": desc,
+                            "coverAlt": cover_alt,
+                            "bairro": bairro,
+                            "horario": horario,
+                            "ingresso": ingresso,
+                            "transporte": transporte,
+                            "markdown": corpo,
+                        })
+                    except Exception as e:
+                        messagebox.showerror(
+                            "Erro na tradução",
+                            f"A dica em Português foi salva, mas houve erro ao traduzir:\n{e}",
+                        )
+
+            if traducoes:
+                for codigo_lang in ["en", "es", "fr"]:
+                    item = traducoes.get(codigo_lang)
+                    if not item:
+                        continue
+                    pasta_lang = DICAS_BASE_DIR / codigo_lang
+                    pasta_lang.mkdir(parents=True, exist_ok=True)
+                    conteudo_lang = self._montar_conteudo_mdx(
+                        titulo=item.get("title", titulo),
+                        desc=item.get("description", desc),
+                        data_pub=data_pub,
+                        data_atualizacao=data_atualizacao,
+                        cover_relativo=cover_relativo,
+                        cover_alt=item.get("coverAlt", cover_alt),
+                        regiao_id=regiao_id,
+                        bairro=item.get("bairro", bairro),
+                        endereco=endereco,
+                        horario=item.get("horario", horario),
+                        ingresso=item.get("ingresso", ingresso),
+                        transporte=item.get("transporte", transporte),
+                        maps_url=maps_url,
+                        reel_url=reel_url,
+                        corpo=item.get("markdown", corpo),
+                    )
+                    (pasta_lang / f"{slug}.mdx").write_text(conteudo_lang, encoding="utf-8")
+                    idiomas_salvos.append(codigo_lang)
 
         self._atualizar_lista_dicas_existentes()
         lista_idiomas_str = ", ".join(i.upper() for i in idiomas_salvos)
