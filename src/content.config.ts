@@ -32,6 +32,17 @@ const dicas = defineCollection({
         mapsUrl: z.string().url(),
       }),
       reelUrl: z.string().url().optional(),
+      afiliados: z
+        .array(
+          z.object({
+            texto: z.string(),
+            url: z.string().url(),
+            parceiro: z
+              .enum(['getyourguide', 'awin', 'mercadolivre', 'amazon', 'outro'])
+              .optional(),
+          })
+        )
+        .optional(),
     }),
 });
 

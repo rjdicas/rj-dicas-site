@@ -1,488 +1,398 @@
 import os
 import re
 import json
-import time
-import subprocess
 import unicodedata
-from concurrent.futures import ThreadPoolExecutor, TimeoutError
+import subprocess
 from datetime import date
-from pathlib import Path
+import tkinter as tk
 from tkinter import filedialog, messagebox
 import customtkinter as ctk
 from PIL import Image
+from google import genai
+from google.genai import types
 
-try:
-    from google import genai
-    TEM_GEMINI = True
-except ImportError:
-    TEM_GEMINI = False
+# Configurações do projeto
+PASTA_PROJETO = os.path.dirname(os.path.abspath(__file__))
+PASTA_DICAS = os.path.join(PASTA_PROJETO, "src", "content", "dicas")
+PASTA_IMAGENS = os.path.join(PASTA_PROJETO, "src", "assets", "dicas")
+ARQUIVO_CHAVE = os.path.join(PASTA_PROJETO, ".gemini_key")
 
-# Caminhos do projeto Astro
-BASE_DIR = Path(__file__).resolve().parent
-DICAS_BASE_DIR = BASE_DIR / "src" / "content" / "dicas"
-ASSETS_DIR = BASE_DIR / "src" / "assets" / "dicas"
-CONFIG_FILE = BASE_DIR / ".publicador_config.json"
+IDIOMAS_TRADUCAO = {
+    "en": "Inglês (en-US)",
+    "es": "Espanhol (es-ES)",
+    "fr": "Francês (fr-FR)",
+}
 
-GEMINI_MODEL = "gemini-2.5-flash"
+PARCEIROS_OPCOES = ["mercadolivre", "amazon", "getyourguide", "awin", "outro"]
 
-REGIOES = [
-    ("Zona Sul", "zona-sul"),
-    ("Centro & Santa Teresa", "centro"),
-    ("Barra & Zona Oeste", "barra-zona-oeste"),
-    ("Zona Norte", "zona-norte"),
-    ("Arredores (Niterói / Serra / Lagos)", "arredores"),
-]
-
-TEMPLATE_MARKDOWN = (
-    "Introdução curta sobre o passeio.\n\n"
-    "## O que ver por lá\n\n"
-    "Principais atrações e destaques.\n\n"
-    "## Melhor horário e dicas práticas\n\n"
-    "* **Dica 1:** \n"
-    "* **Combine com:** \n"
-)
+ctk.set_appearance_mode("light")
+ctk.set_default_color_theme("blue")
 
 
 def gerar_slug(texto: str) -> str:
-    texto_norm = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("ascii")
-    texto_limpo = re.sub(r"[^a-zA-Z0-9\s-]", "", texto_norm).strip().lower()
-    return re.sub(r"[\s_-]+", "-", texto_limpo)
+    texto = unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode("utf-8")
+    texto = re.sub(r"[^\w\s-]", "", texto.lower())
+    return re.sub(r"[-\s]+", "-", texto).strip("-")
 
 
 def escapar_yaml(texto: str) -> str:
-    return texto.replace("\\", "\\\\").replace('"', '\\"').strip()
+    return texto.replace('"', '\\"').strip()
+
+
+def carregar_chave_salva() -> str:
+    if os.path.exists(ARQUIVO_CHAVE):
+        with open(ARQUIVO_CHAVE, "r", encoding="utf-8") as f:
+            return f.read().strip()
+    return os.environ.get("GEMINI_API_KEY", "")
+
+
+def salvar_chave_local(chave: str):
+    with open(ARQUIVO_CHAVE, "w", encoding="utf-8") as f:
+        f.write(chave.strip())
 
 
 class PublicadorDicasApp(ctk.CTk):
     def __init__(self):
         super().__init__()
-        ctk.set_appearance_mode("light")
-        ctk.set_default_color_theme("blue")
+        self.title("Publicador Dicas Rio — Multilíngue & Afiliados")
+        self.geometry("920x920")
 
-        self.title("Publicador Dicas Rio — @rj.dicas (PT / EN / ES / FR)")
-        self.geometry("1120x830")
-        self.minsize(960, 720)
+        self.caminho_imagem_original = ""
+        self.slug_manual = False
+        self.afiliados_rows = []
 
-        self.caminho_imagem: Path | None = None
-        self.api_key = self._carregar_api_key()
-        self.pacote_traducoes_pronto: dict | None = None
+        self.scroll = ctk.CTkScrollableFrame(self, fg_color="transparent")
+        self.scroll.pack(fill="both", expand=True, padx=16, pady=12)
 
-        self._construir_interface()
-
-    def _carregar_api_key(self) -> str:
-        if os.environ.get("GEMINI_API_KEY"):
-            return os.environ["GEMINI_API_KEY"]
-        if CONFIG_FILE.exists():
-            try:
-                dados = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
-                return dados.get("gemini_api_key", "")
-            except Exception:
-                return ""
-        return ""
-
-    def _salvar_api_key(self, chave: str):
-        self.api_key = chave.strip()
-        CONFIG_FILE.write_text(
-            json.dumps({"gemini_api_key": self.api_key}, indent=2),
-            encoding="utf-8",
-        )
-
-    def _chamar_gemini_seguro(self, prompt: str, timeout_seg: int = 35, tentativas: int = 4) -> str:
-        client = genai.Client(api_key=self.api_key)
-
-        def _executar():
-            resp = client.models.generate_content(
-                model=GEMINI_MODEL,
-                contents=prompt,
-            )
-            return resp.text.strip()
-
-        ultimo_erro = None
-        for tentativa in range(1, tentativas + 1):
-            self.lbl_status.configure(
-                text=f"Consultando Gemini IA (tentativa {tentativa}/{tentativas})..."
-            )
-            self.update()
-            executor = ThreadPoolExecutor(max_workers=1)
-            futuro = executor.submit(_executar)
-            try:
-                resultado = futuro.result(timeout=timeout_seg)
-                executor.shutdown(wait=False)
-                return resultado
-            except TimeoutError as e:
-                ultimo_erro = e
-                executor.shutdown(wait=False, cancel_futures=True)
-            except Exception as e:
-                ultimo_erro = e
-                executor.shutdown(wait=False, cancel_futures=True)
-                time.sleep(3)
-
-        raise RuntimeError(f"O servidor do Gemini não respondeu após {tentativas} tentativas: {ultimo_erro}")
-
-    def _construir_interface(self):
-        # Barra superior com identidade Dicas Rio
-        header = ctk.CTkFrame(self, fg_color="#172554", corner_radius=0, height=58)
-        header.pack(fill="x")
-        header.pack_propagate(False)
-
+        # Cabeçalho
+        header = ctk.CTkFrame(self.scroll, fg_color="#172554", corner_radius=12)
+        header.pack(fill="x", pady=(0, 12))
         ctk.CTkLabel(
             header,
-            text="Dicas Rio",
-            font=ctk.CTkFont(size=20, weight="bold"),
+            text="Dicas Rio — Publicador Rápido (PT / EN / ES / FR)",
+            font=ctk.CTkFont(size=18, weight="bold"),
             text_color="#FACC15",
-        ).pack(side="left", padx=(20, 6))
-
-        ctk.CTkLabel(
-            header,
-            text="• Publicador Multilíngue (PT • EN • ES • FR)",
-            font=ctk.CTkFont(size=14),
-            text_color="#E2E8F0",
-        ).pack(side="left")
-
-        ctk.CTkButton(
-            header,
-            text="Chave API Gemini (IA)",
-            width=165,
-            height=32,
-            fg_color="#1E3A8A",
-            hover_color="#1D4ED8",
-            command=self._configurar_chave_ia,
-        ).pack(side="right", padx=(6, 20))
-
-        ctk.CTkButton(
-            header,
-            text="Limpar Campos",
-            width=120,
-            height=32,
-            fg_color="#334155",
-            hover_color="#475569",
-            command=self._limpar_formulario,
-        ).pack(side="right", padx=4)
+        ).pack(side="left", padx=16, pady=12)
 
         ctk.CTkButton(
             header,
             text="Colar Pacote JSON (1 Clique)",
-            width=210,
-            height=32,
             fg_color="#FACC15",
-            hover_color="#EAB308",
             text_color="#172554",
-            font=ctk.CTkFont(size=12, weight="bold"),
-            command=self._importar_pacote_json,
-        ).pack(side="right", padx=6)
+            hover_color="#FDE047",
+            font=ctk.CTkFont(weight="bold"),
+            command=self.colar_pacote_json,
+        ).pack(side="right", padx=16, pady=10)
 
-        # Área principal com rolagem
-        scroll = ctk.CTkScrollableFrame(self, fg_color="transparent")
-        scroll.pack(fill="both", expand=True, padx=18, pady=14)
-        scroll.grid_columnconfigure(0, weight=1)
-        scroll.grid_columnconfigure(1, weight=1)
-
-        # ================= COLUNA ESQUERDA: DADOS DO PASSEIO =================
-        col_esq = ctk.CTkFrame(scroll, fg_color="white", corner_radius=14)
-        col_esq.grid(row=0, column=0, sticky="nsew", padx=(0, 8), pady=4)
+        # Seção IA
+        ia_frame = ctk.CTkFrame(self.scroll)
+        ia_frame.pack(fill="x", pady=(0, 12))
 
         ctk.CTkLabel(
-            col_esq,
-            text="1. Informações do Passeio & Serviço Rápido",
-            font=ctk.CTkFont(size=16, weight="bold"),
-            text_color="#172554",
-        ).pack(anchor="w", padx=16, pady=(14, 10))
+            ia_frame,
+            text="Assistente IA (Roteiro → Artigo SEO + Traduções)",
+            font=ctk.CTkFont(size=14, weight="bold"),
+        ).pack(anchor="w", padx=12, pady=(10, 4))
 
-        self.ent_titulo = self._criar_campo(col_esq, "Título SEO em Português (ex: Parque das Ruínas: horários e como chegar)*")
-        self.ent_titulo.bind("<KeyRelease>", self._atualizar_slug_auto)
+        key_row = ctk.CTkFrame(ia_frame, fg_color="transparent")
+        key_row.pack(fill="x", padx=12, pady=4)
+        ctk.CTkLabel(key_row, text="Chave API Gemini:", width=130, anchor="w").pack(side="left")
+        self.entry_api_key = ctk.CTkEntry(key_row, show="*", placeholder_text="Cole sua GEMINI_API_KEY")
+        self.entry_api_key.pack(side="left", fill="x", expand=True, padx=(0, 8))
+        chave_inicial = carregar_chave_salva()
+        if chave_inicial:
+            self.entry_api_key.insert(0, chave_inicial)
 
-        # Linha Slug + Data
-        row_slug = ctk.CTkFrame(col_esq, fg_color="transparent")
-        row_slug.pack(fill="x", padx=16, pady=4)
-        row_slug.grid_columnconfigure(0, weight=2)
-        row_slug.grid_columnconfigure(1, weight=1)
+        ctk.CTkButton(key_row, text="Salvar Chave", width=110, command=self.salvar_chave).pack(side="right")
 
-        f_slug = ctk.CTkFrame(row_slug, fg_color="transparent")
-        f_slug.grid(row=0, column=0, sticky="ew", padx=(0, 6))
-        ctk.CTkLabel(f_slug, text="URL / Slug (sem acentos)*", font=ctk.CTkFont(size=12, weight="bold")).pack(anchor="w")
-        self.ent_slug = ctk.CTkEntry(f_slug, height=34)
-        self.ent_slug.pack(fill="x")
+        ctk.CTkLabel(ia_frame, text="Roteiro do vídeo / anotações brutas:").pack(anchor="w", padx=12, pady=(6, 2))
+        self.txt_roteiro = ctk.CTkTextbox(ia_frame, height=90)
+        self.txt_roteiro.pack(fill="x", padx=12, pady=(0, 8))
 
-        f_data = ctk.CTkFrame(row_slug, fg_color="transparent")
-        f_data.grid(row=0, column=1, sticky="ew", padx=(6, 0))
-        ctk.CTkLabel(f_data, text="Data (AAAA-MM-DD)*", font=ctk.CTkFont(size=12, weight="bold")).pack(anchor="w")
-        self.ent_data = ctk.CTkEntry(f_data, height=34)
-        self.ent_data.insert(0, date.today().isoformat())
-        self.ent_data.pack(fill="x")
+        ctk.CTkButton(
+            ia_frame,
+            text="Gerar Artigo em Português com IA",
+            fg_color="#0369A1",
+            hover_color="#075985",
+            command=self.gerar_com_ia,
+        ).pack(anchor="e", padx=12, pady=(0, 10))
 
-        # Linha Região + Bairro
-        row_loc = ctk.CTkFrame(col_esq, fg_color="transparent")
-        row_loc.pack(fill="x", padx=16, pady=4)
-        row_loc.grid_columnconfigure(0, weight=1)
-        row_loc.grid_columnconfigure(1, weight=1)
+        # Dados principais
+        dados_frame = ctk.CTkFrame(self.scroll)
+        dados_frame.pack(fill="x", pady=(0, 12))
 
-        f_reg = ctk.CTkFrame(row_loc, fg_color="transparent")
-        f_reg.grid(row=0, column=0, sticky="ew", padx=(0, 6))
-        ctk.CTkLabel(f_reg, text="Região*", font=ctk.CTkFont(size=12, weight="bold")).pack(anchor="w")
+        ctk.CTkLabel(
+            dados_frame,
+            text="Dados da Dica (Português)",
+            font=ctk.CTkFont(size=14, weight="bold"),
+        ).pack(anchor="w", padx=12, pady=(10, 6))
+
+        self.entry_titulo = self._criar_campo(dados_frame, "Título SEO:*")
+        self.entry_titulo.bind("<KeyRelease>", self._atualizar_slug_auto)
+
+        self.entry_slug = self._criar_campo(dados_frame, "Slug (URL):*")
+        self.entry_slug.bind("<KeyRelease>", lambda _: setattr(self, "slug_manual", True))
+
+        self.entry_desc = self._criar_campo(dados_frame, "Descrição (SEO):*")
+
+        row_loc = ctk.CTkFrame(dados_frame, fg_color="transparent")
+        row_loc.pack(fill="x", padx=12, pady=4)
+        ctk.CTkLabel(row_loc, text="Região:*", width=130, anchor="w").pack(side="left")
         self.combo_regiao = ctk.CTkComboBox(
-            f_reg,
-            height=34,
-            values=[r[0] for r in REGIOES],
-            state="readonly",
+            row_loc,
+            values=["zona-sul", "centro", "barra-zona-oeste", "zona-norte", "arredores"],
+            width=190,
         )
-        self.combo_regiao.set(REGIOES[0][0])
-        self.combo_regiao.pack(fill="x")
+        self.combo_regiao.pack(side="left", padx=(0, 16))
+        ctk.CTkLabel(row_loc, text="Bairro:*", width=60, anchor="w").pack(side="left")
+        self.entry_bairro = ctk.CTkEntry(row_loc)
+        self.entry_bairro.pack(side="left", fill="x", expand=True)
 
-        f_bairro = ctk.CTkFrame(row_loc, fg_color="transparent")
-        f_bairro.grid(row=0, column=1, sticky="ew", padx=(6, 0))
-        ctk.CTkLabel(f_bairro, text="Bairro* (ex: Santa Teresa)", font=ctk.CTkFont(size=12, weight="bold")).pack(anchor="w")
-        self.ent_bairro = ctk.CTkEntry(f_bairro, height=34)
-        self.ent_bairro.pack(fill="x")
-
-        # Selos de Situação (Checkboxes)
-        ctk.CTkLabel(
-            col_esq,
-            text="Filtros & Selos Rápidos",
-            font=ctk.CTkFont(size=12, weight="bold"),
-        ).pack(anchor="w", padx=16, pady=(8, 4))
-
-        frame_checks = ctk.CTkFrame(col_esq, fg_color="#F8FAFC", corner_radius=10)
-        frame_checks.pack(fill="x", padx=16, pady=(0, 8))
-
+        # Checkboxes de situação
+        checks_row = ctk.CTkFrame(dados_frame, fg_color="transparent")
+        checks_row.pack(fill="x", padx=12, pady=8)
         self.var_gratuito = ctk.BooleanVar(value=False)
         self.var_metro = ctk.BooleanVar(value=False)
         self.var_chuva = ctk.BooleanVar(value=False)
         self.var_criancas = ctk.BooleanVar(value=False)
         self.var_pordosol = ctk.BooleanVar(value=False)
 
-        checks = [
+        for texto, var in [
             ("Gratuito", self.var_gratuito),
-            ("Perto do Metrô", self.var_metro),
+            ("Perto do Metrô/VLT", self.var_metro),
             ("Dia de Chuva", self.var_chuva),
             ("Com Crianças", self.var_criancas),
             ("Pôr do Sol", self.var_pordosol),
-        ]
-        for i, (texto, var) in enumerate(checks):
-            ctk.CTkCheckBox(
-                frame_checks,
-                text=texto,
-                variable=var,
-                font=ctk.CTkFont(size=12),
-                checkbox_width=18,
-                checkbox_height=18,
-            ).grid(row=i // 3, column=i % 3, sticky="w", padx=10, pady=6)
+        ]:
+            ctk.CTkCheckBox(checks_row, text=texto, variable=var).pack(side="left", padx=(0, 14))
 
-        self.ent_endereco = self._criar_campo(col_esq, "Endereço completo*")
-        self.ent_horario = self._criar_campo(col_esq, "Horário de funcionamento*")
-        self.ent_ingresso = self._criar_campo(col_esq, "Ingresso / Faixa de preço*")
-        self.ent_transporte = self._criar_campo(col_esq, "Como chegar (Metrô / VLT / Ônibus)*")
-        self.ent_maps = self._criar_campo(col_esq, "Link do Google Maps*")
-        self.ent_reel = self._criar_campo(col_esq, "Link do Post/Reel no Instagram (opcional)")
+        # Imagem + Crédito
+        img_row = ctk.CTkFrame(dados_frame, fg_color="transparent")
+        img_row.pack(fill="x", padx=12, pady=4)
+        ctk.CTkLabel(img_row, text="Foto de Capa:", width=130, anchor="w").pack(side="left")
+        self.lbl_imagem = ctk.CTkLabel(img_row, text="Nenhuma selecionada (ou reaproveita existente)", text_color="gray")
+        self.lbl_imagem.pack(side="left", fill="x", expand=True)
+        ctk.CTkButton(img_row, text="Escolher Foto", width=130, command=self.selecionar_imagem).pack(side="right")
 
-        # ================= COLUNA DIREITA: IMAGEM, IA E TEXTO =================
-        col_dir = ctk.CTkFrame(scroll, fg_color="white", corner_radius=14)
-        col_dir.grid(row=0, column=1, sticky="nsew", padx=(8, 0), pady=4)
+        self.entry_cover_alt = self._criar_campo(dados_frame, "Alt da Foto:")
+        self.entry_cover_credit = self._criar_campo(dados_frame, "Crédito Foto:")
 
+        # Serviço Rápido
+        servico_frame = ctk.CTkFrame(self.scroll)
+        servico_frame.pack(fill="x", pady=(0, 12))
         ctk.CTkLabel(
-            col_dir,
-            text="2. Foto de Capa, IA e Conteúdo do Artigo",
-            font=ctk.CTkFont(size=16, weight="bold"),
-            text_color="#172554",
-        ).pack(anchor="w", padx=16, pady=(14, 10))
+            servico_frame,
+            text="Cartão de Serviço Rápido & Reel",
+            font=ctk.CTkFont(size=14, weight="bold"),
+        ).pack(anchor="w", padx=12, pady=(10, 6))
 
-        # Seleção de Foto de Capa
-        frame_img = ctk.CTkFrame(col_dir, fg_color="#F8FAFC", corner_radius=10)
-        frame_img.pack(fill="x", padx=16, pady=(0, 6))
+        self.entry_endereco = self._criar_campo(servico_frame, "Endereço:*")
+        self.entry_horario = self._criar_campo(servico_frame, "Horário:*")
+        self.entry_ingresso = self._criar_campo(servico_frame, "Ingresso:*")
+        self.entry_transporte = self._criar_campo(servico_frame, "Como chegar:*")
+        self.entry_maps = self._criar_campo(servico_frame, "Link Google Maps:*")
+        self.entry_reel = self._criar_campo(servico_frame, "Link Reel (opcional):")
 
-        ctk.CTkButton(
-            frame_img,
-            text="Selecionar Foto de Capa (JPG/PNG/WebP)",
-            fg_color="#1E3A8A",
-            hover_color="#1D4ED8",
-            command=self._selecionar_imagem,
-        ).pack(side="left", padx=10, pady=10)
+        # Monetização / Links de Afiliados Múltiplos
+        afiliados_frame = ctk.CTkFrame(self.scroll)
+        afiliados_frame.pack(fill="x", pady=(0, 12))
 
-        self.lbl_imagem = ctk.CTkLabel(
-            frame_img,
-            text="Nenhuma foto selecionada (opcional)",
-            font=ctk.CTkFont(size=12),
-            text_color="#475569",
-        )
-        self.lbl_imagem.pack(side="left", padx=6)
-
-        self.ent_cover_alt = self._criar_campo(col_dir, "Descrição da foto para acessibilidade/Google (Alt)")
-        self.ent_cover_credit = self._criar_campo(
-            col_dir,
-            "Crédito / Atribuição da foto (opcional — ex: Foto: Autor / Wikimedia Commons CC BY-SA 4.0)",
-        )
-
-        # Assistente IA a partir do roteiro do Reel
-        frame_ia = ctk.CTkFrame(col_dir, fg_color="#FEFCE8", border_width=1, border_color="#FACC15", corner_radius=10)
-        frame_ia.pack(fill="x", padx=16, pady=8)
-
-        top_ia = ctk.CTkFrame(frame_ia, fg_color="transparent")
-        top_ia.pack(fill="x", padx=10, pady=(8, 4))
-
+        af_header = ctk.CTkFrame(afiliados_frame, fg_color="transparent")
+        af_header.pack(fill="x", padx=12, pady=(10, 6))
         ctk.CTkLabel(
-            top_ia,
-            text="Roteiro do Reel / Anotações (para gerar texto em PT)",
-            font=ctk.CTkFont(size=12, weight="bold"),
-            text_color="#854D0E",
+            af_header,
+            text="Links de Afiliados (Opcional — GetYourGuide, Awin, Mercado Livre, Amazon)",
+            font=ctk.CTkFont(size=14, weight="bold"),
         ).pack(side="left")
 
-        self.btn_gerar_ia = ctk.CTkButton(
-            top_ia,
-            text="Gerar Artigo SEO com IA",
-            height=28,
-            fg_color="#CA8A04",
-            hover_color="#A16207",
-            text_color="white",
-            font=ctk.CTkFont(size=12, weight="bold"),
-            command=self._gerar_com_ia,
-        )
-        self.btn_gerar_ia.pack(side="right")
+        ctk.CTkButton(
+            af_header,
+            text="+ Adicionar Link",
+            width=130,
+            fg_color="#D97706",
+            hover_color="#B45309",
+            command=self.adicionar_linha_afiliado,
+        ).pack(side="right")
 
-        self.txt_roteiro = ctk.CTkTextbox(frame_ia, height=65, font=ctk.CTkFont(size=12))
-        self.txt_roteiro.pack(fill="x", padx=10, pady=(0, 10))
+        self.container_afiliados = ctk.CTkFrame(afiliados_frame, fg_color="transparent")
+        self.container_afiliados.pack(fill="x", padx=12, pady=(0, 8))
 
-        # Meta Description
-        self.ent_desc = self._criar_campo(col_dir, "Meta-descrição SEO (até 160 caracteres — aparece no Google/WhatsApp)*")
-
-        # Corpo do Artigo Markdown
+        # Corpo Markdown
+        corpo_frame = ctk.CTkFrame(self.scroll)
+        corpo_frame.pack(fill="x", pady=(0, 12))
         ctk.CTkLabel(
-            col_dir,
-            text="Corpo do Artigo em Português (Markdown)*",
-            font=ctk.CTkFont(size=12, weight="bold"),
-        ).pack(anchor="w", padx=16, pady=(6, 2))
+            corpo_frame,
+            text="Texto do Artigo (Markdown):*",
+            font=ctk.CTkFont(size=14, weight="bold"),
+        ).pack(anchor="w", padx=12, pady=(10, 4))
 
-        self.txt_conteudo = ctk.CTkTextbox(col_dir, height=185, font=ctk.CTkFont(size=13))
-        self.txt_conteudo.insert("1.0", TEMPLATE_MARKDOWN)
-        self.txt_conteudo.pack(fill="both", expand=True, padx=16, pady=(0, 10))
+        self.txt_markdown = ctk.CTkTextbox(corpo_frame, height=220)
+        self.txt_markdown.pack(fill="x", padx=12, pady=(0, 12))
 
-        # Opção de Tradução Automática Multilíngue
-        frame_trad = ctk.CTkFrame(col_dir, fg_color="#EFF6FF", border_width=1, border_color="#93C5FD", corner_radius=10)
-        frame_trad.pack(fill="x", padx=16, pady=(0, 14))
+        # Rodapé de publicação
+        footer = ctk.CTkFrame(self.scroll)
+        footer.pack(fill="x", pady=(0, 16))
 
         self.var_traduzir = ctk.BooleanVar(value=True)
         ctk.CTkCheckBox(
-            frame_trad,
-            text="Traduzir e criar automaticamente versões em Inglês (EN), Espanhol (ES) e Francês (FR) via Gemini",
+            footer,
+            text="Traduzir e publicar automaticamente em Inglês, Espanhol e Francês",
             variable=self.var_traduzir,
-            font=ctk.CTkFont(size=12, weight="bold"),
-            text_color="#1E3A8A",
-            checkbox_width=18,
-            checkbox_height=18,
-        ).pack(anchor="w", padx=12, pady=10)
+            font=ctk.CTkFont(weight="bold"),
+        ).pack(anchor="w", padx=12, pady=(10, 8))
 
-        # ================= BARRA INFERIOR DE AÇÕES =================
-        footer = ctk.CTkFrame(self, fg_color="white", corner_radius=0, height=64)
-        footer.pack(fill="x", side="bottom")
-        footer.pack_propagate(False)
-
-        self.lbl_status = ctk.CTkLabel(
-            footer,
-            text="Pronto para criar nova dica multilíngue.",
-            font=ctk.CTkFont(size=13),
-            text_color="#334155",
-        )
-        self.lbl_status.pack(side="left", padx=20)
+        btn_row = ctk.CTkFrame(footer, fg_color="transparent")
+        btn_row.pack(fill="x", padx=12, pady=(0, 12))
 
         ctk.CTkButton(
-            footer,
+            btn_row,
+            text="Limpar Formulário",
+            fg_color="#64748B",
+            hover_color="#475569",
+            width=150,
+            command=self.limpar_formulario,
+        ).pack(side="left")
+
+        self.btn_publicar = ctk.CTkButton(
+            btn_row,
             text="Publicar no Site (Salvar + Git Push)",
+            fg_color="#16A34A",
+            hover_color="#15803D",
             height=42,
-            fg_color="#172554",
-            hover_color="#1E3A8A",
-            text_color="#FACC15",
-            font=ctk.CTkFont(size=14, weight="bold"),
-            command=lambda: self._salvar_e_publicar(fazer_push=True),
-        ).pack(side="right", padx=(8, 20), pady=11)
-
-        ctk.CTkButton(
-            footer,
-            text="Apenas Salvar Localmente",
-            height=42,
-            fg_color="#E2E8F0",
-            hover_color="#CBD5E1",
-            text_color="#0F172A",
-            font=ctk.CTkFont(size=13, weight="bold"),
-            command=lambda: self._salvar_e_publicar(fazer_push=False),
-        ).pack(side="right", padx=4, pady=11)
-
-    def _criar_campo(self, parent, label: str) -> ctk.CTkEntry:
-        ctk.CTkLabel(parent, text=label, font=ctk.CTkFont(size=12, weight="bold")).pack(
-            anchor="w", padx=16, pady=(6, 2)
+            font=ctk.CTkFont(size=15, weight="bold"),
+            command=self.publicar,
         )
-        entry = ctk.CTkEntry(parent, height=34)
-        entry.pack(fill="x", padx=16, pady=(0, 4))
+        self.btn_publicar.pack(side="right", fill="x", expand=True, padx=(12, 0))
+
+        self.lbl_status = ctk.CTkLabel(footer, text="", text_color="#0369A1")
+        self.lbl_status.pack(anchor="w", padx=12, pady=(0, 8))
+
+        self.pacote_pre_traduzido = None
+
+    def _criar_campo(self, parent, rotulo: str) -> ctk.CTkEntry:
+        row = ctk.CTkFrame(parent, fg_color="transparent")
+        row.pack(fill="x", padx=12, pady=4)
+        ctk.CTkLabel(row, text=rotulo, width=130, anchor="w").pack(side="left")
+        entry = ctk.CTkEntry(row)
+        entry.pack(side="left", fill="x", expand=True)
         return entry
 
-    def _limpar_formulario(self):
-        for campo in (
-            self.ent_titulo,
-            self.ent_slug,
-            self.ent_bairro,
-            self.ent_endereco,
-            self.ent_horario,
-            self.ent_ingresso,
-            self.ent_transporte,
-            self.ent_maps,
-            self.ent_reel,
-            self.ent_cover_alt,
-            self.ent_cover_credit,
-            self.ent_desc,
-        ):
-            campo.delete(0, "end")
+    def adicionar_linha_afiliado(self, parceiro="mercadolivre", texto="", url=""):
+        row = ctk.CTkFrame(self.container_afiliados, fg_color="transparent")
+        row.pack(fill="x", pady=3)
 
-        self.ent_data.delete(0, "end")
-        self.ent_data.insert(0, date.today().isoformat())
-        self.combo_regiao.set(REGIOES[0][0])
+        combo = ctk.CTkComboBox(row, values=PARCEIROS_OPCOES, width=135)
+        combo.set(parceiro if parceiro in PARCEIROS_OPCOES else "outro")
+        combo.pack(side="left", padx=(0, 6))
 
-        for var in (self.var_gratuito, self.var_metro, self.var_chuva, self.var_criancas, self.var_pordosol):
+        ent_texto = ctk.CTkEntry(row, placeholder_text="Texto do botão (ex: Doleira antifurto)")
+        ent_texto.pack(side="left", fill="x", expand=True, padx=(0, 6))
+        if texto:
+            ent_texto.insert(0, texto)
+
+        ent_url = ctk.CTkEntry(row, placeholder_text="URL de afiliado (https://...)", width=230)
+        ent_url.pack(side="left", padx=(0, 6))
+        if url:
+            ent_url.insert(0, url)
+
+        item_ref = {"frame": row, "combo": combo, "texto": ent_texto, "url": ent_url}
+
+        def remover():
+            row.destroy()
+            if item_ref in self.afiliados_rows:
+                self.afiliados_rows.remove(item_ref)
+
+        ctk.CTkButton(
+            row,
+            text="X",
+            width=32,
+            fg_color="#DC2626",
+            hover_color="#B91C1C",
+            command=remover,
+        ).pack(side="right")
+
+        self.afiliados_rows.append(item_ref)
+
+    def coletar_afiliados(self) -> list:
+        lista = []
+        for item in self.afiliados_rows:
+            texto = item["texto"].get().strip()
+            url = item["url"].get().strip()
+            parceiro = item["combo"].get().strip()
+            if texto and url:
+                lista.append({"parceiro": parceiro, "texto": texto, "url": url})
+        return lista
+
+    def _atualizar_slug_auto(self, _event=None):
+        if not self.slug_manual:
+            self.entry_slug.delete(0, "end")
+            self.entry_slug.insert(0, gerar_slug(self.entry_titulo.get()))
+
+    def salvar_chave(self):
+        chave = self.entry_api_key.get().strip()
+        if not chave:
+            messagebox.showwarning("Aviso", "Cole uma chave API válida antes de salvar.")
+            return
+        salvar_chave_local(chave)
+        messagebox.showinfo("Sucesso", "Chave salva localmente em .gemini_key (protegida pelo .gitignore).")
+
+    def selecionar_imagem(self):
+        caminho = filedialog.askopenfilename(
+            title="Selecione a foto de capa",
+            filetypes=[("Imagens", "*.jpg *.jpeg *.png *.webp")],
+        )
+        if caminho:
+            self.caminho_imagem_original = caminho
+            self.lbl_imagem.configure(text=os.path.basename(caminho), text_color="#0F172A")
+
+    def limpar_formulario(self):
+        self.pacote_pre_traduzido = None
+        self.slug_manual = False
+        self.caminho_imagem_original = ""
+        self.lbl_imagem.configure(text="Nenhuma selecionada (ou reaproveita existente)", text_color="gray")
+        for entry in [
+            self.entry_titulo,
+            self.entry_slug,
+            self.entry_desc,
+            self.entry_bairro,
+            self.entry_cover_alt,
+            self.entry_cover_credit,
+            self.entry_endereco,
+            self.entry_horario,
+            self.entry_ingresso,
+            self.entry_transporte,
+            self.entry_maps,
+            self.entry_reel,
+        ]:
+            entry.delete(0, "end")
+        for var in [self.var_gratuito, self.var_metro, self.var_chuva, self.var_criancas, self.var_pordosol]:
             var.set(False)
+        for item in list(self.afiliados_rows):
+            item["frame"].destroy()
+        self.afiliados_rows.clear()
+        self.txt_markdown.delete("1.0", "end")
+        self.lbl_status.configure(text="")
 
-        self.caminho_imagem = None
-        self.pacote_traducoes_pronto = None
-        self.lbl_imagem.configure(text="Nenhuma foto selecionada (opcional)", text_color="#475569")
-
-        self.txt_roteiro.delete("1.0", "end")
-        self.txt_conteudo.delete("1.0", "end")
-        self.txt_conteudo.insert("1.0", TEMPLATE_MARKDOWN)
-        self.lbl_status.configure(text="Formulário limpo. Pronto para nova dica.")
-
-    def _importar_pacote_json(self):
+    def colar_pacote_json(self):
         try:
-            bruto = self.clipboard_get().strip()
-        except Exception:
-            messagebox.showwarning("Área de transferência vazia", "Copie o bloco JSON primeiro (Ctrl + C).")
-            return
-
-        bruto = re.sub(r"^```json\s*|\s*```$", "", bruto, flags=re.IGNORECASE).strip()
-        try:
-            dados = json.loads(bruto)
+            raw = self.clipboard_get().strip()
+            if raw.startswith("```"):
+                raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.DOTALL).strip()
+            dados = json.loads(raw)
         except Exception as e:
-            messagebox.showerror(
-                "JSON inválido",
-                f"Não foi possível ler o JSON da área de transferência:\n\n{e}",
-            )
+            messagebox.showerror("Erro ao ler JSON", f"A área de transferência não contém um JSON válido.\n\nDetalhe: {e}")
             return
 
-        pt = dados.get("pt", dados)
-        self._limpar_formulario()
+        self.limpar_formulario()
+        pt = dados.get("pt", {})
 
-        if pt.get("title"):
-            self.ent_titulo.insert(0, pt["title"])
-        if dados.get("slug"):
-            self.ent_slug.insert(0, dados["slug"])
-        else:
-            self._atualizar_slug_auto()
-
-        if dados.get("pubDate"):
-            self.ent_data.delete(0, "end")
-            self.ent_data.insert(0, dados["pubDate"])
-
-        regiao_id = dados.get("regiao", "zona-sul")
-        mapa_inverso = {rid: rlabel for rlabel, rid in REGIOES}
-        if regiao_id in mapa_inverso:
-            self.combo_regiao.set(mapa_inverso[regiao_id])
-
-        if pt.get("bairro"):
-            self.ent_bairro.insert(0, pt["bairro"])
+        self.entry_titulo.insert(0, pt.get("title", ""))
+        self.entry_slug.insert(0, dados.get("slug", gerar_slug(pt.get("title", ""))))
+        self.slug_manual = True
+        self.entry_desc.insert(0, pt.get("description", ""))
+        if dados.get("regiao"):
+            self.combo_regiao.set(dados["regiao"])
+        self.entry_bairro.insert(0, pt.get("bairro", ""))
 
         self.var_gratuito.set(bool(dados.get("gratuito", False)))
         self.var_metro.set(bool(dados.get("pertoMetro", False)))
@@ -490,431 +400,298 @@ class PublicadorDicasApp(ctk.CTk):
         self.var_criancas.set(bool(dados.get("comCriancas", False)))
         self.var_pordosol.set(bool(dados.get("porDoSol", False)))
 
-        servico = pt.get("servico", {})
-        endereco = dados.get("endereco") or pt.get("endereco") or servico.get("endereco", "")
-        horario = pt.get("horario") or dados.get("horario") or servico.get("horario", "")
-        ingresso = pt.get("ingresso") or dados.get("ingresso") or servico.get("ingresso", "")
-        transporte = pt.get("transporte") or dados.get("transporte") or servico.get("transporte", "")
-        maps_url = dados.get("mapsUrl") or pt.get("mapsUrl") or servico.get("mapsUrl", "")
-        reel_url = dados.get("reelUrl") or pt.get("reelUrl", "")
+        self.entry_cover_alt.insert(0, pt.get("coverAlt", ""))
+        self.entry_cover_credit.insert(0, dados.get("coverCredit", ""))
+        self.entry_endereco.insert(0, dados.get("endereco", ""))
+        self.entry_horario.insert(0, pt.get("horario", ""))
+        self.entry_ingresso.insert(0, pt.get("ingresso", ""))
+        self.entry_transporte.insert(0, pt.get("transporte", ""))
+        self.entry_maps.insert(0, dados.get("mapsUrl", ""))
+        self.entry_reel.insert(0, dados.get("reelUrl", ""))
 
-        if endereco:
-            self.ent_endereco.insert(0, endereco)
-        if horario:
-            self.ent_horario.insert(0, horario)
-        if ingresso:
-            self.ent_ingresso.insert(0, ingresso)
-        if transporte:
-            self.ent_transporte.insert(0, transporte)
-        if maps_url:
-            self.ent_maps.insert(0, maps_url)
-        if reel_url:
-            self.ent_reel.insert(0, reel_url)
+        for af in dados.get("afiliados", []):
+            self.adicionar_linha_afiliado(
+                parceiro=af.get("parceiro", "outro"),
+                texto=af.get("texto", ""),
+                url=af.get("url", ""),
+            )
 
-        cover_alt = pt.get("coverAlt") or dados.get("coverAlt", "")
-        cover_credit = dados.get("coverCredit") or pt.get("coverCredit", "")
-        if cover_alt:
-            self.ent_cover_alt.insert(0, cover_alt)
-        if cover_credit:
-            self.ent_cover_credit.insert(0, cover_credit)
+        self.txt_markdown.insert("1.0", pt.get("markdown", ""))
 
-        if pt.get("description"):
-            self.ent_desc.insert(0, pt["description"])
-
-        markdown = pt.get("markdown") or pt.get("conteudo", "")
-        if markdown:
-            self.txt_conteudo.delete("1.0", "end")
-            self.txt_conteudo.insert("1.0", markdown)
-
-        # Guarda traduções prontas se o JSON já trouxe en/es/fr
         if all(k in dados for k in ("en", "es", "fr")):
-            self.pacote_traducoes_pronto = {
-                "en": dados["en"],
-                "es": dados["es"],
-                "fr": dados["fr"],
-            }
-            self.lbl_status.configure(
-                text="Pacote JSON multilíngue importado! Selecione a foto (opcional) e clique em Publicar."
-            )
+            self.pacote_pre_traduzido = {k: dados[k] for k in ("en", "es", "fr")}
+            self.lbl_status.configure(text="Pacote JSON carregado com traduções prontas (PT, EN, ES, FR)!")
         else:
-            self.lbl_status.configure(
-                text="Pacote JSON importado! Selecione a foto (opcional) e clique em Publicar."
-            )
+            self.lbl_status.configure(text="Pacote JSON carregado em Português.")
 
-    def _atualizar_slug_auto(self, _event=None):
-        titulo = self.ent_titulo.get()
-        base = titulo.split(":")[0] if ":" in titulo else titulo
-        slug = gerar_slug(base)
-        self.ent_slug.delete(0, "end")
-        self.ent_slug.insert(0, slug)
-
-    def _selecionar_imagem(self):
-        arquivo = filedialog.askopenfilename(
-            title="Escolha a foto de capa",
-            filetypes=[("Imagens", "*.jpg *.jpeg *.png *.webp")],
-        )
-        if arquivo:
-            self.caminho_imagem = Path(arquivo)
-            self.lbl_imagem.configure(text=self.caminho_imagem.name, text_color="#15803D")
-
-    def _configurar_chave_ia(self):
-        dialog = ctk.CTkInputDialog(
-            text="Cole sua chave de API do Google AI Studio (Gemini):",
-            title="Configurar IA Gemini",
-        )
-        nova_chave = dialog.get_input()
-        if nova_chave:
-            self._salvar_api_key(nova_chave)
-            messagebox.showinfo("Salvo", "Chave de API salva com sucesso!")
-
-    def _gerar_com_ia(self):
-        if not TEM_GEMINI:
-            messagebox.showerror("Biblioteca ausente", "Instale com: python -m pip install google-genai")
-            return
-        if not self.api_key:
-            self._configurar_chave_ia()
-            if not self.api_key:
-                return
-
+    def gerar_com_ia(self):
+        chave = self.entry_api_key.get().strip()
         roteiro = self.txt_roteiro.get("1.0", "end").strip()
+        if not chave:
+            messagebox.showwarning("Aviso", "Informe sua chave API do Gemini primeiro.")
+            return
         if not roteiro:
-            messagebox.showwarning("Atenção", "Cole o roteiro do Reel ou anotações antes de gerar.")
+            messagebox.showwarning("Aviso", "Cole o roteiro ou anotações do passeio.")
             return
 
-        self.btn_gerar_ia.configure(state="disabled", text="Gerando...")
-        self.lbl_status.configure(text="Gerando artigo otimizado para SEO com Gemini...")
+        self.lbl_status.configure(text="Gerando artigo otimizado com Gemini...")
         self.update()
 
-        prompt = f"""
-Você é editor do guia turístico Dicas Rio (@rj.dicas). Transforme as anotações/roteiro de vídeo abaixo em um artigo prático, direto e otimizado para busca no Google (SEO) para leitura rápida no celular.
-
-Bairro informado: {self.ent_bairro.get().strip() or 'Rio de Janeiro'}
-Roteiro/Anotações:
-{roteiro}
-
-Responda EXATAMENTE neste formato JSON (sem crases markdown em volta):
-{{
-  "title": "Título focado em busca no Google (máx 65 caracteres, ex: Nome do Lugar no Bairro: horários e como chegar)",
-  "description": "Meta-descrição atrativa para Google e WhatsApp (máx 155 caracteres)",
-  "coverAlt": "Descrição objetiva da cena para atributo alt da foto",
-  "markdown": "Texto completo em Markdown com 1 parágrafo curto de abertura e 2 a 3 subtítulos ## (O que ver por lá, Melhor horário, Dicas práticas), usando parágrafos curtos de até 3 linhas."
-}}
-"""
         try:
-            texto_resp = self._chamar_gemini_seguro(prompt, timeout_seg=35, tentativas=4)
-            texto_resp = re.sub(r"^```json\s*|\s*```$", "", texto_resp)
-            dados = json.loads(texto_resp)
+            client = genai.Client(api_key=chave, http_options={"timeout": 45000})
+            prompt = f"""
+Você é redator editorial do guia turístico Dicas Rio (dicasrio.com.br).
+Use sempre a grafia "rolé" (com acento agudo) caso utilize essa gíria.
+Com base nas anotações abaixo, retorne APENAS um JSON válido (sem blocos markdown) com as chaves:
+- title (título SEO até 65 caracteres)
+- description (meta-descrição até 155 caracteres)
+- coverAlt (descrição acessível da foto de capa)
+- bairro (nome do bairro)
+- endereco (endereço completo se mencionado)
+- horario (horário de funcionamento se mencionado)
+- ingresso (valor ou "Entrada gratuita")
+- transporte (como chegar de metrô, VLT, barca ou ônibus)
+- markdown (artigo prático em Markdown com **Resumo rápido:** no início, subtítulos ## O que esperar, ## O que ver por lá, ## Como chegar e melhor horário, ## Dicas práticas e ## Perguntas frequentes)
 
-            self.pacote_traducoes_pronto = None
-
-            if dados.get("title"):
-                self.ent_titulo.delete(0, "end")
-                self.ent_titulo.insert(0, dados["title"])
-                self._atualizar_slug_auto()
-            if dados.get("description"):
-                self.ent_desc.delete(0, "end")
-                self.ent_desc.insert(0, dados["description"][:160])
-            if dados.get("coverAlt") and not self.ent_cover_alt.get().strip():
-                self.ent_cover_alt.delete(0, "end")
-                self.ent_cover_alt.insert(0, dados["coverAlt"])
-            if dados.get("markdown"):
-                self.txt_conteudo.delete("1.0", "end")
-                self.txt_conteudo.insert("1.0", dados["markdown"])
-
-            self.lbl_status.configure(text="Texto SEO gerado com sucesso! Revise antes de publicar.")
-        except Exception as e:
-            messagebox.showerror("Erro na IA", f"Não foi possível gerar o texto:\n{e}")
-            self.lbl_status.configure(text="Erro ao gerar com IA.")
-        finally:
-            self.btn_gerar_ia.configure(state="normal", text="Gerar Artigo SEO com IA")
-
-    def _traduzir_dados(self, dados_pt: dict) -> dict | None:
-        if not TEM_GEMINI or not self.api_key:
-            return None
-
-        prompt = f"""
-Você é um editor de turismo internacional do guia Dicas Rio (Rio de Janeiro).
-Traduza e adapte naturalmente os campos abaixo do Português para Inglês (en), Espanhol (es) e Francês (fr).
-Regras importantes:
-- Mantenha nomes próprios de lugares famosos do Rio reconhecíveis (ex: Santa Teresa, Copacabana, Pão de Açúcar / Sugarloaf Mountain / Pan de Azúcar / Pain de Sucre).
-- Mantenha a estrutura Markdown (## subtítulos, * listas, **negrito**) intacta.
-- Mantenha o endereço postal brasileiro legível para motoristas de aplicativo, traduzindo apenas complementos se necessário.
-
-Conteúdo original em Português:
-{json.dumps(dados_pt, ensure_ascii=False, indent=2)}
-
-Responda EXATAMENTE neste formato JSON (sem crases markdown em volta):
-{{
-  "en": {{
-    "title": "...",
-    "description": "...",
-    "coverAlt": "...",
-    "bairro": "...",
-    "horario": "...",
-    "ingresso": "...",
-    "transporte": "...",
-    "markdown": "..."
-  }},
-  "es": {{
-    "title": "...",
-    "description": "...",
-    "coverAlt": "...",
-    "bairro": "...",
-    "horario": "...",
-    "ingresso": "...",
-    "transporte": "...",
-    "markdown": "..."
-  }},
-  "fr": {{
-    "title": "...",
-    "description": "...",
-    "coverAlt": "...",
-    "bairro": "...",
-    "horario": "...",
-    "ingresso": "...",
-    "transporte": "...",
-    "markdown": "..."
-  }}
-}}
+Anotações:
+{roteiro}
 """
-        texto_resp = self._chamar_gemini_seguro(prompt, timeout_seg=45, tentativas=4)
-        texto_resp = re.sub(r"^```json\s*|\s*```$", "", texto_resp)
-        return json.loads(texto_resp)
+            resp = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt,
+                config=types.GenerateContentConfig(response_mime_type="application/json"),
+            )
+            dados = json.loads(resp.text)
 
-    def _converter_imagem_webp(self, slug: str) -> str | None:
-        if not self.caminho_imagem or not self.caminho_imagem.exists():
-            return None
+            for campo, chave_json in [
+                (self.entry_titulo, "title"),
+                (self.entry_desc, "description"),
+                (self.entry_cover_alt, "coverAlt"),
+                (self.entry_bairro, "bairro"),
+                (self.entry_endereco, "endereco"),
+                (self.entry_horario, "horario"),
+                (self.entry_ingresso, "ingresso"),
+                (self.entry_transporte, "transporte"),
+            ]:
+                if dados.get(chave_json):
+                    campo.delete(0, "end")
+                    campo.insert(0, dados[chave_json])
 
-        ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-        destino = ASSETS_DIR / f"{slug}.webp"
+            self._atualizar_slug_auto()
+            if dados.get("markdown"):
+                self.txt_markdown.delete("1.0", "end")
+                self.txt_markdown.insert("1.0", dados["markdown"])
 
-        img = Image.open(self.caminho_imagem).convert("RGB")
-        largura_max = 1000
-        if img.width > largura_max:
-            proporcao = largura_max / img.width
-            nova_altura = int(img.height * proporcao)
-            img = img.resize((largura_max, nova_altura), Image.LANCZOS)
+            self.lbl_status.configure(text="Artigo gerado com sucesso! Revise os campos antes de publicar.")
+        except Exception as e:
+            messagebox.showerror("Erro na IA", f"Falha ao gerar texto: {e}")
+            self.lbl_status.configure(text="")
 
-        img.save(destino, "WEBP", quality=85)
-        return f"../../../assets/dicas/{slug}.webp"
+    def _traduzir_pacote(self, payload_pt: dict, idioma_nome: str) -> dict:
+        chave = self.entry_api_key.get().strip()
+        if not chave:
+            raise ValueError("Chave API do Gemini necessária para traduzir automaticamente.")
 
-    def _montar_conteudo_mdx(
-        self,
-        titulo: str,
-        desc: str,
-        data_pub: str,
-        cover_relativo: str | None,
-        cover_alt: str,
-        cover_credit: str,
-        regiao_id: str,
-        bairro: str,
-        endereco: str,
-        horario: str,
-        ingresso: str,
-        transporte: str,
-        maps_url: str,
-        reel_url: str,
-        corpo: str,
-    ) -> str:
-        linhas_yaml = [
+        client = genai.Client(api_key=chave, http_options={"timeout": 45000})
+        prompt = f"""
+Traduza e adapte naturalmente para {idioma_nome} os campos turísticos abaixo do guia Dicas Rio (Rio de Janeiro).
+Mantenha nomes próprios de bairros, estações de metrô e atrações reconhecíveis, mantendo a formatação Markdown intacta.
+Retorne APENAS um JSON válido com as mesmas chaves do objeto de entrada.
+
+Objeto:
+{json.dumps(payload_pt, ensure_ascii=False)}
+"""
+        resp = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt,
+            config=types.GenerateContentConfig(response_mime_type="application/json"),
+        )
+        return json.loads(resp.text)
+
+    def _processar_imagem(self, slug: str) -> str:
+        os.makedirs(PASTA_IMAGENS, exist_ok=True)
+        destino_webp = os.path.join(PASTA_IMAGENS, f"{slug}.webp")
+
+        if self.caminho_imagem_original:
+            with Image.open(self.caminho_imagem_original) as img:
+                img = img.convert("RGB")
+                if img.width > 900:
+                    nova_altura = int((900 / img.width) * img.height)
+                    img = img.resize((900, nova_altura), Image.Resampling.LANCZOS)
+                img.save(destino_webp, "WEBP", quality=84, method=6)
+            return f"../../../assets/dicas/{slug}.webp"
+
+        for ext in ("webp", "jpg", "jpeg", "png"):
+            existente = os.path.join(PASTA_IMAGENS, f"{slug}.{ext}")
+            if os.path.exists(existente):
+                return f"../../../assets/dicas/{slug}.{ext}"
+
+        return ""
+
+    def _montar_mdx(self, dados_idioma: dict, comum: dict, cover_relativo: str, afiliados_idioma: list) -> str:
+        linhas = [
             "---",
-            f'title: "{escapar_yaml(titulo)}"',
-            f'description: "{escapar_yaml(desc)}"',
-            f"pubDate: {data_pub}",
+            f'title: "{escapar_yaml(dados_idioma["title"])}"',
+            f'description: "{escapar_yaml(dados_idioma["description"])}"',
+            f"pubDate: {date.today().isoformat()}",
         ]
         if cover_relativo:
-            linhas_yaml.append(f'cover: "{cover_relativo}"')
-            linhas_yaml.append(f'coverAlt: "{escapar_yaml(cover_alt)}"')
-        if cover_credit:
-            linhas_yaml.append(f'coverCredit: "{escapar_yaml(cover_credit)}"')
+            linhas.append(f'cover: "{cover_relativo}"')
+            if dados_idioma.get("coverAlt"):
+                linhas.append(f'coverAlt: "{escapar_yaml(dados_idioma["coverAlt"])}"')
+            if comum.get("coverCredit"):
+                linhas.append(f'coverCredit: "{escapar_yaml(comum["coverCredit"])}"')
 
-        linhas_yaml.extend([
-            f'regiao: "{regiao_id}"',
-            f'bairro: "{escapar_yaml(bairro)}"',
-            f"gratuito: {'true' if self.var_gratuito.get() else 'false'}",
-            f"pertoMetro: {'true' if self.var_metro.get() else 'false'}",
-            f"diaDeChuva: {'true' if self.var_chuva.get() else 'false'}",
-            f"comCriancas: {'true' if self.var_criancas.get() else 'false'}",
-            f"porDoSol: {'true' if self.var_pordosol.get() else 'false'}",
-        ])
-
-        if reel_url:
-            linhas_yaml.append(f'reelUrl: "{escapar_yaml(reel_url)}"')
-
-        linhas_yaml.extend([
+        linhas.extend([
+            f'regiao: "{comum["regiao"]}"',
+            f'bairro: "{escapar_yaml(dados_idioma["bairro"])}"',
+            f'gratuito: {"true" if comum["gratuito"] else "false"}',
+            f'pertoMetro: {"true" if comum["pertoMetro"] else "false"}',
+            f'diaDeChuva: {"true" if comum["diaDeChuva"] else "false"}',
+            f'comCriancas: {"true" if comum["comCriancas"] else "false"}',
+            f'porDoSol: {"true" if comum["porDoSol"] else "false"}',
             "servico:",
-            f'  endereco: "{escapar_yaml(endereco)}"',
-            f'  horario: "{escapar_yaml(horario)}"',
-            f'  ingresso: "{escapar_yaml(ingresso)}"',
-            f'  transporte: "{escapar_yaml(transporte)}"',
-            f'  mapsUrl: "{escapar_yaml(maps_url)}"',
-            "---",
-            "",
-            corpo,
-            "",
+            f'  endereco: "{escapar_yaml(comum["endereco"])}"',
+            f'  horario: "{escapar_yaml(dados_idioma["horario"])}"',
+            f'  ingresso: "{escapar_yaml(dados_idioma["ingresso"])}"',
+            f'  transporte: "{escapar_yaml(dados_idioma["transporte"])}"',
+            f'  mapsUrl: "{comum["mapsUrl"]}"',
         ])
-        return "\n".join(linhas_yaml)
 
-    def _salvar_e_publicar(self, fazer_push: bool):
-        titulo = self.ent_titulo.get().strip()
-        slug = gerar_slug(self.ent_slug.get().strip())
-        data_pub = self.ent_data.get().strip()
-        regiao_label = self.combo_regiao.get()
-        regiao_id = dict(REGIOES).get(regiao_label, "zona-sul")
-        bairro = self.ent_bairro.get().strip()
-        desc = self.ent_desc.get().strip()
-        endereco = self.ent_endereco.get().strip()
-        horario = self.ent_horario.get().strip()
-        ingresso = self.ent_ingresso.get().strip()
-        transporte = self.ent_transporte.get().strip()
-        maps_url = self.ent_maps.get().strip()
-        reel_url = self.ent_reel.get().strip()
-        cover_alt = self.ent_cover_alt.get().strip() or titulo
-        cover_credit = self.ent_cover_credit.get().strip()
-        corpo = self.txt_conteudo.get("1.0", "end").strip()
+        if comum.get("reelUrl"):
+            linhas.append(f'reelUrl: "{comum["reelUrl"]}"')
 
-        obrigatorios = [titulo, slug, data_pub, bairro, desc, endereco, horario, ingresso, transporte, maps_url, corpo]
-        if any(not campo for campo in obrigatorios):
-            messagebox.showwarning("Campos obrigatórios", "Preencha todos os campos marcados com * antes de salvar.")
+        if afiliados_idioma:
+            linhas.append("afiliados:")
+            for af in afiliados_idioma:
+                linhas.append(f'  - parceiro: "{escapar_yaml(af.get("parceiro", "outro"))}"')
+                linhas.append(f'    texto: "{escapar_yaml(af["texto"])}"')
+                linhas.append(f'    url: "{af["url"]}"')
+
+        linhas.extend(["---", "", dados_idioma["markdown"].strip(), ""])
+        return "\n".join(linhas)
+
+    def publicar(self):
+        titulo = self.entry_titulo.get().strip()
+        slug = gerar_slug(self.entry_slug.get().strip() or titulo)
+        desc = self.entry_desc.get().strip()
+        bairro = self.entry_bairro.get().strip()
+        endereco = self.entry_endereco.get().strip()
+        horario = self.entry_horario.get().strip()
+        ingresso = self.entry_ingresso.get().strip()
+        transporte = self.entry_transporte.get().strip()
+        maps_url = self.entry_maps.get().strip()
+        markdown = self.txt_markdown.get("1.0", "end").strip()
+
+        if not all([titulo, slug, desc, bairro, endereco, horario, ingresso, transporte, maps_url, markdown]):
+            messagebox.showwarning("Campos obrigatórios", "Preencha todos os campos marcados com * antes de publicar.")
             return
 
-        if not maps_url.startswith("http"):
-            messagebox.showwarning("Link inválido", "O link do Google Maps deve começar com https://")
-            return
-
-        if reel_url and "/share/" in reel_url:
-            messagebox.showwarning(
-                "Link de Reel encurtado",
-                "Links '/share/' do app não funcionam no player.\nAbra o link no navegador primeiro e copie a URL final contendo '/reel/CODIGO/' ou '/p/CODIGO/'.",
-            )
-            return
-
-        pasta_pt = DICAS_BASE_DIR / "pt"
-        pasta_pt.mkdir(parents=True, exist_ok=True)
-        arquivo_pt = pasta_pt / f"{slug}.mdx"
-
-        if arquivo_pt.exists():
-            if not messagebox.askyesno("Sobrescrever?", f"Já existe uma dica com o slug '{slug}.mdx'. Deseja substituir?"):
-                return
-
-        try:
-            cover_relativo = self._converter_imagem_webp(slug)
-        except Exception as e:
-            messagebox.showerror("Erro na imagem", f"Falha ao processar a foto de capa:\n{e}")
-            return
-
-        if not cover_relativo and (ASSETS_DIR / f"{slug}.webp").exists():
-            cover_relativo = f"../../../assets/dicas/{slug}.webp"
-
-        conteudo_pt = self._montar_conteudo_mdx(
-            titulo=titulo,
-            desc=desc,
-            data_pub=data_pub,
-            cover_relativo=cover_relativo,
-            cover_alt=cover_alt,
-            cover_credit=cover_credit,
-            regiao_id=regiao_id,
-            bairro=bairro,
-            endereco=endereco,
-            horario=horario,
-            ingresso=ingresso,
-            transporte=transporte,
-            maps_url=maps_url,
-            reel_url=reel_url,
-            corpo=corpo,
-        )
-        arquivo_pt.write_text(conteudo_pt, encoding="utf-8")
-        idiomas_salvos = ["pt"]
-
-        # Usa traduções já importadas via JSON ou traduz via Gemini
-        if self.var_traduzir.get():
-            traducoes = self.pacote_traducoes_pronto
-            if not traducoes:
-                if not TEM_GEMINI or not self.api_key:
-                    messagebox.showwarning(
-                        "Chave Gemini ausente",
-                        "A versão em Português foi salva, mas configure sua chave API do Gemini no topo para traduzir automaticamente para EN, ES e FR.",
-                    )
-                else:
-                    self.lbl_status.configure(text="Traduzindo automaticamente para Inglês, Espanhol e Francês...")
-                    self.update()
-                    try:
-                        traducoes = self._traduzir_dados({
-                            "title": titulo,
-                            "description": desc,
-                            "coverAlt": cover_alt,
-                            "bairro": bairro,
-                            "horario": horario,
-                            "ingresso": ingresso,
-                            "transporte": transporte,
-                            "markdown": corpo,
-                        })
-                    except Exception as e:
-                        messagebox.showerror(
-                            "Erro na tradução",
-                            f"A dica em Português foi salva, mas houve erro ao traduzir:\n{e}",
-                        )
-
-            if traducoes:
-                for codigo_lang in ["en", "es", "fr"]:
-                    item = traducoes.get(codigo_lang)
-                    if not item:
-                        continue
-                    pasta_lang = DICAS_BASE_DIR / codigo_lang
-                    pasta_lang.mkdir(parents=True, exist_ok=True)
-                    corpo_lang = item.get("markdown") or item.get("conteudo") or corpo
-                    conteudo_lang = self._montar_conteudo_mdx(
-                        titulo=item.get("title", titulo),
-                        desc=item.get("description", desc),
-                        data_pub=data_pub,
-                        cover_relativo=cover_relativo,
-                        cover_alt=item.get("coverAlt", cover_alt),
-                        cover_credit=cover_credit,
-                        regiao_id=regiao_id,
-                        bairro=item.get("bairro", bairro),
-                        endereco=endereco,
-                        horario=item.get("horario", horario),
-                        ingresso=item.get("ingresso", ingresso),
-                        transporte=item.get("transporte", transporte),
-                        maps_url=maps_url,
-                        reel_url=reel_url,
-                        corpo=corpo_lang,
-                    )
-                    (pasta_lang / f"{slug}.mdx").write_text(conteudo_lang, encoding="utf-8")
-                    idiomas_salvos.append(codigo_lang)
-
-        lista_idiomas_str = ", ".join(i.upper() for i in idiomas_salvos)
-
-        if not fazer_push:
-            self.lbl_status.configure(text=f"Salvo localmente ({lista_idiomas_str}): {slug}.mdx")
-            messagebox.showinfo("Salvo!", f"Dica salva nos idiomas: {lista_idiomas_str}")
-            return
-
-        self.lbl_status.configure(text="Enviando para o GitHub / Cloudflare Pages...")
+        self.btn_publicar.configure(state="disabled")
+        self.lbl_status.configure(text="Processando imagem e salvando arquivos...")
         self.update()
 
         try:
-            subprocess.run(["git", "add", "."], cwd=BASE_DIR, check=True, capture_output=True, text=True)
-            subprocess.run(["git", "commit", "-m", f"Publica dica ({lista_idiomas_str}): {titulo}"], cwd=BASE_DIR, check=True, capture_output=True, text=True)
-            subprocess.run(["git", "pull", "--rebase"], cwd=BASE_DIR, check=True, capture_output=True, text=True)
-            subprocess.run(["git", "push"], cwd=BASE_DIR, check=True, capture_output=True, text=True)
-            self.lbl_status.configure(text=f"Publicado ({lista_idiomas_str})! No ar em ~1 min: /{slug}")
+            cover_relativo = self._processar_imagem(slug)
+            afiliados_pt = self.coletar_afiliados()
+
+            comum = {
+                "regiao": self.combo_regiao.get().strip(),
+                "gratuito": self.var_gratuito.get(),
+                "pertoMetro": self.var_metro.get(),
+                "diaDeChuva": self.var_chuva.get(),
+                "comCriancas": self.var_criancas.get(),
+                "porDoSol": self.var_pordosol.get(),
+                "endereco": endereco,
+                "mapsUrl": maps_url,
+                "reelUrl": self.entry_reel.get().strip(),
+                "coverCredit": self.entry_cover_credit.get().strip(),
+            }
+
+            dados_pt = {
+                "title": titulo,
+                "description": desc,
+                "coverAlt": self.entry_cover_alt.get().strip() or titulo,
+                "bairro": bairro,
+                "horario": horario,
+                "ingresso": ingresso,
+                "transporte": transporte,
+                "markdown": markdown,
+            }
+
+            # Salva PT
+            pasta_pt = os.path.join(PASTA_DICAS, "pt")
+            os.makedirs(pasta_pt, exist_ok=True)
+            with open(os.path.join(pasta_pt, f"{slug}.mdx"), "w", encoding="utf-8") as f:
+                f.write(self._montar_mdx(dados_pt, comum, cover_relativo, afiliados_pt))
+
+            # Traduções EN, ES, FR
+            if self.var_traduzir.get():
+                for cod, nome_idioma in IDIOMAS_TRADUCAO.items():
+                    self.lbl_status.configure(text=f"Gerando versão em {nome_idioma}...")
+                    self.update()
+
+                    if self.pacote_pre_traduzido and cod in self.pacote_pre_traduzido:
+                        dados_trad = self.pacote_pre_traduzido[cod]
+                        afiliados_trad = afiliados_pt
+                    else:
+                        payload_para_traduzir = {
+                            **dados_pt,
+                            "afiliados_textos": [a["texto"] for a in afiliados_pt],
+                        }
+                        trad_resp = self._traduzir_pacote(payload_para_traduzir, nome_idioma)
+                        dados_trad = trad_resp
+                        textos_trad = trad_resp.get("afiliados_textos", [])
+                        afiliados_trad = [
+                            {
+                                "parceiro": af["parceiro"],
+                                "texto": textos_trad[i] if i < len(textos_trad) else af["texto"],
+                                "url": af["url"],
+                            }
+                            for i, af in enumerate(afiliados_pt)
+                        ]
+
+                    pasta_lang = os.path.join(PASTA_DICAS, cod)
+                    os.makedirs(pasta_lang, exist_ok=True)
+                    with open(os.path.join(pasta_lang, f"{slug}.mdx"), "w", encoding="utf-8") as f:
+                        f.write(self._montar_mdx(dados_trad, comum, cover_relativo, afiliados_trad))
+
+            # Git Add, Commit & Push
+            self.lbl_status.configure(text="Enviando para o GitHub (Cloudflare deploy)...")
+            self.update()
+
+            subprocess.run(["git", "add", "."], cwd=PASTA_PROJETO, check=True)
+            subprocess.run(
+                ["git", "commit", "-m", f"Publica dica: {titulo}"],
+                cwd=PASTA_PROJETO,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            subprocess.run(["git", "pull", "--rebase"], cwd=PASTA_PROJETO, check=True)
+            push_res = subprocess.run(
+                ["git", "push"],
+                cwd=PASTA_PROJETO,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+
+            self.lbl_status.configure(text=f"Publicado com sucesso! URL: [https://dicasrio.com.br/](https://dicasrio.com.br/){slug}")
             messagebox.showinfo(
                 "Publicado!",
-                f"Dica publicada nos idiomas: {lista_idiomas_str}\n\n"
-                f"URLs geradas:\n"
-                f"• /{slug}\n"
-                f"• /en/{slug}\n"
-                f"• /es/{slug}\n"
-                f"• /fr/{slug}",
+                f"A dica '{titulo}' foi salva e enviada para o GitHub.\n"
+                f"Em ~1 minuto estará no ar em:\n[https://dicasrio.com.br/](https://dicasrio.com.br/){slug}",
             )
         except subprocess.CalledProcessError as e:
             detalhe = e.stderr or e.stdout or str(e)
-            self.lbl_status.configure(text="Arquivos salvos, mas houve erro no Git Push.")
-            messagebox.showerror(
-                "Erro no Git",
-                f"Os arquivos foram salvos localmente ({lista_idiomas_str}), mas o envio ao GitHub falhou:\n\n{detalhe}",
-            )
+            messagebox.showerror("Erro no Git", f"Os arquivos foram salvos localmente, mas o Git falhou:\n\n{detalhe}")
+            self.lbl_status.configure(text="Erro ao enviar pelo Git.")
+        except Exception as e:
+            messagebox.showerror("Erro", f"Ocorreu um erro durante a publicação:\n\n{e}")
+            self.lbl_status.configure(text="Falha na publicação.")
+        finally:
+            self.btn_publicar.configure(state="normal")
 
 
 if __name__ == "__main__":
