@@ -17,7 +17,7 @@ export const UI = {
     navMediaKit: 'Mídia Kit',
     heroBadge: 'Dicas Rio • @rj.dicas',
     heroTitle: 'O que fazer no Rio hoje?',
-    heroSubtitle: 'Busque por bairro, passeio ou filtre pelo estilo do seu rolê.',
+    heroSubtitle: 'Busque por bairro, passeio ou filtre pelo estilo do seu rolé.',
     searchPlaceholder: 'Ex: Santa Teresa, mirante, museu...',
     noResults: 'Nenhuma dica encontrada com esse filtro.',
     updatedOn: 'Atualizado em',
