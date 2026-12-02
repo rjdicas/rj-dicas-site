@@ -9,111 +9,27 @@ import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
 
 interface Props {
   dica: CollectionEntry<'dicas'>;
-  relacionadas: CollectionEntry<'dicas'>[];
+  relacionadas?: CollectionEntry<'dicas'>[];
   lang?: Lang;
 }
 
-const { dica, relacionadas, lang = DEFAULT_LANG } = Astro.props;
+const { dica, relacionadas = [], lang = DEFAULT_LANG } = Astro.props;
 const { Content } = await render(dica);
 const t = UI[lang];
 
-// Formatação da data de atualização (ou publicação)
-const dataExibicao = dica.data.updatedDate || dica.data.pubDate;
-const localesMap: Record<Lang, string> = {
-  pt: 'pt-BR',
-  en: 'en-US',
-  es: 'es-ES',
-  fr: 'fr-FR',
-};
-const dataFormatada = new Intl.DateTimeFormat(localesMap[lang], {
-  day: '2-digit',
-  month: '2-digit',
-  year: 'numeric',
-  timeZone: 'UTC',
-}).format(dataExibicao);
-
-const siteBase = Astro.site || 'https://dicasrio.com.br';
-
-// Schema.org: TouristAttraction
-const schemaAttraction = {
-  '@context': 'https://schema.org',
-  '@type': 'TouristAttraction',
-  name: dica.data.title,
-  description: dica.data.description,
-  url: new URL(Astro.url.pathname, siteBase).toString(),
-  isAccessibleForFree: dica.data.gratuito,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: dica.data.servico.endereco,
-    addressLocality: 'Rio de Janeiro',
-    addressRegion: 'RJ',
-    addressCountry: 'BR',
-  },
-  hasMap: dica.data.servico.mapsUrl,
-  ...(dica.data.cover && {
-    image: new URL(dica.data.cover.src, siteBase).toString(),
-  }),
-};
-
-// Extração automática de FAQ do Markdown para Schema.org FAQPage
-const corpoBruto = dica.body || '';
-const secaoFaqMatch = corpoBruto.match(
-  /##\s*(?:Perguntas frequentes|Frequently Asked Questions|Preguntas frecuentes|Questions fréquentes|FAQ)[^\n]*\n([\s\S]*?)(?=\n##\s|$)/i
-);
-
-const perguntasFaq: { question: string; answer: string }[] = [];
-if (secaoFaqMatch) {
-  const blocoFaq = secaoFaqMatch[1];
-  const regexPares = /\*\*(.+?)\*\*\s*\n+([^\n*#][^\n]*(?:\n(?![*#])[^\n]+)*)/g;
-  let match;
-  while ((match = regexPares.exec(blocoFaq)) !== null) {
-    const pergunta = match[1].trim();
-    const resposta = match[2].replace(/\n+/g, ' ').trim();
-    if (pergunta && resposta) {
-      perguntasFaq.push({ question: pergunta, answer: resposta });
-    }
-  }
-}
-
-const schemaFaq =
-  perguntasFaq.length > 0
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: perguntasFaq.map((item) => ({
-          '@type': 'Question',
-          name: item.question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.answer,
-          },
-        })),
-      }
-    : null;
+const slugBase = dica.id.replace(/^(pt|en|es|fr)\//, '');
 ---
 
 <BaseLayout
-  lang={lang}
   title={dica.data.title}
   description={dica.data.description}
   image={dica.data.cover?.src}
+  lang={lang}
+  slug={slugBase}
 >
-  <script
-    slot="head"
-    type="application/ld+json"
-    set:html={JSON.stringify(schemaAttraction)}
-  />
-  {schemaFaq && (
-    <script
-      slot="head"
-      type="application/ld+json"
-      set:html={JSON.stringify(schemaFaq)}
-    />
-  )}
-
   <article>
     <header class="mb-6">
-      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wide text-sky-700">
+      <div class="mb-2 flex flex-wrap items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-sky-700">
         <span>{dica.data.bairro}</span>
         {dica.data.gratuito && (
           <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">
@@ -135,25 +51,28 @@ const schemaFaq =
       <h1 class="text-2xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
         {dica.data.title}
       </h1>
-
-      <p class="mt-2 text-xs font-medium text-slate-500">
-        {t.updatedOn} {dataFormatada}
-      </p>
     </header>
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
       <div class="order-2 space-y-4 text-base leading-relaxed text-slate-700 lg:order-1 lg:col-span-8 [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:text-slate-900 [&_li]:ml-5 [&_li]:list-disc">
         {dica.data.cover && (
-          <div class="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
-            <Image
-              src={dica.data.cover}
-              alt={dica.data.coverAlt || dica.data.title}
-              width={900}
-              height={506}
-              loading="eager"
-              class="aspect-video w-full object-cover"
-            />
-          </div>
+          <figure class="mb-6">
+            <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm">
+              <Image
+                src={dica.data.cover}
+                alt={dica.data.coverAlt || dica.data.title}
+                width={900}
+                height={506}
+                loading="eager"
+                class="aspect-video w-full object-cover"
+              />
+            </div>
+            {dica.data.coverCredit && (
+              <figcaption class="mt-1.5 text-right text-xs text-slate-500">
+                {dica.data.coverCredit}
+              </figcaption>
+            )}
+          </figure>
         )}
 
         <Content />
@@ -173,36 +92,27 @@ const schemaFaq =
 
   {relacionadas.length > 0 && (
     <section class="mt-12 border-t border-slate-200 pt-8">
-      <div class="mb-5">
-        <span class="text-xs font-bold uppercase tracking-wider text-sky-700">
-          {t.related.eyebrow}
-        </span>
-        <h2 class="mt-1 text-xl font-extrabold text-blue-950 sm:text-2xl">
-          {t.related.heading}
-        </h2>
-      </div>
-
+      <h2 class="mb-4 text-xl font-extrabold text-blue-950">
+        {t.relatedHeading}
+      </h2>
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {relacionadas.map((rel) => {
-          const slugLimpo = rel.id.replace(`${lang}/`, '');
-          return (
-            <CardDica
-              slug={slugLimpo}
-              lang={lang}
-              title={rel.data.title}
-              description={rel.data.description}
-              bairro={rel.data.bairro}
-              regiao={rel.data.regiao}
-              gratuito={rel.data.gratuito}
-              pertoMetro={rel.data.pertoMetro}
-              diaDeChuva={rel.data.diaDeChuva}
-              comCriancas={rel.data.comCriancas}
-              porDoSol={rel.data.porDoSol}
-              cover={rel.data.cover}
-              coverAlt={rel.data.coverAlt}
-            />
-          );
-        })}
+        {relacionadas.map((rel) => (
+          <CardDica
+            slug={rel.id.replace(/^(pt|en|es|fr)\//, '')}
+            title={rel.data.title}
+            description={rel.data.description}
+            bairro={rel.data.bairro}
+            regiao={rel.data.regiao}
+            gratuito={rel.data.gratuito}
+            pertoMetro={rel.data.pertoMetro}
+            diaDeChuva={rel.data.diaDeChuva}
+            comCriancas={rel.data.comCriancas}
+            porDoSol={rel.data.porDoSol}
+            cover={rel.data.cover}
+            coverAlt={rel.data.coverAlt}
+            lang={lang}
+          />
+        ))}
       </div>
     </section>
   )}
