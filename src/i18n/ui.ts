@@ -20,6 +20,7 @@ export const UI = {
     heroSubtitle: 'Busque por bairro, passeio ou filtre pelo estilo do seu rolê.',
     searchPlaceholder: 'Ex: Santa Teresa, mirante, museu...',
     noResults: 'Nenhuma dica encontrada com esse filtro.',
+    updatedOn: 'Atualizado em',
     filters: {
       todos: 'Todos',
       gratis: 'Gratuitos',
@@ -67,6 +68,7 @@ export const UI = {
     heroSubtitle: 'Search by neighborhood, attraction, or filter by your travel style.',
     searchPlaceholder: 'E.g., Santa Teresa, viewpoint, museum...',
     noResults: 'No tips found with this filter.',
+    updatedOn: 'Updated on',
     filters: {
       todos: 'All',
       gratis: 'Free',
@@ -114,6 +116,7 @@ export const UI = {
     heroSubtitle: 'Busca por barrio, paseo o filtra según el estilo de tu plan.',
     searchPlaceholder: 'Ej.: Santa Teresa, mirador, museo...',
     noResults: 'No se encontraron consejos con este filtro.',
+    updatedOn: 'Actualizado el',
     filters: {
       todos: 'Todos',
       gratis: 'Gratuitos',
@@ -161,6 +164,7 @@ export const UI = {
     heroSubtitle: 'Recherchez par quartier, visite ou filtrez selon vos envies.',
     searchPlaceholder: 'Ex : Santa Teresa, belvédère, musée...',
     noResults: 'Aucun conseil trouvé avec ce filtre.',
+    updatedOn: 'Mis à jour le',
     filters: {
       todos: 'Tous',
       gratis: 'Gratuit',
