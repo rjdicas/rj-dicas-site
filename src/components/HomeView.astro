@@ -76,7 +76,7 @@ const filtros = [
 
   <section id="lista-dicas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
     {dicasDoIdioma.map((dica) => {
-      const slugLimpo = dica.id.replace(`${lang}/`, '');
+      const slugLimpo = dica.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
       return (
         <CardDica
           slug={slugLimpo}
