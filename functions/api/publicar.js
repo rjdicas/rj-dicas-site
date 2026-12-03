@@ -2,6 +2,8 @@ const IDIOMAS = {
   en: 'Inglês (en-US)',
   es: 'Espanhol (es-ES)',
   fr: 'Francês (fr-FR)',
+  ja: 'Japonês (ja-JP)',
+  zh: 'Chinês Simplificado / Mandarim (zh-CN)',
 };
 
 function gerarSlug(texto) {
@@ -80,7 +82,7 @@ Objeto:
 ${JSON.stringify(payloadPt)}
 `;
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -219,7 +221,7 @@ Bairro informado: ${bairroRoteiro || 'Rio de Janeiro'}
 Anotações:
 ${roteiroBruto}
 `;
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${env.GEMINI_API_KEY}`;
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${env.GEMINI_API_KEY}`;
       const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -272,7 +274,6 @@ ${roteiroBruto}
       });
       coverRelativo = `../../../assets/dicas/${slug}.webp`;
     } else {
-      // Verifica se já existe imagem no repositório para esse slug
       const shaExistente = await githubGetSha(owner, repo, branch, `src/assets/dicas/${slug}.webp`, token);
       if (shaExistente) {
         coverRelativo = `../../../assets/dicas/${slug}.webp`;
@@ -317,7 +318,7 @@ ${roteiroBruto}
 
     const idiomasPublicados = ['PT'];
 
-    // 3. Salva versões EN, ES e FR (usando JSON pronto ou traduzindo via Gemini)
+    // 3. Salva versões EN, ES, FR, JA e ZH (usando JSON pronto ou traduzindo via Gemini)
     if (traduzirAuto) {
       for (const [cod, nomeIdioma] of Object.entries(IDIOMAS)) {
         let dadosLang = null;

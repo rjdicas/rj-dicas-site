@@ -15,12 +15,16 @@ from google.genai import types
 PASTA_PROJETO = os.path.dirname(os.path.abspath(__file__))
 PASTA_DICAS = os.path.join(PASTA_PROJETO, "src", "content", "dicas")
 PASTA_IMAGENS = os.path.join(PASTA_PROJETO, "src", "assets", "dicas")
-ARQUIVO_CHAVE = os.path.join(PASTA_PROJETO, ".gemini_key")
+ARQUIVO_CONFIG = os.path.join(PASTA_PROJETO, ".publicador_config.json")
+
+GEMINI_MODEL = "gemini-3.8-flash"
 
 IDIOMAS_TRADUCAO = {
     "en": "Inglês (en-US)",
     "es": "Espanhol (es-ES)",
     "fr": "Francês (fr-FR)",
+    "ja": "Japonês (ja-JP)",
+    "zh": "Chinês Simplificado / Mandarim (zh-CN)",
 }
 
 PARCEIROS_OPCOES = ["mercadolivre", "amazon", "getyourguide", "awin", "outro"]
@@ -36,25 +40,39 @@ def gerar_slug(texto: str) -> str:
 
 
 def escapar_yaml(texto: str) -> str:
-    return texto.replace('"', '\\"').strip()
+    return texto.replace("\\", "\\\\").replace('"', '\\"').strip()
 
 
 def carregar_chave_salva() -> str:
-    if os.path.exists(ARQUIVO_CHAVE):
-        with open(ARQUIVO_CHAVE, "r", encoding="utf-8") as f:
-            return f.read().strip()
-    return os.environ.get("GEMINI_API_KEY", "")
+    if os.environ.get("GEMINI_API_KEY"):
+        return os.environ["GEMINI_API_KEY"].strip()
+    if os.path.exists(ARQUIVO_CONFIG):
+        try:
+            with open(ARQUIVO_CONFIG, "r", encoding="utf-8") as f:
+                dados = json.load(f)
+                return dados.get("gemini_api_key", "").strip()
+        except Exception:
+            pass
+    return ""
 
 
 def salvar_chave_local(chave: str):
-    with open(ARQUIVO_CHAVE, "w", encoding="utf-8") as f:
-        f.write(chave.strip())
+    dados = {}
+    if os.path.exists(ARQUIVO_CONFIG):
+        try:
+            with open(ARQUIVO_CONFIG, "r", encoding="utf-8") as f:
+                dados = json.load(f)
+        except Exception:
+            dados = {}
+    dados["gemini_api_key"] = chave.strip()
+    with open(ARQUIVO_CONFIG, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=2)
 
 
 class PublicadorDicasApp(ctk.CTk):
     def __init__(self):
         super().__init__()
-        self.title("Publicador Dicas Rio — Multilíngue & Afiliados")
+        self.title("Publicador Dicas Rio — 6 Idiomas & Afiliados")
         self.geometry("920x920")
 
         self.caminho_imagem_original = ""
@@ -69,8 +87,8 @@ class PublicadorDicasApp(ctk.CTk):
         header.pack(fill="x", pady=(0, 12))
         ctk.CTkLabel(
             header,
-            text="Dicas Rio — Publicador Rápido (PT / EN / ES / FR)",
-            font=ctk.CTkFont(size=18, weight="bold"),
+            text="Dicas Rio — Publicador Rápido (PT / EN / ES / FR / JA / ZH)",
+            font=ctk.CTkFont(size=17, weight="bold"),
             text_color="#FACC15",
         ).pack(side="left", padx=16, pady=12)
 
@@ -236,7 +254,7 @@ class PublicadorDicasApp(ctk.CTk):
         self.var_traduzir = ctk.BooleanVar(value=True)
         ctk.CTkCheckBox(
             footer,
-            text="Traduzir e publicar automaticamente em Inglês, Espanhol e Francês",
+            text="Traduzir e publicar automaticamente em Inglês, Espanhol, Francês, Japonês e Chinês",
             variable=self.var_traduzir,
             font=ctk.CTkFont(weight="bold"),
         ).pack(anchor="w", padx=12, pady=(10, 8))
@@ -334,7 +352,7 @@ class PublicadorDicasApp(ctk.CTk):
             messagebox.showwarning("Aviso", "Cole uma chave API válida antes de salvar.")
             return
         salvar_chave_local(chave)
-        messagebox.showinfo("Sucesso", "Chave salva localmente em .gemini_key (protegida pelo .gitignore).")
+        messagebox.showinfo("Sucesso", "Chave salva localmente em .publicador_config.json.")
 
     def selecionar_imagem(self):
         caminho = filedialog.askopenfilename(
@@ -418,9 +436,11 @@ class PublicadorDicasApp(ctk.CTk):
 
         self.txt_markdown.insert("1.0", pt.get("markdown", ""))
 
-        if all(k in dados for k in ("en", "es", "fr")):
-            self.pacote_pre_traduzido = {k: dados[k] for k in ("en", "es", "fr")}
-            self.lbl_status.configure(text="Pacote JSON carregado com traduções prontas (PT, EN, ES, FR)!")
+        prontos = {k: dados[k] for k in ("en", "es", "fr", "ja", "zh") if k in dados}
+        if prontos:
+            self.pacote_pre_traduzido = prontos
+            idiomas_txt = ", ".join(k.upper() for k in prontos.keys())
+            self.lbl_status.configure(text=f"Pacote JSON carregado com traduções prontas (PT, {idiomas_txt})!")
         else:
             self.lbl_status.configure(text="Pacote JSON carregado em Português.")
 
@@ -457,7 +477,7 @@ Anotações:
 {roteiro}
 """
             resp = client.models.generate_content(
-                model="gemini-2.5-flash",
+                model=GEMINI_MODEL,
                 contents=prompt,
                 config=types.GenerateContentConfig(response_mime_type="application/json"),
             )
@@ -502,7 +522,7 @@ Objeto:
 {json.dumps(payload_pt, ensure_ascii=False)}
 """
         resp = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model=GEMINI_MODEL,
             contents=prompt,
             config=types.GenerateContentConfig(response_mime_type="application/json"),
         )
@@ -625,7 +645,7 @@ Objeto:
             with open(os.path.join(pasta_pt, f"{slug}.mdx"), "w", encoding="utf-8") as f:
                 f.write(self._montar_mdx(dados_pt, comum, cover_relativo, afiliados_pt))
 
-            # Traduções EN, ES, FR
+            # Traduções EN, ES, FR, JA, ZH
             if self.var_traduzir.get():
                 for cod, nome_idioma in IDIOMAS_TRADUCAO.items():
                     self.lbl_status.configure(text=f"Gerando versão em {nome_idioma}...")
@@ -669,7 +689,7 @@ Objeto:
                 text=True,
             )
             subprocess.run(["git", "pull", "--rebase"], cwd=PASTA_PROJETO, check=True)
-            push_res = subprocess.run(
+            subprocess.run(
                 ["git", "push"],
                 cwd=PASTA_PROJETO,
                 check=True,

@@ -35,6 +35,8 @@ const htmlLangMap: Record<Lang, string> = {
   en: 'en',
   es: 'es',
   fr: 'fr',
+  ja: 'ja',
+  zh: 'zh-CN',
 };
 
 const redesSociais = [
@@ -79,6 +81,8 @@ const redesSociais = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -152,8 +156,8 @@ const redesSociais = [
       </div>
 
       <!-- Barra secundária no celular: Seletor de Idiomas + Redes Sociais -->
-      <div class="flex items-center justify-between border-t border-blue-900/80 bg-blue-900/40 px-4 py-1.5 sm:hidden">
-        <div class="flex items-center gap-1 text-[11px] font-bold">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-t border-blue-900/80 bg-blue-900/40 px-4 py-1.5 sm:hidden">
+        <div class="flex flex-wrap items-center gap-1 text-[11px] font-bold">
           {(Object.entries(LANGUAGES) as [Lang, string][]).map(([code, label]) => (
             <a
               href={getLocalizedPath(Astro.url.pathname, code)}
@@ -169,7 +173,7 @@ const redesSociais = [
           ))}
         </div>
 
-        <div class="flex items-center gap-4">
+        <div class="flex items-center gap-3.5">
           <a href="https://instagram.com/rj.dicas" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-blue-100 transition hover:text-amber-400">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
           </a>

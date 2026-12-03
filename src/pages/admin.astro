@@ -17,7 +17,7 @@ import '../styles/global.css';
         <div class="flex items-center gap-2.5">
           <span class="text-lg font-extrabold tracking-tight text-amber-400">Dicas Rio</span>
           <span class="rounded-full bg-blue-900 px-2.5 py-0.5 text-xs font-semibold text-blue-100">
-            Publicador Web
+            Publicador Web (6 Idiomas)
           </span>
         </div>
         <button
@@ -72,7 +72,7 @@ import '../styles/global.css';
         <div>
           <p class="text-sm font-extrabold text-blue-950">Atalho Rápido (JSON)</p>
           <p class="text-xs text-slate-600">
-            Copie o pacote JSON gerado e preencha todos os 4 idiomas de uma vez.
+            Copie o pacote JSON gerado e preencha todos os 6 idiomas de uma vez.
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -247,7 +247,7 @@ import '../styles/global.css';
         <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <label class="flex items-center gap-2 text-sm font-bold text-slate-800">
             <input id="c-traduzir" type="checkbox" checked />
-            Publicar nos 4 idiomas (PT, EN, ES e FR)
+            Publicar nos 6 idiomas (PT, EN, ES, FR, JA e ZH)
           </label>
 
           <div id="status-box" class="mt-4 hidden rounded-xl p-3.5 text-sm font-semibold"></div>
@@ -264,18 +264,29 @@ import '../styles/global.css';
     </main>
 
     <script>
-      const loginScreen = document.getElementById('login-screen');
-      const adminPanel = document.getElementById('admin-panel');
-      const btnLogout = document.getElementById('btn-logout');
-      const loginForm = document.getElementById('login-form');
-      const loginError = document.getElementById('login-error');
+      const getEl = (id: string) => document.getElementById(id)!;
+      const getVal = (id: string) =>
+        (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement).value;
+      const setVal = (id: string, val: string) => {
+        (document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement).value = val;
+      };
+      const getCheck = (id: string) => (document.getElementById(id) as HTMLInputElement).checked;
+      const setCheck = (id: string, val: boolean) => {
+        (document.getElementById(id) as HTMLInputElement).checked = val;
+      };
+
+      const loginScreen = getEl('login-screen');
+      const adminPanel = getEl('admin-panel');
+      const btnLogout = getEl('btn-logout');
+      const loginForm = getEl('login-form') as HTMLFormElement;
+      const loginError = getEl('login-error');
 
       let adminPassword = sessionStorage.getItem('dicasrio_admin_pwd') || '';
       let coverBase64 = '';
-      let traducoesProntas = null;
+      let traducoesProntas: Record<string, unknown> | null = null;
       let slugManual = false;
 
-      function gerarSlug(texto) {
+      function gerarSlug(texto: string) {
         return texto
           .normalize('NFKD')
           .replace(/[\u0300-\u036f]/g, '')
@@ -303,7 +314,7 @@ import '../styles/global.css';
 
       loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const pwd = document.getElementById('admin-password').value;
+        const pwd = getVal('admin-password');
         loginError.classList.add('hidden');
 
         const res = await fetch('/api/publicar', {
@@ -323,8 +334,8 @@ import '../styles/global.css';
       });
 
       // Slug automático
-      const fTitle = document.getElementById('f-title');
-      const fSlug = document.getElementById('f-slug');
+      const fTitle = getEl('f-title') as HTMLInputElement;
+      const fSlug = getEl('f-slug') as HTMLInputElement;
       fTitle.addEventListener('input', () => {
         if (!slugManual) fSlug.value = gerarSlug(fTitle.value);
       });
@@ -333,10 +344,11 @@ import '../styles/global.css';
       });
 
       // Conversão automática de imagem para WebP no navegador
-      document.getElementById('f-cover').addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
+      (getEl('f-cover') as HTMLInputElement).addEventListener('change', (e) => {
+        const input = e.target as HTMLInputElement;
+        const file = input.files?.[0];
         if (!file) return;
-        const statusEl = document.getElementById('cover-status');
+        const statusEl = getEl('cover-status');
         statusEl.textContent = 'Convertendo imagem para WebP...';
 
         const reader = new FileReader();
@@ -349,18 +361,20 @@ import '../styles/global.css';
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
             const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const dataUrl = canvas.toDataURL('image/webp', 0.84);
-            coverBase64 = dataUrl.split(',')[1];
-            statusEl.textContent = `Pronta em WebP (${canvas.width}x${canvas.height}px)!`;
+            if (ctx) {
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              const dataUrl = canvas.toDataURL('image/webp', 0.84);
+              coverBase64 = dataUrl.split(',')[1];
+              statusEl.textContent = `Pronta em WebP (${canvas.width}x${canvas.height}px)!`;
+            }
           };
-          img.src = ev.target.result;
+          img.src = String(ev.target?.result || '');
         };
         reader.readAsDataURL(file);
       });
 
       // Linhas dinâmicas de afiliados
-      const afiliadosList = document.getElementById('afiliados-list');
+      const afiliadosList = getEl('afiliados-list');
       function adicionarLinhaAfiliado(parceiro = 'mercadolivre', texto = '', url = '') {
         const div = document.createElement('div');
         div.className = 'flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2.5 sm:flex-row';
@@ -376,26 +390,26 @@ import '../styles/global.css';
           <input type="url" placeholder="https://..." value="${url}" class="af-url flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs" />
           <button type="button" class="btn-rem-af rounded-lg bg-red-600 px-2.5 py-1.5 text-xs font-bold text-white">X</button>
         `;
-        div.querySelector('.btn-rem-af').addEventListener('click', () => div.remove());
+        div.querySelector('.btn-rem-af')?.addEventListener('click', () => div.remove());
         afiliadosList.appendChild(div);
       }
 
-      document.getElementById('btn-add-afiliado').addEventListener('click', () => adicionarLinhaAfiliado());
+      getEl('btn-add-afiliado').addEventListener('click', () => adicionarLinhaAfiliado());
 
       function limparFormulario() {
-        document.getElementById('publish-form').reset();
+        (getEl('publish-form') as HTMLFormElement).reset();
         afiliadosList.innerHTML = '';
         coverBase64 = '';
         traducoesProntas = null;
         slugManual = false;
-        document.getElementById('cover-status').textContent = 'Nenhuma imagem nova selecionada.';
-        document.getElementById('status-box').classList.add('hidden');
+        getEl('cover-status').textContent = 'Nenhuma imagem nova selecionada.';
+        getEl('status-box').classList.add('hidden');
       }
 
-      document.getElementById('btn-clear').addEventListener('click', limparFormulario);
+      getEl('btn-clear').addEventListener('click', limparFormulario);
 
       // Colar Pacote JSON (1 Clique)
-      document.getElementById('btn-paste-json').addEventListener('click', async () => {
+      getEl('btn-paste-json').addEventListener('click', async () => {
         try {
           let raw = (await navigator.clipboard.readText()).trim();
           if (raw.startsWith('```')) {
@@ -408,46 +422,50 @@ import '../styles/global.css';
           fTitle.value = pt.title || '';
           fSlug.value = dados.slug || gerarSlug(pt.title || '');
           slugManual = true;
-          document.getElementById('f-desc').value = pt.description || '';
-          if (dados.regiao) document.getElementById('f-regiao').value = dados.regiao;
-          document.getElementById('f-bairro').value = pt.bairro || '';
+          setVal('f-desc', pt.description || '');
+          if (dados.regiao) setVal('f-regiao', dados.regiao);
+          setVal('f-bairro', pt.bairro || '');
 
-          document.getElementById('c-gratuito').checked = Boolean(dados.gratuito);
-          document.getElementById('c-metro').checked = Boolean(dados.pertoMetro);
-          document.getElementById('c-chuva').checked = Boolean(dados.diaDeChuva);
-          document.getElementById('c-criancas').checked = Boolean(dados.comCriancas);
-          document.getElementById('c-pordosol').checked = Boolean(dados.porDoSol);
+          setCheck('c-gratuito', Boolean(dados.gratuito));
+          setCheck('c-metro', Boolean(dados.pertoMetro));
+          setCheck('c-chuva', Boolean(dados.diaDeChuva));
+          setCheck('c-criancas', Boolean(dados.comCriancas));
+          setCheck('c-pordosol', Boolean(dados.porDoSol));
 
-          document.getElementById('f-cover-alt').value = pt.coverAlt || '';
-          document.getElementById('f-cover-credit').value = dados.coverCredit || '';
-          document.getElementById('f-endereco').value = dados.endereco || '';
-          document.getElementById('f-horario').value = pt.horario || '';
-          document.getElementById('f-ingresso').value = pt.ingresso || '';
-          document.getElementById('f-transporte').value = pt.transporte || '';
-          document.getElementById('f-maps').value = dados.mapsUrl || '';
-          document.getElementById('f-reel').value = dados.reelUrl || '';
-          document.getElementById('f-markdown').value = pt.markdown || '';
+          setVal('f-cover-alt', pt.coverAlt || '');
+          setVal('f-cover-credit', dados.coverCredit || '');
+          setVal('f-endereco', dados.endereco || '');
+          setVal('f-horario', pt.horario || '');
+          setVal('f-ingresso', pt.ingresso || '');
+          setVal('f-transporte', pt.transporte || '');
+          setVal('f-maps', dados.mapsUrl || '');
+          setVal('f-reel', dados.reelUrl || '');
+          setVal('f-markdown', pt.markdown || '');
 
-          (dados.afiliados || []).forEach((af) => {
+          (dados.afiliados || []).forEach((af: { parceiro?: string; texto?: string; url?: string }) => {
             adicionarLinhaAfiliado(af.parceiro, af.texto, af.url);
           });
 
-          if (dados.en && dados.es && dados.fr) {
-            traducoesProntas = { en: dados.en, es: dados.es, fr: dados.fr };
+          const prontos: Record<string, unknown> = {};
+          ['en', 'es', 'fr', 'ja', 'zh'].forEach((cod) => {
+            if (dados[cod]) prontos[cod] = dados[cod];
+          });
+          if (Object.keys(prontos).length > 0) {
+            traducoesProntas = prontos;
           }
 
           mostrarStatus('Pacote JSON carregado! Agora basta escolher a foto (opcional) e publicar.', 'ok');
         } catch (err) {
-          alert('Não foi possível ler o JSON da área de transferência: ' + err.message);
+          alert('Não foi possível ler o JSON da área de transferência: ' + (err as Error).message);
         }
       });
 
       // Gerar rascunho com IA
-      document.getElementById('btn-gerar-ia').addEventListener('click', async () => {
-        const roteiroBruto = document.getElementById('roteiro-bruto').value.trim();
+      getEl('btn-gerar-ia').addEventListener('click', async () => {
+        const roteiroBruto = getVal('roteiro-bruto').trim();
         if (!roteiroBruto) return alert('Cole o roteiro primeiro.');
 
-        const btn = document.getElementById('btn-gerar-ia');
+        const btn = getEl('btn-gerar-ia') as HTMLButtonElement;
         btn.disabled = true;
         btn.textContent = 'Gerando...';
 
@@ -459,7 +477,7 @@ import '../styles/global.css';
               action: 'gerar_ia',
               password: adminPassword,
               roteiroBruto,
-              bairroRoteiro: document.getElementById('f-bairro').value,
+              bairroRoteiro: getVal('f-bairro'),
             }),
           });
           const dados = await res.json();
@@ -469,26 +487,26 @@ import '../styles/global.css';
             fTitle.value = dados.title;
             fSlug.value = gerarSlug(dados.title);
           }
-          if (dados.description) document.getElementById('f-desc').value = dados.description;
-          if (dados.coverAlt) document.getElementById('f-cover-alt').value = dados.coverAlt;
-          if (dados.bairro) document.getElementById('f-bairro').value = dados.bairro;
-          if (dados.endereco) document.getElementById('f-endereco').value = dados.endereco;
-          if (dados.horario) document.getElementById('f-horario').value = dados.horario;
-          if (dados.ingresso) document.getElementById('f-ingresso').value = dados.ingresso;
-          if (dados.transporte) document.getElementById('f-transporte').value = dados.transporte;
-          if (dados.markdown) document.getElementById('f-markdown').value = dados.markdown;
+          if (dados.description) setVal('f-desc', dados.description);
+          if (dados.coverAlt) setVal('f-cover-alt', dados.coverAlt);
+          if (dados.bairro) setVal('f-bairro', dados.bairro);
+          if (dados.endereco) setVal('f-endereco', dados.endereco);
+          if (dados.horario) setVal('f-horario', dados.horario);
+          if (dados.ingresso) setVal('f-ingresso', dados.ingresso);
+          if (dados.transporte) setVal('f-transporte', dados.transporte);
+          if (dados.markdown) setVal('f-markdown', dados.markdown);
 
           mostrarStatus('Artigo gerado com IA! Revise os campos e clique em Publicar.', 'ok');
         } catch (err) {
-          mostrarStatus(err.message, 'err');
+          mostrarStatus((err as Error).message, 'err');
         } finally {
           btn.disabled = false;
           btn.textContent = 'Gerar Texto em Português com IA';
         }
       });
 
-      function mostrarStatus(msg, tipo) {
-        const box = document.getElementById('status-box');
+      function mostrarStatus(msg: string, tipo: 'ok' | 'err' | 'info') {
+        const box = getEl('status-box');
         box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'bg-red-50', 'text-red-800', 'bg-blue-50', 'text-blue-900');
         if (tipo === 'ok') box.classList.add('bg-emerald-50', 'text-emerald-900');
         else if (tipo === 'err') box.classList.add('bg-red-50', 'text-red-800');
@@ -497,47 +515,47 @@ import '../styles/global.css';
       }
 
       // Enviar Publicação
-      document.getElementById('publish-form').addEventListener('submit', async (e) => {
+      (getEl('publish-form') as HTMLFormElement).addEventListener('submit', async (e) => {
         e.preventDefault();
-        const btn = document.getElementById('btn-submit');
+        const btn = getEl('btn-submit') as HTMLButtonElement;
         btn.disabled = true;
         btn.textContent = 'Publicando no GitHub...';
-        mostrarStatus('Enviando imagem e artigos para o repositório (aguarde ~15s)...', 'info');
+        mostrarStatus('Enviando imagem e artigos para o repositório (aguarde ~20s)...', 'info');
 
-        const afiliados = [];
+        const afiliados: Array<{ parceiro: string; texto: string; url: string }> = [];
         document.querySelectorAll('#afiliados-list > div').forEach((row) => {
-          const parceiro = row.querySelector('.af-parceiro').value;
-          const texto = row.querySelector('.af-texto').value.trim();
-          const url = row.querySelector('.af-url').value.trim();
+          const parceiro = (row.querySelector('.af-parceiro') as HTMLSelectElement).value;
+          const texto = (row.querySelector('.af-texto') as HTMLInputElement).value.trim();
+          const url = (row.querySelector('.af-url') as HTMLInputElement).value.trim();
           if (texto && url) afiliados.push({ parceiro, texto, url });
         });
 
         const payload = {
           password: adminPassword,
           slug: fSlug.value.trim(),
-          regiao: document.getElementById('f-regiao').value,
-          gratuito: document.getElementById('c-gratuito').checked,
-          pertoMetro: document.getElementById('c-metro').checked,
-          diaDeChuva: document.getElementById('c-chuva').checked,
-          comCriancas: document.getElementById('c-criancas').checked,
-          porDoSol: document.getElementById('c-pordosol').checked,
-          endereco: document.getElementById('f-endereco').value.trim(),
-          mapsUrl: document.getElementById('f-maps').value.trim(),
-          reelUrl: document.getElementById('f-reel').value.trim(),
-          coverCredit: document.getElementById('f-cover-credit').value.trim(),
+          regiao: getVal('f-regiao'),
+          gratuito: getCheck('c-gratuito'),
+          pertoMetro: getCheck('c-metro'),
+          diaDeChuva: getCheck('c-chuva'),
+          comCriancas: getCheck('c-criancas'),
+          porDoSol: getCheck('c-pordosol'),
+          endereco: getVal('f-endereco').trim(),
+          mapsUrl: getVal('f-maps').trim(),
+          reelUrl: getVal('f-reel').trim(),
+          coverCredit: getVal('f-cover-credit').trim(),
           coverBase64,
           afiliados,
-          traduzirAuto: document.getElementById('c-traduzir').checked,
+          traduzirAuto: getCheck('c-traduzir'),
           traducoesProntas,
           pt: {
             title: fTitle.value.trim(),
-            description: document.getElementById('f-desc').value.trim(),
-            coverAlt: document.getElementById('f-cover-alt').value.trim(),
-            bairro: document.getElementById('f-bairro').value.trim(),
-            horario: document.getElementById('f-horario').value.trim(),
-            ingresso: document.getElementById('f-ingresso').value.trim(),
-            transporte: document.getElementById('f-transporte').value.trim(),
-            markdown: document.getElementById('f-markdown').value.trim(),
+            description: getVal('f-desc').trim(),
+            coverAlt: getVal('f-cover-alt').trim(),
+            bairro: getVal('f-bairro').trim(),
+            horario: getVal('f-horario').trim(),
+            ingresso: getVal('f-ingresso').trim(),
+            transporte: getVal('f-transporte').trim(),
+            markdown: getVal('f-markdown').trim(),
           },
         };
 
@@ -555,7 +573,7 @@ import '../styles/global.css';
             'ok'
           );
         } catch (err) {
-          mostrarStatus(err.message, 'err');
+          mostrarStatus((err as Error).message, 'err');
         } finally {
           btn.disabled = false;
           btn.textContent = 'Publicar Agora no Site';

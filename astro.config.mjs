@@ -8,7 +8,7 @@ export default defineConfig({
   site: 'https://dicasrio.com.br',
   i18n: {
     defaultLocale: 'pt',
-    locales: ['pt', 'en', 'es', 'fr'],
+    locales: ['pt', 'en', 'es', 'fr', 'ja', 'zh'],
     routing: {
       prefixDefaultLocale: false,
     },
@@ -26,6 +26,8 @@ export default defineConfig({
           en: 'en-US',
           es: 'es-ES',
           fr: 'fr-FR',
+          ja: 'ja-JP',
+          zh: 'zh-CN',
         },
       },
     }),

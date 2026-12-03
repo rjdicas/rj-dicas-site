@@ -2,9 +2,9 @@
 import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
 
 interface AfiliadoItem {
+  parceiro?: string;
   texto: string;
   url: string;
-  parceiro?: 'getyourguide' | 'awin' | 'mercadolivre' | 'amazon' | 'outro';
 }
 
 interface Props {
@@ -13,8 +13,8 @@ interface Props {
   ingresso: string;
   transporte: string;
   mapsUrl: string;
-  titulo?: string;
   afiliados?: AfiliadoItem[];
+  titulo?: string;
   lang?: Lang;
 }
 
@@ -24,26 +24,20 @@ const {
   ingresso,
   transporte,
   mapsUrl,
-  titulo = 'Dicas Rio',
   afiliados = [],
+  titulo = '',
   lang = DEFAULT_LANG,
 } = Astro.props;
 
 const t = UI[lang].service;
-
-const siteBase = Astro.site || 'https://dicasrio.com.br';
-const shareUrl = new URL(Astro.url.pathname, siteBase).toString();
-const shareText = `${titulo} — Dicas Rio`;
-
-const whatsappShare = `https://api.whatsapp.com/send?text=${encodeURIComponent(`${shareText}\n${shareUrl}`)}`;
-const xShare = `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
-const facebookShare = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
 
 const copyLabels: Record<Lang, { copy: string; copied: string }> = {
   pt: { copy: 'Copiar', copied: 'Copiado!' },
   en: { copy: 'Copy', copied: 'Copied!' },
   es: { copy: 'Copiar', copied: '¡Copiado!' },
   fr: { copy: 'Copier', copied: 'Copié !' },
+  ja: { copy: 'コピー', copied: 'コピー完了' },
+  zh: { copy: '复制', copied: '已复制' },
 };
 
 const shareLabels: Record<Lang, { heading: string; copyLink: string; copiedLink: string }> = {
@@ -51,68 +45,67 @@ const shareLabels: Record<Lang, { heading: string; copyLink: string; copiedLink:
   en: { heading: 'Share this guide', copyLink: 'Copy link', copiedLink: 'Link copied!' },
   es: { heading: 'Comparte esta guía', copyLink: 'Copiar enlace', copiedLink: '¡Enlace copiado!' },
   fr: { heading: 'Partager ce guide', copyLink: 'Copier le lien', copiedLink: 'Lien copié !' },
+  ja: { heading: 'このガイドをシェア', copyLink: 'リンクをコピー', copiedLink: 'コピーしました' },
+  zh: { heading: '分享此攻略', copyLink: '复制链接', copiedLink: '链接已复制' },
 };
 
 const affiliateLabels: Record<Lang, { heading: string; disclosure: string }> = {
-  pt: {
-    heading: 'Ingressos, Passeios & Itens Úteis',
-    disclosure: 'Links de parceiros (sem custo extra para você)',
-  },
-  en: {
-    heading: 'Tickets, Tours & Useful Gear',
-    disclosure: 'Partner links (at no extra cost to you)',
-  },
-  es: {
-    heading: 'Entradas, Tours y Artículos Útiles',
-    disclosure: 'Enlaces de afiliados (sin costo extra para ti)',
-  },
-  fr: {
-    heading: 'Billets, Visites & Articles Utiles',
-    disclosure: 'Liens partenaires (sans frais supplémentaires)',
-  },
+  pt: { heading: 'Ingressos, Passeios & Itens Úteis', disclosure: 'Links de parceiros (sem custo extra para você)' },
+  en: { heading: 'Tickets, Tours & Useful Gear', disclosure: 'Partner links (at no extra cost to you)' },
+  es: { heading: 'Entradas, Tours y Artículos Útiles', disclosure: 'Enlaces de afiliados (sin costo extra para ti)' },
+  fr: { heading: 'Billets, Visites & Articles Utiles', disclosure: 'Liens partenaires (sans frais supplémentaires)' },
+  ja: { heading: 'チケット・ツアー・便利アイテム', disclosure: '提携リンク（追加料金はかかりません）' },
+  zh: { heading: '门票、一日游及实用好物', disclosure: '合作伙伴链接（不产生额外费用）' },
 };
 
-const badgeStyles: Record<string, { label: string; classes: string }> = {
-  getyourguide: { label: 'GetYourGuide', classes: 'bg-orange-100 text-orange-800' },
-  awin: { label: 'Parceiro Oficial', classes: 'bg-indigo-100 text-indigo-800' },
-  mercadolivre: { label: 'Mercado Livre', classes: 'bg-yellow-200 text-yellow-950' },
-  amazon: { label: 'Amazon', classes: 'bg-amber-100 text-amber-900' },
-  outro: { label: 'Dica Extra', classes: 'bg-slate-200 text-slate-800' },
+const badgesParceiro: Record<string, { label: string; classes: string }> = {
+  mercadolivre: { label: 'Mercado Livre', classes: 'bg-yellow-300 text-slate-950' },
+  amazon: { label: 'Amazon', classes: 'bg-slate-900 text-amber-300' },
+  getyourguide: { label: 'GetYourGuide', classes: 'bg-orange-600 text-white' },
+  awin: { label: 'Oferta Parceira', classes: 'bg-sky-700 text-white' },
+  outro: { label: 'Recomendado', classes: 'bg-blue-950 text-amber-400' },
 };
+
+const c = copyLabels[lang];
+const s = shareLabels[lang];
+const a = affiliateLabels[lang];
 ---
 
-<aside class="my-6 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 shadow-sm">
-  <h2 class="mb-3 text-sm font-bold uppercase tracking-wider text-sky-900">
+<aside class="my-6 rounded-2xl border border-sky-200 bg-sky-50/70 p-4 shadow-sm sm:p-5">
+  <h2 class="mb-3 text-base font-extrabold uppercase tracking-wide text-sky-950">
     {t.heading}
   </h2>
 
-  <dl class="space-y-2.5 text-sm text-slate-700">
+  <dl class="space-y-3 text-sm text-slate-800">
     <div>
-      <dt class="font-semibold text-slate-900">{t.address}</dt>
-      <dd class="mt-0.5 flex items-start justify-between gap-2">
-        <span>{endereco}</span>
+      <dt class="font-bold text-slate-950">{t.address}</dt>
+      <dd class="mt-0.5 flex flex-wrap items-start justify-between gap-2 text-slate-700">
+        <span class="flex-1">{endereco}</span>
         <button
           type="button"
-          data-copy-text={endereco}
-          data-label-copy={copyLabels[lang].copy}
-          data-label-copied={copyLabels[lang].copied}
-          class="shrink-0 rounded-lg border border-sky-300 bg-white px-2.5 py-1 text-xs font-bold text-sky-800 transition hover:bg-sky-100"
+          data-copy-address={endereco}
+          data-label-copy={c.copy}
+          data-label-copied={c.copied}
+          class="shrink-0 rounded-lg border border-sky-300 bg-white px-2.5 py-1 text-xs font-bold text-sky-900 transition hover:bg-sky-100 active:scale-95"
         >
-          {copyLabels[lang].copy}
+          {c.copy}
         </button>
       </dd>
     </div>
+
     <div>
-      <dt class="font-semibold text-slate-900">{t.hours}</dt>
-      <dd>{horario}</dd>
+      <dt class="font-bold text-slate-950">{t.hours}</dt>
+      <dd class="mt-0.5 text-slate-700">{horario}</dd>
     </div>
+
     <div>
-      <dt class="font-semibold text-slate-900">{t.ticket}</dt>
-      <dd>{ingresso}</dd>
+      <dt class="font-bold text-slate-950">{t.ticket}</dt>
+      <dd class="mt-0.5 text-slate-700">{ingresso}</dd>
     </div>
+
     <div>
-      <dt class="font-semibold text-slate-900">{t.transport}</dt>
-      <dd>{transporte}</dd>
+      <dt class="font-bold text-slate-950">{t.transport}</dt>
+      <dd class="mt-0.5 text-slate-700">{transporte}</dd>
     </div>
   </dl>
 
@@ -120,110 +113,135 @@ const badgeStyles: Record<string, { label: string; classes: string }> = {
     href={mapsUrl}
     target="_blank"
     rel="noopener noreferrer"
-    class="mt-4 block w-full rounded-xl bg-sky-600 py-3 text-center text-sm font-bold text-white shadow-sm transition hover:bg-sky-700"
+    class="mt-4 flex w-full items-center justify-center rounded-xl bg-blue-950 px-4 py-3 text-sm font-extrabold text-amber-400 shadow-sm transition hover:bg-blue-900 active:scale-[0.99]"
   >
     {t.mapsButton}
   </a>
 
-  {afiliados && afiliados.length > 0 && (
-    <div class="mt-5 border-t border-sky-200/80 pt-4">
-      <p class="mb-2.5 text-xs font-bold uppercase tracking-wider text-blue-950">
-        {affiliateLabels[lang].heading}
+  <!-- Links de Afiliados Múltiplos (quando cadastrados) -->
+  {afiliados.length > 0 && (
+    <div class="mt-4 border-t border-sky-200 pt-4">
+      <p class="text-xs font-extrabold uppercase tracking-wider text-blue-950">
+        {a.heading}
       </p>
-
-      <div class="space-y-2">
+      <div class="mt-2.5 space-y-2">
         {afiliados.map((item) => {
-          const badge = item.parceiro ? badgeStyles[item.parceiro] : null;
+          const badge = badgesParceiro[item.parceiro || 'outro'] || badgesParceiro.outro;
           return (
             <a
               href={item.url}
               target="_blank"
-              rel="noopener noreferrer sponsored nofollow"
-              class="group flex items-center justify-between gap-2 rounded-xl border border-amber-300 bg-white p-3 shadow-sm transition hover:border-amber-400 hover:bg-amber-50"
+              rel="noopener noreferrer sponsored"
+              class="flex items-center justify-between gap-2 rounded-xl border border-amber-300 bg-white p-2.5 text-left shadow-xs transition hover:border-amber-500 hover:bg-amber-50"
             >
               <div class="min-w-0 flex-1">
-                {badge && (
-                  <span
-                    class={`mb-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${badge.classes}`}
-                  >
-                    {badge.label}
-                  </span>
-                )}
-                <p class="text-xs font-bold leading-snug text-slate-900 group-hover:text-blue-950 sm:text-sm">
+                <span class={`inline-block rounded px-1.5 py-0.5 text-[10px] font-extrabold uppercase ${badge.classes}`}>
+                  {badge.label}
+                </span>
+                <p class="mt-1 text-xs font-bold leading-snug text-slate-900">
                   {item.texto}
                 </p>
               </div>
-              <span class="shrink-0 rounded-lg bg-amber-400 px-2.5 py-1.5 text-xs font-extrabold text-blue-950 transition group-hover:bg-amber-300">
-                ↗
-              </span>
+              <span class="shrink-0 text-sm font-extrabold text-blue-950">↗</span>
             </a>
           );
         })}
       </div>
-
-      <p class="mt-2 text-center text-[11px] text-slate-500">
-        {affiliateLabels[lang].disclosure}
-      </p>
+      <p class="mt-1.5 text-[11px] text-slate-500">{a.disclosure}</p>
     </div>
   )}
 
-  <!-- Barra de Compartilhamento -->
-  <div class="mt-5 border-t border-sky-200/80 pt-4">
+  <!-- Botões de Compartilhamento -->
+  <div class="mt-4 border-t border-sky-200 pt-3.5">
     <p class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-600">
-      {shareLabels[lang].heading}
+      {s.heading}
     </p>
-    <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-      <a
-        href={whatsappShare}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700"
-      >
-        <span>WhatsApp</span>
-      </a>
-      <a
-        href={xShare}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-slate-800"
-      >
-        <span>X</span>
-      </a>
-      <a
-        href={facebookShare}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="flex items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-blue-800"
-      >
-        <span>Facebook</span>
-      </a>
+    <div class="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
       <button
         type="button"
-        data-copy-text={shareUrl}
-        data-label-copy={shareLabels[lang].copyLink}
-        data-label-copied={shareLabels[lang].copiedLink}
-        class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 shadow-sm transition hover:bg-slate-100"
+        data-share="whatsapp"
+        data-share-title={titulo}
+        class="flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-2.5 py-2 text-xs font-bold text-white transition hover:bg-emerald-700"
       >
-        {shareLabels[lang].copyLink}
+        WhatsApp
+      </button>
+
+      <button
+        type="button"
+        data-share="x"
+        data-share-title={titulo}
+        class="flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-2.5 py-2 text-xs font-bold text-white transition hover:bg-slate-800"
+      >
+        X
+      </button>
+
+      <button
+        type="button"
+        data-share="facebook"
+        data-share-title={titulo}
+        class="flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-2.5 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
+      >
+        Facebook
+      </button>
+
+      <button
+        type="button"
+        data-share="copy"
+        data-label-copy={s.copyLink}
+        data-label-copied={s.copiedLink}
+        class="flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-100"
+      >
+        {s.copyLink}
       </button>
     </div>
   </div>
 </aside>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((btn) => {
+  // Copiar endereço
+  document.querySelectorAll('[data-copy-address]').forEach((btn) => {
     btn.addEventListener('click', async () => {
-      const text = btn.dataset.copyText || '';
-      const original = btn.dataset.labelCopy || 'Copiar';
-      const copied = btn.dataset.labelCopied || 'Copiado!';
+      const address = btn.getAttribute('data-copy-address') || '';
+      const labelCopy = btn.getAttribute('data-label-copy') || 'Copiar';
+      const labelCopied = btn.getAttribute('data-label-copied') || 'Copiado!';
+
       try {
-        await navigator.clipboard.writeText(text);
-        btn.textContent = copied;
+        await navigator.clipboard.writeText(address);
+        btn.textContent = labelCopied;
         setTimeout(() => {
-          btn.textContent = original;
+          btn.textContent = labelCopy;
         }, 2000);
       } catch {
         // Fallback silencioso
+      }
+    });
+  });
+
+  // Compartilhamento social e copiar link
+  document.querySelectorAll('[data-share]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const network = btn.getAttribute('data-share');
+      const title = btn.getAttribute('data-share-title') || document.title;
+      const url = window.location.href;
+
+      if (network === 'whatsapp') {
+        window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(`${title} — ${url}`)}`, '_blank', 'noopener,noreferrer');
+      } else if (network === 'x') {
+        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`, '_blank', 'noopener,noreferrer');
+      } else if (network === 'facebook') {
+        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank', 'noopener,noreferrer');
+      } else if (network === 'copy') {
+        const labelCopy = btn.getAttribute('data-label-copy') || 'Copiar link';
+        const labelCopied = btn.getAttribute('data-label-copied') || 'Link copiado!';
+        try {
+          await navigator.clipboard.writeText(url);
+          btn.textContent = labelCopied;
+          setTimeout(() => {
+            btn.textContent = labelCopy;
+          }, 2000);
+        } catch {
+          // Fallback silencioso
+        }
       }
     });
   });
