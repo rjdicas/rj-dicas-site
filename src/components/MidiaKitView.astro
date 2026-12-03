@@ -8,224 +8,320 @@ interface Props {
 
 const { lang = DEFAULT_LANG } = Astro.props;
 
-const contato = {
+// =========================================================================
+// DADOS REAIS DO DICAS RIO (edite aqui sempre que quiser atualizar)
+// =========================================================================
+const dadosComerciais = {
   email: 'contato.rj.dicas@gmail.com',
-  whatsapp: '5521966002633', // Coloque seu DDD + número
+  whatsapp: '5521966002633',
+  metricas: {
+    seguidores: '+71,8 mil',
+    publicoIdade: '25–54 anos',
+    alcancePaises: 'Brasil & Exterior',
+    idiomas: '4 Idiomas',
+  },
 };
+
+const canais = [
+  { rede: 'Instagram', arroba: '@rj.dicas', url: 'https://instagram.com/rj.dicas' },
+  { rede: 'Threads', arroba: '@rj.dicas', url: 'https://threads.net/@rj.dicas' },
+  { rede: 'YouTube', arroba: '@RJDicas', url: 'https://youtube.com/@RJDicas' },
+  { rede: 'TikTok', arroba: '@rj.dicas', url: 'https://tiktok.com/@rj.dicas' },
+  { rede: 'X', arroba: '@RJDicasOficial', url: 'https://x.com/RJDicasOficial' },
+];
 
 const conteudo = {
   pt: {
-    pageTitle: 'Mídia Kit — Dicas Rio (@rj.dicas)',
-    pageDesc: 'Anuncie sua marca, restaurante, hotel ou experiência no Dicas Rio.',
-    badge: 'Mídia Kit Oficial • Dicas Rio',
-    heading: 'Conecte sua marca a quem vive e visita o Rio de Janeiro',
-    intro: 'Produzimos roteiros práticos, vídeos curtos e guias otimizados para busca no Google, alcançando moradores e turistas com alta intenção de passeio, gastronomia e hospedagem.',
-    metricsTitle: 'Alcance & Comunidade',
-    metricsHint: 'Atualize os números em src/components/MidiaKitView.astro',
+    pageTitle: 'Mídia Kit & Parcerias — Dicas Rio (@rj.dicas)',
+    pageDesc: 'Divulgue seu restaurante, hotel, passeio ou marca no Dicas Rio e nas redes @rj.dicas em 4 idiomas.',
+    badge: 'Mídia Kit Oficial • Parcerias & Publis',
+    heading: 'Conecte sua marca a quem está decidindo o que fazer no Rio',
+    intro:
+      'O Dicas Rio (@rj.dicas) reúne uma comunidade de mais de 71,8 mil seguidores nas redes sociais e um guia prático pesquisável no Google em 4 idiomas (Português, Inglês, Espanhol e Francês) — conectando sua marca a moradores e turistas no Brasil e no exterior.',
+    metricsTitle: 'Audiência & Diferenciais',
     metrics: [
-      { valor: '+50K', legenda: 'Seguidores somados nas redes' },
-      { valor: '+500K', legenda: 'Visualizações mensais de vídeos' },
-      { valor: '78%', legenda: 'Público entre 25 e 44 anos' },
-      { valor: 'RJ & SP', legenda: 'Principais praças de audiência' },
+      { valor: '+71,8 mil', legenda: 'Seguidores somados (Instagram, Threads e mais)' },
+      { valor: '25–54 anos', legenda: 'Faixa etária predominante, com poder de decisão' },
+      { valor: 'Brasil & Exterior', legenda: 'Audiência no Brasil, Argentina, EUA, Portugal e Chile' },
+      { valor: '4 Idiomas', legenda: 'Guia indexado no Google (PT, EN, ES e FR)' },
     ],
     formatsTitle: 'Formatos de Parceria',
     formats: [
       {
-        titulo: 'Combo Vídeo + Guia Permanente no Site',
-        desc: 'Gravação de Reel/TikTok/Short mostrando a experiência real + artigo completo e otimizado para o Google no dicasrio.com.br.',
+        tag: 'Mais procurado',
+        titulo: 'Combo Vídeo Vertical + Guia Permanente (4 Idiomas)',
+        desc: 'Produção de vídeo mostrando a experiência real nas redes sociais (@rj.dicas), somada a um artigo permanente no dicasrio.com.br em 4 idiomas com endereço, horários e link direto para reserva ou Google Maps.',
       },
       {
-        titulo: 'Sequência de Stories & Cobertura ao Vivo',
-        desc: 'Cobertura em tempo real de eventos, inaugurações, hotéis e experiências gastronômicas com link direto.',
+        tag: 'Conversão imediata',
+        titulo: 'Sequência de Stories & Cobertura no Local',
+        desc: 'Cobertura espontânea de inaugurações, cardápios, eventos ou hospedagens com bastidores, informações práticas e link direto para ingressos, WhatsApp ou reservas.',
       },
       {
-        titulo: 'Destaque Patrocinado no Guia',
-        desc: 'Inclusão estratégica do seu negócio nos roteiros por bairro e listas temáticas do portal em 4 idiomas.',
+        tag: 'Tráfego contínuo',
+        titulo: 'Presença em Roteiros & Guias por Bairro',
+        desc: 'Inclusão estratégica do seu negócio nos nossos roteiros temáticos e páginas de bairro, gerando descoberta qualificada de turistas e cariocas o ano inteiro.',
       },
     ],
-    ctaTitle: 'Vamos criar uma campanha juntos?',
-    ctaDesc: 'Entre em contato para receber nossa tabela de valores e propostas personalizadas.',
-    ctaWhats: 'Falar no WhatsApp',
+    stepsTitle: 'Como funciona na prática',
+    steps: [
+      { num: '1', titulo: 'Alinhamento rápido', desc: 'Definimos objetivo, público (local ou turista) e melhor formato para o seu negócio.' },
+      { num: '2', titulo: 'Produção e SEO', desc: 'Gravamos o conteúdo vertical e publicamos o guia otimizado em 4 idiomas no site.' },
+      { num: '3', titulo: 'Entrega e alcance', desc: 'Você recebe os links publicados nas redes e no portal para acompanhar os resultados.' },
+    ],
+    channelsTitle: 'Ecossistema Dicas Rio',
+    channelsSub: 'Presença digital integrada entre portal multilíngue e redes sociais:',
+    ctaTitle: 'Vamos divulgar o seu espaço ou experiência no Rio?',
+    ctaDesc: 'Solicite nossa tabela de valores atualizada, mídia kit detalhado e sugestões de pauta para o seu negócio.',
+    ctaWhats: 'Falar no WhatsApp Comercial',
     ctaEmail: 'Enviar E-mail',
-    whatsMsg: 'Olá! Vi o Mídia Kit do Dicas Rio e gostaria de saber mais sobre parcerias.',
+    whatsMsg: 'Olá! Vi o Mídia Kit do Dicas Rio e gostaria de receber informações sobre parcerias.',
   },
   en: {
-    pageTitle: 'Media Kit — Dicas Rio (@rj.dicas)',
-    pageDesc: 'Partner with Dicas Rio to promote your restaurant, hotel, tour, or brand in Rio de Janeiro.',
-    badge: 'Official Media Kit • Dicas Rio',
-    heading: 'Connect your brand with travelers and locals in Rio de Janeiro',
-    intro: 'We create practical itineraries, short-form videos, and SEO-driven guides in 4 languages, reaching high-intent visitors looking for tours, dining, and stays in Rio.',
-    metricsTitle: 'Reach & Community',
-    metricsHint: 'Update metrics in src/components/MidiaKitView.astro',
+    pageTitle: 'Media Kit & Partnerships — Dicas Rio (@rj.dicas)',
+    pageDesc: 'Promote your restaurant, hotel, tour, or brand in Rio de Janeiro across social media and our 4-language travel guide.',
+    badge: 'Official Media Kit • Partnerships',
+    heading: 'Connect your brand with travelers and locals exploring Rio',
+    intro:
+      'Dicas Rio (@rj.dicas) brings together over 71.8K social media followers and a searchable travel guide in 4 languages (Portuguese, English, Spanish, and French), reaching high-intent visitors from Brazil and abroad.',
+    metricsTitle: 'Audience & Highlights',
     metrics: [
-      { valor: '+50K', legenda: 'Combined social followers' },
-      { valor: '+500K', legenda: 'Monthly video views' },
-      { valor: '78%', legenda: 'Audience aged 25–44' },
-      { valor: 'Global', legenda: 'Brazil, US, Europe & LatAm' },
+      { valor: '71.8K+', legenda: 'Combined followers across social channels' },
+      { valor: 'Ages 25–54', legenda: 'Core audience with strong purchasing power' },
+      { valor: 'Global Reach', legenda: 'Brazil, Argentina, USA, Portugal, Chile & more' },
+      { valor: '4 Languages', legenda: 'Google-indexed guide (PT, EN, ES & FR)' },
     ],
     formatsTitle: 'Partnership Formats',
     formats: [
       {
-        titulo: 'Short-Form Video + Permanent Guide Article',
-        desc: 'Dedicated Reel/TikTok/Short showcasing the real experience + permanent multilingual SEO article on dicasrio.com.br.',
+        tag: 'Most popular',
+        titulo: 'Vertical Video + Permanent Multilingual Guide',
+        desc: 'Dedicated vertical video showcasing the experience on @rj.dicas, paired with a permanent SEO article on dicasrio.com.br in 4 languages with direct booking/Maps links.',
       },
       {
-        titulo: 'Stories Series & Live Coverage',
-        desc: 'Real-time coverage of events, openings, hotels, and dining experiences with direct booking links.',
+        tag: 'Fast conversion',
+        titulo: 'Stories Series & On-Site Coverage',
+        desc: 'Real-time coverage of openings, dining, tours, and hotels with practical tips and direct links to tickets, WhatsApp, or reservations.',
       },
       {
-        titulo: 'Featured Listing in Neighborhood Guides',
-        desc: 'Strategic placement inside our neighborhood itineraries and curated lists across 4 languages.',
+        tag: 'Evergreen traffic',
+        titulo: 'Featured Placement in Neighborhood Guides',
+        desc: 'Strategic inclusion inside our curated itineraries and neighborhood hubs, driving year-round discovery.',
       },
     ],
-    ctaTitle: 'Ready to collaborate?',
-    ctaDesc: 'Get in touch to receive our rate card and custom campaign ideas.',
+    stepsTitle: 'How it works',
+    steps: [
+      { num: '1', titulo: 'Quick briefing', desc: 'We align on your target audience (international travelers or locals) and campaign goals.' },
+      { num: '2', titulo: 'Production & SEO', desc: 'We film vertical videos and publish the 4-language guide article on dicasrio.com.br.' },
+      { num: '3', titulo: 'Launch & links', desc: 'You receive all live social and web links to track reach and traffic.' },
+    ],
+    channelsTitle: 'Dicas Rio Ecosystem',
+    channelsSub: 'Integrated presence across our multilingual portal and social channels:',
+    ctaTitle: 'Ready to feature your business in Rio de Janeiro?',
+    ctaDesc: 'Get in touch to receive our current rate card and tailored campaign proposals.',
     ctaWhats: 'Chat on WhatsApp',
     ctaEmail: 'Send Email',
     whatsMsg: 'Hi! I saw the Dicas Rio Media Kit and would like to discuss a partnership.',
   },
   es: {
-    pageTitle: 'Media Kit — Dicas Rio (@rj.dicas)',
-    pageDesc: 'Anuncia tu marca, restaurante, hotel o experiencia en Dicas Rio.',
-    badge: 'Media Kit Oficial • Dicas Rio',
-    heading: 'Conecta tu marca con quienes viven y visitan Río de Janeiro',
-    intro: 'Creamos itinerarios prácticos, videos cortos y guías optimizadas para Google en 4 idiomas, llegando a turistas y locales que buscan qué hacer y dónde comer en Río.',
-    metricsTitle: 'Alcance y Comunidad',
-    metricsHint: 'Actualiza los datos en src/components/MidiaKitView.astro',
+    pageTitle: 'Media Kit y Alianzas — Dicas Rio (@rj.dicas)',
+    pageDesc: 'Promociona tu restaurante, hotel, tour o marca en Río de Janeiro en redes sociales y en nuestra guía en 4 idiomas.',
+    badge: 'Media Kit Oficial • Alianzas',
+    heading: 'Conecta tu marca con quienes buscan qué hacer en Río',
+    intro:
+      'Dicas Rio (@rj.dicas) reúne más de 71,8 mil seguidores en redes sociales y una guía práctica posicionada en Google en 4 idiomas (Portugués, Inglés, Español y Francés), llegando a turistas y locales de Brasil y el exterior.',
+    metricsTitle: 'Audiencia y Diferenciales',
     metrics: [
-      { valor: '+50K', legenda: 'Seguidores totales en redes' },
-      { valor: '+500K', legenda: 'Reproducciones mensuales' },
-      { valor: '78%', legenda: 'Público de 25 a 44 años' },
-      { valor: 'LatAm', legenda: 'Brasil, Argentina, Chile y Europa' },
+      { valor: '+71,8 mil', legenda: 'Seguidores totales en redes sociales' },
+      { valor: '25–54 años', legenda: 'Público principal con alto poder de decisión' },
+      { valor: 'Internacional', legenda: 'Audiencia en Brasil, Argentina, EE. UU., Portugal y Chile' },
+      { valor: '4 Idiomas', legenda: 'Guía indexada en Google (PT, EN, ES y FR)' },
     ],
     formatsTitle: 'Formatos de Colaboración',
     formats: [
       {
-        titulo: 'Combo Video + Artículo Permanente en la Web',
-        desc: 'Reel/TikTok/Short mostrando la experiencia real + artículo completo en 4 idiomas en dicasrio.com.br.',
+        tag: 'Más elegido',
+        titulo: 'Video Vertical + Artículo Permanente (4 Idiomas)',
+        desc: 'Video vertical mostrando la experiencia real en @rj.dicas, más un artículo permanente en dicasrio.com.br en 4 idiomas con dirección, horarios y enlace directo.',
       },
       {
+        tag: 'Conversión rápida',
         titulo: 'Secuencia de Stories y Cobertura en Vivo',
-        desc: 'Cobertura en tiempo real de eventos, aperturas, hoteles y gastronomía con enlace directo.',
+        desc: 'Cobertura en el lugar de aperturas, gastronomía, paseos y hoteles con enlace directo a reservas o entradas.',
       },
       {
+        tag: 'Tráfico continuo',
         titulo: 'Mención Destacada en Guías por Barrio',
-        desc: 'Presencia estratégica de tu negocio en nuestros itinerarios y listas temáticas.',
+        desc: 'Inclusión estratégica en nuestros itinerarios temáticos y guías por zona durante todo el año.',
       },
     ],
-    ctaTitle: '¿Creamos una campaña juntos?',
-    ctaDesc: 'Contáctanos para recibir nuestras tarifas y propuestas personalizadas.',
+    stepsTitle: 'Cómo trabajamos',
+    steps: [
+      { num: '1', titulo: 'Definición rápida', desc: 'Alineamos objetivos, público (turistas o locales) y formato ideal.' },
+      { num: '2', titulo: 'Producción y SEO', desc: 'Grabamos los videos y publicamos la guía completa en 4 idiomas.' },
+      { num: '3', titulo: 'Publicación', desc: 'Recibes todos los enlaces publicados en redes y en el portal.' },
+    ],
+    channelsTitle: 'Ecosistema Dicas Rio',
+    channelsSub: 'Presencia digital integrada en nuestro portal y redes oficiales:',
+    ctaTitle: '¿Destacamos tu negocio o experiencia en Río?',
+    ctaDesc: 'Contáctanos para recibir nuestras tarifas actualizadas y propuestas a medida.',
     ctaWhats: 'Escribir por WhatsApp',
     ctaEmail: 'Enviar Correo',
     whatsMsg: '¡Hola! Vi el Media Kit de Dicas Rio y me gustaría recibir información sobre colaboraciones.',
   },
   fr: {
-    pageTitle: 'Kit Média — Dicas Rio (@rj.dicas)',
-    pageDesc: 'Faites connaître votre restaurant, hôtel ou activité à Rio de Janeiro avec Dicas Rio.',
-    badge: 'Kit Média Officiel • Dicas Rio',
-    heading: 'Connectez votre marque aux voyageurs et habitants de Rio de Janeiro',
-    intro: 'Nous produisons des itinéraires pratiques, des vidéos courtes et des guides optimisés pour Google en 4 langues auprès d’une audience qualifiée.',
-    metricsTitle: 'Audience & Communauté',
-    metricsHint: 'Mettez à jour les chiffres dans src/components/MidiaKitView.astro',
+    pageTitle: 'Kit Média & Partenariats — Dicas Rio (@rj.dicas)',
+    pageDesc: 'Faites connaître votre restaurant, hôtel ou activité à Rio de Janeiro sur nos réseaux et notre guide en 4 langues.',
+    badge: 'Kit Média Officiel • Partenariats',
+    heading: 'Connectez votre marque aux voyageurs et habitants de Rio',
+    intro:
+      'Dicas Rio (@rj.dicas) rassemble plus de 71,8 mille abonnés sur les réseaux sociaux et un guide pratique référencé sur Google en 4 langues (Portugais, Anglais, Espagnol et Français), touchant un public au Brésil et à l’international.',
+    metricsTitle: 'Audience & Atouts',
     metrics: [
-      { valor: '+50K', legenda: 'Abonnés cumulés sur les réseaux' },
-      { valor: '+500K', legenda: 'Vues vidéo mensuelles' },
-      { valor: '78%', legenda: 'Audience âgée de 25 à 44 ans' },
-      { valor: 'Intl.', legenda: 'Brésil, France, Europe & Amériques' },
+      { valor: '+71,8 K', legenda: 'Abonnés cumulés sur les réseaux sociaux' },
+      { valor: '25–54 ans', legenda: 'Tranche d’âge principale à fort pouvoir de décision' },
+      { valor: 'International', legenda: 'Audience au Brésil, Argentine, États-Unis, Portugal et Chili' },
+      { valor: '4 Langues', legenda: 'Guide référencé sur Google (PT, EN, ES et FR)' },
     ],
     formatsTitle: 'Formats de Partenariat',
     formats: [
       {
-        titulo: 'Pack Vidéo + Article Permanent sur le Guide',
-        desc: 'Reel/TikTok/Short immersif + article SEO complet en 4 langues sur dicasrio.com.br.',
+        tag: 'Le plus demandé',
+        titulo: 'Vidéo Verticale + Article Permanent (4 Langues)',
+        desc: 'Vidéo verticale présentant l’expérience réelle sur @rj.dicas, accompagnée d’un article SEO permanent sur dicasrio.com.br en 4 langues avec liens directs.',
       },
       {
-        titulo: 'Série de Stories & Couverture en Direct',
-        desc: 'Reportage en direct d’événements, ouvertures, hôtels et restaurants avec lien direct.',
+        tag: 'Conversion rapide',
+        titulo: 'Série de Stories & Reportage sur Place',
+        desc: 'Couverture en direct d’événements, restaurants, visites et hôtels avec lien direct de réservation.',
       },
       {
+        tag: 'Trafic durable',
         titulo: 'Mise en Avant dans les Guides de Quartier',
-        desc: 'Intégration stratégique dans nos itinéraires et sélections thématiques.',
+        desc: 'Intégration stratégique dans nos itinéraires thématiques et guides par quartier toute l’année.',
       },
     ],
-    ctaTitle: 'Travaillons ensemble',
-    ctaDesc: 'Contactez-nous pour recevoir nos tarifs et des propositions sur mesure.',
+    stepsTitle: 'Fonctionnement',
+    steps: [
+      { num: '1', titulo: 'Cadrage rapide', desc: 'Définition de la cible (voyageurs internationaux ou locaux) et du format.' },
+      { num: '2', titulo: 'Production & SEO', desc: 'Tournage des vidéos verticales et publication du guide en 4 langues.' },
+      { num: '3', titulo: 'Diffusion', desc: 'Réception de tous les liens publiés sur nos réseaux et sur le site.' },
+    ],
+    channelsTitle: 'Écosystème Dicas Rio',
+    channelsSub: 'Présence digitale intégrée entre le guide multilingue et nos réseaux :',
+    ctaTitle: 'Mettons en avant votre établissement à Rio',
+    ctaDesc: 'Contactez-nous pour recevoir nos tarifs et une proposition personnalisée.',
     ctaWhats: 'Contacter sur WhatsApp',
     ctaEmail: 'Envoyer un E-mail',
     whatsMsg: 'Bonjour ! J’ai consulté le Kit Média de Dicas Rio et je souhaite en savoir plus sur vos partenariats.',
   },
 }[lang];
 
-const whatsappUrl = `https://wa.me/${contato.whatsapp}?text=${encodeURIComponent(conteudo.whatsMsg)}`;
+const whatsappUrl = `https://wa.me/${dadosComerciais.whatsapp}?text=${encodeURIComponent(conteudo.whatsMsg)}`;
 ---
 
 <BaseLayout lang={lang} title={conteudo.pageTitle} description={conteudo.pageDesc}>
+  <!-- Hero Comercial em largura total -->
   <section class="rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-6 text-white shadow-sm sm:p-10">
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
-      <img
-        src="/logo.png"
-        alt="Logo Dicas Rio"
-        width="72"
-        height="72"
-        class="h-16 w-16 rounded-full object-cover ring-2 ring-amber-400 sm:h-20 sm:w-20"
-      />
-      <div>
-        <span class="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold tracking-wide text-amber-300">
-          {conteudo.badge}
-        </span>
-        <h1 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-3xl">
-          {conteudo.heading}
-        </h1>
-      </div>
-    </div>
-
-    <p class="mt-4 max-w-3xl text-sm leading-relaxed text-blue-100 sm:text-base">
+    <span class="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold tracking-wide text-amber-300">
+      {conteudo.badge}
+    </span>
+    <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">
+      {conteudo.heading}
+    </h1>
+    <p class="mt-3 max-w-4xl text-sm leading-relaxed text-blue-100 sm:text-base">
       {conteudo.intro}
     </p>
   </section>
 
+  <!-- Audiência & Diferenciais -->
   <section class="mt-8">
-    <h2 class="text-lg font-extrabold text-blue-950">{conteudo.metricsTitle}</h2>
-    <div class="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+    <h2 class="text-lg font-extrabold text-blue-950 sm:text-xl">{conteudo.metricsTitle}</h2>
+    <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {conteudo.metrics.map((item) => (
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 text-center shadow-sm">
-          <p class="text-2xl font-extrabold text-blue-900 sm:text-3xl">{item.valor}</p>
-          <p class="mt-1 text-xs font-medium text-slate-600 sm:text-sm">{item.legenda}</p>
+        <div class="rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-5 shadow-sm">
+          <p class="text-2xl font-extrabold text-blue-950">{item.valor}</p>
+          <p class="mt-1 text-sm text-slate-600">{item.legenda}</p>
         </div>
       ))}
     </div>
   </section>
 
-  <section class="mt-8">
-    <h2 class="text-lg font-extrabold text-blue-950">{conteudo.formatsTitle}</h2>
-    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+  <!-- Formatos de Parceria -->
+  <section class="mt-10">
+    <h2 class="text-lg font-extrabold text-blue-950 sm:text-xl">{conteudo.formatsTitle}</h2>
+    <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
       {conteudo.formats.map((formato) => (
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h3 class="text-base font-bold text-slate-900">{formato.titulo}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-slate-600">{formato.desc}</p>
+        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-amber-400">
+          <div>
+            <span class="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-900">
+              {formato.tag}
+            </span>
+            <h3 class="mt-3 text-lg font-extrabold text-slate-900">{formato.titulo}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-600">{formato.desc}</p>
+          </div>
         </div>
       ))}
     </div>
   </section>
 
-  <section class="mt-8 rounded-2xl border border-amber-300 bg-amber-50 p-6 text-center sm:p-8">
-    <h2 class="text-xl font-extrabold text-blue-950">{conteudo.ctaTitle}</h2>
-    <p class="mx-auto mt-1.5 max-w-xl text-sm text-slate-700">{conteudo.ctaDesc}</p>
+  <!-- Passo a passo -->
+  <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-lg font-extrabold text-blue-950">{conteudo.stepsTitle}</h2>
+    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+      {conteudo.steps.map((step) => (
+        <div class="flex items-start gap-3">
+          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-950 text-sm font-extrabold text-amber-400">
+            {step.num}
+          </span>
+          <div>
+            <h3 class="text-sm font-extrabold text-slate-900">{step.titulo}</h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">{step.desc}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
 
-    <div class="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
+  <!-- Canais Oficiais -->
+  <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-lg font-extrabold text-blue-950">{conteudo.channelsTitle}</h2>
+    <p class="mt-1 text-sm text-slate-600">{conteudo.channelsSub}</p>
+
+    <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      {canais.map((canal) => (
+        <a
+          href={canal.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center transition hover:border-amber-400 hover:bg-amber-50"
+        >
+          <p class="text-xs font-bold uppercase tracking-wide text-blue-900">{canal.rede}</p>
+          <p class="mt-0.5 text-sm font-semibold text-slate-700">{canal.arroba}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Chamada Final para Contato -->
+  <section class="mt-10 rounded-2xl border-2 border-amber-400 bg-blue-950 p-6 text-center text-white shadow-sm sm:p-8">
+    <h2 class="text-xl font-extrabold sm:text-2xl">{conteudo.ctaTitle}</h2>
+    <p class="mx-auto mt-2 max-w-xl text-sm text-blue-100">{conteudo.ctaDesc}</p>
+
+    <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
       <a
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="rounded-xl bg-blue-950 px-6 py-3 text-sm font-bold text-amber-400 shadow-sm transition hover:bg-blue-900"
+        class="w-full rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-blue-950 shadow-sm transition hover:bg-amber-300 sm:w-auto"
       >
         {conteudo.ctaWhats}
       </a>
       <a
-        href={`mailto:${contato.email}`}
-        class="rounded-xl border border-blue-950 bg-white px-6 py-3 text-sm font-bold text-blue-950 transition hover:bg-blue-50"
+        href={`mailto:${dadosComerciais.email}?subject=${encodeURIComponent('Parceria Comercial — Dicas Rio')}`}
+        class="w-full rounded-xl border border-blue-700 bg-blue-900 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-800 sm:w-auto"
       >
-        {conteudo.ctaEmail} ({contato.email})
+        {conteudo.ctaEmail} ({dadosComerciais.email})
       </a>
     </div>
   </section>
