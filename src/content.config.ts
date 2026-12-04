@@ -10,7 +10,6 @@ const dicas = defineCollection({
       pubDate: z.coerce.date(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
-      coverCredit: z.string().optional(),
       regiao: z.enum([
         'zona-sul',
         'centro',
@@ -32,17 +31,6 @@ const dicas = defineCollection({
         mapsUrl: z.string().url(),
       }),
       reelUrl: z.string().url().optional(),
-      afiliados: z
-        .array(
-          z.object({
-            texto: z.string(),
-            url: z.string().url(),
-            parceiro: z
-              .enum(['getyourguide', 'awin', 'mercadolivre', 'amazon', 'outro'])
-              .optional(),
-          })
-        )
-        .optional(),
     }),
 });
 
