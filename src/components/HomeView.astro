@@ -2,110 +2,85 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CardDica from './CardDica.astro';
-import { UI, type Lang } from '../i18n/ui';
+import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
 
 interface Props {
   lang?: Lang;
 }
 
-const { lang = 'pt' } = Astro.props;
-const t = UI[lang] || UI.pt;
+const { lang = DEFAULT_LANG } = Astro.props;
+const t = UI[lang];
 
 const todasAsDicas = await getCollection('dicas');
-const dicasDoIdioma = todasAsDicas.filter((d) => d.id.startsWith(`${lang}/`));
+const dicasDoIdioma = todasAsDicas
+  .filter((dica) => dica.id.startsWith(`${lang}/`))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const filtros = [
+  { id: 'todos', label: t.filters.todos },
+  { id: 'gratis', label: t.filters.gratis },
+  { id: 'metro', label: t.filters.metro },
+  { id: 'chuva', label: t.filters.chuva },
+  { id: 'criancas', label: t.filters.criancas },
+  { id: 'pordosol', label: t.filters.pordosol },
+  { id: 'zona-sul', label: t.filters['zona-sul'] },
+  { id: 'centro', label: t.filters.centro },
+  { id: 'barra-zona-oeste', label: t.filters['barra-zona-oeste'] },
+  { id: 'zona-norte', label: t.filters['zona-norte'] },
+  { id: 'arredores', label: t.filters.arredores },
+];
 ---
 
-<BaseLayout lang={lang} title={t.siteTitle} description={t.siteDesc}>
-  <!-- Hero da Marca -->
-  <section class="rounded-3xl bg-gradient-to-br from-blue-950 via-blue-900 to-sky-900 p-6 text-white shadow-lg sm:p-10">
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <span class="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold tracking-wide text-amber-300">
-          {t.heroEyebrow}
-        </span>
-        <h1 class="mt-2 text-2xl font-extrabold tracking-tight sm:text-4xl">
-          {t.heroTitle}
-        </h1>
-        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-blue-100 sm:text-base">
-          {t.heroSubtitle}
-        </p>
-      </div>
+<BaseLayout
+  lang={lang}
+  title={`Dicas Rio — ${t.siteTagline}`}
+  description={t.siteDescription}
+>
+  <section class="mb-6 rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-5 text-white shadow-sm sm:p-8">
+    <span class="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold tracking-wide text-amber-300">
+      {t.heroBadge}
+    </span>
+    <h1 class="mt-2.5 text-2xl font-extrabold tracking-tight sm:text-4xl">
+      {t.heroTitle}
+    </h1>
+    <p class="mt-2 text-sm text-blue-100 sm:text-base">
+      {t.heroSubtitle}
+    </p>
 
-      <!-- Seletor de Idiomas (Padronizado PT, EN, ES, FR) -->
-      <div class="flex items-center gap-1.5 self-start rounded-xl bg-blue-900/80 p-1.5 border border-blue-800 backdrop-blur-sm sm:self-auto">
-        <a href="/" class={`px-2.5 py-1 text-xs font-bold rounded-lg transition ${lang === 'pt' ? 'bg-amber-400 text-blue-950' : 'text-blue-200 hover:text-white'}`}>PT</a>
-        <a href="/en" class={`px-2.5 py-1 text-xs font-bold rounded-lg transition ${lang === 'en' ? 'bg-amber-400 text-blue-950' : 'text-blue-200 hover:text-white'}`}>EN</a>
-        <a href="/es" class={`px-2.5 py-1 text-xs font-bold rounded-lg transition ${lang === 'es' ? 'bg-amber-400 text-blue-950' : 'text-blue-200 hover:text-white'}`}>ES</a>
-        <a href="/fr" class={`px-2.5 py-1 text-xs font-bold rounded-lg transition ${lang === 'fr' ? 'bg-amber-400 text-blue-950' : 'text-blue-200 hover:text-white'}`}>FR</a>
-      </div>
-    </div>
-
-    <!-- Barra de Busca -->
-    <div class="mt-6">
-      <div class="relative">
-        <input
-          type="text"
-          id="busca-input"
-          placeholder={t.searchPlaceholder}
-          class="w-full rounded-2xl border border-blue-800 bg-blue-950/60 px-4 py-3.5 pl-11 text-sm text-white placeholder-blue-300 outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20"
-        />
-        <svg class="absolute left-3.5 top-4 h-5 w-5 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-        </svg>
-      </div>
-    </div>
-
-    <!-- Filtros por Situação / Estilo -->
-    <div class="mt-4 flex flex-wrap gap-2">
-      <button data-filtro-situacao="todos" class="filtro-btn rounded-xl bg-amber-400 px-3.5 py-1.5 text-xs font-extrabold text-blue-950 transition">
-        {t.filters.all}
-      </button>
-      <button data-filtro-situacao="gratuito" class="filtro-btn rounded-xl bg-blue-900/80 px-3.5 py-1.5 text-xs font-bold text-blue-100 border border-blue-800 transition hover:border-amber-400">
-        {t.filters.free}
-      </button>
-      <button data-filtro-situacao="pertoMetro" class="filtro-btn rounded-xl bg-blue-900/80 px-3.5 py-1.5 text-xs font-bold text-blue-100 border border-blue-800 transition hover:border-amber-400">
-        {t.filters.metro}
-      </button>
-      <button data-filtro-situacao="diaDeChuva" class="filtro-btn rounded-xl bg-blue-900/80 px-3.5 py-1.5 text-xs font-bold text-blue-100 border border-blue-800 transition hover:border-amber-400">
-        {t.filters.rain}
-      </button>
-      <button data-filtro-situacao="comCriancas" class="filtro-btn rounded-xl bg-blue-900/80 px-3.5 py-1.5 text-xs font-bold text-blue-100 border border-blue-800 transition hover:border-amber-400">
-        {t.filters.kids}
-      </button>
-      <button data-filtro-situacao="porDoSol" class="filtro-btn rounded-xl bg-blue-900/80 px-3.5 py-1.5 text-xs font-bold text-blue-100 border border-blue-800 transition hover:border-amber-400">
-        {t.filters.sunset}
-      </button>
+    <div class="mt-5">
+      <input
+        id="busca-input"
+        type="search"
+        placeholder={t.searchPlaceholder}
+        class="w-full rounded-xl border-2 border-transparent bg-white px-4 py-3 text-base text-slate-900 placeholder-slate-400 shadow-sm focus:border-amber-400 focus:outline-none"
+      />
     </div>
   </section>
 
-  <!-- Filtros por Região -->
-  <section class="mt-6 flex flex-wrap gap-2">
-    <button data-filtro-regiao="todas" class="regiao-btn rounded-xl bg-slate-900 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition">
-      {t.regions.all}
-    </button>
-    <button data-filtro-regiao="zona-sul" class="regiao-btn rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-700 border border-slate-200 transition hover:border-sky-700">
-      {t.regions.zonaSul}
-    </button>
-    <button data-filtro-regiao="centro" class="regiao-btn rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-700 border border-slate-200 transition hover:border-sky-700">
-      {t.regions.centro}
-    </button>
-    <button data-filtro-regiao="barra-zona-oeste" class="regiao-btn rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-700 border border-slate-200 transition hover:border-sky-700">
-      {t.regions.barra}
-    </button>
-    <button data-filtro-regiao="zona-norte" class="regiao-btn rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-700 border border-slate-200 transition hover:border-sky-700">
-      {t.regions.zonaNorte}
-    </button>
-    <button data-filtro-regiao="arredores" class="regiao-btn rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-700 border border-slate-200 transition hover:border-sky-700">
-      {t.regions.arredores}
-    </button>
-  </section>
+  <div id="filtros-container" class="mb-6 flex flex-nowrap gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0">
+    {filtros.map((filtro, index) => (
+      <button
+        type="button"
+        data-filtro={filtro.id}
+        class:list={[
+          'shrink-0 rounded-full px-4 py-1.5 text-sm font-bold transition',
+          index === 0
+            ? 'bg-blue-900 text-amber-300 shadow-sm'
+            : 'border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50',
+        ]}
+      >
+        {filtro.label}
+      </button>
+    ))}
+  </div>
 
-  <!-- Grid de Cards -->
-  <section class="mt-8">
-    <div id="grid-dicas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {dicasDoIdioma.map((dica) => (
+  <section id="lista-dicas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    {dicasDoIdioma.map((dica) => {
+      const slugLimpo = dica.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
+      return (
         <CardDica
-          slug={dica.id.replace(/^(pt|en|es|fr)\//, '')}
+          slug={slugLimpo}
+          lang={lang}
           title={dica.data.title}
           description={dica.data.description}
           bairro={dica.data.bairro}
@@ -117,95 +92,92 @@ const dicasDoIdioma = todasAsDicas.filter((d) => d.id.startsWith(`${lang}/`));
           porDoSol={dica.data.porDoSol}
           cover={dica.data.cover}
           coverAlt={dica.data.coverAlt}
-          lang={lang}
         />
-      ))}
-    </div>
-
-    <!-- Mensagem de Sem Resultados (Corrigida com a classe hidden inicial) -->
-    <p id="sem-resultados" class="hidden py-16 text-center text-sm font-medium text-slate-500">
-      {t.noResults}
-    </p>
+      );
+    })}
   </section>
 
-  <!-- Script de Filtro e Busca -->
-  <script>
-    const inputBusca = document.getElementById('busca-input') as HTMLInputElement;
-    const cards = document.querySelectorAll('[data-card]');
-    const semResultados = document.getElementById('sem-resultados');
-    const botoesSituacao = document.querySelectorAll('[data-filtro-situacao]');
-    const botoesRegiao = document.querySelectorAll('[data-filtro-regiao]');
-
-    let regiaoAtiva = 'todas';
-    let situacaoAtiva = 'todos';
-    let termoBusca = '';
-
-    function filtrarCards() {
-      let visiveis = 0;
-
-      cards.forEach((card) => {
-        const el = card as HTMLElement;
-        const regiao = el.dataset.regiao;
-        const gratuito = el.dataset.gratuito === 'true';
-        const pertoMetro = el.dataset.pertometro === 'true';
-        const diaDeChuva = el.dataset.diadechuva === 'true';
-        const comCriancas = el.dataset.comcriancas === 'true';
-        const porDoSol = el.dataset.pordosol === 'true';
-        const texto = el.dataset.texto || '';
-
-        const matchRegiao = regiaoAtiva === 'todas' || regiao === regiaoAtiva;
-        
-        let matchSituacao = true;
-        if (situacaoAtiva === 'gratuito') matchSituacao = gratuito;
-        else if (situacaoAtiva === 'pertoMetro') matchSituacao = pertoMetro;
-        else if (situacaoAtiva === 'diaDeChuva') matchSituacao = diaDeChuva;
-        else if (situacaoAtiva === 'comCriancas') matchSituacao = comCriancas;
-        else if (situacaoAtiva === 'porDoSol') matchSituacao = porDoSol;
-
-        const matchBusca = texto.includes(termoBusca);
-
-        if (matchRegiao && matchSituacao && matchBusca) {
-          el.style.display = '';
-          visiveis++;
-        } else {
-          el.style.display = 'none';
-        }
-      });
-
-      if (semResultados) {
-        if (visiveis === 0) {
-          semResultados.classList.remove('hidden');
-        } else {
-          semResultados.classList.add('hidden');
-        }
-      }
-    }
-
-    inputBusca?.addEventListener('input', (e) => {
-      termoBusca = (e.target as HTMLInputElement).value.toLowerCase().trim();
-      filtrarCards();
-    });
-
-    botoesSituacao.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        botoesSituacao.forEach((b) => {
-          b.className = 'filtro-btn rounded-xl bg-blue-900/80 px-3.5 py-1.5 text-xs font-bold text-blue-100 border border-blue-800 transition hover:border-amber-400';
-        });
-        btn.className = 'filtro-btn rounded-xl bg-amber-400 px-3.5 py-1.5 text-xs font-extrabold text-blue-950 transition';
-        situacaoAtiva = (btn as HTMLElement).dataset.filtroSituacao || 'todos';
-        filtrarCards();
-      });
-    });
-
-    botoesRegiao.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        botoesRegiao.forEach((b) => {
-          b.className = 'regiao-btn rounded-xl bg-white px-4 py-2 text-xs font-bold text-slate-700 border border-slate-200 transition hover:border-sky-700';
-        });
-        btn.className = 'regiao-btn rounded-xl bg-slate-900 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition';
-        regiaoAtiva = (btn as HTMLElement).dataset.filtroRegiao || 'todas';
-        filtrarCards();
-      });
-    });
-  </script>
+  <div id="sem-resultados" class="hidden py-12 text-center">
+    <p class="text-sm text-slate-500">{t.noResults}</p>
+    <button
+      id="limpar-filtros-btn"
+      type="button"
+      class="mt-3 rounded-full bg-blue-900 px-4 py-1.5 text-xs font-bold text-amber-300 shadow-sm transition hover:bg-blue-800"
+    >
+      {t.filters.todos}
+    </button>
+  </div>
 </BaseLayout>
+
+<script>
+  const input = document.getElementById('busca-input') as HTMLInputElement;
+  const botoes = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-card]');
+  const vazio = document.getElementById('sem-resultados');
+  const limparBtn = document.getElementById('limpar-filtros-btn');
+
+  let filtroAtivo = 'todos';
+
+  function ativarBotao(filtroId: string) {
+    filtroAtivo = filtroId;
+    botoes.forEach((b) => {
+      const ativo = b.dataset.filtro === filtroId;
+      b.classList.toggle('bg-blue-900', ativo);
+      b.classList.toggle('text-amber-300', ativo);
+      b.classList.toggle('shadow-sm', ativo);
+      b.classList.toggle('border', !ativo);
+      b.classList.toggle('border-slate-200', !ativo);
+      b.classList.toggle('bg-white', !ativo);
+      b.classList.toggle('text-slate-700', !ativo);
+    });
+  }
+
+  function atualizarLista() {
+    const termo = input.value.trim().toLowerCase();
+    let visiveis = 0;
+
+    cards.forEach((card) => {
+      const texto = card.dataset.texto || '';
+      const regiao = card.dataset.regiao || '';
+      const gratuito = card.dataset.gratuito === 'true';
+      const metro = card.dataset.metro === 'true';
+      const chuva = card.dataset.chuva === 'true';
+      const criancas = card.dataset.criancas === 'true';
+      const pordosol = card.dataset.pordosol === 'true';
+
+      const bateTexto = !termo || texto.includes(termo);
+      const bateFiltro =
+        filtroAtivo === 'todos' ||
+        (filtroAtivo === 'gratis' && gratuito) ||
+        (filtroAtivo === 'metro' && metro) ||
+        (filtroAtivo === 'chuva' && chuva) ||
+        (filtroAtivo === 'criancas' && criancas) ||
+        (filtroAtivo === 'pordosol' && pordosol) ||
+        regiao === filtroAtivo;
+
+      if (bateTexto && bateFiltro) {
+        card.classList.remove('hidden');
+        visiveis++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    vazio?.classList.toggle('hidden', visiveis > 0);
+  }
+
+  input?.addEventListener('input', atualizarLista);
+
+  botoes.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ativarBotao(btn.dataset.filtro || 'todos');
+      atualizarLista();
+    });
+  });
+
+  limparBtn?.addEventListener('click', () => {
+    if (input) input.value = '';
+    ativarBotao('todos');
+    atualizarLista();
+  });
+</script>
