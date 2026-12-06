@@ -125,6 +125,26 @@ function sameText(a, b) {
   return difference === 0;
 }
 
+// Compara segredos por meio de hashes SHA-256 de tamanho fixo.
+async function sameSecret(a, b) {
+  const encoder = new TextEncoder();
+
+  const [hashA, hashB] = await Promise.all([
+    crypto.subtle.digest('SHA-256', encoder.encode(a)),
+    crypto.subtle.digest('SHA-256', encoder.encode(b)),
+  ]);
+
+  const hexA = Array.from(new Uint8Array(hashA))
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('');
+
+  const hexB = Array.from(new Uint8Array(hashB))
+    .map((byte) => byte.toString(16).padStart(2, '0'))
+    .join('');
+
+  return sameText(hexA, hexB);
+}
+
 async function signSession(payload, secret) {
   const key = await crypto.subtle.importKey(
     'raw',
@@ -927,7 +947,7 @@ export async function onRequestPost(context) {
     if (body.action === 'login') {
       if (
         typeof body.password !== 'string' ||
-        body.password !== env.ADMIN_PASSWORD
+        !(await sameSecret(body.password, env.ADMIN_PASSWORD))
       ) {
         return jsonResponse(
           { error: 'Senha de administrador incorreta.' },
