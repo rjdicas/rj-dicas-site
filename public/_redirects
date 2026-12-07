@@ -1,0 +1,9 @@
+# Cloudflare Pages — colocar em public/_redirects
+# O Astro já gera o sitemap em /sitemap-index.xml.
+# Este redirect resolve quem tenta o endereço clássico /sitemap.xml
+# sem criar um arquivo manual que ficaria desatualizado.
+/sitemap.xml /sitemap-index.xml 301
+
+# NÃO adicionar aqui nenhuma regra /* /index.html 200
+# Essa regra é a causa do bug: qualquer URL errada devolvia a home
+# com status 200, em vez de 404.
