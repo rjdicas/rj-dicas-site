@@ -1,0 +1,122 @@
+---
+// src/pages/sobre.astro
+// Página Sobre — Dicas Rio
+// Segue o mesmo padrão da 404: importa global.css e usa Tailwind,
+// com as cores do site (azul escuro + amarelo).
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sobre o Dicas Rio — quem faz o guia prático do Rio de Janeiro</title>
+    <meta
+      name="description"
+      content="O Dicas Rio é o guia prático da cidade, do Instagram @rj.dicas. Guias gratuitos, verificados e atualizados sobre passeios, praias, museus e eventos no Rio."
+    />
+    <link rel="icon" type="image/png" href="/logo.png" />
+  </head>
+  <body class="min-h-screen bg-white text-slate-900 antialiased">
+    <header class="bg-blue-950 text-white shadow">
+      <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5">
+        <a href="/" class="flex items-center gap-2.5">
+          <span class="text-lg font-extrabold tracking-tight text-amber-400">Dicas Rio</span>
+          <span class="hidden text-xs font-semibold text-blue-100 sm:inline">• @rj.dicas</span>
+        </a>
+        <nav class="flex items-center gap-4 text-sm font-bold">
+          <a href="/" class="text-white hover:text-amber-400">Início</a>
+          <a href="/midia-kit" class="text-white hover:text-amber-400">Mídia Kit</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-2xl px-4 py-12">
+      <p class="text-sm font-bold uppercase tracking-wider text-slate-500">Sobre</p>
+      <h1 class="mt-2 text-4xl font-extrabold leading-tight text-blue-950">
+        O guia prático do Rio de Janeiro
+      </h1>
+
+      <p class="mt-6 text-lg leading-relaxed text-slate-700">
+        O Dicas Rio é o guia prático do Rio de Janeiro para quem quer viver a cidade de
+        verdade — morador ou visitante, com pouco ou muito tempo, com ou sem dinheiro
+        para ingresso.
+      </p>
+      <p class="mt-4 leading-relaxed text-slate-700">
+        O projeto nasceu no Instagram <strong>@rj.dicas</strong>, onde compartilha dicas
+        de passeios, lugares, programas, produtos e serviços no Rio. O site reúne esses
+        guias em um só lugar, com informações práticas: como chegar de metrô, quanto
+        custa, qual o melhor horário, se dá para ir com crianças e o que combinar no
+        mesmo dia.
+      </p>
+
+      <h2 class="mt-10 text-2xl font-extrabold text-blue-950">O que você encontra aqui</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-6 leading-relaxed text-slate-700">
+        <li>Guias de passeios gratuitos e pagos, sempre com endereço, horário e preço</li>
+        <li>Roteiros por bairro e por perfil: com crianças, dia de chuva, pôr do sol, perto do metrô</li>
+        <li>Conteúdo em português, inglês e mais 4 idiomas</li>
+        <li>100% gratuito para o leitor</li>
+      </ul>
+
+      <h2 class="mt-10 text-2xl font-extrabold text-blue-950">Como verificamos as informações</h2>
+      <p class="mt-4 leading-relaxed text-slate-700">
+        Antes de publicar, conferimos horários, preços e regras de acesso nos sites
+        oficiais e nas redes dos locais. Quando um preço ou horário muda, atualizamos o
+        guia e indicamos a data da última verificação no topo da página.
+      </p>
+      <p class="mt-4 leading-relaxed text-slate-700">
+        Preços e horários podem mudar sem aviso. Em caso de dúvida, confirme no canal
+        oficial do local antes de sair de casa.
+      </p>
+
+      <h2 class="mt-10 text-2xl font-extrabold text-blue-950">Quem faz</h2>
+      <p class="mt-4 leading-relaxed text-slate-700">
+        Dicas Rio — @rj.dicas no Instagram.
+        Para parcerias, veja a página de Mídia Kit.
+      </p>
+
+      <h2 class="mt-10 text-2xl font-extrabold text-blue-950">Contato</h2>
+      <ul class="mt-4 space-y-2 leading-relaxed text-slate-700">
+        <li>
+          Instagram:
+          <a href="https://www.instagram.com/rj.dicas" class="font-bold text-blue-950 underline">@rj.dicas</a>
+        </li>
+        <li>
+          WhatsApp:
+          <a href="https://wa.me/5521966002633" class="font-bold text-blue-950 underline">+55 21 96600-2633</a>
+        </li>
+        <li>
+          E-mail:
+          <a href="mailto:contato@dicasrio.com.br" class="font-bold text-blue-950 underline">contato@dicasrio.com.br</a>
+        </li>
+      </ul>
+
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row">
+        <a
+          href="/"
+          class="rounded-xl bg-blue-950 px-6 py-3 text-center text-sm font-extrabold text-amber-400 shadow-sm transition hover:bg-blue-900"
+        >
+          Ver os passeios
+        </a>
+        <a
+          href="/midia-kit"
+          class="rounded-xl border border-slate-300 bg-white px-6 py-3 text-center text-sm font-bold text-slate-700 hover:bg-slate-100"
+        >
+          Mídia Kit e parcerias →
+        </a>
+      </div>
+    </main>
+
+    <footer class="border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+      <p>Dicas Rio — O seu guia prático do Rio de Janeiro</p>
+      <p class="mt-1">
+        <a href="/" class="underline">Início</a>
+        {' · '}
+        <a href="/sobre" class="underline">Sobre</a>
+        {' · '}
+        <a href="/midia-kit" class="underline">Mídia Kit</a>
+      </p>
+    </footer>
+  </body>
+</html>
