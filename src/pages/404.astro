@@ -1,0 +1,84 @@
+---
+// src/pages/404.astro
+// Página de erro 404 — Dicas Rio
+// Segue o mesmo padrão do projeto: importa global.css e usa Tailwind,
+// com as cores do site (azul escuro + amarelo), como em admin.astro.
+// O Astro gera dist/404.html automaticamente, e o Cloudflare Pages
+// serve esse arquivo para URLs que não existem.
+// NÃO adicionar nenhuma regra /* /index.html no _redirects.
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página não encontrada — Dicas Rio</title>
+    <meta
+      name="description"
+      content="A página que você procurou não existe ou foi movida. Volte para a home do Dicas Rio e encontre outro passeio no Rio de Janeiro."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+  </head>
+  <body class="min-h-screen bg-white text-slate-900 antialiased">
+    <header class="bg-blue-950 text-white shadow">
+      <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5">
+        <a href="/" class="flex items-center gap-2.5">
+          <span class="text-lg font-extrabold tracking-tight text-amber-400">Dicas Rio</span>
+          <span class="hidden text-xs font-semibold text-blue-100 sm:inline">• @rj.dicas</span>
+        </a>
+        <nav class="flex items-center gap-4 text-sm font-bold">
+          <a href="/" class="text-white hover:text-amber-400">Início</a>
+          <a href="/midia-kit" class="text-white hover:text-amber-400">Mídia Kit</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-2xl px-4 py-16 text-center">
+      <p class="text-sm font-bold uppercase tracking-wider text-slate-500">Erro 404</p>
+      <h1 class="mt-2 text-4xl font-extrabold leading-tight text-blue-950">
+        Ops, essa página não existe
+      </h1>
+      <p class="mt-4 text-lg leading-relaxed text-slate-600">
+        O link pode estar errado, ou o passeio mudou de endereço.
+        Que tal voltar para a home e escolher outro rolé no Rio?
+      </p>
+
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a
+          href="/"
+          class="rounded-xl bg-blue-950 px-6 py-3 text-sm font-extrabold text-amber-400 shadow-sm transition hover:bg-blue-900"
+        >
+          Voltar para a home
+        </a>
+        <a
+          href="/mureta-da-urca"
+          class="rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-700 hover:bg-slate-100"
+        >
+          Ver a Mureta da Urca →
+        </a>
+      </div>
+
+      <p class="mt-10 text-sm text-slate-600">
+        Ou siga o Dicas Rio no Instagram:
+        <a
+          href="https://www.instagram.com/rj.dicas"
+          class="font-bold text-blue-950 underline"
+        >
+          @rj.dicas
+        </a>
+      </p>
+    </main>
+
+    <footer class="border-t border-slate-200 py-6 text-center text-sm text-slate-500">
+      <p>Dicas Rio — O seu guia prático do Rio de Janeiro</p>
+      <p class="mt-1">
+        <a href="/" class="underline">Início</a>
+        {' · '}
+        <a href="/midia-kit" class="underline">Mídia Kit</a>
+      </p>
+    </footer>
+  </body>
+</html>
