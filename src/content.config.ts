@@ -1,13 +1,25 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+// Aceita string vazia como "sem valor" para URLs opcionais.
+// Definido como um schema pronto, não como função,
+// para evitar o `() =>` que estava travando o build.
+const optionalUrl = z.preprocess((val) => {
+  if (typeof val === 'string' && val.trim() === '') return undefined;
+  return val;
+}, z.string().url().optional());
+
 const dicas = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/dicas' }),
+  loader: glob({
+    pattern: '**/*.{md,mdx}',
+    base: './src/content/dicas',
+  }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
       description: z.string(),
       pubDate: z.coerce.date(),
+      updatedDate: z.coerce.date().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       coverCredit: z.string().optional(),
@@ -29,9 +41,9 @@ const dicas = defineCollection({
         horario: z.string(),
         ingresso: z.string(),
         transporte: z.string(),
-        mapsUrl: z.string().url(),
+        mapsUrl: optionalUrl,
       }),
-      reelUrl: z.string().url().optional(),
+      reelUrl: optionalUrl,
       afiliados: z
         .array(
           z.object({
