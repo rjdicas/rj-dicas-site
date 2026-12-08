@@ -566,7 +566,8 @@ function montarMdx(
   afiliadosIdioma,
   pubDate,
   updatedDate,
-  author
+  author,
+  destaque
 ) {
   const linhas = [
     '---',
@@ -583,6 +584,12 @@ function montarMdx(
   // Autor do guia (padrão: Leko Castro).
   if (author) {
     linhas.push(`author: "${escaparYaml(author)}"`);
+  }
+
+  // Destaque na home (carrossel). Só grava quando marcado;
+  // sem a linha, o guia fica fora do carrossel.
+  if (destaque) {
+    linhas.push('destaque: true');
   }
 
   if (coverRelativo) {
@@ -1191,6 +1198,12 @@ ${roteiroBruto}`;
         'porDoSol'
       ),
 
+      // Opcional para não quebrar a página /admin antiga, que não envia o campo.
+      destaque:
+        body.destaque === undefined
+          ? false
+          : booleano(body.destaque, 'destaque'),
+
       endereco: textoObrigatorio(
         body.endereco,
         'Endereço',
@@ -1352,7 +1365,8 @@ ${roteiroBruto}`;
             afiliadosPorIdioma[codigo],
             pubDate,
             updatedDate,
-            author
+            author,
+            comum.destaque
           )
         ),
       })
