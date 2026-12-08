@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CardDica from './CardDica.astro';
-import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
+import { Image } from 'astro:assets';
+import { UI, DEFAULT_LANG, getLocalizedPath, type Lang } from '../i18n/ui';
 
 interface Props {
   lang?: Lang;
@@ -15,6 +16,21 @@ const todasAsDicas = await getCollection('dicas');
 const dicasDoIdioma = todasAsDicas
   .filter((dica) => dica.id.startsWith(`${lang}/`))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+// Rótulos da seção de destaques por idioma.
+const rotulosDestaque: Record<Lang, { emDestaque: string; todosOsGuias: string }> = {
+  pt: { emDestaque: 'Em destaque', todosOsGuias: 'Todos os guias' },
+  en: { emDestaque: 'Featured', todosOsGuias: 'All guides' },
+  es: { emDestaque: 'Destacados', todosOsGuias: 'Todas las guías' },
+  fr: { emDestaque: 'À la une', todosOsGuias: 'Tous les guides' },
+  ja: { emDestaque: '注目', todosOsGuias: 'すべてのガイド' },
+  zh: { emDestaque: '精选', todosOsGuias: '全部指南' },
+};
+
+const rd = rotulosDestaque[lang];
+
+const guiasEmDestaque = dicasDoIdioma.filter((dica) => dica.data.destaque);
+const demaisGuias = dicasDoIdioma.filter((dica) => !dica.data.destaque);
 
 const filtros = [
   { id: 'todos', label: t.filters.todos },
@@ -57,7 +73,69 @@ const filtros = [
     </div>
   </section>
 
-  <div id="filtros-container" class="mb-6 flex flex-nowrap gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0">
+  {guiasEmDestaque.length > 0 && (
+    <section class="mb-6">
+      <h2 class="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-tight text-blue-950 sm:text-xl">
+        <span aria-hidden="true">⭐</span> {rd.emDestaque}
+      </h2>
+      <div class="relative">
+        <button
+          id="destaque-prev"
+          type="button"
+          aria-label="Destaque anterior"
+          class="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl font-bold text-blue-950 shadow-lg transition hover:bg-amber-400"
+        >
+          ‹
+        </button>
+        <button
+          id="destaque-next"
+          type="button"
+          aria-label="Próximo destaque"
+          class="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl font-bold text-blue-950 shadow-lg transition hover:bg-amber-400"
+        >
+          ›
+        </button>
+        <div
+          id="destaque-carrossel"
+          class="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2"
+        >
+        {guiasEmDestaque.map((dica) => {
+          const slugLimpo = dica.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
+          return (
+            <div class="relative w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl shadow-sm sm:w-[70%] lg:w-[55%]">
+              <a href={getLocalizedPath(`/${slugLimpo}`, lang)} class="group block">
+                {dica.data.cover && (
+                  <Image
+                    src={dica.data.cover}
+                    alt={dica.data.coverAlt || dica.data.title}
+                    width={900}
+                    height={506}
+                    class="aspect-[16/9] w-full object-cover transition duration-300 group-hover:scale-105"
+                  />
+                )}
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+                  <p class="text-xs font-bold uppercase tracking-wide text-amber-300">
+                    {dica.data.bairro}
+                  </p>
+                  <h3 class="mt-1 text-lg font-extrabold leading-snug text-white sm:text-xl">
+                    {dica.data.title}
+                  </h3>
+                </div>
+              </a>
+            </div>
+          );
+        })}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <h2 class="mb-3 text-lg font-extrabold tracking-tight text-blue-950 sm:text-xl">
+    {rd.todosOsGuias}
+  </h2>
+
+  <div id="filtros-container" class="no-scrollbar mb-6 flex flex-nowrap gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0">
     {filtros.map((filtro, index) => (
       <button
         type="button"
@@ -75,7 +153,7 @@ const filtros = [
   </div>
 
   <section id="lista-dicas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-    {dicasDoIdioma.map((dica) => {
+    {demaisGuias.map((dica) => {
       const slugLimpo = dica.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
       return (
         <CardDica
@@ -104,7 +182,7 @@ const filtros = [
       type="button"
       class="mt-3 rounded-full bg-blue-900 px-4 py-1.5 text-xs font-bold text-amber-300 shadow-sm transition hover:bg-blue-800"
     >
-      {t.filters.todos}
+      {t.filters.clear}
     </button>
   </div>
 </BaseLayout>
@@ -165,6 +243,48 @@ const filtros = [
 
     vazio?.classList.toggle('hidden', visiveis > 0);
   }
+
+  const carrossel = document.getElementById('destaque-carrossel') as HTMLElement | null;
+  const btnPrev = document.getElementById('destaque-prev') as HTMLButtonElement | null;
+  const btnNext = document.getElementById('destaque-next') as HTMLButtonElement | null;
+
+  const rolarCarrossel = (direcao: number) => {
+    if (!carrossel) return;
+    carrossel.scrollBy({ left: direcao * carrossel.clientWidth * 0.8, behavior: 'smooth' });
+  };
+
+  btnPrev?.addEventListener('click', () => rolarCarrossel(-1));
+  btnNext?.addEventListener('click', () => rolarCarrossel(1));
+
+  // Rolagem automática a cada 5 segundos. Volta para o começo quando
+  // chega no fim, e para quando o visitante passa o mouse por cima
+  // ou toca no carrossel.
+  let timerCarrossel: number | undefined;
+
+  const iniciarAuto = () => {
+    if (!carrossel) return;
+    timerCarrossel = window.setInterval(() => {
+      if (!carrossel) return;
+      const noFim =
+        carrossel.scrollLeft + carrossel.clientWidth >=
+        carrossel.scrollWidth - 10;
+      if (noFim) {
+        carrossel.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        rolarCarrossel(1);
+      }
+    }, 5000);
+  };
+
+  const pararAuto = () => {
+    if (timerCarrossel !== undefined) window.clearInterval(timerCarrossel);
+  };
+
+  carrossel?.addEventListener('mouseenter', pararAuto);
+  carrossel?.addEventListener('mouseleave', iniciarAuto);
+  carrossel?.addEventListener('touchstart', pararAuto, { passive: true });
+
+  iniciarAuto();
 
   input?.addEventListener('input', atualizarLista);
 
