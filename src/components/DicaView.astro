@@ -9,13 +9,48 @@ import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
 
 interface Props {
   dica: CollectionEntry<'dicas'>;
-  relacionadas: CollectionEntry<'dicas'>[];
+  relacionadas?: CollectionEntry<'dicas'>[];
   lang?: Lang;
 }
 
-const { dica, relacionadas, lang = DEFAULT_LANG } = Astro.props;
+const { dica, relacionadas = [], lang = DEFAULT_LANG } = Astro.props;
 const { Content } = await render(dica);
 const t = UI[lang];
+
+const localesMap: Record<Lang, string> = {
+  pt: 'pt-BR',
+  en: 'en-US',
+  es: 'es-ES',
+  fr: 'fr-FR',
+  ja: 'ja-JP',
+  zh: 'zh-CN',
+};
+// Autor do guia: usa o campo `author` do guia, ou "Leko Castro" quando o guia
+// ainda não tem esse campo. Assim nenhum guia antigo precisa ser reescrito.
+const autor = dica.data.author || 'Leko Castro';
+const formatarData = (d: Date) =>
+  new Intl.DateTimeFormat(localesMap[lang], {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(d);
+const dataPublicacao = formatarData(dica.data.pubDate);
+const dataAtualizacao = dica.data.updatedDate
+  ? formatarData(dica.data.updatedDate)
+  : null;
+const rotulosAutor: Record<
+  Lang,
+  { por: string; publicado: string; atualizado: string }
+> = {
+  pt: { por: 'Por', publicado: 'Publicado em', atualizado: 'Atualizado em' },
+  en: { por: 'By', publicado: 'Published on', atualizado: 'Updated on' },
+  es: { por: 'Por', publicado: 'Publicado el', atualizado: 'Actualizado el' },
+  fr: { por: 'Par', publicado: 'Publié le', atualizado: 'Mis à jour le' },
+  ja: { por: '', publicado: '公開日：', atualizado: '更新日：' },
+  zh: { por: '', publicado: '发布于', atualizado: '更新于' },
+};
+const r = rotulosAutor[lang];
 
 const siteBase = Astro.site || 'https://dicasrio.com.br';
 const schemaAttraction = {
@@ -23,6 +58,7 @@ const schemaAttraction = {
   '@type': 'TouristAttraction',
   name: dica.data.title,
   description: dica.data.description,
+  author: { '@type': 'Person', name: autor },
   url: new URL(Astro.url.pathname, siteBase).toString(),
   isAccessibleForFree: dica.data.gratuito,
   address: {
@@ -32,10 +68,46 @@ const schemaAttraction = {
     addressRegion: 'RJ',
     addressCountry: 'BR',
   },
+  hasMap: dica.data.servico.mapsUrl,
   ...(dica.data.cover && {
     image: new URL(dica.data.cover.src, siteBase).toString(),
   }),
 };
+
+const corpoBruto = dica.body || '';
+const secaoFaqMatch = corpoBruto.match(
+  /##\s*(?:Perguntas frequentes|Frequently Asked Questions|Preguntas frecuentes|Questions fréquentes|Foire aux questions|よくある質問|常见问题|FAQ)[^\n]*\n([\s\S]*?)(?=\n##\s|$)/i
+);
+
+const perguntasFaq: { question: string; answer: string }[] = [];
+if (secaoFaqMatch) {
+  const blocoFaq = secaoFaqMatch[1];
+  const regexPares = /\*\*(.+?)\*\*\s*\n+([^\n*#][^\n]*(?:\n(?![*#])[^\n]+)*)/g;
+  let match;
+  while ((match = regexPares.exec(blocoFaq)) !== null) {
+    const pergunta = match[1].trim();
+    const resposta = match[2].replace(/\n+/g, ' ').trim();
+    if (pergunta && resposta) {
+      perguntasFaq.push({ question: pergunta, answer: resposta });
+    }
+  }
+}
+
+const schemaFaq =
+  perguntasFaq.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: perguntasFaq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      }
+    : null;
 ---
 
 <BaseLayout
@@ -49,6 +121,13 @@ const schemaAttraction = {
     type="application/ld+json"
     set:html={JSON.stringify(schemaAttraction)}
   />
+  {schemaFaq && (
+    <script
+      slot="head"
+      type="application/ld+json"
+      set:html={JSON.stringify(schemaFaq)}
+    />
+  )}
 
   <article>
     <header class="mb-6">
@@ -74,6 +153,17 @@ const schemaAttraction = {
       <h1 class="text-2xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
         {dica.data.title}
       </h1>
+
+      <p class="mt-2 text-xs font-medium text-slate-500">
+        {r.por ? `${r.por} ${autor} · ` : `${autor} · `}
+        {r.publicado} {dataPublicacao}
+        {dataAtualizacao && dataAtualizacao !== dataPublicacao && (
+          <>
+            {' · '}
+            {r.atualizado} {dataAtualizacao}
+          </>
+        )}
+      </p>
     </header>
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
@@ -129,7 +219,7 @@ const schemaAttraction = {
 
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {relacionadas.map((rel) => {
-          const slugLimpo = rel.id.replace(`${lang}/`, '');
+          const slugLimpo = rel.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
           return (
             <CardDica
               slug={slugLimpo}

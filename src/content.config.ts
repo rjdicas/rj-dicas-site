@@ -20,6 +20,7 @@ const dicas = defineCollection({
       description: z.string(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
+      author: z.string().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       coverCredit: z.string().optional(),
