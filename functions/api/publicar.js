@@ -478,6 +478,23 @@ function validarAfiliados(afiliados) {
         afiliado.url,
         `URL do afiliado ${index + 1}`
       ),
+
+      imagem: urlSegura(
+        afiliado.imagem,
+        `Foto do afiliado ${index + 1}`,
+        false
+      ),
+
+      descricao:
+        afiliado.descricao === undefined ||
+        afiliado.descricao === null ||
+        afiliado.descricao === ''
+          ? ''
+          : textoObrigatorio(
+              afiliado.descricao,
+              `Descrição do afiliado ${index + 1}`,
+              200
+            ),
     };
   });
 }
@@ -637,6 +654,14 @@ function montarMdx(
       linhas.push(`  - parceiro: "${af.parceiro}"`);
       linhas.push(`    texto: "${escaparYaml(af.texto)}"`);
       linhas.push(`    url: "${af.url}"`);
+
+      if (af.imagem) {
+        linhas.push(`    imagem: "${af.imagem}"`);
+      }
+
+      if (af.descricao) {
+        linhas.push(`    descricao: "${escaparYaml(af.descricao)}"`);
+      }
     }
   }
 
@@ -1288,6 +1313,10 @@ ${roteiroBruto}`;
             afiliados_textos: afiliados.map(
               (item) => item.texto
             ),
+
+            afiliados_descricoes: afiliados.map(
+              (item) => item.descricao || ''
+            ),
           },
           idiomaNome,
           env.GEMINI_API_KEY
@@ -1304,6 +1333,12 @@ ${roteiroBruto}`;
           ? resposta.afiliados_textos
           : [];
 
+        const descricoesTraduzidas = Array.isArray(
+          resposta.afiliados_descricoes
+        )
+          ? resposta.afiliados_descricoes
+          : [];
+
         afiliadosLang = afiliados.map(
           (item, index) => ({
             ...item,
@@ -1314,6 +1349,14 @@ ${roteiroBruto}`;
                     .slice(0, 240)
                     .trim() || item.texto
                 : item.texto,
+
+            descricao:
+              typeof descricoesTraduzidas[index] === 'string' &&
+              descricoesTraduzidas[index].trim()
+                ? descricoesTraduzidas[index]
+                    .slice(0, 200)
+                    .trim()
+                : item.descricao || '',
           })
         );
       }
