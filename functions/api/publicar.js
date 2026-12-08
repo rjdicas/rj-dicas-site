@@ -564,7 +564,9 @@ function montarMdx(
   comum,
   coverRelativo,
   afiliadosIdioma,
-  pubDate
+  pubDate,
+  updatedDate,
+  author
 ) {
   const linhas = [
     '---',
@@ -572,6 +574,16 @@ function montarMdx(
     `description: "${escaparYaml(dadosIdioma.description)}"`,
     `pubDate: ${pubDate}`,
   ];
+
+  // Edição: mantém a data de publicação original e registra a atualização.
+  if (updatedDate && updatedDate !== pubDate) {
+    linhas.push(`updatedDate: ${updatedDate}`);
+  }
+
+  // Autor do guia (padrão: Leko Castro).
+  if (author) {
+    linhas.push(`author: "${escaparYaml(author)}"`);
+  }
 
   if (coverRelativo) {
     linhas.push(`cover: "${coverRelativo}"`);
@@ -1104,6 +1116,28 @@ ${roteiroBruto}`;
       500
     );
 
+    // Edição (igual ao publicador em Python): mantém o pubDate original
+    // e grava o updatedDate de hoje. Guia novo usa a data de hoje nos dois.
+    const modoEdicao = body.modoEdicao === true;
+    const author =
+      textoOpcional(body.author, 'Autor', 120) || 'Leko Castro';
+
+    function validarDataIso(value, nome) {
+      if (!value) return '';
+      const texto = String(value).trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(texto) || Number.isNaN(Date.parse(texto))) {
+        throw new HttpError(`${nome} deve ser uma data válida (AAAA-MM-DD).`);
+      }
+      return texto;
+    }
+
+    const pubDateOriginal = validarDataIso(body.pubDateOriginal, 'Data de publicação original');
+    const updatedDateEnviada = validarDataIso(body.updatedDate, 'Data de atualização');
+
+    if (modoEdicao && !pubDateOriginal) {
+      throw new HttpError('Edição sem data de publicação original.');
+    }
+
     const dadosPt = validarDadosIdioma(
       body.pt,
       'pt'
@@ -1277,23 +1311,34 @@ ${roteiroBruto}`;
 
     const caminhoCapa = `src/assets/dicas/${slug}.webp`;
 
-    const capaExistente = await verificarSlugDisponivel(
-      owner,
-      repo,
-      branch,
-      slug,
-      token,
-      Boolean(imagemBase64)
-    );
+    let capaExistente = false;
+    if (modoEdicao) {
+      // Na edição o slug já existe em todos os idiomas: não bloquear.
+      // Só verifica se já existe uma capa com esse nome, para mantê-la.
+      capaExistente = Boolean(
+        await githubGetSha(owner, repo, branch, caminhoCapa, token)
+      );
+    } else {
+      capaExistente = await verificarSlugDisponivel(
+        owner,
+        repo,
+        branch,
+        slug,
+        token,
+        Boolean(imagemBase64)
+      );
+    }
 
     const coverRelativo =
       imagemBase64 || capaExistente
         ? `../../../assets/dicas/${slug}.webp`
         : '';
 
-    const pubDate = new Date()
-      .toISOString()
-      .slice(0, 10);
+    const hojeIso = new Date().toISOString().slice(0, 10);
+    const pubDate = modoEdicao ? pubDateOriginal : hojeIso;
+    const updatedDate = modoEdicao
+      ? updatedDateEnviada || hojeIso
+      : null;
 
     const files = Object.entries(dadosPorIdioma).map(
       ([codigo, dados]) => ({
@@ -1305,7 +1350,9 @@ ${roteiroBruto}`;
             comum,
             coverRelativo,
             afiliadosPorIdioma[codigo],
-            pubDate
+            pubDate,
+            updatedDate,
+            author
           )
         ),
       })
@@ -1324,7 +1371,9 @@ ${roteiroBruto}`;
       branch,
       token,
       files,
-      message: `Publica dica em 6 idiomas: ${dadosPt.title}`,
+      message: modoEdicao
+        ? `Atualiza dica em 6 idiomas: ${dadosPt.title}`
+        : `Publica dica em 6 idiomas: ${dadosPt.title}`,
     });
 
     return jsonResponse({
