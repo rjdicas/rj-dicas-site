@@ -718,12 +718,14 @@ import '../styles/global.css';
       function adicionarLinhaAfiliado(
         parceiro = 'mercadolivre',
         texto = '',
-        url = ''
+        url = '',
+        imagem = '',
+        descricao = ''
       ) {
         const div = document.createElement('div');
 
         div.className =
-          'flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2.5 sm:flex-row';
+          'flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2.5';
 
         const select = document.createElement('select');
 
@@ -762,6 +764,22 @@ import '../styles/global.css';
         inputUrl.className =
           'af-url flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs';
 
+        const inputImagem = document.createElement('input');
+
+        inputImagem.type = 'url';
+        inputImagem.placeholder = 'Foto do produto: https://... (opcional)';
+        inputImagem.value = imagem;
+        inputImagem.className =
+          'af-imagem flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs';
+
+        const inputDescricao = document.createElement('input');
+
+        inputDescricao.type = 'text';
+        inputDescricao.placeholder = 'Frase curta ligada ao guia (opcional)';
+        inputDescricao.value = descricao;
+        inputDescricao.className =
+          'af-descricao flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs';
+
         const btnRemover = document.createElement('button');
 
         btnRemover.type = 'button';
@@ -771,7 +789,14 @@ import '../styles/global.css';
 
         btnRemover.addEventListener('click', () => div.remove());
 
-        div.append(select, inputTexto, inputUrl, btnRemover);
+        div.append(
+          select,
+          inputTexto,
+          inputUrl,
+          inputImagem,
+          inputDescricao,
+          btnRemover
+        );
 
         afiliadosList.appendChild(div);
       }
@@ -873,11 +898,15 @@ import '../styles/global.css';
                 parceiro?: string;
                 texto?: string;
                 url?: string;
+                imagem?: string;
+                descricao?: string;
               }) => {
                 adicionarLinhaAfiliado(
                   af.parceiro || 'mercadolivre',
                   af.texto || '',
-                  af.url || ''
+                  af.url || '',
+                  af.imagem || '',
+                  af.descricao || ''
                 );
               }
             );
@@ -1014,6 +1043,8 @@ import '../styles/global.css';
             parceiro: string;
             texto: string;
             url: string;
+            imagem?: string;
+            descricao?: string;
           }> = [];
 
           document
@@ -1031,8 +1062,22 @@ import '../styles/global.css';
                 row.querySelector('.af-url') as HTMLInputElement
               ).value.trim();
 
+              const imagem = (
+                row.querySelector('.af-imagem') as HTMLInputElement
+              ).value.trim();
+
+              const descricao = (
+                row.querySelector('.af-descricao') as HTMLInputElement
+              ).value.trim();
+
               if (texto && url) {
-                afiliados.push({ parceiro, texto, url });
+                afiliados.push({
+                  parceiro,
+                  texto,
+                  url,
+                  imagem: imagem || undefined,
+                  descricao: descricao || undefined,
+                });
               }
             });
 

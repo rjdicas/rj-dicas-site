@@ -54,6 +54,10 @@ const dicas = defineCollection({
             parceiro: z
               .enum(['getyourguide', 'awin', 'mercadolivre', 'amazon', 'outro'])
               .optional(),
+            // Foto do produto (URL) e frase curta ligada ao guia.
+            // Quando existem, o guia mostra os produtos como cartões.
+            imagem: z.string().optional(),
+            descricao: z.string().optional(),
           })
         )
         .optional(),
