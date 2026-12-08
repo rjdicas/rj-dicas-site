@@ -256,6 +256,36 @@ const filtros = [
   btnPrev?.addEventListener('click', () => rolarCarrossel(-1));
   btnNext?.addEventListener('click', () => rolarCarrossel(1));
 
+  // Rolagem automática a cada 5 segundos. Volta para o começo quando
+  // chega no fim, e para quando o visitante passa o mouse por cima
+  // ou toca no carrossel.
+  let timerCarrossel: number | undefined;
+
+  const iniciarAuto = () => {
+    if (!carrossel) return;
+    timerCarrossel = window.setInterval(() => {
+      if (!carrossel) return;
+      const noFim =
+        carrossel.scrollLeft + carrossel.clientWidth >=
+        carrossel.scrollWidth - 10;
+      if (noFim) {
+        carrossel.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        rolarCarrossel(1);
+      }
+    }, 5000);
+  };
+
+  const pararAuto = () => {
+    if (timerCarrossel !== undefined) window.clearInterval(timerCarrossel);
+  };
+
+  carrossel?.addEventListener('mouseenter', pararAuto);
+  carrossel?.addEventListener('mouseleave', iniciarAuto);
+  carrossel?.addEventListener('touchstart', pararAuto, { passive: true });
+
+  iniciarAuto();
+
   input?.addEventListener('input', atualizarLista);
 
   botoes.forEach((btn) => {
