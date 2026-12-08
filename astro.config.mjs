@@ -19,7 +19,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/admin'),
+      filter: (page) => !page.includes('/admin') && !page.includes('/publicar'),
       i18n: {
         defaultLocale: 'pt',
         locales: {
