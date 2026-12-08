@@ -201,6 +201,12 @@ import '../styles/global.css';
             <label class="flex items-center gap-1.5"><input id="c-pordosol" type="checkbox" /> Pôr do Sol</label>
           </div>
 
+          <!-- Destaque na home (carrossel) -->
+          <div class="flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-blue-950">
+            <input id="c-destaque" type="checkbox" class="h-4 w-4 accent-amber-500" />
+            <label for="c-destaque">⭐ Em destaque na home (carrossel)</label>
+          </div>
+
           <!-- Foto de Capa -->
           <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4">
             <label class="block text-xs font-bold text-slate-700">
@@ -346,6 +352,21 @@ import '../styles/global.css';
         btnLogout.classList.remove('hidden');
       }
 
+      // Lê a resposta do servidor como JSON. Se o servidor devolver
+      // uma página HTML (erro do Cloudflare, 404 ou tempo esgotado),
+      // mostra uma mensagem legível em vez de "Unexpected token '<'".
+      async function lerJson(res: Response) {
+        const tipo = res.headers.get('content-type') || '';
+        if (!tipo.includes('application/json')) {
+          throw new Error(
+            'O servidor devolveu uma página de erro em vez de uma resposta (HTTP ' +
+              res.status +
+              '). O guia não foi publicado. Tente de novo em alguns minutos.'
+          );
+        }
+        return res.json();
+      }
+
       // Verifica se já existe uma sessão válida no servidor
       async function verificarSessao() {
         try {
@@ -410,7 +431,7 @@ import '../styles/global.css';
             }),
           });
 
-          const dados = await res.json();
+          const dados = await lerJson(res);
 
           if (!res.ok) {
             throw new Error(dados.error || 'Senha incorreta.');
@@ -571,6 +592,7 @@ import '../styles/global.css';
           setCheck('c-chuva', lerCampo(bloco, 'diaDeChuva') === 'true');
           setCheck('c-criancas', lerCampo(bloco, 'comCriancas') === 'true');
           setCheck('c-pordosol', lerCampo(bloco, 'porDoSol') === 'true');
+          setCheck('c-destaque', lerCampo(bloco, 'destaque') === 'true');
 
           const capa = lerCampo(bloco, 'cover');
           if (capa) {
@@ -578,11 +600,16 @@ import '../styles/global.css';
               'Capa atual mantida (' + capa.split('/').pop() + ')';
           }
 
-          const dataPub = pubDateOriginal || '';
+          // Mostra a data no formato brasileiro (DD/MM/AAAA) no painel.
+          // No arquivo do guia ela continua em AAAA-MM-DD, que é o formato
+          // que o site precisa para ler a data.
+          const dataPubBr = pubDateOriginal
+            ? pubDateOriginal.split('-').reverse().join('/')
+            : '';
           modoEdicaoBox.textContent =
             'Editando: ' +
             slug +
-            (dataPub ? ' — publicação original em ' + dataPub + ' (será mantida).' : '.') +
+            (dataPubBr ? ' — publicação original em ' + dataPubBr + ' (será mantida).' : '.') +
             ' A data de atualização será hoje.';
           modoEdicaoBox.classList.remove('hidden');
           mostrarEditarStatus(
@@ -787,6 +814,28 @@ import '../styles/global.css';
 
           limparFormulario();
 
+          // Se o pacote JSON trouxer modo de edição, marcar a publicação
+          // como edição (mesmo que o guia não tenha sido carregado antes).
+          // Sem isso o servidor trata como guia novo e trava no slug.
+          if (dados.modoEdicao === true) {
+            modoEdicao = true;
+            pubDateOriginal =
+              typeof dados.pubDateOriginal === 'string'
+                ? dados.pubDateOriginal
+                : null;
+            const dataPubBr = pubDateOriginal
+              ? pubDateOriginal.split('-').reverse().join('/')
+              : '';
+            modoEdicaoBox.textContent =
+              'Editando: ' +
+              (dados.slug || '') +
+              (dataPubBr
+                ? ' — publicação original em ' + dataPubBr + ' (será mantida).'
+                : '.') +
+              ' A data de atualização será hoje.';
+            modoEdicaoBox.classList.remove('hidden');
+          }
+
           const pt = dados.pt || {};
 
           fTitle.value = pt.title || '';
@@ -806,6 +855,7 @@ import '../styles/global.css';
           setCheck('c-chuva', Boolean(dados.diaDeChuva));
           setCheck('c-criancas', Boolean(dados.comCriancas));
           setCheck('c-pordosol', Boolean(dados.porDoSol));
+          setCheck('c-destaque', Boolean(dados.destaque));
 
           setVal('f-cover-alt', pt.coverAlt || '');
           setVal('f-cover-credit', dados.coverCredit || '');
@@ -1000,6 +1050,7 @@ import '../styles/global.css';
             diaDeChuva: getCheck('c-chuva'),
             comCriancas: getCheck('c-criancas'),
             porDoSol: getCheck('c-pordosol'),
+            destaque: getCheck('c-destaque'),
             endereco: getVal('f-endereco').trim(),
             mapsUrl: getVal('f-maps').trim(),
             reelUrl: getVal('f-reel').trim(),
@@ -1027,7 +1078,7 @@ import '../styles/global.css';
               body: JSON.stringify(payload),
             });
 
-            const data = await res.json();
+            const data = await lerJson(res);
 
             if (!res.ok) {
               throw new Error(data.error || 'Erro ao publicar');
