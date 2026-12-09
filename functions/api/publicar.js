@@ -436,6 +436,33 @@ function validarDadosIdioma(dados, idioma) {
   };
 }
 
+// Aplica textos e descrições de afiliados já traduzidos (vindos de
+// traducoesProntas ou da tradução de só os campos que mudaram).
+// Itens sem tradução mantêm o texto original em português.
+function aplicarAfiliadosTraduzidos(afiliados, fonte) {
+  const textos = Array.isArray(fonte?.afiliados_textos)
+    ? fonte.afiliados_textos
+    : [];
+
+  const descricoes = Array.isArray(fonte?.afiliados_descricoes)
+    ? fonte.afiliados_descricoes
+    : [];
+
+  return afiliados.map((item, index) => ({
+    ...item,
+
+    texto:
+      typeof textos[index] === 'string' && textos[index].trim()
+        ? textos[index].slice(0, 240).trim()
+        : item.texto,
+
+    descricao:
+      typeof descricoes[index] === 'string' && descricoes[index].trim()
+        ? descricoes[index].slice(0, 200).trim()
+        : item.descricao || '',
+  }));
+}
+
 function validarAfiliados(afiliados) {
   if (
     !Array.isArray(afiliados) ||
@@ -1120,6 +1147,84 @@ ${roteiroBruto}`;
       }
     }
 
+    // Edição: traduz só os campos que mudaram, nos 5 idiomas.
+    // O painel compara com o original e manda só o que mudou.
+    if (body.action === 'traduzir_campos') {
+      if (!env.GEMINI_API_KEY) {
+        return jsonResponse(
+          {
+            error: 'GEMINI_API_KEY não configurada no Cloudflare.',
+          },
+          400
+        );
+      }
+
+      const campos = body.campos;
+
+      if (
+        !campos ||
+        typeof campos !== 'object' ||
+        Array.isArray(campos)
+      ) {
+        throw new HttpError('Campos para traduzir são inválidos.');
+      }
+
+      const pedido = {};
+      const chavesTexto = [
+        'title',
+        'description',
+        'coverAlt',
+        'bairro',
+        'horario',
+        'ingresso',
+        'transporte',
+        'markdown',
+      ];
+
+      for (const chave of chavesTexto) {
+        if (
+          typeof campos[chave] === 'string' &&
+          campos[chave].trim()
+        ) {
+          pedido[chave] = campos[chave];
+        }
+      }
+
+      for (const chave of [
+        'afiliados_textos',
+        'afiliados_descricoes',
+      ]) {
+        if (campos[chave] !== undefined) {
+          if (
+            !Array.isArray(campos[chave]) ||
+            !campos[chave].every((v) => typeof v === 'string')
+          ) {
+            throw new HttpError(
+              'Textos de afiliados para traduzir são inválidos.'
+            );
+          }
+
+          pedido[chave] = campos[chave];
+        }
+      }
+
+      if (Object.keys(pedido).length === 0) {
+        throw new HttpError('Nenhum campo para traduzir.');
+      }
+
+      const traducoes = {};
+
+      for (const [codigo, idiomaNome] of Object.entries(IDIOMAS)) {
+        traducoes[codigo] = await traduzirComGemini(
+          pedido,
+          idiomaNome,
+          env.GEMINI_API_KEY
+        );
+      }
+
+      return jsonResponse({ ok: true, traducoes });
+    }
+
     if (body.action !== 'publish') {
       throw new HttpError('Ação inválida.');
     }
@@ -1297,6 +1402,11 @@ ${roteiroBruto}`;
           traducoesProntas[codigo],
           codigo
         );
+
+        afiliadosLang = aplicarAfiliadosTraduzidos(
+          afiliados,
+          traducoesProntas[codigo]
+        );
       } else {
         if (
           body.traduzirAuto !== true ||
@@ -1327,37 +1437,9 @@ ${roteiroBruto}`;
           codigo
         );
 
-        const textosTraduzidos = Array.isArray(
-          resposta.afiliados_textos
-        )
-          ? resposta.afiliados_textos
-          : [];
-
-        const descricoesTraduzidas = Array.isArray(
-          resposta.afiliados_descricoes
-        )
-          ? resposta.afiliados_descricoes
-          : [];
-
-        afiliadosLang = afiliados.map(
-          (item, index) => ({
-            ...item,
-
-            texto:
-              typeof textosTraduzidos[index] === 'string'
-                ? textosTraduzidos[index]
-                    .slice(0, 240)
-                    .trim() || item.texto
-                : item.texto,
-
-            descricao:
-              typeof descricoesTraduzidas[index] === 'string' &&
-              descricoesTraduzidas[index].trim()
-                ? descricoesTraduzidas[index]
-                    .slice(0, 200)
-                    .trim()
-                : item.descricao || '',
-          })
+        afiliadosLang = aplicarAfiliadosTraduzidos(
+          afiliados,
+          resposta
         );
       }
 

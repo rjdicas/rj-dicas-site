@@ -55,37 +55,48 @@ const r = rotulosAutor[lang];
 // Rótulos da seção de produtos (cartões com foto).
 const rotulosProdutos: Record<
   Lang,
-  { titulo: string; aviso: string; botao: string }
+  {
+    titulo: string;
+    aviso: string;
+    botao: string;
+    verEm: (nome: string) => string;
+  }
 > = {
   pt: {
     titulo: 'Para a virada, se quiser garantir',
     aviso: 'Links de parceiros: você não paga nada a mais por usar eles.',
     botao: 'Ver produto',
+    verEm: (nome) => `Ver na ${nome}`,
   },
   en: {
     titulo: 'For the big night, if you want to be prepared',
     aviso: 'Partner links: they cost you nothing extra.',
     botao: 'See product',
+    verEm: (nome) => `See on ${nome}`,
   },
   es: {
     titulo: 'Para la noche, si quieres ir preparado',
     aviso: 'Enlaces de socios: no te cuestan nada extra.',
     botao: 'Ver producto',
+    verEm: (nome) => `Ver en ${nome}`,
   },
   fr: {
     titulo: 'Pour le réveillon, si vous voulez être prêt',
     aviso: "Liens partenaires : ils ne vous coûtent rien de plus.",
     botao: 'Voir le produit',
+    verEm: (nome) => `Voir sur ${nome}`,
   },
   ja: {
     titulo: '大晦日に備えたいなら',
     aviso: 'パートナーリンク：ご利用に追加料金はかかりません。',
     botao: '商品を見る',
+    verEm: (nome) => `${nome}で見る`,
   },
   zh: {
     titulo: '跨年夜想有备无患',
     aviso: '合作伙伴链接：使用它们不会让您多花一分钱。',
     botao: '查看商品',
+    verEm: (nome) => `在 ${nome} 查看`,
   },
 };
 const rp = rotulosProdutos[lang];
@@ -236,7 +247,21 @@ const schemaFaq =
             <p class="mt-1 text-xs text-slate-500">{rp.aviso}</p>
 
             <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {dica.data.afiliados.map((item) => (
+              {dica.data.afiliados.map((item) => {
+                // O botão mostra o nome do parceiro: "Ver na GetYourGuide",
+                // "Ver na Mercado Livre", "Ver na Amazon".
+                const nomeParceiro =
+                  item.parceiro === 'mercadolivre'
+                    ? 'Mercado Livre'
+                    : item.parceiro === 'amazon'
+                      ? 'Amazon'
+                      : item.parceiro === 'getyourguide'
+                        ? 'GetYourGuide'
+                        : '';
+                const rotuloBotao = nomeParceiro
+                  ? rp.verEm(nomeParceiro)
+                  : rp.botao;
+                return (
                 <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                   {item.imagem && (
                     <a
@@ -274,11 +299,12 @@ const schemaFaq =
                       rel="noopener noreferrer"
                       class="mt-3 inline-flex items-center justify-center rounded-full bg-amber-400 px-3 py-2 text-xs font-bold text-blue-950 hover:bg-amber-300"
                     >
-                      {rp.botao}
+                      {rotuloBotao}
                     </a>
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </section>
         )}
