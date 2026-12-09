@@ -1212,15 +1212,21 @@ ${roteiroBruto}`;
         throw new HttpError('Nenhum campo para traduzir.');
       }
 
-      const traducoes = {};
-
-      for (const [codigo, idiomaNome] of Object.entries(IDIOMAS)) {
-        traducoes[codigo] = await traduzirComGemini(
-          pedido,
-          idiomaNome,
-          env.GEMINI_API_KEY
-        );
-      }
+      // Traduz os 5 idiomas ao mesmo tempo, em paralelo.
+      // Antes era um de cada vez: 5 traduções em fila demoravam tanto
+      // que o Cloudflare cortava a resposta com erro 502.
+      const traducoes = Object.fromEntries(
+        await Promise.all(
+          Object.entries(IDIOMAS).map(async ([codigo, idiomaNome]) => [
+            codigo,
+            await traduzirComGemini(
+              pedido,
+              idiomaNome,
+              env.GEMINI_API_KEY
+            ),
+          ])
+        )
+      );
 
       return jsonResponse({ ok: true, traducoes });
     }
