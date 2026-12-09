@@ -731,7 +731,7 @@ async function githubRequest(
 
     throw new HttpError(
       `GitHub respondeu ${response.status}: ${detalhe}`,
-      502
+      400
     );
   }
 
@@ -761,7 +761,7 @@ async function githubGetSha(
   if (!response.ok) {
     throw new HttpError(
       `Não foi possível consultar o arquivo no GitHub (${response.status}).`,
-      502
+      400
     );
   }
 
@@ -920,6 +920,15 @@ async function criarCommitAtomico({
   );
 }
 
+// Modelos do Gemini, na ordem de tentativa (igual ao publicador em Python).
+// Se o Google recusar um modelo (limite de uso, sobrecarga, indisponível),
+// tenta o próximo em vez de falhar na hora.
+const MODELOS_GEMINI = [
+  'gemini-3.8-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-2.5-flash',
+];
+
 async function traduzirComGemini(
   payloadPt,
   idiomaNome,
@@ -930,52 +939,393 @@ async function traduzirComGemini(
 Objeto:
 ${JSON.stringify(payloadPt)}`;
 
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
-    {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        contents: [
-          {
-            parts: [{ text: prompt }],
+  // Erros do Gemini voltam como 400, nunca 502: com status 502 o Cloudflare
+  // troca a resposta pela página de erro dele e esconde o motivo de verdade.
+  // Com 400, a mensagem chega até o painel e dá para saber o que houve.
+  let ultimoErro = null;
+
+  for (const modelo of MODELOS_GEMINI) {
+    try {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${apiKey}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
           },
-        ],
-        generationConfig: {
-          responseMimeType: 'application/json',
-        },
-      }),
+          body: JSON.stringify({
+            contents: [
+              {
+                parts: [{ text: prompt }],
+              },
+            ],
+            generationConfig: {
+              responseMimeType: 'application/json',
+            },
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        ultimoErro = new HttpError(
+          `Erro Gemini (${idiomaNome}, ${modelo}): ${(await response.text()).slice(0, 300)}`,
+          400
+        );
+        continue;
+      }
+
+      const rawText = (
+        await response.json()
+      )?.candidates?.[0]?.content?.parts?.[0]?.text;
+
+      if (!rawText) {
+        ultimoErro = new HttpError(
+          `Gemini não retornou conteúdo para ${idiomaNome} (${modelo}).`,
+          400
+        );
+        continue;
+      }
+
+      try {
+        return JSON.parse(rawText);
+      } catch {
+        ultimoErro = new HttpError(
+          `Gemini retornou um JSON inválido para ${idiomaNome} (${modelo}).`,
+          400
+        );
+        continue;
+      }
+    } catch (error) {
+      ultimoErro = error;
     }
+  }
+
+  throw (
+    ultimoErro ||
+    new HttpError(`Gemini falhou para ${idiomaNome}.`, 400)
   );
+}
+
+// Lista os textos de um guia para traduzir, na ordem, para remontar
+// o objeto depois. Textos vazios (por exemplo, frase de afiliado que
+// não mudou) não são enviados: voltam vazios do mesmo jeito.
+function listarTextosParaTraduzir(payloadPt) {
+  const chavesTexto = [
+    'title',
+    'description',
+    'coverAlt',
+    'bairro',
+    'horario',
+    'ingresso',
+    'transporte',
+    'markdown',
+  ];
+
+  const itens = [];
+
+  for (const chave of chavesTexto) {
+    if (
+      typeof payloadPt[chave] === 'string' &&
+      payloadPt[chave].trim()
+    ) {
+      itens.push({ tipo: 'campo', chave, texto: payloadPt[chave] });
+    }
+  }
+
+  for (const chave of ['afiliados_textos', 'afiliados_descricoes']) {
+    if (Array.isArray(payloadPt[chave])) {
+      payloadPt[chave].forEach((texto, indice) => {
+        if (typeof texto === 'string' && texto.trim()) {
+          itens.push({ tipo: chave, indice, texto });
+        }
+      });
+    }
+  }
+
+  return itens;
+}
+
+// Remonta o objeto traduzido a partir da lista de textos, na ordem.
+// Preenche com '' os índices que não foram enviados.
+function remontarTraducao(payloadPt, itens, textos) {
+  const resultado = {};
+
+  itens.forEach((item, i) => {
+    const texto = textos[i] || '';
+
+    if (item.tipo === 'campo') {
+      resultado[item.chave] = texto;
+    } else {
+      if (!Array.isArray(resultado[item.tipo])) {
+        resultado[item.tipo] = [];
+      }
+
+      resultado[item.tipo][item.indice] = texto;
+    }
+  });
+
+  for (const chave of ['afiliados_textos', 'afiliados_descricoes']) {
+    if (Array.isArray(payloadPt[chave])) {
+      if (!Array.isArray(resultado[chave])) {
+        resultado[chave] = [];
+      }
+
+      payloadPt[chave].forEach((_, indice) => {
+        if (resultado[chave][indice] === undefined) {
+          resultado[chave][indice] = '';
+        }
+      });
+    }
+  }
+
+  return resultado;
+}
+
+// DeepL: segunda opção de tradução, usada só quando o Gemini falha.
+// O Gemini continua sendo a primeira opção, porque a chave já está
+// configurada e não tem cota mensal curta. O DeepL entra como reserva:
+// se o Google recusar (limite de uso, sobrecarga), o Publicador tenta
+// o DeepL antes de desistir.
+// Chave: DEEPL_API_KEY no Cloudflare. Conta nova ganha o plano
+// Developer: 1 milhão de caracteres no total, de uma vez só (não
+// renova por mês). Por isso ele é reserva, não primeira opção.
+// Chave grátis termina em ":fx" e usa api-free.deepl.com; chave paga
+// usa api.deepl.com.
+const IDIOMAS_DEEPL = {
+  en: 'EN',
+  es: 'ES',
+  fr: 'FR',
+  ja: 'JA',
+  zh: 'ZH',
+};
+
+const CONTEXTO_DEEPL =
+  'Guia turístico do Rio de Janeiro, Brasil, com tom informal e acolhedor, para turistas.';
+
+async function traduzirComDeepL(payloadPt, idiomaCodigo, apiKey) {
+  if (!apiKey) return null;
+
+  const alvo = IDIOMAS_DEEPL[idiomaCodigo];
+  if (!alvo) return null;
+
+  const itens = listarTextosParaTraduzir(payloadPt);
+  if (itens.length === 0) return {};
+
+  const endpoint = apiKey.endsWith(':fx')
+    ? 'https://api-free.deepl.com/v2/translate'
+    : 'https://api.deepl.com/v2/translate';
+
+  const montarCorpo = (comContexto) => ({
+    text: itens.map((item) => item.texto),
+    source_lang: 'PT',
+    target_lang: alvo,
+    preserve_formatting: true,
+    ...(comContexto ? { context: CONTEXTO_DEEPL } : {}),
+  });
+
+  const cabecalhos = {
+    Authorization: `DeepL-Auth-Key ${apiKey}`,
+    'Content-Type': 'application/json',
+  };
+
+  let response = await fetch(endpoint, {
+    method: 'POST',
+    headers: cabecalhos,
+    body: JSON.stringify(montarCorpo(true)),
+  });
+
+  // Se o DeepL recusar o parâmetro de contexto, tenta de novo sem ele.
+  if (!response.ok && response.status === 400) {
+    response = await fetch(endpoint, {
+      method: 'POST',
+      headers: cabecalhos,
+      body: JSON.stringify(montarCorpo(false)),
+    });
+  }
 
   if (!response.ok) {
+    const detalhe = (await response.text()).slice(0, 300);
+
+    if (response.status === 456) {
+      throw new HttpError(
+        `Cota do DeepL esgotada (${idiomaCodigo.toUpperCase()}): ${detalhe}`,
+        400
+      );
+    }
+
     throw new HttpError(
-      `Erro Gemini (${idiomaNome}): ${(await response.text()).slice(0, 300)}`,
-      502
+      `Erro DeepL (${idiomaCodigo.toUpperCase()}): ${detalhe}`,
+      400
     );
   }
 
-  const rawText = (
-    await response.json()
-  )?.candidates?.[0]?.content?.parts?.[0]?.text;
+  const dados = await response.json();
+  const traduzidos = dados?.translations;
 
-  if (!rawText) {
+  if (
+    !Array.isArray(traduzidos) ||
+    traduzidos.length !== itens.length
+  ) {
     throw new HttpError(
-      `Gemini não retornou conteúdo para ${idiomaNome}.`,
-      502
+      `DeepL retornou uma resposta incompleta para ${idiomaCodigo.toUpperCase()}.`,
+      400
     );
   }
 
-  try {
-    return JSON.parse(rawText);
-  } catch {
-    throw new HttpError(
-      `Gemini retornou um JSON inválido para ${idiomaNome}.`,
-      502
-    );
+  return remontarTraducao(
+    payloadPt,
+    itens,
+    traduzidos.map((t) => t?.text || '')
+  );
+}
+
+// IA do Cloudflare: terceira opção de tradução, usada só quando o
+// Gemini e o DeepL falham. Não precisa de conta nova nem de chave:
+// basta ligar a Workers AI no painel do projeto Pages (Settings >
+// Bindings > Add > Workers AI, com o nome AI) e publicar de novo.
+// O modelo é o m2m100, da Meta: traduz bem textos curtos, mas em
+// textos longos às vezes corta o resto. Por isso o texto do guia é
+// traduzido por parágrafos, e se a tradução sair muito curta o
+// Publicador desiste e mostra o erro, em vez de publicar cortado.
+// É rede de segurança, não primeira opção.
+const IDIOMAS_CLOUDFLARE = {
+  en: 'en',
+  es: 'es',
+  fr: 'fr',
+  ja: 'ja',
+  zh: 'zh',
+};
+
+async function traduzirComCloudflare(payloadPt, idiomaCodigo, ai) {
+  if (!ai) return null;
+
+  const alvo = IDIOMAS_CLOUDFLARE[idiomaCodigo];
+  if (!alvo) return null;
+
+  const itens = listarTextosParaTraduzir(payloadPt);
+  if (itens.length === 0) return {};
+
+  const traduzirTextoCurto = async (texto) => {
+    const resposta = await ai.run('@cf/meta/m2m100-1.2b', {
+      text: texto,
+      source_lang: 'pt',
+      target_lang: alvo,
+    });
+
+    const traduzido =
+      resposta?.translated_text ||
+      (typeof resposta === 'string' ? resposta : '');
+
+    if (!traduzido.trim()) {
+      throw new HttpError(
+        `IA do Cloudflare não retornou tradução para ${idiomaCodigo.toUpperCase()}.`,
+        400
+      );
+    }
+
+    // Se a tradução sair muito menor que o original, é sinal de que
+    // o modelo cortou o texto: desiste em vez de publicar cortado.
+    if (texto.length > 100 && traduzido.length < texto.length * 0.2) {
+      throw new HttpError(
+        `IA do Cloudflare cortou a tradução para ${idiomaCodigo.toUpperCase()}.`,
+        400
+      );
+    }
+
+    return traduzido;
+  };
+
+  const textos = await Promise.all(
+    itens.map(async (item) => {
+      // O texto do guia é longo: traduz por parágrafos, para o modelo
+      // não cortar o resto.
+      if (item.chave === 'markdown') {
+        const paragrafos = item.texto.split('\n\n');
+        const traduzidos = await Promise.all(
+          paragrafos.map((p) =>
+            p.trim() ? traduzirTextoCurto(p) : Promise.resolve(p)
+          )
+        );
+        return traduzidos.join('\n\n');
+      }
+
+      return traduzirTextoCurto(item.texto);
+    })
+  );
+
+  return remontarTraducao(payloadPt, itens, textos);
+}
+
+// Traduz um guia: tenta o Gemini primeiro, depois o DeepL e, por
+// último, a IA do Cloudflare. Se todos falharem, mostra os motivos,
+// para dar para saber o que houve.
+async function traduzirTexto(
+  payloadPt,
+  idiomaNome,
+  idiomaCodigo,
+  apiKeyGemini,
+  apiKeyDeepL,
+  ai
+) {
+  let erroGemini = null;
+
+  if (apiKeyGemini) {
+    try {
+      return await traduzirComGemini(payloadPt, idiomaNome, apiKeyGemini);
+    } catch (error) {
+      erroGemini = error;
+    }
   }
+
+  let erroDeepL = null;
+
+  if (apiKeyDeepL) {
+    try {
+      const resultadoDeepL = await traduzirComDeepL(
+        payloadPt,
+        idiomaCodigo,
+        apiKeyDeepL
+      );
+
+      if (resultadoDeepL) return resultadoDeepL;
+    } catch (error) {
+      erroDeepL = error;
+    }
+  }
+
+  if (ai) {
+    try {
+      const resultadoCloudflare = await traduzirComCloudflare(
+        payloadPt,
+        idiomaCodigo,
+        ai
+      );
+
+      if (resultadoCloudflare) return resultadoCloudflare;
+    } catch (error) {
+      const motivos = [
+        erroGemini ? `Gemini: ${erroGemini.message}` : null,
+        erroDeepL ? `DeepL: ${erroDeepL.message}` : null,
+        `Cloudflare: ${error.message}`,
+      ]
+        .filter(Boolean)
+        .join(' ');
+
+      throw new HttpError(
+        `Tradução falhou para ${idiomaNome}. ${motivos}`,
+        400
+      );
+    }
+  }
+
+  throw (
+    erroGemini ||
+    erroDeepL ||
+    new HttpError(
+      'Nenhuma tradução configurada no Cloudflare (GEMINI_API_KEY, DEEPL_API_KEY ou ligação Workers AI).',
+      400
+    )
+  );
 }
 
 export async function onRequestPost(context) {
@@ -1122,7 +1472,7 @@ ${roteiroBruto}`;
       if (!response.ok) {
         throw new HttpError(
           `Erro Gemini: ${(await response.text()).slice(0, 300)}`,
-          502
+          400
         );
       }
 
@@ -1133,7 +1483,7 @@ ${roteiroBruto}`;
       if (!rawText) {
         throw new HttpError(
           'Gemini não retornou um rascunho.',
-          502
+          400
         );
       }
 
@@ -1142,7 +1492,7 @@ ${roteiroBruto}`;
       } catch {
         throw new HttpError(
           'Gemini retornou um JSON inválido.',
-          502
+          400
         );
       }
     }
@@ -1150,10 +1500,10 @@ ${roteiroBruto}`;
     // Edição: traduz só os campos que mudaram, nos 5 idiomas.
     // O painel compara com o original e manda só o que mudou.
     if (body.action === 'traduzir_campos') {
-      if (!env.GEMINI_API_KEY) {
+      if (!env.GEMINI_API_KEY && !env.DEEPL_API_KEY && !env.AI) {
         return jsonResponse(
           {
-            error: 'GEMINI_API_KEY não configurada no Cloudflare.',
+            error: 'Nenhuma tradução configurada no Cloudflare (GEMINI_API_KEY, DEEPL_API_KEY ou ligação Workers AI).',
           },
           400
         );
@@ -1219,10 +1569,13 @@ ${roteiroBruto}`;
         await Promise.all(
           Object.entries(IDIOMAS).map(async ([codigo, idiomaNome]) => [
             codigo,
-            await traduzirComGemini(
+            await traduzirTexto(
               pedido,
               idiomaNome,
-              env.GEMINI_API_KEY
+              codigo,
+              env.GEMINI_API_KEY,
+              env.DEEPL_API_KEY,
+              env.AI
             ),
           ])
         )
@@ -1416,14 +1769,14 @@ ${roteiroBruto}`;
       } else {
         if (
           body.traduzirAuto !== true ||
-          !env.GEMINI_API_KEY
+          (!env.GEMINI_API_KEY && !env.DEEPL_API_KEY && !env.AI)
         ) {
           throw new HttpError(
             `A publicação exige a tradução completa para ${codigo.toUpperCase()}.`
           );
         }
 
-        const resposta = await traduzirComGemini(
+        const resposta = await traduzirTexto(
           {
             ...dadosPt,
             afiliados_textos: afiliados.map(
@@ -1435,7 +1788,10 @@ ${roteiroBruto}`;
             ),
           },
           idiomaNome,
-          env.GEMINI_API_KEY
+          codigo,
+          env.GEMINI_API_KEY,
+          env.DEEPL_API_KEY,
+          env.AI
         );
 
         dadosLang = validarDadosIdioma(
