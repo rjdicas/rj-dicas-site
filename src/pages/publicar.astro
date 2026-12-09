@@ -130,6 +130,15 @@ import '../styles/global.css';
           id="modo-edicao"
           class="mt-3 hidden rounded-xl bg-blue-50 p-3 text-sm font-semibold text-blue-900"
         ></p>
+        <label class="mt-3 flex items-center gap-2 text-xs font-bold text-blue-950">
+          <input
+            id="c-so-mudou"
+            type="checkbox"
+            checked
+            class="h-4 w-4 accent-amber-500"
+          />
+          Na edição, traduzir só o que mudou (mais rápido — o resto é reaproveitado)
+        </label>
       </section>
 
       <form id="publish-form" class="space-y-6">
@@ -332,6 +341,41 @@ import '../styles/global.css';
 
       let coverBase64 = '';
       let traducoesProntas: Record<string, unknown> | null = null;
+
+      // Original carregado na edição, para comparar só o que mudou.
+      let ptOriginal: Record<string, string> | null = null;
+      let updatedDateOriginal: string | null = null;
+      let traducoesOriginais: Record<string, any> | null = null;
+      let afiliadosOriginais: Array<{
+        parceiro: string;
+        texto: string;
+        url: string;
+        imagem?: string;
+        descricao?: string;
+      }> = [];
+
+      // ID de parceiro da GetYourGuide do Leko (veio no link que ele mandou).
+      // Se o ID mudar, troque só aqui.
+      const GYG_PARTNER_ID = 'GNC9WBP';
+
+      // Completa o link da GetYourGuide com o ID de parceiro quando falta.
+      // Se o link já tem partner_id, não mexe em nada.
+      function completarLinkAfiliado(parceiro: string, url: string): string {
+        if (parceiro !== 'getyourguide') return url;
+        try {
+          const u = new URL(url);
+          if (!u.hostname.endsWith('getyourguide.com')) return url;
+          if (!u.searchParams.get('partner_id')) {
+            u.searchParams.set('partner_id', GYG_PARTNER_ID);
+          }
+          if (!u.searchParams.get('utm_medium')) {
+            u.searchParams.set('utm_medium', 'online_publisher');
+          }
+          return u.toString();
+        } catch {
+          return url;
+        }
+      }
       let slugManual = false;
       let pubDateOriginal: string | null = null;
       let modoEdicao = false;
@@ -539,6 +583,63 @@ import '../styles/global.css';
         return '';
       }
 
+      // Lê o bloco "afiliados:" do cabeçalho do guia.
+      function lerAfiliados(
+        bloco: string
+      ): Array<{
+        parceiro: string;
+        texto: string;
+        url: string;
+        imagem?: string;
+        descricao?: string;
+      }> {
+        const linhas = bloco.split(/\r?\n/);
+        const lista: Array<{
+          parceiro: string;
+          texto: string;
+          url: string;
+          imagem?: string;
+          descricao?: string;
+        }> = [];
+        let dentro = false;
+        let atual: {
+          parceiro: string;
+          texto: string;
+          url: string;
+          imagem?: string;
+          descricao?: string;
+        } | null = null;
+
+        const aplicar = (chave: string, valor: string) => {
+          if (!atual) return;
+          if (chave === 'parceiro') atual.parceiro = valor;
+          else if (chave === 'texto') atual.texto = valor;
+          else if (chave === 'url') atual.url = valor;
+          else if (chave === 'imagem') atual.imagem = valor;
+          else if (chave === 'descricao') atual.descricao = valor;
+        };
+
+        for (const linha of linhas) {
+          if (/^afiliados:\s*$/.test(linha)) {
+            dentro = true;
+            continue;
+          }
+          if (!dentro) continue;
+          if (/^\S/.test(linha)) break;
+          const item = linha.match(/^\s+-\s+(\w+):\s*(.*)$/);
+          if (item) {
+            if (atual) lista.push(atual);
+            atual = { parceiro: 'mercadolivre', texto: '', url: '' };
+            aplicar(item[1], valorYaml(item[2]));
+            continue;
+          }
+          const campo = linha.match(/^\s+(\w+):\s*(.*)$/);
+          if (campo && atual) aplicar(campo[1], valorYaml(campo[2]));
+        }
+        if (atual) lista.push(atual);
+        return lista.filter((a) => a.texto && a.url);
+      }
+
       async function carregarGuiaExistente() {
         const slug =
           editarSelect.value ||
@@ -594,6 +695,66 @@ import '../styles/global.css';
           setCheck('c-pordosol', lerCampo(bloco, 'porDoSol') === 'true');
           setCheck('c-destaque', lerCampo(bloco, 'destaque') === 'true');
 
+          // Guarda a data de atualização atual: se só os links mudarem,
+          // ela é mantida em vez de virar hoje.
+          updatedDateOriginal = lerCampo(bloco, 'updatedDate') || null;
+
+          // Guarda o original em português para comparar só o que mudou.
+          ptOriginal = {
+            title: fTitle.value,
+            description: getVal('f-desc'),
+            coverAlt: getVal('f-cover-alt'),
+            bairro: getVal('f-bairro'),
+            horario: getVal('f-horario'),
+            ingresso: getVal('f-ingresso'),
+            transporte: getVal('f-transporte'),
+            markdown: getVal('f-markdown'),
+          };
+
+          // Traz os links de parceiro que já existem no guia.
+          afiliadosOriginais = lerAfiliados(bloco);
+          afiliadosOriginais.forEach((af) => {
+            adicionarLinhaAfiliado(
+              af.parceiro,
+              af.texto,
+              af.url,
+              af.imagem || '',
+              af.descricao || ''
+            );
+          });
+
+          // Baixa as 5 traduções que já existem, para reaproveitar o que não mudou.
+          traducoesOriginais = {};
+          await Promise.all(
+            ['en', 'es', 'fr', 'ja', 'zh'].map(async (cod) => {
+              try {
+                const r = await fetch(
+                  `https://raw.githubusercontent.com/rjdicas/rj-dicas-site/main/src/content/dicas/${cod}/${slug}.mdx`
+                );
+                if (!r.ok) return;
+                const txt = await r.text();
+                const pp = txt.split(/^---[ \t]*$/m);
+                if (pp.length < 3) return;
+                const b = pp[1];
+                const afs = lerAfiliados(b);
+                (traducoesOriginais as Record<string, any>)[cod] = {
+                  title: lerCampo(b, 'title'),
+                  description: lerCampo(b, 'description'),
+                  coverAlt: lerCampo(b, 'coverAlt'),
+                  bairro: lerCampo(b, 'bairro'),
+                  horario: lerServico(b, 'horario'),
+                  ingresso: lerServico(b, 'ingresso'),
+                  transporte: lerServico(b, 'transporte'),
+                  markdown: pp.slice(2).join('---').trim(),
+                  afiliados_textos: afs.map((a) => a.texto),
+                  afiliados_descricoes: afs.map((a) => a.descricao || ''),
+                };
+              } catch {
+                // Se uma tradução não carregar, ela será traduzida por completo.
+              }
+            })
+          );
+
           const capa = lerCampo(bloco, 'cover');
           if (capa) {
             getEl('cover-status').textContent =
@@ -610,7 +771,7 @@ import '../styles/global.css';
             'Editando: ' +
             slug +
             (dataPubBr ? ' — publicação original em ' + dataPubBr + ' (será mantida).' : '.') +
-            ' A data de atualização será hoje.';
+            ' A data de atualização será hoje, se você mudar o texto do guia. Só mudar links, destaque ou selos não muda a data.';
           modoEdicaoBox.classList.remove('hidden');
           mostrarEditarStatus(
             "Guia '" + slug + "' carregado. Edite os campos e clique em Publicar."
@@ -812,6 +973,10 @@ import '../styles/global.css';
 
         coverBase64 = '';
         traducoesProntas = null;
+        ptOriginal = null;
+        updatedDateOriginal = null;
+        traducoesOriginais = null;
+        afiliadosOriginais = [];
         slugManual = false;
 
         getEl('cover-status').textContent =
@@ -1081,13 +1246,205 @@ import '../styles/global.css';
               }
             });
 
+          // Completa o link da GetYourGuide com o ID de parceiro quando falta.
+          afiliados.forEach((af) => {
+            af.url = completarLinkAfiliado(af.parceiro, af.url);
+          });
+
+          // Se só links, destaque ou selos mudarem, a data de
+          // "Atualizado em" é mantida. Só muda para hoje quando o texto muda.
+          let manterDataAtualizacao = false;
+
+          // Edição com "traduzir só o que mudou": compara com o original,
+          // traduz só os campos alterados e reaproveita o resto.
+          if (
+            modoEdicao &&
+            getCheck('c-so-mudou') &&
+            ptOriginal &&
+            traducoesOriginais
+          ) {
+            try {
+              mostrarStatus(
+                'Comparando com o original e traduzindo só o que mudou...',
+                'info'
+              );
+
+              const ptAtual: Record<string, string> = {
+                title: fTitle.value.trim(),
+                description: getVal('f-desc').trim(),
+                coverAlt: getVal('f-cover-alt').trim(),
+                bairro: getVal('f-bairro').trim(),
+                horario: getVal('f-horario').trim(),
+                ingresso: getVal('f-ingresso').trim(),
+                transporte: getVal('f-transporte').trim(),
+                markdown: getVal('f-markdown').trim(),
+              };
+
+              const campos: Record<string, unknown> = {};
+              const original = ptOriginal as Record<string, string>;
+
+              // Nenhum campo de texto mudou: mantém a data de atualização.
+              manterDataAtualizacao = ![
+                'title',
+                'description',
+                'coverAlt',
+                'bairro',
+                'horario',
+                'ingresso',
+                'transporte',
+                'markdown',
+              ].some((chave) => ptAtual[chave] !== original[chave]);
+              (
+                [
+                  'title',
+                  'description',
+                  'coverAlt',
+                  'bairro',
+                  'horario',
+                  'ingresso',
+                  'transporte',
+                  'markdown',
+                ] as const
+              ).forEach((chave) => {
+                if (ptAtual[chave] !== original[chave]) {
+                  campos[chave] = ptAtual[chave];
+                }
+              });
+
+              const textosMudaram = afiliados.some(
+                (af, i) =>
+                  af.texto !== (afiliadosOriginais[i]?.texto || '')
+              );
+              const descsMudaram = afiliados.some(
+                (af, i) =>
+                  (af.descricao || '') !==
+                  (afiliadosOriginais[i]?.descricao || '')
+              );
+
+              if (textosMudaram) {
+                campos.afiliados_textos = afiliados.map((af, i) =>
+                  af.texto !== (afiliadosOriginais[i]?.texto || '')
+                    ? af.texto
+                    : ''
+                );
+              }
+
+              if (descsMudaram) {
+                campos.afiliados_descricoes = afiliados.map((af, i) =>
+                  (af.descricao || '') !==
+                  (afiliadosOriginais[i]?.descricao || '')
+                    ? af.descricao || ''
+                    : ''
+                );
+              }
+
+              const prontos: Record<string, any> = {};
+
+              if (Object.keys(campos).length > 0) {
+                const resTrad = await fetch('/api/publicar', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    action: 'traduzir_campos',
+                    campos,
+                  }),
+                });
+
+                const dadosTrad = await lerJson(resTrad);
+
+                if (!resTrad.ok) {
+                  throw new Error(
+                    dadosTrad.error ||
+                      'Não foi possível traduzir os campos alterados.'
+                  );
+                }
+
+                for (const cod of ['en', 'es', 'fr', 'ja', 'zh']) {
+                  const orig = (traducoesOriginais as Record<string, any>)[
+                    cod
+                  ];
+                  if (!orig) continue;
+                  const trad =
+                    (dadosTrad.traducoes as Record<string, any>)[cod] ||
+                    {};
+                  const textosOrig: string[] = Array.isArray(
+                    orig.afiliados_textos
+                  )
+                    ? orig.afiliados_textos
+                    : [];
+                  const descsOrig: string[] = Array.isArray(
+                    orig.afiliados_descricoes
+                  )
+                    ? orig.afiliados_descricoes
+                    : [];
+                  const textosTrad: string[] = Array.isArray(
+                    trad.afiliados_textos
+                  )
+                    ? trad.afiliados_textos
+                    : [];
+                  const descsTrad: string[] = Array.isArray(
+                    trad.afiliados_descricoes
+                  )
+                    ? trad.afiliados_descricoes
+                    : [];
+
+                  prontos[cod] = {
+                    ...orig,
+                    ...(trad.title ? { title: trad.title } : {}),
+                    ...(trad.description
+                      ? { description: trad.description }
+                      : {}),
+                    ...(trad.coverAlt ? { coverAlt: trad.coverAlt } : {}),
+                    ...(trad.bairro ? { bairro: trad.bairro } : {}),
+                    ...(trad.horario ? { horario: trad.horario } : {}),
+                    ...(trad.ingresso ? { ingresso: trad.ingresso } : {}),
+                    ...(trad.transporte
+                      ? { transporte: trad.transporte }
+                      : {}),
+                    ...(trad.markdown ? { markdown: trad.markdown } : {}),
+                    afiliados_textos: afiliados.map((_, i) =>
+                      typeof textosTrad[i] === 'string' &&
+                      textosTrad[i].trim()
+                        ? textosTrad[i].slice(0, 240).trim()
+                        : textosOrig[i] || ''
+                    ),
+                    afiliados_descricoes: afiliados.map((_, i) =>
+                      typeof descsTrad[i] === 'string' &&
+                      descsTrad[i].trim()
+                        ? descsTrad[i].slice(0, 200).trim()
+                        : descsOrig[i] || ''
+                    ),
+                  };
+                }
+              } else {
+                for (const cod of ['en', 'es', 'fr', 'ja', 'zh']) {
+                  const orig = (traducoesOriginais as Record<string, any>)[
+                    cod
+                  ];
+                  if (orig) prontos[cod] = orig;
+                }
+              }
+
+              traducoesProntas = prontos;
+            } catch (err) {
+              mostrarStatus((err as Error).message, 'err');
+              btn.disabled = false;
+              btn.textContent = 'Publicar Agora no Site';
+              return;
+            }
+          }
+
           const hojeIso = new Date().toISOString().slice(0, 10);
           const payload = {
             action: 'publish',
             author: 'Leko Castro',
             modoEdicao,
             pubDateOriginal,
-            updatedDate: modoEdicao ? hojeIso : null,
+            updatedDate: modoEdicao
+              ? manterDataAtualizacao
+                ? updatedDateOriginal || pubDateOriginal || hojeIso
+                : hojeIso
+              : null,
             slug: fSlug.value.trim(),
             regiao: getVal('f-regiao'),
             gratuito: getCheck('c-gratuito'),
