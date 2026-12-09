@@ -1273,6 +1273,18 @@ import '../styles/global.css';
                 'info'
               );
 
+              // Se alguma tradução não baixou ao carregar o guia, não publica:
+              // sem ela, o servidor traduziria o guia inteiro e demoraria.
+              const faltando = ['en', 'es', 'fr', 'ja', 'zh'].filter(
+                (cod) =>
+                  !(traducoesOriginais as Record<string, any>)[cod]
+              );
+              if (faltando.length > 0) {
+                throw new Error(
+                  `Não consegui baixar a tradução em ${faltando.join(', ')}. Clica de novo em "Carregar no Formulário" e tenta de novo.`
+                );
+              }
+
               const ptAtual: Record<string, string> = {
                 title: fTitle.value.trim(),
                 description: getVal('f-desc').trim(),
