@@ -290,9 +290,23 @@ import '../styles/global.css';
           <div id="afiliados-list" class="mt-3 space-y-2.5"></div>
         </section>
 
+        <!-- Combine com esse passeio -->
+        <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h2 class="text-base font-extrabold text-blue-950">
+            4. Combine com esse passeio (Opcional — escolha até 3)
+          </h2>
+          <p class="mt-1 text-xs text-slate-500">
+            Marque os guias que aparecem no fim deste guia, na seção "Combine com esse passeio".
+            Se não marcar nenhum, a seção não aparece.
+          </p>
+          <div id="relacionadas-list" class="mt-3 space-y-2">
+            <p class="text-xs text-slate-500">Carregando a lista de guias...</p>
+          </div>
+        </section>
+
         <!-- Corpo Markdown -->
         <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <label class="block text-base font-extrabold text-blue-950">4. Texto do Artigo (Markdown):*</label>
+          <label class="block text-base font-extrabold text-blue-950">5. Texto do Artigo (Markdown):*</label>
           <textarea
             id="f-markdown"
             rows="10"
@@ -357,6 +371,9 @@ import '../styles/global.css';
         imagem?: string;
         descricao?: string;
       }> = [];
+
+      // Slugs de todos os guias publicados (para a lista do "Combine").
+      let slugsGuias: string[] = [];
 
       // ID de parceiro da GetYourGuide do Leko (veio no link que ele mandou).
       // Se o ID mudar, troque só aqui.
@@ -522,6 +539,8 @@ import '../styles/global.css';
             .filter((n) => n.endsWith('.mdx'))
             .map((n) => n.replace(/\.mdx$/, ''))
             .sort();
+          slugsGuias = slugs;
+          carregarOpcoesRelacionadas();
           editarSelect.replaceChildren();
           const vazio = document.createElement('option');
           vazio.value = '';
@@ -546,6 +565,13 @@ import '../styles/global.css';
           input.className =
             'flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm';
           editarSelect.after(input);
+          const listaRel = getEl('relacionadas-list');
+          listaRel.replaceChildren();
+          const aviso = document.createElement('p');
+          aviso.className = 'text-xs text-slate-500';
+          aviso.textContent =
+            'Lista de guias indisponível — não dá para escolher os relacionados agora.';
+          listaRel.appendChild(aviso);
         }
       }
 
@@ -644,6 +670,98 @@ import '../styles/global.css';
         return lista.filter((a) => a.texto && a.url);
       }
 
+      // Lê a lista "relacionadas:" do cabeçalho do guia.
+      function lerRelacionadas(bloco: string): string[] {
+        const linhas = bloco.split(/\r?\n/);
+        const lista: string[] = [];
+        let dentro = false;
+        for (const linha of linhas) {
+          if (/^relacionadas:\s*$/.test(linha)) {
+            dentro = true;
+            continue;
+          }
+          if (!dentro) continue;
+          if (/^\S/.test(linha)) break;
+          const m = linha.match(/^\s+-\s*"?([^"\n]+)"?\s*$/);
+          if (m) lista.push(m[1].trim());
+        }
+        return lista;
+      }
+
+      // Monta a lista de caixinhas do "Combine com esse passeio"
+      // com todos os guias publicados. Nenhuma vem marcada:
+      // o Leko escolhe quais aparecem.
+      async function carregarOpcoesRelacionadas() {
+        const lista = getEl('relacionadas-list');
+        lista.replaceChildren();
+        if (slugsGuias.length === 0) {
+          const vazio = document.createElement('p');
+          vazio.className = 'text-xs text-slate-500';
+          vazio.textContent = 'Nenhum guia publicado ainda.';
+          lista.appendChild(vazio);
+          return;
+        }
+        const titulos = await Promise.all(
+          slugsGuias.map(async (slug) => {
+            try {
+              const r = await fetch(
+                `https://raw.githubusercontent.com/rjdicas/rj-dicas-site/main/src/content/dicas/pt/${slug}.mdx`
+              );
+              if (!r.ok) return slug;
+              const txt = await r.text();
+              const partes = txt.split(/^---[ \t]*$/m);
+              if (partes.length < 3) return slug;
+              return lerCampo(partes[1], 'title') || slug;
+            } catch {
+              return slug;
+            }
+          })
+        );
+        slugsGuias.forEach((slug, i) => {
+          const label = document.createElement('label');
+          label.className =
+            'flex items-start gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-sm';
+          const box = document.createElement('input');
+          box.type = 'checkbox';
+          box.className = 'rel-check mt-0.5 h-4 w-4 accent-amber-500';
+          box.value = slug;
+          box.addEventListener('change', limitarRelacionadas);
+          const texto = document.createElement('span');
+          texto.textContent = titulos[i] + ' (' + slug + ')';
+          label.append(box, texto);
+          lista.appendChild(label);
+        });
+      }
+
+      // No máximo 3 marcados: quando chega a 3, trava os outros.
+      // O próprio guia também fica travado (não combina com ele mesmo).
+      function limitarRelacionadas() {
+        const slugAtual = fSlug.value.trim();
+        const marcadas = document.querySelectorAll(
+          '#relacionadas-list input.rel-check:checked'
+        ).length;
+        document
+          .querySelectorAll('#relacionadas-list input.rel-check')
+          .forEach((box) => {
+            const input = box as HTMLInputElement;
+            input.disabled =
+              input.value === slugAtual ||
+              (!input.checked && marcadas >= 3);
+          });
+      }
+
+      // Marca as caixinhas salvas no guia.
+      function marcarRelacionadas(selecionadas: string[]) {
+        document
+          .querySelectorAll('#relacionadas-list input.rel-check')
+          .forEach((box) => {
+            (box as HTMLInputElement).checked = selecionadas.includes(
+              (box as HTMLInputElement).value
+            );
+          });
+        limitarRelacionadas();
+      }
+
       async function carregarGuiaExistente() {
         const slug =
           editarSelect.value ||
@@ -726,6 +844,9 @@ import '../styles/global.css';
               af.descricao || ''
             );
           });
+
+          // Marca os guias do "Combine" que já estão salvos no guia.
+          marcarRelacionadas(lerRelacionadas(bloco));
 
           // Baixa as 5 traduções que já existem, para reaproveitar o que não mudou.
           traducoesOriginais = {};
@@ -975,6 +1096,14 @@ import '../styles/global.css';
 
         afiliadosList.replaceChildren();
 
+        document
+          .querySelectorAll('#relacionadas-list input.rel-check')
+          .forEach((box) => {
+            const input = box as HTMLInputElement;
+            input.checked = false;
+            input.disabled = false;
+          });
+
         coverBase64 = '';
         traducoesProntas = null;
         ptOriginal = null;
@@ -1078,6 +1207,14 @@ import '../styles/global.css';
                   af.descricao || ''
                 );
               }
+            );
+          }
+
+          if (Array.isArray(dados.relacionadas)) {
+            marcarRelacionadas(
+              dados.relacionadas.filter(
+                (s: unknown) => typeof s === 'string'
+              )
             );
           }
 
@@ -1247,6 +1384,22 @@ import '../styles/global.css';
                   imagem: imagem || undefined,
                   descricao: descricao || undefined,
                 });
+              }
+            });
+
+          // Guias marcados no "Combine com esse passeio" (no máximo 3,
+          // sem o próprio guia).
+          const relacionadas: string[] = [];
+          document
+            .querySelectorAll('#relacionadas-list input.rel-check:checked')
+            .forEach((box) => {
+              const slug = (box as HTMLInputElement).value;
+              if (
+                slug &&
+                slug !== fSlug.value.trim() &&
+                relacionadas.length < 3
+              ) {
+                relacionadas.push(slug);
               }
             });
 
@@ -1475,6 +1628,7 @@ import '../styles/global.css';
             coverCredit: getVal('f-cover-credit').trim(),
             coverBase64,
             afiliados,
+            relacionadas,
             traduzirAuto: getCheck('c-traduzir'),
             traducoesProntas,
             pt: {

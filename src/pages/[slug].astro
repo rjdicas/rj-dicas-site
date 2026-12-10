@@ -6,22 +6,26 @@ export async function getStaticPaths() {
   const todasAsDicas = await getCollection('dicas');
   const dicasPt = todasAsDicas.filter((d) => d.id.startsWith('pt/'));
 
+  // O Astro só enxerga o que está DENTRO de getStaticPaths:
+  // uma função definida no frontmatter, fora daqui, não existe
+  // quando o build gera as rotas ("slugDe is not defined").
+  const slugDe = (dica: { id: string }) => dica.id.replace('pt/', '');
+  const porSlug = new Map(dicasPt.map((d) => [slugDe(d), d]));
+
   return dicasPt.map((dica) => {
-    const outras = dicasPt.filter((d) => d.id !== dica.id);
-    const mesmoBairro = outras.filter(
-      (d) => d.data.bairro.toLowerCase() === dica.data.bairro.toLowerCase()
-    );
-    const mesmaRegiao = outras.filter(
-      (d) =>
-        d.data.regiao === dica.data.regiao &&
-        d.data.bairro.toLowerCase() !== dica.data.bairro.toLowerCase()
-    );
+    // "Combine com esse passeio" é escolha manual no /publicar:
+    // só aparece o que o Leko marcou. Sem escolha salva, não aparece nada.
+    const relacionadas: typeof dicasPt = [];
+    for (const slug of dica.data.relacionadas ?? []) {
+      const rel = porSlug.get(slug);
+      if (rel && rel.id !== dica.id) relacionadas.push(rel);
+    }
 
     return {
       params: { slug: dica.id.replace('pt/', '') },
       props: {
         dica,
-        relacionadas: [...mesmoBairro, ...mesmaRegiao].slice(0, 3),
+        relacionadas: relacionadas.slice(0, 3),
       },
     };
   });
