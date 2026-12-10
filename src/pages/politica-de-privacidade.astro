@@ -1,39 +1,18 @@
 ---
-import '../styles/global.css';
+// src/pages/politica-de-privacidade.astro
+// Página institucional — usa o BaseLayout do site, igual aos guias:
+// canonical, hreflang, Open Graph, cabeçalho e rodapé padrão.
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<!doctype html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Política de Privacidade — Dicas Rio</title>
-    <meta
-      name="description"
-      content="Política de Privacidade do Dicas Rio: quais dados coletamos, para que usamos e quais são os seus direitos, conforme a LGPD."
-    />
-    <link rel="icon" type="image/png" href="/logo.png" />
-  </head>
-  <body class="min-h-screen bg-white text-slate-900 antialiased">
-    <header class="bg-blue-950 text-white shadow">
-      <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5">
-        <a href="/" class="flex items-center gap-2.5">
-          <span class="text-lg font-extrabold tracking-tight text-amber-400">Dicas Rio</span>
-          <span class="hidden text-xs font-semibold text-blue-100 sm:inline">• @rj.dicas</span>
-        </a>
-        <nav class="flex items-center gap-4 text-sm font-bold">
-          <a href="/" class="text-white hover:text-amber-400">Início</a>
-          <a href="/midia-kit" class="text-white hover:text-amber-400">Mídia Kit</a>
-        </nav>
-      </div>
-    </header>
+<BaseLayout title="Política de Privacidade — Dicas Rio" description="Política de Privacidade do Dicas Rio: quais dados coletamos, para que usamos e quais são os seus direitos, conforme a LGPD.">
+  <div class="mx-auto max-w-2xl">
 
-    <main class="mx-auto max-w-2xl px-4 py-12">
       <p class="text-sm font-bold uppercase tracking-wider text-slate-500">Política de Privacidade</p>
       <h1 class="mt-2 text-4xl font-extrabold leading-tight text-blue-950">
         Política de Privacidade
       </h1>
-      <p class="mt-4 text-sm text-slate-500">Última atualização: 7 de dezembro de 2026</p>
+      <p class="mt-4 text-sm text-slate-500">Última atualização: 10 de dezembro de 2026</p>
       <p class="mt-6 text-lg leading-relaxed text-slate-700">
         O Dicas Rio (https://dicasrio.com.br) respeita a sua privacidade. Esta política explica
         quais dados coletamos, para que usamos e quais são os seus direitos, conforme a Lei Geral
@@ -46,9 +25,9 @@ import '../styles/global.css';
         você entra em contato por e-mail, WhatsApp ou formulário (quando houver).
       </p>
       <p class="mt-4 leading-relaxed text-slate-700">
-        <strong>Dados de navegação:</strong> páginas visitadas, tempo de visita, tipo de dispositivo
-        e navegador, coletados de forma agregada por ferramentas de analytics, quando ativas. Esses
-        dados não identificam você diretamente.
+        <strong>Dados de navegação:</strong> páginas visitadas, tempo de visita, tipo de dispositivo,
+        navegador e cidade aproximada, coletados de forma agregada pelo Google Analytics 4 (GA4).
+        Esses dados não identificam você diretamente: o GA4 não recebe seu nome, e-mail ou endereço exato.
       </p>
       <p class="mt-4 leading-relaxed text-slate-700">
         Não coletamos senhas, dados de cartão ou documentos.
@@ -66,14 +45,22 @@ import '../styles/global.css';
 
       <h2 class="mt-10 text-2xl font-extrabold text-blue-950">3. Cookies</h2>
       <p class="mt-4 leading-relaxed text-slate-700">
-        O site pode usar cookies essenciais para funcionar e, se ativado, cookies de analytics para
-        entender o uso agregado do site. Você pode bloquear cookies nas configurações do seu navegador.
+        O site usa cookies essenciais para funcionar e, somente se você aceitar no aviso de cookies,
+        cookies do Google Analytics 4 para entender o uso agregado do site. Se você recusar, o Analytics
+        não registra a sua visita. Você pode mudar de ideia a qualquer momento: é só limpar os dados do
+        site no seu navegador que o aviso aparece de novo. Você também pode bloquear cookies nas
+        configurações do seu navegador.
       </p>
 
       <h2 class="mt-10 text-2xl font-extrabold text-blue-950">4. Links externos</h2>
       <p class="mt-4 leading-relaxed text-slate-700">
-        Nossos guias têm links para sites oficiais, Google Maps, Instagram e parceiros. Não somos
-        responsáveis pelas políticas de privacidade desses sites.
+        Nossos guias têm links para sites oficiais, Google Maps, Instagram e parceiros. Alguns links são
+        de parceiros (GetYourGuide, Mercado Livre): se você comprar por eles, você não paga nada a mais e
+        o Dicas Rio pode receber uma comissão — é assim que o guia se mantém gratuito. A página da Árvore
+        de Natal traz um vídeo incorporado do Instagram: ao assistir, o Instagram (Meta) pode coletar dados
+        da sua visita, conforme a política deles. O site é hospedado na Cloudflare, que processa dados
+        técnicos (como o endereço IP) para entregar as páginas com segurança. Não somos responsáveis pelas
+        políticas de privacidade desses serviços.
       </p>
 
       <h2 class="mt-10 text-2xl font-extrabold text-blue-950">5. Seus direitos (LGPD)</h2>
@@ -113,19 +100,5 @@ import '../styles/global.css';
           Fale com a gente →
         </a>
       </div>
-    </main>
-
-    <footer class="border-t border-slate-200 py-6 text-center text-sm text-slate-500">
-      <p>Dicas Rio — O seu guia prático do Rio de Janeiro</p>
-      <p class="mt-1">
-        <a href="/" class="underline">Início</a>
-        {' · '}
-        <a href="/sobre" class="underline">Sobre</a>
-        {' · '}
-        <a href="/contato" class="underline">Contato</a>
-        {' · '}
-        <a href="/midia-kit" class="underline">Mídia Kit</a>
-      </p>
-    </footer>
-  </body>
-</html>
+      </div>
+</BaseLayout>
