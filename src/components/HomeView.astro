@@ -13,9 +13,16 @@ const { lang = DEFAULT_LANG } = Astro.props;
 const t = UI[lang];
 
 const todasAsDicas = await getCollection('dicas');
+// Ordenação: "Todos os guias" mostra primeiro o guia atualizado
+// mais recentemente (data de atualização, ou de publicação quando
+// nunca foi atualizado).
 const dicasDoIdioma = todasAsDicas
   .filter((dica) => dica.id.startsWith(`${lang}/`))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  .sort(
+    (a, b) =>
+      (b.data.updatedDate ?? b.data.pubDate).valueOf() -
+      (a.data.updatedDate ?? a.data.pubDate).valueOf(),
+  );
 
 // Rótulos da seção de destaques por idioma.
 const rotulosDestaque: Record<Lang, { emDestaque: string; todosOsGuias: string }> = {
@@ -29,7 +36,29 @@ const rotulosDestaque: Record<Lang, { emDestaque: string; todosOsGuias: string }
 
 const rd = rotulosDestaque[lang];
 
-const guiasEmDestaque = dicasDoIdioma.filter((dica) => dica.data.destaque);
+// Ordem do carrossel "Em destaque", escolhida por você:
+// 1º Réveillon, 2º Árvore, 3º Cristo. Guia em destaque que não
+// estiver na lista vai para o fim, na ordem de atualização.
+const ordemDestaques = [
+  'reveillon-de-copacabana',
+  'arvore-de-natal-enseada-de-botafogo-2026',
+  'cristo-redentor',
+];
+const slugDoGuia = (id: string) =>
+  id.replace(/^[a-z]{2}\//, '').replace(/\.mdx$/, '');
+const guiasEmDestaque = dicasDoIdioma
+  .filter((dica) => dica.data.destaque)
+  .sort((a, b) => {
+    const ia = ordemDestaques.indexOf(slugDoGuia(a.id));
+    const ib = ordemDestaques.indexOf(slugDoGuia(b.id));
+    const pa = ia === -1 ? Number.MAX_SAFE_INTEGER : ia;
+    const pb = ib === -1 ? Number.MAX_SAFE_INTEGER : ib;
+    if (pa !== pb) return pa - pb;
+    return (
+      (b.data.updatedDate ?? b.data.pubDate).valueOf() -
+      (a.data.updatedDate ?? a.data.pubDate).valueOf()
+    );
+  });
 const demaisGuias = dicasDoIdioma.filter((dica) => !dica.data.destaque);
 
 const filtros = [
