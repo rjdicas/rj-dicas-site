@@ -22,6 +22,9 @@ const dicas = defineCollection({
       updatedDate: z.coerce.date().optional(),
       author: z.string().optional(),
       destaque: z.boolean().default(false),
+      // Guias do "Combine com esse passeio", escolhidos no /publicar.
+      // Sem nada aqui, a seção não aparece.
+      relacionadas: z.array(z.string()).optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
       coverCredit: z.string().optional(),
@@ -54,10 +57,6 @@ const dicas = defineCollection({
             parceiro: z
               .enum(['getyourguide', 'awin', 'mercadolivre', 'amazon', 'outro'])
               .optional(),
-            // Foto do produto (URL) e frase curta ligada ao guia.
-            // Quando existem, o guia mostra os produtos como cartões.
-            imagem: z.string().optional(),
-            descricao: z.string().optional(),
           })
         )
         .optional(),

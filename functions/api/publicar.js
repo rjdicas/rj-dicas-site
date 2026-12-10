@@ -526,6 +526,40 @@ function validarAfiliados(afiliados) {
   });
 }
 
+function validarRelacionadas(relacionadas) {
+  if (
+    !Array.isArray(relacionadas) ||
+    relacionadas.length > 3
+  ) {
+    throw new HttpError(
+      'Combine com esse passeio deve ter no máximo 3 guias.'
+    );
+  }
+
+  const vistos = new Set();
+
+  return relacionadas.map((slug, index) => {
+    if (
+      typeof slug !== 'string' ||
+      !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug.trim())
+    ) {
+      throw new HttpError(
+        `Guia relacionado ${index + 1} é inválido.`
+      );
+    }
+
+    const limpo = slug.trim();
+
+    if (vistos.has(limpo)) {
+      throw new HttpError('Guia relacionado repetido.');
+    }
+
+    vistos.add(limpo);
+
+    return limpo;
+  });
+}
+
 function validarImagemBase64(value) {
   if (
     value === undefined ||
@@ -611,7 +645,8 @@ function montarMdx(
   pubDate,
   updatedDate,
   author,
-  destaque
+  destaque,
+  relacionadas
 ) {
   const linhas = [
     '---',
@@ -689,6 +724,16 @@ function montarMdx(
       if (af.descricao) {
         linhas.push(`    descricao: "${escaparYaml(af.descricao)}"`);
       }
+    }
+  }
+
+  // Guias do "Combine com esse passeio", escolhidos no /publicar.
+  // Sem nada aqui, a seção não aparece.
+  if (relacionadas.length) {
+    linhas.push('relacionadas:');
+
+    for (const slug of relacionadas) {
+      linhas.push(`  - "${slug}"`);
     }
   }
 
@@ -1722,6 +1767,10 @@ ${roteiroBruto}`;
       body.afiliados || []
     );
 
+    const relacionadas = validarRelacionadas(
+      body.relacionadas || []
+    );
+
     const imagemBase64 = validarImagemBase64(
       body.coverBase64
     );
@@ -1853,7 +1902,8 @@ ${roteiroBruto}`;
             pubDate,
             updatedDate,
             author,
-            comum.destaque
+            comum.destaque,
+            relacionadas
           )
         ),
       })
