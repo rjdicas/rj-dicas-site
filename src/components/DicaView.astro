@@ -115,6 +115,24 @@ const rotulosProdutos: Record<
 };
 const rp = rotulosProdutos[lang];
 
+// Aviso de conferência de preços: aparece no fim do guia, só quando o
+// passeio não é gratuito. A data é a da última atualização do guia
+// (ou da publicação, quando ele nunca foi atualizado).
+const rotulosPrecos: Record<Lang, (data: string) => string> = {
+  pt: (d) =>
+    `Preços conferidos em ${d} — podem mudar. Confirme no site oficial no dia do passeio.`,
+  en: (d) =>
+    `Prices checked on ${d} — they can change. Check the official website on the day of your visit.`,
+  es: (d) =>
+    `Precios consultados el ${d} — pueden cambiar. Confirma en el sitio web oficial el día del paseo.`,
+  fr: (d) =>
+    `Tarifs vérifiés le ${d} — ils peuvent changer. Vérifiez sur le site officiel le jour de votre visite.`,
+  ja: (d) =>
+    `料金確認日：${d} — 変更される場合があります。当日は公式サイトでご確認ください。`,
+  zh: (d) =>
+    `价格核实于 ${d} — 价格可能变动，请在出游当天查看官方网站确认。`,
+};
+
 // O título da seção de afiliados muda conforme o tipo de link:
 // só passeios (GetYourGuide) -> "Melhore seu passeio...";
 // só produtos (Mercado Livre, Amazon...) -> "Produtos indispensáveis...";
@@ -194,6 +212,9 @@ const schemaFaq =
   title={dica.data.title}
   description={dica.data.description}
   image={dica.data.cover?.src}
+  ogType="article"
+  articlePublishedTime={dica.data.pubDate.toISOString()}
+  articleModifiedTime={dica.data.updatedDate?.toISOString()}
 >
   <script
     slot="head"
@@ -266,6 +287,14 @@ const schemaFaq =
         )}
 
         <Content />
+
+        {/* Aviso de conferência de preços: só aparece quando o passeio
+          não é gratuito. */}
+        {!dica.data.gratuito && (
+          <p class="mt-8 border-t border-slate-200 pt-4 text-xs text-slate-500">
+            {rotulosPrecos[lang](dataAtualizacao ?? dataPublicacao)}
+          </p>
+        )}
 
         {/* Produtos de afiliados como cartões com foto. Os links abrem
           em uma nova aba, para o visitante não sair do guia. */}
