@@ -1,0 +1,100 @@
+---
+// Página hub: reúne guias por tema (grátis, com crianças, todos).
+// A lista é automática: guia novo com a marcação certa entra sozinho,
+// sem precisar editar esta página.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CardDica from './CardDica.astro';
+
+interface Props {
+  titulo: string;
+  descricao: string;
+  intro: string[];
+  filtro: 'todos' | 'gratuito' | 'criancas';
+}
+
+const { titulo, descricao, intro, filtro } = Astro.props;
+
+const todas = await getCollection('dicas');
+const guias = todas
+  .filter((dica) => dica.id.startsWith('pt/'))
+  .filter((dica) => {
+    if (filtro === 'gratuito') return dica.data.gratuito;
+    if (filtro === 'criancas') return dica.data.comCriancas;
+    return true;
+  })
+  .sort(
+    (a, b) =>
+      (b.data.updatedDate ?? b.data.pubDate).valueOf() -
+      (a.data.updatedDate ?? a.data.pubDate).valueOf(),
+  );
+
+const slugDoGuia = (id: string) =>
+  id.replace(/^pt\//, '').replace(/\.mdx?$/, '');
+
+// Lista estruturada para o Google entender que é uma coleção de guias.
+const listaSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: titulo,
+  numberOfItems: guias.length,
+  itemListElement: guias.map((dica, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: dica.data.title,
+    url: `https://dicasrio.com.br/${slugDoGuia(dica.id)}/`,
+  })),
+};
+
+const outrosHubs = [
+  { href: '/o-que-fazer-no-rio/', rotulo: 'O que fazer no Rio' },
+  { href: '/passeios-gratis-no-rio/', rotulo: 'Passeios grátis' },
+  { href: '/rio-com-criancas/', rotulo: 'Rio com crianças' },
+];
+---
+
+<BaseLayout lang="pt" title={`${titulo} | Dicas Rio`} description={descricao}>
+  <script type="application/ld+json" set:html={JSON.stringify(listaSchema)} />
+
+  <section class="mb-6 rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-5 text-white shadow-sm sm:p-8">
+    <h1 class="text-2xl font-extrabold tracking-tight sm:text-4xl">{titulo}</h1>
+    <p class="mt-2 max-w-2xl text-sm text-blue-100 sm:text-base">{intro[0]}</p>
+  </section>
+
+  <nav class="mb-6 flex flex-wrap gap-2" aria-label="Outras listas de guias">
+    {outrosHubs.map((hub) => (
+      <a
+        href={hub.href}
+        class="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-blue-300 hover:text-blue-900"
+      >
+        {hub.rotulo}
+      </a>
+    ))}
+  </nav>
+
+  <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    {guias.map((dica) => (
+      <CardDica
+        slug={slugDoGuia(dica.id)}
+        lang="pt"
+        title={dica.data.title}
+        description={dica.data.description}
+        bairro={dica.data.bairro ?? ''}
+        regiao={(dica.data.regiao ?? []).join(',')}
+        gratuito={dica.data.gratuito}
+        pertoMetro={dica.data.pertoMetro}
+        diaDeChuva={dica.data.diaDeChuva}
+        comCriancas={dica.data.comCriancas}
+        porDoSol={dica.data.porDoSol}
+        cover={dica.data.cover}
+        coverAlt={dica.data.coverAlt}
+      />
+    ))}
+  </section>
+
+  {intro[1] && (
+    <p class="mx-auto mt-10 max-w-3xl text-center text-sm leading-relaxed text-slate-500">
+      {intro[1]}
+    </p>
+  )}
+</BaseLayout>
