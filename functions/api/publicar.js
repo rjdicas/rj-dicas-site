@@ -623,6 +623,59 @@ function validarRelacionadas(relacionadas) {
   });
 }
 
+// Evento com data marcada (opcional): início e fim andam juntos.
+// Aceita o formato do campo de data/hora do formulário
+// ("2026-12-31T18:00", horário do Rio) e o formato completo com fuso
+// ("2026-12-31T18:00:00-03:00", vindo de Pacote JSON). Devolve os dois
+// normalizados com fuso -03:00, ou os dois vazios (sem evento).
+function validarEvento(inicio, fim) {
+  const normalizar = (valor, nome) => {
+    if (valor === undefined || valor === null || valor === '') return '';
+    if (typeof valor !== 'string') {
+      throw new HttpError(`${nome} do evento é inválido.`);
+    }
+    const texto = valor.trim();
+    // Campo de data/hora do formulário: sem segundos e sem fuso.
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(texto)) {
+      const completo = `${texto}:00-03:00`;
+      if (Number.isNaN(Date.parse(completo))) {
+        throw new HttpError(`${nome} do evento é inválido.`);
+      }
+      return completo;
+    }
+    // Formato completo com fuso (ex.: 2026-12-31T18:00:00-03:00 ou Z).
+    if (
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:\d{2})$/.test(
+        texto
+      ) &&
+      !Number.isNaN(Date.parse(texto))
+    ) {
+      return texto;
+    }
+    throw new HttpError(
+      `${nome} do evento deve ser uma data e hora válidas.`
+    );
+  };
+
+  const eventoInicio = normalizar(inicio, 'Início');
+  const eventoFim = normalizar(fim, 'Fim');
+
+  if (Boolean(eventoInicio) !== Boolean(eventoFim)) {
+    throw new HttpError(
+      'Evento precisa de início e fim. Preencha os dois ou deixe os dois vazios.'
+    );
+  }
+
+  if (
+    eventoInicio &&
+    Date.parse(eventoFim) <= Date.parse(eventoInicio)
+  ) {
+    throw new HttpError('O fim do evento precisa ser depois do início.');
+  }
+
+  return { eventoInicio, eventoFim };
+}
+
 function validarImagemBase64(value, nome = 'A capa', tamanhoMaximo = 4 * 1024 * 1024) {
   if (
     value === undefined ||
@@ -780,6 +833,13 @@ function montarMdx(
 
   if (comum.reelUrl) {
     linhas.push(`reelUrl: "${comum.reelUrl}"`);
+  }
+
+  // Evento com data marcada: campos comuns (iguais nos 6 idiomas).
+  // Só grava quando preenchidos; sem evento, nenhuma linha aparece.
+  if (comum.eventoInicio && comum.eventoFim) {
+    linhas.push(`eventoInicio: "${comum.eventoInicio}"`);
+    linhas.push(`eventoFim: "${comum.eventoFim}"`);
   }
 
   if (afiliadosIdioma.length) {
@@ -1894,6 +1954,10 @@ ${roteiroBruto}`;
         'Crédito da capa',
         250
       ),
+
+      // Evento opcional: validarEvento devolve os dois campos
+      // normalizados, ou os dois vazios quando não há evento.
+      ...validarEvento(body.eventoInicio, body.eventoFim),
     };
 
     const afiliados = validarAfiliados(

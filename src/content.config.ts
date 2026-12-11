@@ -64,6 +64,17 @@ const dicas = defineCollection({
         mapsUrl: optionalUrl,
       }),
       reelUrl: optionalUrl,
+      // Evento com data marcada (opcional): preenchidos no /publicar,
+      // fazem o guia ganhar o selo de evento do Google (schema Event).
+      // Sem os dois campos, o guia é um lugar comum, como sempre foi.
+      eventoInicio: z.preprocess((val) => {
+        if (typeof val === 'string' && val.trim() === '') return undefined;
+        return val;
+      }, z.coerce.date().optional()),
+      eventoFim: z.preprocess((val) => {
+        if (typeof val === 'string' && val.trim() === '') return undefined;
+        return val;
+      }, z.coerce.date().optional()),
       afiliados: z
         .array(
           z.object({
