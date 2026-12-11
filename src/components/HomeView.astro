@@ -264,6 +264,42 @@ const filtrosPrograma = [
   </div>
 
   <section id="lista-dicas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    {/* Guias em destaque também entram na lista, escondidos: eles só
+        aparecem aqui quando a pessoa busca ou filtra, para a busca
+        encontrar todos os guias, não só os fora do carrossel. */}
+    {guiasEmDestaque.map((dica) => {
+      const slugLimpo = dica.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
+      return (
+        <div
+          class="hidden"
+          data-card
+          data-destaque="true"
+          data-texto={`${dica.data.title} ${dica.data.bairro ?? ''} ${dica.data.description}`.toLowerCase()}
+          data-regiao={(dica.data.regiao ?? []).join(',')}
+          data-gratuito={String(dica.data.gratuito)}
+          data-metro={String(dica.data.pertoMetro)}
+          data-chuva={String(dica.data.diaDeChuva)}
+          data-criancas={String(dica.data.comCriancas)}
+          data-pordosol={String(dica.data.porDoSol)}
+        >
+          <CardDica
+            slug={slugLimpo}
+            lang={lang}
+            title={dica.data.title}
+            description={dica.data.description}
+            bairro={dica.data.bairro ?? ''}
+            regiao={(dica.data.regiao ?? []).join(',')}
+            gratuito={dica.data.gratuito}
+            pertoMetro={dica.data.pertoMetro}
+            diaDeChuva={dica.data.diaDeChuva}
+            comCriancas={dica.data.comCriancas}
+            porDoSol={dica.data.porDoSol}
+            cover={dica.data.cover}
+            coverAlt={dica.data.coverAlt}
+          />
+        </div>
+      );
+    })}
     {demaisGuias.map((dica) => {
       const slugLimpo = dica.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
       return (
@@ -334,7 +370,16 @@ const filtrosPrograma = [
         (programaAtivo === 'criancas' && criancas) ||
         (programaAtivo === 'pordosol' && pordosol);
 
-      if (bateTexto && bateRegiao && batePrograma) {
+      const ehDestaque = card.dataset.destaque === 'true';
+      const buscandoOuFiltrando =
+        termo.length > 0 || regiaoAtiva !== 'todas' || programaAtivo !== 'todos';
+
+      if (
+        bateTexto &&
+        bateRegiao &&
+        batePrograma &&
+        (!ehDestaque || buscandoOuFiltrando)
+      ) {
         card.classList.remove('hidden');
         visiveis++;
       } else {
