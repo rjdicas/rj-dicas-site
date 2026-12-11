@@ -12,6 +12,10 @@ const REGIOES = new Set([
   'barra-zona-oeste',
   'zona-norte',
   'arredores',
+  'regiao-serrana',
+  'regiao-dos-lagos',
+  'baixada-fluminense',
+  'costa-verde',
 ]);
 
 const PARCEIROS = new Set([
@@ -405,10 +409,10 @@ function validarDadosIdioma(dados, idioma) {
         250
       ) || titulo,
 
-    bairro: textoObrigatorio(
+    bairro: textoOpcional(
       dados.bairro,
       `Bairro (${idioma})`,
-      120
+      200
     ),
 
     horario: textoObrigatorio(
@@ -463,7 +467,7 @@ function aplicarAfiliadosTraduzidos(afiliados, fonte) {
   }));
 }
 
-function validarAfiliados(afiliados) {
+function validarAfiliados(afiliados, slug) {
   if (
     !Array.isArray(afiliados) ||
     afiliados.length > 10
@@ -492,6 +496,41 @@ function validarAfiliados(afiliados) {
       );
     }
 
+    // Foto do cartão: arquivo enviado (upload) tem prioridade sobre a
+    // URL digitada. O upload é salvo em public/afiliados/ no mesmo
+    // commit e o campo imagem vira o caminho local do arquivo.
+    const imagemUploadBase64 = validarImagemBase64(
+      afiliado.imagemBase64,
+      `Foto do afiliado ${index + 1}`,
+      1.5 * 1024 * 1024
+    );
+
+    let imagem = '';
+
+    if (imagemUploadBase64) {
+      imagem = `/afiliados/${slug}-${index + 1}.webp`;
+    } else if (
+      typeof afiliado.imagem === 'string' &&
+      afiliado.imagem.trim().startsWith('/afiliados/')
+    ) {
+      // Foto já enviada antes (edição de guia): mantém o caminho local.
+      const caminho = afiliado.imagem.trim();
+
+      if (!/^\/afiliados\/[a-z0-9-]+\.webp$/.test(caminho)) {
+        throw new HttpError(
+          `Foto do afiliado ${index + 1} é inválida.`
+        );
+      }
+
+      imagem = caminho;
+    } else {
+      imagem = urlSegura(
+        afiliado.imagem,
+        `Foto do afiliado ${index + 1}`,
+        false
+      );
+    }
+
     return {
       parceiro,
 
@@ -506,11 +545,9 @@ function validarAfiliados(afiliados) {
         `URL do afiliado ${index + 1}`
       ),
 
-      imagem: urlSegura(
-        afiliado.imagem,
-        `Foto do afiliado ${index + 1}`,
-        false
-      ),
+      imagem,
+
+      imagemUploadBase64,
 
       descricao:
         afiliado.descricao === undefined ||
@@ -524,6 +561,32 @@ function validarAfiliados(afiliados) {
             ),
     };
   });
+}
+
+// Região opcional e múltipla: aceita lista (formato novo), texto único
+// (formato antigo/pacotes JSON antigos) ou nada. Devolve lista limpa,
+// sem repetidos, só com valores conhecidos.
+function validarRegioes(regiao) {
+  if (regiao === undefined || regiao === null || regiao === '') {
+    return [];
+  }
+
+  const lista = Array.isArray(regiao) ? regiao : [regiao];
+  const limpas = [];
+
+  for (const item of lista) {
+    if (typeof item !== 'string' || !REGIOES.has(item.trim())) {
+      throw new HttpError('Região inválida.');
+    }
+
+    const valor = item.trim();
+
+    if (!limpas.includes(valor)) {
+      limpas.push(valor);
+    }
+  }
+
+  return limpas;
 }
 
 function validarRelacionadas(relacionadas) {
@@ -560,7 +623,7 @@ function validarRelacionadas(relacionadas) {
   });
 }
 
-function validarImagemBase64(value) {
+function validarImagemBase64(value, nome = 'A capa', tamanhoMaximo = 4 * 1024 * 1024) {
   if (
     value === undefined ||
     value === null ||
@@ -571,7 +634,7 @@ function validarImagemBase64(value) {
 
   if (typeof value !== 'string') {
     throw new HttpError(
-      'A capa deve ser uma imagem WebP em Base64.'
+      `${nome} deve ser uma imagem WebP em Base64.`
     );
   }
 
@@ -585,7 +648,7 @@ function validarImagemBase64(value) {
     )
   ) {
     throw new HttpError(
-      'A capa WebP possui codificação Base64 inválida.'
+      `${nome} possui codificação Base64 inválida.`
     );
   }
 
@@ -599,17 +662,15 @@ function validarImagemBase64(value) {
     );
   }
 
-  const tamanhoMaximo = 4 * 1024 * 1024;
-
   if (bytes.length > tamanhoMaximo) {
     throw new HttpError(
-      'A capa WebP excede o limite de 4 MB.'
+      `${nome} excede o limite de ${Math.round(tamanhoMaximo / (1024 * 1024) * 10) / 10} MB.`
     );
   }
 
   if (bytes.length < 12) {
     throw new HttpError(
-      'O arquivo enviado não é uma imagem WebP válida.'
+      `${nome}: o arquivo enviado não é uma imagem WebP válida.`
     );
   }
 
@@ -685,9 +746,21 @@ function montarMdx(
     }
   }
 
+  // Região opcional e múltipla: grava como lista; sem região, omite.
+  if (comum.regiao && comum.regiao.length) {
+    linhas.push('regiao:');
+
+    for (const regiao of comum.regiao) {
+      linhas.push(`  - "${regiao}"`);
+    }
+  }
+
+  // Bairro opcional: sem bairro, omite a linha.
+  if (dadosIdioma.bairro) {
+    linhas.push(`bairro: "${escaparYaml(dadosIdioma.bairro)}"`);
+  }
+
   linhas.push(
-    `regiao: "${comum.regiao}"`,
-    `bairro: "${escaparYaml(dadosIdioma.bairro)}"`,
     `gratuito: ${comum.gratuito}`,
     `pertoMetro: ${comum.pertoMetro}`,
     `diaDeChuva: ${comum.diaDeChuva}`,
@@ -1301,6 +1374,30 @@ async function traduzirComCloudflare(payloadPt, idiomaCodigo, ai) {
   return remontarTraducao(payloadPt, itens, textos);
 }
 
+// Limite de tempo por tradutor: se um deles travar, a tentativa é
+// abandonada e o próximo tradutor entra na hora. Sem isso, a
+// publicação inteira estoura o tempo do servidor (erro 524).
+async function comLimiteDeTempo(promessa, ms, rotulo) {
+  let timer;
+  const limite = new Promise((_, rejeitar) => {
+    timer = setTimeout(
+      () =>
+        rejeitar(
+          new HttpError(
+            `${rotulo} demorou mais de ${Math.round(ms / 1000)}s - tentando o próximo tradutor.`,
+            400
+          )
+        ),
+      ms
+    );
+  });
+  try {
+    return await Promise.race([promessa, limite]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 // Traduz um guia: tenta o Gemini primeiro, depois o DeepL e, por
 // último, a IA do Cloudflare. Se todos falharem, mostra os motivos,
 // para dar para saber o que houve.
@@ -1316,7 +1413,11 @@ async function traduzirTexto(
 
   if (apiKeyGemini) {
     try {
-      return await traduzirComGemini(payloadPt, idiomaNome, apiKeyGemini);
+      return await comLimiteDeTempo(
+        traduzirComGemini(payloadPt, idiomaNome, apiKeyGemini),
+        20000,
+        `Gemini (${idiomaNome})`
+      );
     } catch (error) {
       erroGemini = error;
     }
@@ -1326,10 +1427,10 @@ async function traduzirTexto(
 
   if (apiKeyDeepL) {
     try {
-      const resultadoDeepL = await traduzirComDeepL(
-        payloadPt,
-        idiomaCodigo,
-        apiKeyDeepL
+      const resultadoDeepL = await comLimiteDeTempo(
+        traduzirComDeepL(payloadPt, idiomaCodigo, apiKeyDeepL),
+        15000,
+        `DeepL (${idiomaCodigo.toUpperCase()})`
       );
 
       if (resultadoDeepL) return resultadoDeepL;
@@ -1340,10 +1441,10 @@ async function traduzirTexto(
 
   if (ai) {
     try {
-      const resultadoCloudflare = await traduzirComCloudflare(
-        payloadPt,
-        idiomaCodigo,
-        ai
+      const resultadoCloudflare = await comLimiteDeTempo(
+        traduzirComCloudflare(payloadPt, idiomaCodigo, ai),
+        20000,
+        `Cloudflare (${idiomaCodigo.toUpperCase()})`
       );
 
       if (resultadoCloudflare) return resultadoCloudflare;
@@ -1603,8 +1704,32 @@ ${roteiroBruto}`;
         }
       }
 
-      if (Object.keys(pedido).length === 0) {
+      // Blocos do texto que mudaram (edição parágrafo a parágrafo):
+      // viajam junto dos textos de afiliados para reaproveitar o
+      // caminho de tradução que já existe, e voltam separados.
+      let blocosPedido = null;
+      if (campos.markdown_blocos !== undefined) {
+        if (
+          !Array.isArray(campos.markdown_blocos) ||
+          !campos.markdown_blocos.every((v) => typeof v === 'string')
+        ) {
+          throw new HttpError('Blocos de texto para traduzir são inválidos.');
+        }
+        blocosPedido = campos.markdown_blocos;
+      }
+
+      if (Object.keys(pedido).length === 0 && !(blocosPedido && blocosPedido.length > 0)) {
         throw new HttpError('Nenhum campo para traduzir.');
+      }
+
+      const textosAfiliados = Array.isArray(pedido.afiliados_textos)
+        ? pedido.afiliados_textos
+        : null;
+      if (blocosPedido && blocosPedido.length > 0) {
+        pedido.afiliados_textos = [
+          ...(textosAfiliados || []),
+          ...blocosPedido,
+        ];
       }
 
       // Traduz os 5 idiomas ao mesmo tempo, em paralelo.
@@ -1612,17 +1737,29 @@ ${roteiroBruto}`;
       // que o Cloudflare cortava a resposta com erro 502.
       const traducoes = Object.fromEntries(
         await Promise.all(
-          Object.entries(IDIOMAS).map(async ([codigo, idiomaNome]) => [
-            codigo,
-            await traduzirTexto(
+          Object.entries(IDIOMAS).map(async ([codigo, idiomaNome]) => {
+            const trad = await traduzirTexto(
               pedido,
               idiomaNome,
               codigo,
               env.GEMINI_API_KEY,
               env.DEEPL_API_KEY,
               env.AI
-            ),
-          ])
+            );
+            if (blocosPedido && blocosPedido.length > 0) {
+              const todos = Array.isArray(trad.afiliados_textos)
+                ? trad.afiliados_textos
+                : [];
+              const corte = textosAfiliados ? textosAfiliados.length : 0;
+              trad.markdown_blocos = todos.slice(corte);
+              if (textosAfiliados) {
+                trad.afiliados_textos = todos.slice(0, corte);
+              } else {
+                delete trad.afiliados_textos;
+              }
+            }
+            return [codigo, trad];
+          })
         )
       );
 
@@ -1700,12 +1837,8 @@ ${roteiroBruto}`;
       throw new HttpError('Slug inválido.');
     }
 
-    if (!REGIOES.has(body.regiao)) {
-      throw new HttpError('Região inválida.');
-    }
-
     const comum = {
-      regiao: body.regiao,
+      regiao: validarRegioes(body.regiao),
 
       gratuito: booleano(
         body.gratuito,
@@ -1764,8 +1897,22 @@ ${roteiroBruto}`;
     };
 
     const afiliados = validarAfiliados(
-      body.afiliados || []
+      body.afiliados || [],
+      slug
     );
+
+    // Limite total das fotos de afiliados enviadas de uma vez, para a
+    // publicação não estourar o tamanho máximo da solicitação (6 MB).
+    const totalUploadAfiliados = afiliados.reduce(
+      (soma, af) => soma + (af.imagemUploadBase64?.length || 0),
+      0
+    );
+
+    if (totalUploadAfiliados > 4.5 * 1024 * 1024) {
+      throw new HttpError(
+        'As fotos dos afiliados juntas são grandes demais. Envie fotos menores ou menos fotos de uma vez.'
+      );
+    }
 
     const relacionadas = validarRelacionadas(
       body.relacionadas || []
@@ -1858,6 +2005,14 @@ ${roteiroBruto}`;
       afiliadosPorIdioma[codigo] = afiliadosLang;
     }
 
+    // Bairro vazio no português = sem bairro em todos os idiomas
+    // (não deixa uma tradução antiga ou automática ressuscitar o campo).
+    if (!dadosPt.bairro) {
+      for (const codigo of Object.keys(dadosPorIdioma)) {
+        dadosPorIdioma[codigo].bairro = '';
+      }
+    }
+
     const caminhoCapa = `src/assets/dicas/${slug}.webp`;
 
     let capaExistente = false;
@@ -1915,6 +2070,17 @@ ${roteiroBruto}`;
         contentBase64: imagemBase64,
       });
     }
+
+    // Fotos de afiliados enviadas pelo formulário: vão para
+    // public/afiliados/ no mesmo commit dos artigos.
+    afiliados.forEach((af) => {
+      if (af.imagemUploadBase64 && af.imagem.startsWith('/afiliados/')) {
+        files.push({
+          path: `public${af.imagem}`,
+          contentBase64: af.imagemUploadBase64,
+        });
+      }
+    });
 
     await criarCommitAtomico({
       owner,
