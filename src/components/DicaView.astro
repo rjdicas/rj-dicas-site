@@ -59,6 +59,7 @@ const rotulosProdutos: Record<
     titulo: string;
     tituloProdutos: string;
     tituloPasseios: string;
+    tituloHoteis: string;
     aviso: string;
     botao: string;
     verEm: (nome: string) => string;
@@ -68,6 +69,7 @@ const rotulosProdutos: Record<
     titulo: 'Para aproveitar o passeio',
     tituloProdutos: 'Produtos indispensáveis pra esse programa',
     tituloPasseios: 'Melhore seu passeio com essas opções!',
+    tituloHoteis: 'Reserve sua hospedagem',
     aviso: 'Links de parceiros: se você comprar ou contratar por eles, você não paga nada a mais — e ajuda a manter o Dicas Rio gratuito.',
     botao: 'Ver produto',
     verEm: (nome) => `Ver na ${nome}`,
@@ -76,6 +78,7 @@ const rotulosProdutos: Record<
     titulo: 'To make the most of your outing',
     tituloProdutos: 'Must-have products for this outing',
     tituloPasseios: 'Make your outing even better with these options!',
+    tituloHoteis: 'Book your stay',
     aviso: 'Partner links: if you buy or book through them, it costs you nothing extra — and it helps keep Dicas Rio free.',
     botao: 'See product',
     verEm: (nome) => `See on ${nome}`,
@@ -84,6 +87,7 @@ const rotulosProdutos: Record<
     titulo: 'Para disfrutar tu paseo',
     tituloProdutos: 'Productos indispensables para este programa',
     tituloPasseios: '¡Mejora tu paseo con estas opciones!',
+    tituloHoteis: 'Reserva tu alojamiento',
     aviso: 'Enlaces de socios: si compras o contratas a través de ellos, no te cuestan nada extra — y ayudas a mantener Dicas Rio gratuito.',
     botao: 'Ver producto',
     verEm: (nome) => `Ver en ${nome}`,
@@ -92,6 +96,7 @@ const rotulosProdutos: Record<
     titulo: 'Pour profiter de votre sortie',
     tituloProdutos: 'Produits indispensables pour ce programme',
     tituloPasseios: 'Améliorez votre sortie avec ces options !',
+    tituloHoteis: 'Réservez votre hébergement',
     aviso: "Liens partenaires : si vous achetez ou réservez par leur intermédiaire, ils ne vous coûtent rien de plus — et vous aidez à maintenir Dicas Rio gratuit.",
     botao: 'Voir le produit',
     verEm: (nome) => `Voir sur ${nome}`,
@@ -100,6 +105,7 @@ const rotulosProdutos: Record<
     titulo: 'お出かけをもっと楽しむために',
     tituloProdutos: 'このプランに欠かせないアイテム',
     tituloPasseios: 'これらのオプションでお出かけをもっと楽しもう！',
+    tituloHoteis: '宿泊を予約する',
     aviso: 'パートナーリンク：こちらから購入・予約しても追加料金はかかりません。Dicas Rioを無料で続ける助けになります。',
     botao: '商品を見る',
     verEm: (nome) => `${nome}で見る`,
@@ -108,6 +114,7 @@ const rotulosProdutos: Record<
     titulo: '让您的出游更尽兴',
     tituloProdutos: '这个行程必备好物',
     tituloPasseios: '用这些选择让您的出游更精彩！',
+    tituloHoteis: '预订您的住宿',
     aviso: '合作伙伴链接：通过它们购买或预订不会让您多花一分钱，还能帮助 Dicas Rio 保持免费。',
     botao: '查看商品',
     verEm: (nome) => `在 ${nome} 查看`,
@@ -135,19 +142,25 @@ const rotulosPrecos: Record<Lang, (data: string) => string> = {
 
 // O título da seção de afiliados muda conforme o tipo de link:
 // só passeios (GetYourGuide) -> "Melhore seu passeio...";
+// só hotéis (Trivago via Awin) -> "Reserve sua hospedagem";
 // só produtos (Mercado Livre, Amazon...) -> "Produtos indispensáveis...";
 // misturado -> título genérico "Para aproveitar o passeio".
 const soPasseios = (dica.data.afiliados ?? []).every(
   (item) => item.parceiro === 'getyourguide',
+);
+const soHoteis = (dica.data.afiliados ?? []).every(
+  (item) => item.parceiro === 'awin',
 );
 const soProdutos = (dica.data.afiliados ?? []).every(
   (item) => item.parceiro !== 'getyourguide',
 );
 const tituloAfiliados = soPasseios
   ? rp.tituloPasseios
-  : soProdutos
-    ? rp.tituloProdutos
-    : rp.titulo;
+  : soHoteis
+    ? rp.tituloHoteis
+    : soProdutos
+      ? rp.tituloProdutos
+      : rp.titulo;
 
 const siteBase = Astro.site || 'https://dicasrio.com.br';
 const schemaAttraction = {
@@ -308,7 +321,7 @@ const schemaFaq =
             <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {dica.data.afiliados.map((item) => {
                 // O botão mostra o nome do parceiro: "Ver na GetYourGuide",
-                // "Ver na Mercado Livre", "Ver na Amazon".
+                // "Ver na Mercado Livre", "Ver na Amazon", "Ver na Trivago".
                 const nomeParceiro =
                   item.parceiro === 'mercadolivre'
                     ? 'Mercado Livre'
@@ -316,7 +329,9 @@ const schemaFaq =
                       ? 'Amazon'
                       : item.parceiro === 'getyourguide'
                         ? 'GetYourGuide'
-                        : '';
+                        : item.parceiro === 'awin'
+                          ? 'Trivago'
+                          : '';
                 const rotuloBotao = nomeParceiro
                   ? rp.verEm(nomeParceiro)
                   : rp.botao;
