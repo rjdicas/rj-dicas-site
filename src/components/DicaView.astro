@@ -203,9 +203,10 @@ if (secaoFaqMatch) {
   }
 }
 
-// Schema de Evento para guias com data marcada (Réveillon e árvores
-// de Natal). Ajuda o Google a entender que é um evento com data,
-// e não só um lugar.
+// Schema de Evento para guias com data marcada. Ajuda o Google a
+// entender que é um evento com data, e não só um lugar. As datas vêm
+// dos campos eventoInicio/eventoFim do /publicar; o mapa abaixo é só
+// reserva para Réveillon e árvores de Natal, publicados antes.
 const slugGuia = dica.id.replace(/^[a-z]{2}\//, '').replace(/\.mdx?$/, '');
 const eventosPorSlug: Record<
   string,
@@ -224,7 +225,22 @@ const eventosPorSlug: Record<
     endDate: '2027-01-06T23:59:00-03:00',
   },
 };
-const dadosEvento = eventosPorSlug[slugGuia];
+// Datas do evento: primeiro as preenchidas no /publicar
+// (eventoInicio/eventoFim no cabeçalho do guia); o mapa acima é só
+// reserva para os 3 guias publicados antes desses campos existirem.
+// O fuso é sempre o do Rio (-03:00; o Brasil não tem mais horário
+// de verão).
+const formatarDataEvento = (data: Date) =>
+  new Date(data.getTime() - 3 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 19) + '-03:00';
+const dadosEvento =
+  dica.data.eventoInicio && dica.data.eventoFim
+    ? {
+        startDate: formatarDataEvento(dica.data.eventoInicio),
+        endDate: formatarDataEvento(dica.data.eventoFim),
+      }
+    : eventosPorSlug[slugGuia];
 const schemaEvento = dadosEvento
   ? {
       '@context': 'https://schema.org',
