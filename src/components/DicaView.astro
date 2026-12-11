@@ -203,6 +203,63 @@ if (secaoFaqMatch) {
   }
 }
 
+// Schema de Evento para guias com data marcada (Réveillon e árvores
+// de Natal). Ajuda o Google a entender que é um evento com data,
+// e não só um lugar.
+const slugGuia = dica.id.replace(/^[a-z]{2}\//, '').replace(/\.mdx?$/, '');
+const eventosPorSlug: Record<
+  string,
+  { startDate: string; endDate: string }
+> = {
+  'reveillon-de-copacabana': {
+    startDate: '2026-12-31T18:00:00-03:00',
+    endDate: '2027-01-01T02:00:00-03:00',
+  },
+  'arvore-de-natal-enseada-de-botafogo-2026': {
+    startDate: '2026-12-06T19:00:00-03:00',
+    endDate: '2027-01-06T23:59:00-03:00',
+  },
+  'arvore-de-natal-lagoa-rodrigo-de-freitas-2026': {
+    startDate: '2026-11-28T19:00:00-03:00',
+    endDate: '2027-01-06T23:59:00-03:00',
+  },
+};
+const dadosEvento = eventosPorSlug[slugGuia];
+const schemaEvento = dadosEvento
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'Event',
+      name: dica.data.title,
+      description: dica.data.description,
+      startDate: dadosEvento.startDate,
+      endDate: dadosEvento.endDate,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: {
+        '@type': 'Place',
+        name: dica.data.bairro || 'Rio de Janeiro',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: dica.data.servico.endereco,
+          addressLocality: 'Rio de Janeiro',
+          addressRegion: 'RJ',
+          addressCountry: 'BR',
+        },
+      },
+      ...(dica.data.cover && {
+        image: new URL(dica.data.cover.src, siteBase).toString(),
+      }),
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'BRL',
+        availability: 'https://schema.org/InStock',
+        url: new URL(Astro.url.pathname, siteBase).toString(),
+      },
+      organizer: { '@type': 'Organization', name: 'Dicas Rio' },
+    }
+  : null;
+
 const schemaFaq =
   perguntasFaq.length > 0
     ? {
@@ -234,6 +291,13 @@ const schemaFaq =
     type="application/ld+json"
     set:html={JSON.stringify(schemaAttraction)}
   />
+  {schemaEvento && (
+    <script
+      slot="head"
+      type="application/ld+json"
+      set:html={JSON.stringify(schemaEvento)}
+    />
+  )}
   {schemaFaq && (
     <script
       slot="head"
@@ -343,6 +407,9 @@ const schemaFaq =
                       target="_blank"
                       rel="noopener noreferrer sponsored"
                       class="block bg-white p-2"
+                      data-afiliado
+                      data-parceiro={item.parceiro}
+                      data-item={item.texto}
                     >
                       <img
                         src={item.imagem}
@@ -358,6 +425,9 @@ const schemaFaq =
                         href={item.url}
                         target="_blank"
                         rel="noopener noreferrer sponsored"
+                        data-afiliado
+                        data-parceiro={item.parceiro}
+                        data-item={item.texto}
                       >
                         {item.texto}
                       </a>
@@ -372,6 +442,9 @@ const schemaFaq =
                       target="_blank"
                       rel="noopener noreferrer sponsored"
                       class="mt-3 inline-flex items-center justify-center rounded-full bg-amber-400 px-3 py-2 text-xs font-bold text-blue-950 hover:bg-amber-300"
+                      data-afiliado
+                      data-parceiro={item.parceiro}
+                      data-item={item.texto}
                     >
                       {rotuloBotao}
                     </a>
@@ -438,4 +511,20 @@ const schemaFaq =
       </div>
     </section>
   )}
+
+  <script is:inline>
+    // Mede cliques nos cartões de afiliados no GA4 (só registra se o
+    // visitante aceitou os cookies; sem aceite, o gtag descarta).
+    document.querySelectorAll('[data-afiliado]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        if (typeof gtag === 'function') {
+          gtag('event', 'clique_afiliado', {
+            parceiro: link.getAttribute('data-parceiro') || '',
+            item: link.getAttribute('data-item') || '',
+            guia: window.location.pathname,
+          });
+        }
+      });
+    });
+  </script>
 </BaseLayout>
