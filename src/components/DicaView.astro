@@ -245,7 +245,7 @@ const schemaFaq =
   <article>
     <header class="mb-6">
       <div class="mb-2 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wide text-sky-700">
-        <span>{dica.data.bairro}</span>
+        {dica.data.bairro && <span>{dica.data.bairro}</span>}
         {dica.data.gratuito && (
           <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">
             {t.badges.free}
@@ -423,8 +423,8 @@ const schemaFaq =
               lang={lang}
               title={rel.data.title}
               description={rel.data.description}
-              bairro={rel.data.bairro}
-              regiao={rel.data.regiao}
+              bairro={rel.data.bairro ?? ''}
+              regiao={(rel.data.regiao ?? []).join(',')}
               gratuito={rel.data.gratuito}
               pertoMetro={rel.data.pertoMetro}
               diaDeChuva={rel.data.diaDeChuva}

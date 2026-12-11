@@ -61,18 +61,86 @@ const guiasEmDestaque = dicasDoIdioma
   });
 const demaisGuias = dicasDoIdioma.filter((dica) => !dica.data.destaque);
 
-const filtros = [
+// Rótulos das regiões novas (ainda não estão no arquivo de idiomas;
+// quando entrarem lá, estes textos servem de reserva).
+const rotulosRegioesNovas: Record<Lang, Record<string, string>> = {
+  pt: {
+    'arredores': 'Niterói e Arredores',
+    'regiao-serrana': 'Região Serrana',
+    'regiao-dos-lagos': 'Região dos Lagos',
+    'baixada-fluminense': 'Baixada Fluminense',
+    'costa-verde': 'Costa Verde',
+  },
+  en: {
+    'arredores': 'Niterói & Surroundings',
+    'regiao-serrana': 'Mountain Region',
+    'regiao-dos-lagos': 'Lakes Region',
+    'baixada-fluminense': 'Baixada Fluminense',
+    'costa-verde': 'Costa Verde',
+  },
+  es: {
+    'arredores': 'Niterói y alrededores',
+    'regiao-serrana': 'Región Serrana',
+    'regiao-dos-lagos': 'Región de los Lagos',
+    'baixada-fluminense': 'Baixada Fluminense',
+    'costa-verde': 'Costa Verde',
+  },
+  fr: {
+    'arredores': 'Niterói et environs',
+    'regiao-serrana': 'Région montagneuse',
+    'regiao-dos-lagos': 'Région des Lacs',
+    'baixada-fluminense': 'Baixada Fluminense',
+    'costa-verde': 'Costa Verde',
+  },
+  ja: {
+    'arredores': 'ニテロイと周辺',
+    'regiao-serrana': '山岳地域',
+    'regiao-dos-lagos': '湖水地方',
+    'baixada-fluminense': 'バイシャーダ・フルミネンセ',
+    'costa-verde': 'コスタ・ヴェルデ',
+  },
+  zh: {
+    'arredores': '尼泰罗伊及周边',
+    'regiao-serrana': '山区',
+    'regiao-dos-lagos': '湖区',
+    'baixada-fluminense': 'Baixada Fluminense',
+    'costa-verde': 'Costa Verde',
+  },
+};
+const rotuloRegiaoNova = (id: string) =>
+  (t.filters as Record<string, string>)[id] ??
+  rotulosRegioesNovas[lang][id] ??
+  id;
+
+// Filtros em dois grupos independentes: região e tipo de programa.
+// Dá para combinar um de cada (ex.: Zona Sul + Pôr do Sol).
+const rotulosGruposFiltro: Record<Lang, { regiao: string; programa: string }> = {
+  pt: { regiao: 'Região', programa: 'Programa' },
+  en: { regiao: 'Region', programa: 'Program' },
+  es: { regiao: 'Región', programa: 'Programa' },
+  fr: { regiao: 'Région', programa: 'Programme' },
+  ja: { regiao: '地域', programa: 'プログラム' },
+  zh: { regiao: '地区', programa: '项目' },
+};
+const filtrosRegiao = [
+  { id: 'todas', label: t.filters.todos },
+  { id: 'zona-sul', label: t.filters['zona-sul'] },
+  { id: 'centro', label: t.filters.centro },
+  { id: 'barra-zona-oeste', label: t.filters['barra-zona-oeste'] },
+  { id: 'zona-norte', label: t.filters['zona-norte'] },
+  { id: 'arredores', label: rotulosRegioesNovas[lang]['arredores'] },
+  { id: 'regiao-serrana', label: rotuloRegiaoNova('regiao-serrana') },
+  { id: 'regiao-dos-lagos', label: rotuloRegiaoNova('regiao-dos-lagos') },
+  { id: 'baixada-fluminense', label: rotuloRegiaoNova('baixada-fluminense') },
+  { id: 'costa-verde', label: rotuloRegiaoNova('costa-verde') },
+];
+const filtrosPrograma = [
   { id: 'todos', label: t.filters.todos },
   { id: 'gratis', label: t.filters.gratis },
   { id: 'metro', label: t.filters.metro },
   { id: 'chuva', label: t.filters.chuva },
   { id: 'criancas', label: t.filters.criancas },
   { id: 'pordosol', label: t.filters.pordosol },
-  { id: 'zona-sul', label: t.filters['zona-sul'] },
-  { id: 'centro', label: t.filters.centro },
-  { id: 'barra-zona-oeste', label: t.filters['barra-zona-oeste'] },
-  { id: 'zona-norte', label: t.filters['zona-norte'] },
-  { id: 'arredores', label: t.filters.arredores },
 ];
 ---
 
@@ -144,9 +212,11 @@ const filtros = [
                 )}
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                 <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                  <p class="text-xs font-bold uppercase tracking-wide text-amber-300">
-                    {dica.data.bairro}
-                  </p>
+                  {dica.data.bairro && (
+                    <p class="text-xs font-bold uppercase tracking-wide text-amber-300">
+                      {dica.data.bairro}
+                    </p>
+                  )}
                   <h3 class="mt-1 text-lg font-extrabold leading-snug text-white sm:text-xl">
                     {dica.data.title}
                   </h3>
@@ -164,21 +234,49 @@ const filtros = [
     {rd.todosOsGuias}
   </h2>
 
-  <div id="filtros-container" class="no-scrollbar mb-6 flex flex-nowrap gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible sm:pb-0">
-    {filtros.map((filtro, index) => (
-      <button
-        type="button"
-        data-filtro={filtro.id}
-        class:list={[
-          'shrink-0 rounded-full px-4 py-1.5 text-sm font-bold transition',
-          index === 0
-            ? 'bg-blue-900 text-amber-300 shadow-sm'
-            : 'border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50',
-        ]}
-      >
-        {filtro.label}
-      </button>
-    ))}
+  <div class="mb-6 space-y-2">
+    <div class="flex items-center gap-2">
+      <span class="w-20 shrink-0 text-xs font-extrabold uppercase tracking-wide text-slate-500">
+        {rotulosGruposFiltro[lang].regiao}
+      </span>
+      <div class="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+        {filtrosRegiao.map((filtro, index) => (
+          <button
+            type="button"
+            data-filtro-regiao={filtro.id}
+            class:list={[
+              'shrink-0 rounded-full px-4 py-1.5 text-sm font-bold transition',
+              index === 0
+                ? 'bg-blue-900 text-amber-300 shadow-sm'
+                : 'border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50',
+            ]}
+          >
+            {filtro.label}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="w-20 shrink-0 text-xs font-extrabold uppercase tracking-wide text-slate-500">
+        {rotulosGruposFiltro[lang].programa}
+      </span>
+      <div class="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+        {filtrosPrograma.map((filtro, index) => (
+          <button
+            type="button"
+            data-filtro-programa={filtro.id}
+            class:list={[
+              'shrink-0 rounded-full px-4 py-1.5 text-sm font-bold transition',
+              index === 0
+                ? 'bg-blue-900 text-amber-300 shadow-sm'
+                : 'border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50',
+            ]}
+          >
+            {filtro.label}
+          </button>
+        ))}
+      </div>
+    </div>
   </div>
 
   <section id="lista-dicas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -190,8 +288,8 @@ const filtros = [
           lang={lang}
           title={dica.data.title}
           description={dica.data.description}
-          bairro={dica.data.bairro}
-          regiao={dica.data.regiao}
+          bairro={dica.data.bairro ?? ''}
+          regiao={(dica.data.regiao ?? []).join(',')}
           gratuito={dica.data.gratuito}
           pertoMetro={dica.data.pertoMetro}
           diaDeChuva={dica.data.diaDeChuva}
@@ -218,17 +316,22 @@ const filtros = [
 
 <script>
   const input = document.getElementById('busca-input') as HTMLInputElement;
-  const botoes = document.querySelectorAll<HTMLButtonElement>('[data-filtro]');
+  const botoesRegiao = document.querySelectorAll<HTMLButtonElement>('[data-filtro-regiao]');
+  const botoesPrograma = document.querySelectorAll<HTMLButtonElement>('[data-filtro-programa]');
   const cards = document.querySelectorAll<HTMLElement>('[data-card]');
   const vazio = document.getElementById('sem-resultados');
   const limparBtn = document.getElementById('limpar-filtros-btn');
 
-  let filtroAtivo = 'todos';
+  let regiaoAtiva = 'todas';
+  let programaAtivo = 'todos';
 
-  function ativarBotao(filtroId: string) {
-    filtroAtivo = filtroId;
+  function ativarBotao(
+    botoes: NodeListOf<HTMLButtonElement>,
+    atributo: 'filtroRegiao' | 'filtroPrograma',
+    filtroId: string,
+  ) {
     botoes.forEach((b) => {
-      const ativo = b.dataset.filtro === filtroId;
+      const ativo = b.dataset[atributo] === filtroId;
       b.classList.toggle('bg-blue-900', ativo);
       b.classList.toggle('text-amber-300', ativo);
       b.classList.toggle('shadow-sm', ativo);
@@ -253,16 +356,18 @@ const filtros = [
       const pordosol = card.dataset.pordosol === 'true';
 
       const bateTexto = !termo || texto.includes(termo);
-      const bateFiltro =
-        filtroAtivo === 'todos' ||
-        (filtroAtivo === 'gratis' && gratuito) ||
-        (filtroAtivo === 'metro' && metro) ||
-        (filtroAtivo === 'chuva' && chuva) ||
-        (filtroAtivo === 'criancas' && criancas) ||
-        (filtroAtivo === 'pordosol' && pordosol) ||
-        regiao === filtroAtivo;
+      const bateRegiao =
+        regiaoAtiva === 'todas' ||
+        regiao.split(',').filter(Boolean).includes(regiaoAtiva);
+      const batePrograma =
+        programaAtivo === 'todos' ||
+        (programaAtivo === 'gratis' && gratuito) ||
+        (programaAtivo === 'metro' && metro) ||
+        (programaAtivo === 'chuva' && chuva) ||
+        (programaAtivo === 'criancas' && criancas) ||
+        (programaAtivo === 'pordosol' && pordosol);
 
-      if (bateTexto && bateFiltro) {
+      if (bateTexto && bateRegiao && batePrograma) {
         card.classList.remove('hidden');
         visiveis++;
       } else {
@@ -317,16 +422,28 @@ const filtros = [
 
   input?.addEventListener('input', atualizarLista);
 
-  botoes.forEach((btn) => {
+  botoesRegiao.forEach((btn) => {
     btn.addEventListener('click', () => {
-      ativarBotao(btn.dataset.filtro || 'todos');
+      regiaoAtiva = btn.dataset.filtroRegiao || 'todas';
+      ativarBotao(botoesRegiao, 'filtroRegiao', regiaoAtiva);
+      atualizarLista();
+    });
+  });
+
+  botoesPrograma.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      programaAtivo = btn.dataset.filtroPrograma || 'todos';
+      ativarBotao(botoesPrograma, 'filtroPrograma', programaAtivo);
       atualizarLista();
     });
   });
 
   limparBtn?.addEventListener('click', () => {
     if (input) input.value = '';
-    ativarBotao('todos');
+    regiaoAtiva = 'todas';
+    programaAtivo = 'todos';
+    ativarBotao(botoesRegiao, 'filtroRegiao', regiaoAtiva);
+    ativarBotao(botoesPrograma, 'filtroPrograma', programaAtivo);
     atualizarLista();
   });
 </script>

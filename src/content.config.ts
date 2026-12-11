@@ -9,6 +9,25 @@ const optionalUrl = z.preprocess((val) => {
   return val;
 }, z.string().url().optional());
 
+// Região: aceita o formato antigo (uma região em texto, ex.: "zona-sul")
+// e o novo (lista, ex.: ["zona-sul", "centro"]). Sem região vira lista
+// vazia. Assim os guias já publicados continuam válidos sem reeditar.
+const regiaoSchema = z.preprocess((val) => {
+  if (val === undefined || val === null || val === '') return [];
+  if (typeof val === 'string') return [val];
+  return val;
+}, z.array(z.enum([
+  'zona-sul',
+  'centro',
+  'barra-zona-oeste',
+  'zona-norte',
+  'arredores',
+  'regiao-serrana',
+  'regiao-dos-lagos',
+  'baixada-fluminense',
+  'costa-verde',
+])).default([]));
+
 const dicas = defineCollection({
   loader: glob({
     pattern: '**/*.{md,mdx}',
@@ -28,14 +47,10 @@ const dicas = defineCollection({
       cover: image().optional(),
       coverAlt: z.string().optional(),
       coverCredit: z.string().optional(),
-      regiao: z.enum([
-        'zona-sul',
-        'centro',
-        'barra-zona-oeste',
-        'zona-norte',
-        'arredores',
-      ]),
-      bairro: z.string(),
+      // Opcional e múltipla: pode marcar nenhuma, uma ou várias regiões.
+      regiao: regiaoSchema,
+      // Opcional: um bairro, vários separados por vírgula, ou nenhum.
+      bairro: z.string().optional(),
       gratuito: z.boolean().default(false),
       pertoMetro: z.boolean().default(false),
       diaDeChuva: z.boolean().default(false),
@@ -57,6 +72,11 @@ const dicas = defineCollection({
             parceiro: z
               .enum(['getyourguide', 'awin', 'mercadolivre', 'amazon', 'outro'])
               .optional(),
+            // Foto e descrição do cartão de afiliado (preenchidas no /publicar).
+            // Sem estas linhas o Astro descarta os campos e o cartão
+            // aparece só com nome e botão.
+            imagem: z.string().optional(),
+            descricao: z.string().optional(),
           })
         )
         .optional(),
