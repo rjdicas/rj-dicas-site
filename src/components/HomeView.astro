@@ -115,12 +115,12 @@ const rotuloRegiaoNova = (id: string) =>
 // Filtros em dois grupos independentes: região e tipo de programa.
 // Dá para combinar um de cada (ex.: Zona Sul + Pôr do Sol).
 const rotulosGruposFiltro: Record<Lang, { regiao: string; programa: string }> = {
-  pt: { regiao: 'Região', programa: 'Programa' },
-  en: { regiao: 'Region', programa: 'Program' },
-  es: { regiao: 'Región', programa: 'Programa' },
-  fr: { regiao: 'Région', programa: 'Programme' },
-  ja: { regiao: '地域', programa: 'プログラム' },
-  zh: { regiao: '地区', programa: '项目' },
+  pt: { regiao: 'Região', programa: 'Estilo' },
+  en: { regiao: 'Region', programa: 'Style' },
+  es: { regiao: 'Región', programa: 'Estilo' },
+  fr: { regiao: 'Région', programa: 'Style' },
+  ja: { regiao: '地域', programa: 'スタイル' },
+  zh: { regiao: '地区', programa: '风格' },
 };
 const filtrosRegiao = [
   { id: 'todas', label: t.filters.todos },
@@ -234,49 +234,33 @@ const filtrosPrograma = [
     {rd.todosOsGuias}
   </h2>
 
-  <div class="mb-6 space-y-2">
-    <div class="flex items-center gap-2">
-      <span class="w-20 shrink-0 text-xs font-extrabold uppercase tracking-wide text-slate-500">
+  <div class="mb-6 flex flex-wrap items-end gap-3">
+    <label class="flex min-w-56 flex-1 items-center gap-2 sm:max-w-72">
+      <span class="shrink-0 text-xs font-extrabold uppercase tracking-wide text-slate-500">
         {rotulosGruposFiltro[lang].regiao}
       </span>
-      <div class="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
-        {filtrosRegiao.map((filtro, index) => (
-          <button
-            type="button"
-            data-filtro-regiao={filtro.id}
-            class:list={[
-              'shrink-0 rounded-full px-4 py-1.5 text-sm font-bold transition',
-              index === 0
-                ? 'bg-blue-900 text-amber-300 shadow-sm'
-                : 'border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50',
-            ]}
-          >
-            {filtro.label}
-          </button>
+      <select
+        id="filtro-regiao"
+        class="w-full rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-blue-300 focus:border-blue-500 focus:outline-none"
+      >
+        {filtrosRegiao.map((filtro) => (
+          <option value={filtro.id}>{filtro.label}</option>
         ))}
-      </div>
-    </div>
-    <div class="flex items-center gap-2">
-      <span class="w-20 shrink-0 text-xs font-extrabold uppercase tracking-wide text-slate-500">
+      </select>
+    </label>
+    <label class="flex min-w-56 flex-1 items-center gap-2 sm:max-w-72">
+      <span class="shrink-0 text-xs font-extrabold uppercase tracking-wide text-slate-500">
         {rotulosGruposFiltro[lang].programa}
       </span>
-      <div class="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
-        {filtrosPrograma.map((filtro, index) => (
-          <button
-            type="button"
-            data-filtro-programa={filtro.id}
-            class:list={[
-              'shrink-0 rounded-full px-4 py-1.5 text-sm font-bold transition',
-              index === 0
-                ? 'bg-blue-900 text-amber-300 shadow-sm'
-                : 'border border-slate-200 bg-white text-slate-700 hover:border-blue-300 hover:bg-blue-50',
-            ]}
-          >
-            {filtro.label}
-          </button>
+      <select
+        id="filtro-programa"
+        class="w-full rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-blue-300 focus:border-blue-500 focus:outline-none"
+      >
+        {filtrosPrograma.map((filtro) => (
+          <option value={filtro.id}>{filtro.label}</option>
         ))}
-      </div>
-    </div>
+      </select>
+    </label>
   </div>
 
   <section id="lista-dicas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -316,31 +300,14 @@ const filtrosPrograma = [
 
 <script>
   const input = document.getElementById('busca-input') as HTMLInputElement;
-  const botoesRegiao = document.querySelectorAll<HTMLButtonElement>('[data-filtro-regiao]');
-  const botoesPrograma = document.querySelectorAll<HTMLButtonElement>('[data-filtro-programa]');
+  const comboRegiao = document.getElementById('filtro-regiao') as HTMLSelectElement | null;
+  const comboPrograma = document.getElementById('filtro-programa') as HTMLSelectElement | null;
   const cards = document.querySelectorAll<HTMLElement>('[data-card]');
   const vazio = document.getElementById('sem-resultados');
   const limparBtn = document.getElementById('limpar-filtros-btn');
 
   let regiaoAtiva = 'todas';
   let programaAtivo = 'todos';
-
-  function ativarBotao(
-    botoes: NodeListOf<HTMLButtonElement>,
-    atributo: 'filtroRegiao' | 'filtroPrograma',
-    filtroId: string,
-  ) {
-    botoes.forEach((b) => {
-      const ativo = b.dataset[atributo] === filtroId;
-      b.classList.toggle('bg-blue-900', ativo);
-      b.classList.toggle('text-amber-300', ativo);
-      b.classList.toggle('shadow-sm', ativo);
-      b.classList.toggle('border', !ativo);
-      b.classList.toggle('border-slate-200', !ativo);
-      b.classList.toggle('bg-white', !ativo);
-      b.classList.toggle('text-slate-700', !ativo);
-    });
-  }
 
   function atualizarLista() {
     const termo = input.value.trim().toLowerCase();
@@ -422,28 +389,22 @@ const filtrosPrograma = [
 
   input?.addEventListener('input', atualizarLista);
 
-  botoesRegiao.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      regiaoAtiva = btn.dataset.filtroRegiao || 'todas';
-      ativarBotao(botoesRegiao, 'filtroRegiao', regiaoAtiva);
-      atualizarLista();
-    });
+  comboRegiao?.addEventListener('change', () => {
+    regiaoAtiva = comboRegiao.value;
+    atualizarLista();
   });
 
-  botoesPrograma.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      programaAtivo = btn.dataset.filtroPrograma || 'todos';
-      ativarBotao(botoesPrograma, 'filtroPrograma', programaAtivo);
-      atualizarLista();
-    });
+  comboPrograma?.addEventListener('change', () => {
+    programaAtivo = comboPrograma.value;
+    atualizarLista();
   });
 
   limparBtn?.addEventListener('click', () => {
     if (input) input.value = '';
     regiaoAtiva = 'todas';
     programaAtivo = 'todos';
-    ativarBotao(botoesRegiao, 'filtroRegiao', regiaoAtiva);
-    ativarBotao(botoesPrograma, 'filtroPrograma', programaAtivo);
+    if (comboRegiao) comboRegiao.value = 'todas';
+    if (comboPrograma) comboPrograma.value = 'todos';
     atualizarLista();
   });
 </script>
