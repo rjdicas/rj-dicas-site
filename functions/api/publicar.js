@@ -1886,6 +1886,16 @@ ${roteiroBruto}`;
           guia: textoOpcional(e.guia, 'Guia', 120),
           destaque: e.destaque === true,
           manual: e.manual === true,
+          traducoes: (e.traducoes && typeof e.traducoes === 'object')
+            ? Object.fromEntries(
+                ['en', 'es', 'fr', 'ja', 'zh']
+                  .filter((l) => e.traducoes[l] && typeof e.traducoes[l] === 'object')
+                  .map((l) => [l, {
+                    nome: textoOpcional(e.traducoes[l].nome, 'Nome traduzido', 200),
+                    preco: textoOpcional(e.traducoes[l].preco, 'Preço traduzido', 120),
+                  }])
+              )
+            : {},
         };
       });
 
