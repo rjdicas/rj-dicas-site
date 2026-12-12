@@ -284,6 +284,7 @@ const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras'
         <div
           class="hidden"
           data-card
+          data-filtro-card
           data-destaque="true"
           data-texto={`${dica.data.title} ${dica.data.bairro ?? ''} ${dica.data.description}`.toLowerCase()}
           data-regiao={(dica.data.regiao ?? []).join(',')}
@@ -317,6 +318,7 @@ const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras'
       return (
         <div
           data-card
+          data-filtro-card
           data-texto={`${dica.data.title} ${dica.data.bairro ?? ''} ${dica.data.description}`.toLowerCase()}
           data-regiao={(dica.data.regiao ?? []).join(',')}
           data-gratuito={String(dica.data.gratuito)}
@@ -360,7 +362,7 @@ const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras'
 
 <script>
   const input = document.getElementById('busca-input') as HTMLInputElement;
-  const cards = document.querySelectorAll<HTMLElement>('[data-card]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-filtro-card]');
   const vazio = document.getElementById('sem-resultados');
   const limparBtn = document.getElementById('limpar-filtros-btn');
   const caixas = document.querySelectorAll<HTMLInputElement>('[data-filtro-grupo]');
