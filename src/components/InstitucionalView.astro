@@ -1,0 +1,1305 @@
+---
+// Páginas institucionais (Sobre/Contato/Privacidade/Termos) nos 6 idiomas.
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+interface Props { lang?: string; pagina: 'sobre' | 'contato' | 'privacidade' | 'termos' }
+const { lang = 'pt', pagina } = Astro.props;
+const prefixo = lang === 'pt' ? '' : `/${lang}`;
+
+const CANAIS: Record<string, Record<string, string>> = {
+  "pt": {
+    "titulo": "Canais oficiais",
+    "email": "E-mail",
+    "whats": "WhatsApp",
+    "insta": "Instagram",
+    "midia": "Mídia Kit e parcerias"
+  },
+  "en": {
+    "titulo": "Official channels",
+    "email": "Email",
+    "whats": "WhatsApp",
+    "insta": "Instagram",
+    "midia": "Media Kit and partnerships"
+  },
+  "es": {
+    "titulo": "Canales oficiales",
+    "email": "Correo",
+    "whats": "WhatsApp",
+    "insta": "Instagram",
+    "midia": "Media Kit y alianzas"
+  },
+  "fr": {
+    "titulo": "Canaux officiels",
+    "email": "E-mail",
+    "whats": "WhatsApp",
+    "insta": "Instagram",
+    "midia": "Media Kit et partenariats"
+  },
+  "ja": {
+    "titulo": "公式チャンネル",
+    "email": "メール",
+    "whats": "WhatsApp",
+    "insta": "Instagram",
+    "midia": "メディアキットと提携"
+  },
+  "zh": {
+    "titulo": "官方渠道",
+    "email": "电子邮件",
+    "whats": "WhatsApp",
+    "insta": "Instagram",
+    "midia": "媒体资料包与合作"
+  }
+};
+const CONTEUDO: Record<string, Record<string, any>> = {
+  "pt": {
+    "sobre": {
+      "titulo": "Sobre o Dicas Rio",
+      "descricao": "O Dicas Rio é um guia prático do Rio de Janeiro para moradores e visitantes, com guias verificados em 6 idiomas.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "O Dicas Rio é um guia prático do Rio de Janeiro, feito para quem mora na cidade e para quem vem visitar. Nasceu no Instagram @rj.dicas e o site reúne guias completos: como chegar de metrô, quanto custa, qual o melhor horário, se funciona com crianças e o que combinar no mesmo passeio."
+          ],
+          "lista": []
+        },
+        {
+          "h": "O que você encontra aqui",
+          "ps": [],
+          "lista": [
+            "Guias de passeios gratuitos e pagos, com endereço, horário e preço.",
+            "Roteiros por bairro e por perfil de visitante.",
+            "Conteúdo em 6 idiomas: português, inglês, espanhol, francês, japonês e chinês.",
+            "Tudo 100% gratuito para o leitor."
+          ]
+        },
+        {
+          "h": "Como verificamos as informações",
+          "ps": [
+            "Horários, preços e regras são conferidos nos sites oficiais de cada lugar, e a data de atualização aparece no topo de cada guia. Mesmo assim, confirme no canal oficial antes de sair de casa: imprevistos acontecem."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Quem faz",
+          "ps": [
+            "O Dicas Rio é o projeto do perfil @rj.dicas. Para parcerias e divulgação, veja o Mídia Kit."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": null
+    },
+    "contato": {
+      "titulo": "Contato — Dicas Rio",
+      "descricao": "Fale com o Dicas Rio: sugira um passeio, corrija uma informação, proponha parceria ou contato de imprensa.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Quer sugerir um passeio, corrigir uma informação, propor uma parceria ou falar com a imprensa? É por aqui."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Parcerias e divulgação",
+          "ps": [
+            "Veja formatos e audiência no Mídia Kit e depois chame nos canais abaixo."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Sugestão ou correção",
+          "ps": [
+            "Envie o nome do lugar, o bairro e o que mudou (preço, horário, regra). Conferimos na fonte oficial e atualizamos o guia."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Imprensa",
+          "ps": [
+            "Envie e-mail com o assunto \"Imprensa\"."
+          ],
+          "lista": []
+        },
+        {
+          "h": null,
+          "ps": [
+            "Por segurança, nunca envie senhas, documentos ou dados de cartão."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": null
+    },
+    "privacidade": {
+      "titulo": "Política de Privacidade — Dicas Rio",
+      "descricao": "Como o Dicas Rio trata dados pessoais, cookies e links de parceiros, conforme a LGPD.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Esta política explica, em linguagem simples, quais dados o Dicas Rio coleta e para quê, conforme a Lei Geral de Proteção de Dados (LGPD)."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Quais dados coletamos",
+          "ps": [],
+          "lista": [
+            "Dados que você envia voluntariamente: nome, e-mail e mensagem, quando entra em contato.",
+            "Dados de navegação agregados, via Google Analytics (GA4), sem identificação direta.",
+            "Não coletamos senhas, dados de cartão nem documentos."
+          ]
+        },
+        {
+          "h": "Para que usamos",
+          "ps": [
+            "Para responder contatos, melhorar o conteúdo e medir quais guias são mais lidos. Não vendemos dados pessoais."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Cookies",
+          "ps": [
+            "Usamos cookies essenciais ao funcionamento do site e cookies do Google Analytics somente se você aceitar no aviso de cookies. Se recusar, o Analytics não registra sua visita. Ao limpar os dados do navegador, o aviso aparece de novo."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Links externos e parceiros",
+          "ps": [
+            "Alguns links levam a parceiros como GetYourGuide e Mercado Livre e podem gerar comissão para o Dicas Rio, sem custo extra para você. Vídeos do Instagram podem ser incorporados às páginas. A hospedagem é da Cloudflare, que processa dados técnicos como o endereço IP para entregar o site com segurança."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Seus direitos (LGPD)",
+          "ps": [
+            "Você pode pedir confirmação de tratamento, acesso, correção, anonimização, bloqueio, eliminação dos dados e revogação do consentimento. Envie e-mail com o assunto \"Privacidade — LGPD\"."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Responsável",
+          "ps": [
+            "Dicas Rio — contato pelos canais oficiais abaixo."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": "Atualizada em 10/12/2026"
+    },
+    "termos": {
+      "titulo": "Termos de Uso — Dicas Rio",
+      "descricao": "Regras de uso do site Dicas Rio: conteúdo, links externos, publicidade identificada e responsabilidade.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Ao acessar o Dicas Rio, você concorda com estes termos."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Conteúdo",
+          "ps": [
+            "As informações dos guias são verificadas em fontes oficiais, mas podem mudar sem aviso (preços, horários, regras, lotação). Confirme no canal oficial do lugar antes de ir. O Dicas Rio não se responsabiliza por mudanças, lotação ou cancelamentos."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Uso do conteúdo",
+          "ps": [
+            "Você pode ler e compartilhar citando a fonte, com link para a página. É proibido copiar o conteúdo integralmente sem autorização escrita."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Links externos",
+          "ps": [
+            "Links para sites de terceiros não estão sob nosso controle; as regras deles valem lá."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Publicidade",
+          "ps": [
+            "Conteúdo patrocinado é identificado como tal. A opinião editorial dos guias não é vendida."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Responsabilidade",
+          "ps": [
+            "O uso das informações é por conta do usuário. Siga sempre as regras e orientações de segurança de cada local."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Alterações",
+          "ps": [
+            "Estes termos podem mudar a qualquer momento; a data no topo indica a versão vigente."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Contato",
+          "ps": [
+            "Dúvidas pelos canais oficiais abaixo."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": "Atualizados em 07/12/2026"
+    }
+  },
+  "en": {
+    "sobre": {
+      "titulo": "About Dicas Rio",
+      "descricao": "Dicas Rio is a practical guide to Rio de Janeiro for locals and visitors, with verified guides in 6 languages.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Dicas Rio is a practical guide to Rio de Janeiro, made for people who live in the city and for those who come to visit. It started on Instagram as @rj.dicas, and the website brings together complete guides: how to get there by metro, how much it costs, the best time to go, whether it works with kids, and what to combine in the same outing."
+          ],
+          "lista": []
+        },
+        {
+          "h": "What you will find here",
+          "ps": [],
+          "lista": [
+            "Guides to free and paid outings, with address, opening hours and prices.",
+            "Itineraries by neighborhood and visitor profile.",
+            "Content in 6 languages: Portuguese, English, Spanish, French, Japanese and Chinese.",
+            "Everything 100% free for readers."
+          ]
+        },
+        {
+          "h": "How we verify information",
+          "ps": [
+            "Opening hours, prices and rules are checked on each place’s official website, and the update date appears at the top of every guide. Even so, confirm on the official channel before heading out: unexpected changes happen."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Who makes it",
+          "ps": [
+            "Dicas Rio is the project behind the @rj.dicas profile. For partnerships and promotion, see the Media Kit."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": null
+    },
+    "contato": {
+      "titulo": "Contact — Dicas Rio",
+      "descricao": "Talk to Dicas Rio: suggest an outing, correct information, propose a partnership or press inquiries.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Want to suggest an outing, correct some information, propose a partnership or reach us for press? This is the place."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Partnerships and promotion",
+          "ps": [
+            "See formats and audience in the Media Kit, then reach out through the channels below."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Suggestions or corrections",
+          "ps": [
+            "Send the name of the place, the neighborhood and what changed (price, hours, rules). We check the official source and update the guide."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Press",
+          "ps": [
+            "Send an email with the subject \"Press\"."
+          ],
+          "lista": []
+        },
+        {
+          "h": null,
+          "ps": [
+            "For your safety, never send passwords, documents or card details."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": null
+    },
+    "privacidade": {
+      "titulo": "Privacy Policy — Dicas Rio",
+      "descricao": "How Dicas Rio handles personal data, cookies and partner links, under Brazil’s LGPD.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "This policy explains, in plain language, what data Dicas Rio collects and why, under Brazil’s General Data Protection Law (LGPD)."
+          ],
+          "lista": []
+        },
+        {
+          "h": "What data we collect",
+          "ps": [],
+          "lista": [
+            "Data you send voluntarily: name, email and message, when you contact us.",
+            "Aggregated browsing data via Google Analytics (GA4), with no direct identification.",
+            "We do not collect passwords, card details or documents."
+          ]
+        },
+        {
+          "h": "What we use it for",
+          "ps": [
+            "To reply to messages, improve content and measure which guides are read most. We do not sell personal data."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Cookies",
+          "ps": [
+            "We use cookies essential to the website and Google Analytics cookies only if you accept in the cookie notice. If you decline, Analytics does not record your visit. Clearing your browser data makes the notice appear again."
+          ],
+          "lista": []
+        },
+        {
+          "h": "External links and partners",
+          "ps": [
+            "Some links lead to partners such as GetYourGuide and Mercado Livre and may earn Dicas Rio a commission, at no extra cost to you. Instagram videos may be embedded in pages. Hosting is provided by Cloudflare, which processes technical data such as IP addresses to deliver the site securely."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Your rights (LGPD)",
+          "ps": [
+            "You may request confirmation of processing, access, correction, anonymization, blocking, deletion of your data and withdrawal of consent. Send an email with the subject \"Privacy — LGPD\"."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Controller",
+          "ps": [
+            "Dicas Rio — contact through the official channels below."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": "Updated on Dec 10, 2026"
+    },
+    "termos": {
+      "titulo": "Terms of Use — Dicas Rio",
+      "descricao": "Rules for using the Dicas Rio website: content, external links, identified advertising and liability.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "By accessing Dicas Rio, you agree to these terms."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Content",
+          "ps": [
+            "Guide information is verified against official sources, but may change without notice (prices, hours, rules, capacity). Confirm on the place’s official channel before going. Dicas Rio is not responsible for changes, crowds or cancellations."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Using the content",
+          "ps": [
+            "You may read and share it citing the source, with a link to the page. Copying content in full without written permission is prohibited."
+          ],
+          "lista": []
+        },
+        {
+          "h": "External links",
+          "ps": [
+            "Links to third-party websites are beyond our control; their rules apply there."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Advertising",
+          "ps": [
+            "Sponsored content is identified as such. The editorial opinion in the guides is not for sale."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Liability",
+          "ps": [
+            "Use of the information is at the user’s own risk. Always follow each place’s rules and safety guidance."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Changes",
+          "ps": [
+            "These terms may change at any time; the date at the top shows the current version."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Contact",
+          "ps": [
+            "Questions through the official channels below."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": "Updated on Dec 7, 2026"
+    }
+  },
+  "es": {
+    "sobre": {
+      "titulo": "Sobre Dicas Rio",
+      "descricao": "Dicas Rio es una guía práctica de Río de Janeiro para residentes y visitantes, con guías verificadas en 6 idiomas.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Dicas Rio es una guía práctica de Río de Janeiro, hecha para quienes viven en la ciudad y para quienes vienen de visita. Nació en Instagram como @rj.dicas y el sitio reúne guías completas: cómo llegar en metro, cuánto cuesta, cuál es el mejor horario, si funciona con niños y qué combinar en el mismo paseo."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Qué encontrarás aquí",
+          "ps": [],
+          "lista": [
+            "Guías de paseos gratuitos y pagos, con dirección, horario y precio.",
+            "Itinerarios por barrio y por perfil de visitante.",
+            "Contenido en 6 idiomas: portugués, inglés, español, francés, japonés y chino.",
+            "Todo 100% gratis para el lector."
+          ]
+        },
+        {
+          "h": "Cómo verificamos la información",
+          "ps": [
+            "Horarios, precios y reglas se confirman en los sitios oficiales de cada lugar, y la fecha de actualización aparece al inicio de cada guía. Aun así, confirma en el canal oficial antes de salir: pueden ocurrir imprevistos."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Quién lo hace",
+          "ps": [
+            "Dicas Rio es el proyecto del perfil @rj.dicas. Para alianzas y difusión, mira el Media Kit."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": null
+    },
+    "contato": {
+      "titulo": "Contacto — Dicas Rio",
+      "descricao": "Habla con Dicas Rio: sugiere un paseo, corrige una información, propón una alianza o contacto de prensa.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "¿Quieres sugerir un paseo, corregir una información, proponer una alianza o hablar con prensa? Es por aquí."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Alianzas y difusión",
+          "ps": [
+            "Mira formatos y audiencia en el Media Kit y luego escribe por los canales de abajo."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Sugerencias o correcciones",
+          "ps": [
+            "Envía el nombre del lugar, el barrio y qué cambió (precio, horario, regla). Lo confirmamos en la fuente oficial y actualizamos la guía."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Prensa",
+          "ps": [
+            "Envía un correo con el asunto \"Prensa\"."
+          ],
+          "lista": []
+        },
+        {
+          "h": null,
+          "ps": [
+            "Por seguridad, nunca envíes contraseñas, documentos ni datos de tarjeta."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": null
+    },
+    "privacidade": {
+      "titulo": "Política de Privacidad — Dicas Rio",
+      "descricao": "Cómo trata Dicas Rio los datos personales, las cookies y los enlaces de socios, según la LGPD de Brasil.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Esta política explica, en lenguaje simple, qué datos recopila Dicas Rio y para qué, según la Ley General de Protección de Datos (LGPD) de Brasil."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Qué datos recopilamos",
+          "ps": [],
+          "lista": [
+            "Datos que envías voluntariamente: nombre, correo y mensaje, cuando nos contactas.",
+            "Datos de navegación agregados, vía Google Analytics (GA4), sin identificación directa.",
+            "No recopilamos contraseñas, datos de tarjeta ni documentos."
+          ]
+        },
+        {
+          "h": "Para qué los usamos",
+          "ps": [
+            "Para responder contactos, mejorar el contenido y medir qué guías se leen más. No vendemos datos personales."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Cookies",
+          "ps": [
+            "Usamos cookies esenciales para el sitio y cookies de Google Analytics solo si aceptas en el aviso de cookies. Si rechazas, Analytics no registra tu visita. Al borrar los datos del navegador, el aviso aparece de nuevo."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Enlaces externos y socios",
+          "ps": [
+            "Algunos enlaces llevan a socios como GetYourGuide y Mercado Livre y pueden generar una comisión para Dicas Rio, sin costo extra para ti. Videos de Instagram pueden estar incorporados en las páginas. El alojamiento es de Cloudflare, que procesa datos técnicos como la dirección IP para entregar el sitio con seguridad."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Tus derechos (LGPD)",
+          "ps": [
+            "Puedes pedir confirmación del tratamiento, acceso, corrección, anonimización, bloqueo, eliminación de datos y revocación del consentimiento. Envía un correo con el asunto \"Privacidad — LGPD\"."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Responsable",
+          "ps": [
+            "Dicas Rio — contacto por los canales oficiales de abajo."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": "Actualizada el 10/12/2026"
+    },
+    "termos": {
+      "titulo": "Términos de Uso — Dicas Rio",
+      "descricao": "Reglas de uso del sitio Dicas Rio: contenido, enlaces externos, publicidad identificada y responsabilidad.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Al acceder a Dicas Rio, aceptas estos términos."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Contenido",
+          "ps": [
+            "La información de las guías se verifica en fuentes oficiales, pero puede cambiar sin aviso (precios, horarios, reglas, aforo). Confirma en el canal oficial del lugar antes de ir. Dicas Rio no se responsabiliza por cambios, multitudes o cancelaciones."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Uso del contenido",
+          "ps": [
+            "Puedes leerlo y compartirlo citando la fuente, con enlace a la página. Está prohibido copiar el contenido íntegramente sin autorización escrita."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Enlaces externos",
+          "ps": [
+            "Los enlaces a sitios de terceros están fuera de nuestro control; allí valen sus reglas."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Publicidad",
+          "ps": [
+            "El contenido patrocinado se identifica como tal. La opinión editorial de las guías no se vende."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Responsabilidad",
+          "ps": [
+            "El uso de la información es por cuenta del usuario. Sigue siempre las reglas y orientaciones de seguridad de cada lugar."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Cambios",
+          "ps": [
+            "Estos términos pueden cambiar en cualquier momento; la fecha al inicio indica la versión vigente."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Contacto",
+          "ps": [
+            "Dudas por los canales oficiales de abajo."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": "Actualizados el 07/12/2026"
+    }
+  },
+  "fr": {
+    "sobre": {
+      "titulo": "À propos de Dicas Rio",
+      "descricao": "Dicas Rio est un guide pratique de Rio de Janeiro pour les habitants et les visiteurs, avec des guides vérifiés en 6 langues.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Dicas Rio est un guide pratique de Rio de Janeiro, conçu pour ceux qui vivent dans la ville et pour ceux qui viennent la visiter. Né sur Instagram sous le nom @rj.dicas, le site rassemble des guides complets : comment s’y rendre en métro, combien ça coûte, le meilleur horaire, si ça convient aux enfants et quoi combiner dans la même sortie."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Ce que vous trouverez ici",
+          "ps": [],
+          "lista": [
+            "Des guides de sorties gratuites et payantes, avec adresse, horaires et prix.",
+            "Des itinéraires par quartier et par profil de visiteur.",
+            "Du contenu en 6 langues : portugais, anglais, espagnol, français, japonais et chinois.",
+            "Tout est 100 % gratuit pour le lecteur."
+          ]
+        },
+        {
+          "h": "Comment nous vérifions les informations",
+          "ps": [
+            "Horaires, prix et règles sont confirmés sur les sites officiels de chaque lieu, et la date de mise à jour figure en haut de chaque guide. Confirmez tout de même sur le canal officiel avant de partir : des imprévus arrivent."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Qui le réalise",
+          "ps": [
+            "Dicas Rio est le projet du profil @rj.dicas. Pour les partenariats et la promotion, voyez le Media Kit."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": null
+    },
+    "contato": {
+      "titulo": "Contact — Dicas Rio",
+      "descricao": "Écrivez à Dicas Rio : suggérez une sortie, corrigez une information, proposez un partenariat ou contact presse.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Vous voulez suggérer une sortie, corriger une information, proposer un partenariat ou contacter la presse ? C’est par ici."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Partenariats et promotion",
+          "ps": [
+            "Voyez les formats et l’audience dans le Media Kit, puis écrivez-nous via les canaux ci-dessous."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Suggestions ou corrections",
+          "ps": [
+            "Envoyez le nom du lieu, le quartier et ce qui a changé (prix, horaires, règles). Nous vérifions à la source officielle et mettons le guide à jour."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Presse",
+          "ps": [
+            "Envoyez un e-mail avec l’objet « Presse »."
+          ],
+          "lista": []
+        },
+        {
+          "h": null,
+          "ps": [
+            "Pour votre sécurité, n’envoyez jamais de mots de passe, de documents ni de données de carte."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": null
+    },
+    "privacidade": {
+      "titulo": "Politique de Confidentialité — Dicas Rio",
+      "descricao": "Comment Dicas Rio traite les données personnelles, les cookies et les liens partenaires, selon la LGPD brésilienne.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Cette politique explique, en langage simple, quelles données Dicas Rio collecte et pourquoi, selon la Loi Générale de Protection des Données (LGPD) du Brésil."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Quelles données nous collectons",
+          "ps": [],
+          "lista": [
+            "Les données que vous envoyez volontairement : nom, e-mail et message, lorsque vous nous contactez.",
+            "Des données de navigation agrégées, via Google Analytics (GA4), sans identification directe.",
+            "Nous ne collectons ni mots de passe, ni données de carte, ni documents."
+          ]
+        },
+        {
+          "h": "À quoi elles servent",
+          "ps": [
+            "À répondre aux messages, améliorer le contenu et mesurer quels guides sont les plus lus. Nous ne vendons pas de données personnelles."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Cookies",
+          "ps": [
+            "Nous utilisons des cookies essentiels au site et des cookies Google Analytics uniquement si vous acceptez dans l’avis de cookies. Si vous refusez, Analytics n’enregistre pas votre visite. En effaçant les données du navigateur, l’avis réapparaît."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Liens externes et partenaires",
+          "ps": [
+            "Certains liens mènent à des partenaires comme GetYourGuide et Mercado Livre et peuvent générer une commission pour Dicas Rio, sans coût supplémentaire pour vous. Des vidéos Instagram peuvent être intégrées aux pages. L’hébergement est assuré par Cloudflare, qui traite des données techniques comme l’adresse IP pour livrer le site en sécurité."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Vos droits (LGPD)",
+          "ps": [
+            "Vous pouvez demander la confirmation du traitement, l’accès, la rectification, l’anonymisation, le blocage, l’effacement des données et la révocation du consentement. Envoyez un e-mail avec l’objet « Confidentialité — LGPD »."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Responsable",
+          "ps": [
+            "Dicas Rio — contact via les canaux officiels ci-dessous."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": "Mise à jour le 10/12/2026"
+    },
+    "termos": {
+      "titulo": "Conditions d’Utilisation — Dicas Rio",
+      "descricao": "Règles d’utilisation du site Dicas Rio : contenu, liens externes, publicité identifiée et responsabilité.",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "En accédant à Dicas Rio, vous acceptez ces conditions."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Contenu",
+          "ps": [
+            "Les informations des guides sont vérifiées auprès de sources officielles, mais peuvent changer sans préavis (prix, horaires, règles, affluence). Confirmez sur le canal officiel du lieu avant de partir. Dicas Rio n’est pas responsable des changements, de l’affluence ou des annulations."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Utilisation du contenu",
+          "ps": [
+            "Vous pouvez le lire et le partager en citant la source, avec un lien vers la page. Il est interdit de copier le contenu intégralement sans autorisation écrite."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Liens externes",
+          "ps": [
+            "Les liens vers des sites tiers échappent à notre contrôle ; leurs règles s’y appliquent."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Publicité",
+          "ps": [
+            "Le contenu sponsorisé est identifié comme tel. L’opinion éditoriale des guides n’est pas à vendre."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Responsabilité",
+          "ps": [
+            "L’utilisation des informations se fait aux risques de l’utilisateur. Suivez toujours les règles et consignes de sécurité de chaque lieu."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Modifications",
+          "ps": [
+            "Ces conditions peuvent changer à tout moment ; la date en haut indique la version en vigueur."
+          ],
+          "lista": []
+        },
+        {
+          "h": "Contact",
+          "ps": [
+            "Questions via les canaux officiels ci-dessous."
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": "Mises à jour le 07/12/2026"
+    }
+  },
+  "ja": {
+    "sobre": {
+      "titulo": "Dicas Rioについて",
+      "descricao": "Dicas Rioは、住民と旅行者のためのリオデジャネイロ実用ガイド。6言語で確認済みガイドを掲載しています。",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Dicas Rioは、リオに住む人と訪れる人のための実用ガイドです。Instagramの@rj.dicasから生まれ、サイトには完全なガイドが集まっています。地下鉄での行き方、料金、おすすめの時間帯、子ども連れに適しているか、同じお出かけで組み合わせられる場所まで紹介します。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "ここで見つかるもの",
+          "ps": [],
+          "lista": [
+            "無料・有料スポットのガイド（住所・時間・料金付き）。",
+            "エリア別・旅行者タイプ別のモデルコース。",
+            "ポルトガル語・英語・スペイン語・フランス語・日本語・中国語の6言語コンテンツ。",
+            "読者はすべて100%無料。"
+          ]
+        },
+        {
+          "h": "情報の確認方法",
+          "ps": [
+            "営業時間・料金・ルールは各施設の公式サイトで確認し、更新日を各ガイドの冒頭に表示しています。それでも、出かける前に公式チャンネルでご確認ください。予期せぬ変更もあります。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "運営者",
+          "ps": [
+            "Dicas Rioは@rj.dicasのプロジェクトです。提携や宣伝についてはメディアキットをご覧ください。"
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": null
+    },
+    "contato": {
+      "titulo": "お問い合わせ — Dicas Rio",
+      "descricao": "Dicas Rioへの連絡：スポットの提案、情報の修正、提携のご提案、取材のお問い合わせ。",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "スポットを提案したい、情報を修正したい、提携を提案したい、取材のご相談——こちらからどうぞ。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "提携と宣伝",
+          "ps": [
+            "メディアキットで形式と読者層をご確認のうえ、下記チャンネルからご連絡ください。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "提案・修正",
+          "ps": [
+            "場所の名前、エリア、変更内容（料金・時間・ルール）をお送りください。公式情報で確認してガイドを更新します。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "取材",
+          "ps": [
+            "件名「取材」でメールをお送りください。"
+          ],
+          "lista": []
+        },
+        {
+          "h": null,
+          "ps": [
+            "安全のため、パスワード・書類・カード情報は決して送らないでください。"
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": null
+    },
+    "privacidade": {
+      "titulo": "プライバシーポリシー — Dicas Rio",
+      "descricao": "ブラジルのLGPDに基づく、Dicas Rioの個人データ・Cookie・提携リンクの取り扱いについて。",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "このポリシーは、ブラジルの一般データ保護法（LGPD）に基づき、Dicas Rioがどのデータを何のために収集するかを分かりやすく説明します。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "収集するデータ",
+          "ps": [],
+          "lista": [
+            "お問い合わせ時に任意で送られるデータ：名前、メールアドレス、メッセージ。",
+            "Google Analytics（GA4）による集計された閲覧データ（直接の個人特定なし）。",
+            "パスワード、カード情報、書類は収集しません。"
+          ]
+        },
+        {
+          "h": "利用目的",
+          "ps": [
+            "お問い合わせへの返信、コンテンツの改善、よく読まれるガイドの測定のためです。個人データを販売することはありません。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "Cookie",
+          "ps": [
+            "サイトに必須のCookieと、Cookie通知で同意した場合のみGoogle AnalyticsのCookieを使用します。拒否した場合、Analyticsは訪問を記録しません。ブラウザのデータを消去すると通知が再び表示されます。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "外部リンクと提携先",
+          "ps": [
+            "一部のリンクはGetYourGuideやMercado Livreなどの提携先へつながり、追加費用なしでDicas Rioに手数料が入る場合があります。ページにInstagramの動画が埋め込まれる場合があります。ホスティングはCloudflareで、安全な配信のためにIPアドレスなどの技術データを処理します。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "あなたの権利（LGPD）",
+          "ps": [
+            "処理の確認、アクセス、訂正、匿名化、ブロック、データの削除、同意の撤回を請求できます。件名「プライバシー — LGPD」でメールをお送りください。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "管理者",
+          "ps": [
+            "Dicas Rio — 下記の公式チャンネルからご連絡ください。"
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": "2026年12月10日更新"
+    },
+    "termos": {
+      "titulo": "利用規約 — Dicas Rio",
+      "descricao": "Dicas Rioサイトの利用ルール：コンテンツ、外部リンク、広告表示、責任について。",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Dicas Rioにアクセスすることで、本規約に同意したものとみなされます。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "コンテンツ",
+          "ps": [
+            "ガイドの情報は公式情報で確認していますが、予告なく変更される場合があります（料金・時間・ルール・混雑状況）。出かける前に施設の公式チャンネルでご確認ください。変更・混雑・中止についてDicas Rioは責任を負いません。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "コンテンツの利用",
+          "ps": [
+            "出典を明記しページへのリンクを付ければ、読む・共有することができます。書面による許可なくコンテンツ全体を複製することは禁止されています。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "外部リンク",
+          "ps": [
+            "第三者サイトへのリンクは当方の管理外であり、そちらではそのサイトのルールが適用されます。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "広告",
+          "ps": [
+            "スポンサーコンテンツはその旨を表示します。ガイドの編集上の意見は販売対象ではありません。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "責任",
+          "ps": [
+            "情報の利用は利用者自身の責任で行ってください。各施設のルールと安全案内を常にお守りください。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "変更",
+          "ps": [
+            "本規約はいつでも変更される場合があります。冒頭の日付が現行版を示します。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "お問い合わせ",
+          "ps": [
+            "ご質問は下記の公式チャンネルへ。"
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": "2026年12月7日更新"
+    }
+  },
+  "zh": {
+    "sobre": {
+      "titulo": "关于Dicas Rio",
+      "descricao": "Dicas Rio是面向本地居民和游客的里约热内卢实用指南，提供6种语言的核实指南。",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "Dicas Rio是为里约居民和来访游客打造的实用指南。它诞生于Instagram账号@rj.dicas，网站汇集了完整指南：如何乘地铁到达、费用多少、最佳游览时间、是否适合带孩子，以及同一次出游可以顺路去哪儿。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "您能在这里找到",
+          "ps": [],
+          "lista": [
+            "免费和收费景点的指南，附地址、时间和价格。",
+            "按街区和游客类型划分的行程。",
+            "6种语言内容：葡萄牙语、英语、西班牙语、法语、日语和中文。",
+            "对读者100%免费。"
+          ]
+        },
+        {
+          "h": "我们如何核实信息",
+          "ps": [
+            "开放时间、价格和规则均在各场所官方网站核实，更新日期显示在每个指南顶部。即便如此，出门前请在官方渠道确认：意外情况时有发生。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "运营者",
+          "ps": [
+            "Dicas Rio是@rj.dicas账号的项目。合作与推广请查看媒体资料包。"
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": null
+    },
+    "contato": {
+      "titulo": "联系我们 — Dicas Rio",
+      "descricao": "联系Dicas Rio：推荐景点、更正信息、提出合作或媒体咨询。",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "想推荐景点、更正信息、提出合作或媒体联系？请通过这里。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "合作与推广",
+          "ps": [
+            "请先在媒体资料包中查看形式和受众，再通过下方渠道联系。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "建议或更正",
+          "ps": [
+            "请发送场所名称、所在街区和变化内容（价格、时间、规则）。我们会在官方来源核实并更新指南。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "媒体",
+          "ps": [
+            "请发送主题为“媒体”的电子邮件。"
+          ],
+          "lista": []
+        },
+        {
+          "h": null,
+          "ps": [
+            "为安全起见，切勿发送密码、证件或银行卡信息。"
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": null
+    },
+    "privacidade": {
+      "titulo": "隐私政策 — Dicas Rio",
+      "descricao": "Dicas Rio如何根据巴西LGPD处理个人数据、Cookie和合作伙伴链接。",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "本政策以通俗语言说明Dicas Rio根据巴西《通用数据保护法》（LGPD）收集哪些数据以及用途。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "我们收集的数据",
+          "ps": [],
+          "lista": [
+            "您自愿发送的数据：联系我们时的姓名、电子邮件和留言。",
+            "通过Google Analytics（GA4）收集的汇总浏览数据，不直接识别个人。",
+            "我们不收集密码、银行卡信息或证件。"
+          ]
+        },
+        {
+          "h": "用途",
+          "ps": [
+            "用于回复联系、改进内容和衡量哪些指南最受欢迎。我们不出售个人数据。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "Cookie",
+          "ps": [
+            "我们使用网站必需的Cookie，Google Analytics Cookie仅在您于Cookie提示中接受时使用。如拒绝，Analytics不会记录您的访问。清除浏览器数据后提示会再次出现。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "外部链接与合作伙伴",
+          "ps": [
+            "部分链接指向GetYourGuide、Mercado Livre等合作伙伴，可能为Dicas Rio带来佣金，您无需额外付费。页面可能嵌入Instagram视频。网站由Cloudflare托管，其会处理IP地址等技术数据以安全地提供网站。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "您的权利（LGPD）",
+          "ps": [
+            "您可以要求确认处理、访问、更正、匿名化、封锁、删除数据及撤回同意。请发送主题为“隐私 — LGPD”的电子邮件。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "负责人",
+          "ps": [
+            "Dicas Rio — 请通过下方官方渠道联系。"
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": "更新于2026年12月10日"
+    },
+    "termos": {
+      "titulo": "使用条款 — Dicas Rio",
+      "descricao": "Dicas Rio网站使用规则：内容、外部链接、广告标识与责任。",
+      "secoes": [
+        {
+          "h": null,
+          "ps": [
+            "访问Dicas Rio即表示您同意本条款。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "内容",
+          "ps": [
+            "指南信息经官方来源核实，但可能未经通知而变化（价格、时间、规则、客流）。出发前请在场所官方渠道确认。Dicas Rio不对变化、拥挤或取消负责。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "内容使用",
+          "ps": [
+            "您可以阅读和分享，但须注明来源并附页面链接。未经书面许可，禁止完整复制内容。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "外部链接",
+          "ps": [
+            "指向第三方网站的链接不受我们控制，适用其自身规则。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "广告",
+          "ps": [
+            "赞助内容会明确标识。指南的编辑观点不出售。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "责任",
+          "ps": [
+            "信息的使用风险由用户自行承担。请始终遵守各场所的规则和安全指引。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "变更",
+          "ps": [
+            "本条款可随时变更，顶部日期为现行版本。"
+          ],
+          "lista": []
+        },
+        {
+          "h": "联系",
+          "ps": [
+            "疑问请通过下方官方渠道联系。"
+          ],
+          "lista": []
+        }
+      ],
+      "atualizado": "更新于2026年12月7日"
+    }
+  }
+};
+const canais = CANAIS[lang] ?? CANAIS.pt;
+const c = (CONTEUDO[lang] ?? CONTEUDO.pt)[pagina];
+---
+
+<BaseLayout lang={lang as any} title={`${c.titulo} | Dicas Rio`} description={c.descricao}>
+  <section class="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+    <h1 class="text-2xl font-extrabold tracking-tight text-blue-950 sm:text-3xl">{c.titulo}</h1>
+    {c.atualizado && <p class="mt-1 text-xs font-semibold text-slate-500">{c.atualizado}</p>}
+    {c.secoes.map((secao: any) => (
+      <div class="mt-5">
+        {secao.h && <h2 class="text-lg font-extrabold text-blue-950">{secao.h}</h2>}
+        {secao.ps.map((p: string) => (
+          <p class="mt-2 text-sm leading-relaxed text-slate-700">{p}</p>
+        ))}
+        {secao.lista.length > 0 && (
+          <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-slate-700">
+            {secao.lista.map((item: string) => <li>{item}</li>)}
+          </ul>
+        )}
+      </div>
+    ))}
+
+    <div class="mt-8 rounded-2xl bg-slate-50 p-4">
+      <h2 class="text-sm font-extrabold text-blue-950">{canais.titulo}</h2>
+      <ul class="mt-2 space-y-1 text-sm text-slate-700">
+        <li>{canais.email}: <a href="mailto:contato@dicasrio.com.br" class="font-bold text-sky-700 underline">contato@dicasrio.com.br</a></li>
+        <li>{canais.whats}: <a href="https://wa.me/5521966002633" target="_blank" rel="noopener" class="font-bold text-sky-700 underline">+55 21 96600-2633</a></li>
+        <li>{canais.insta}: <a href="https://instagram.com/rj.dicas" target="_blank" rel="noopener" class="font-bold text-sky-700 underline">@rj.dicas</a></li>
+        <li><a href={`${prefixo}/midia-kit/`} class="font-bold text-sky-700 underline">{canais.midia}</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

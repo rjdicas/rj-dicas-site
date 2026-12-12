@@ -11,13 +11,15 @@ interface Props {
   descricao: string;
   intro: string[];
   filtro: 'todos' | 'gratuito' | 'criancas';
+  lang?: string;
 }
 
-const { titulo, descricao, intro, filtro } = Astro.props;
+const { titulo, descricao, intro, filtro, lang = 'pt' } = Astro.props;
+const prefixo = lang === 'pt' ? '' : `/${lang}`;
 
 const todas = await getCollection('dicas');
 const guias = todas
-  .filter((dica) => dica.id.startsWith('pt/'))
+  .filter((dica) => dica.id.startsWith(`${lang}/`))
   .filter((dica) => {
     if (filtro === 'gratuito') return dica.data.gratuito;
     if (filtro === 'criancas') return dica.data.comCriancas;
@@ -30,7 +32,7 @@ const guias = todas
   );
 
 const slugDoGuia = (id: string) =>
-  id.replace(/^pt\//, '').replace(/\.mdx?$/, '');
+  id.replace(new RegExp(`^${lang}/`), '').replace(/\.mdx?$/, '');
 
 // Lista estruturada para o Google entender que é uma coleção de guias.
 const listaSchema = {
@@ -42,18 +44,57 @@ const listaSchema = {
     '@type': 'ListItem',
     position: i + 1,
     name: dica.data.title,
-    url: `https://dicasrio.com.br/${slugDoGuia(dica.id)}/`,
+    url: `https://dicasrio.com.br${prefixo}/${slugDoGuia(dica.id)}/`,
   })),
 };
 
+const ROTULOS_HUBS: Record<string, string[]> = {
+  "pt": [
+    "O que fazer no Rio",
+    "Passeios grátis",
+    "Rio com crianças",
+    "Outras listas de guias"
+  ],
+  "en": [
+    "What to do in Rio",
+    "Free things to do",
+    "Rio with kids",
+    "More guide lists"
+  ],
+  "es": [
+    "Qué hacer en Río",
+    "Paseos gratis",
+    "Río con niños",
+    "Otras listas de guías"
+  ],
+  "fr": [
+    "Que faire à Rio",
+    "Sorties gratuites",
+    "Rio avec enfants",
+    "Autres listes de guides"
+  ],
+  "ja": [
+    "リオで何をする？",
+    "無料スポット",
+    "子ども連れのリオ",
+    "他のガイド一覧"
+  ],
+  "zh": [
+    "里约玩什么",
+    "免费景点",
+    "亲子里约",
+    "其他指南列表"
+  ]
+};
+const rotulos = ROTULOS_HUBS[lang] ?? ROTULOS_HUBS.pt;
 const outrosHubs = [
-  { href: '/o-que-fazer-no-rio/', rotulo: 'O que fazer no Rio' },
-  { href: '/passeios-gratis-no-rio/', rotulo: 'Passeios grátis' },
-  { href: '/rio-com-criancas/', rotulo: 'Rio com crianças' },
+  { href: `${prefixo}/o-que-fazer-no-rio/`, rotulo: rotulos[0] },
+  { href: `${prefixo}/passeios-gratis-no-rio/`, rotulo: rotulos[1] },
+  { href: `${prefixo}/rio-com-criancas/`, rotulo: rotulos[2] },
 ];
 ---
 
-<BaseLayout lang="pt" title={`${titulo} | Dicas Rio`} description={descricao}>
+<BaseLayout lang={lang as any} title={`${titulo} | Dicas Rio`} description={descricao}>
   <script type="application/ld+json" set:html={JSON.stringify(listaSchema)} />
 
   <section class="mb-6 rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-5 text-white shadow-sm sm:p-8">
@@ -61,7 +102,7 @@ const outrosHubs = [
     <p class="mt-2 max-w-2xl text-sm text-blue-100 sm:text-base">{intro[0]}</p>
   </section>
 
-  <nav class="mb-6 flex flex-wrap gap-2" aria-label="Outras listas de guias">
+  <nav class="mb-6 flex flex-wrap gap-2" aria-label={rotulos[3]}>
     {outrosHubs.map((hub) => (
       <a
         href={hub.href}
@@ -76,7 +117,7 @@ const outrosHubs = [
     {guias.map((dica) => (
       <CardDica
         slug={slugDoGuia(dica.id)}
-        lang="pt"
+        lang={lang}
         title={dica.data.title}
         description={dica.data.description}
         bairro={dica.data.bairro ?? ''}

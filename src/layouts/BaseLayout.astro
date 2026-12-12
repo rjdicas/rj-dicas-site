@@ -65,6 +65,38 @@ const rotulosRodape: Record<Lang, { sobre: string; contato: string; privacidade:
 };
 
 const r = rotulosRodape[lang];
+
+const rotulosMenu: Record<Lang, { calendario: string; gratis: string; criancas: string }> = {
+  pt: { calendario: 'Calendário', gratis: 'Passeios grátis', criancas: 'Com crianças' },
+  en: { calendario: 'Calendar', gratis: 'Free things to do', criancas: 'With kids' },
+  es: { calendario: 'Calendario', gratis: 'Paseos gratis', criancas: 'Con niños' },
+  fr: { calendario: 'Calendrier', gratis: 'Sorties gratuites', criancas: 'Avec enfants' },
+  ja: { calendario: 'イベント', gratis: '無料スポット', criancas: '子連れ' },
+  zh: { calendario: '活动日历', gratis: '免费游玩', criancas: '亲子游' },
+};
+const menu = rotulosMenu[lang];
+const prefixoLang = lang === 'pt' ? '' : `/${lang}`;
+
+const rotulosCookies: Record<Lang, { texto: string; saibaMais: string; recusar: string; aceitar: string }> = {
+  pt: { texto: 'Usamos cookies do Google Analytics para saber quais guias são mais lidos e melhorar o site. São dados agregados, que não identificam você. Você pode recusar — o site funciona do mesmo jeito.', saibaMais: 'Saiba mais', recusar: 'Recusar', aceitar: 'Aceitar' },
+  en: { texto: 'We use Google Analytics cookies to see which guides are read most and improve the site. The data is aggregated and does not identify you. You can decline — the site works just the same.', saibaMais: 'Learn more', recusar: 'Decline', aceitar: 'Accept' },
+  es: { texto: 'Usamos cookies de Google Analytics para saber qué guías se leen más y mejorar el sitio. Son datos agregados que no te identifican. Puedes rechazarlos: el sitio funciona igual.', saibaMais: 'Más información', recusar: 'Rechazar', aceitar: 'Aceptar' },
+  fr: { texto: "Nous utilisons les cookies de Google Analytics pour savoir quels guides sont les plus lus et améliorer le site. Ce sont des données agrégées qui ne vous identifient pas. Vous pouvez refuser : le site fonctionne de la même façon.", saibaMais: 'En savoir plus', recusar: 'Refuser', aceitar: 'Accepter' },
+  ja: { texto: '当サイトでは、よく読まれているガイドを把握して改善するためにGoogle AnalyticsのCookieを使用しています。データは集計されたもので、個人を特定するものではありません。拒否してもサイトは同じように利用できます。', saibaMais: '詳しく見る', recusar: '拒否する', aceitar: '同意する' },
+  zh: { texto: '我们使用 Google Analytics Cookie 来了解哪些指南最受欢迎并改进网站。数据为汇总数据，不会识别您的身份。您可以拒绝，网站照常使用。', saibaMais: '了解更多', recusar: '拒绝', aceitar: '接受' },
+};
+const cookies = rotulosCookies[lang];
+
+// Páginas que existem SÓ em português. Nelas, o seletor de idiomas
+// leva para a página inicial do idioma escolhido (em vez de uma
+// página traduzida que não existe e daria erro 404).
+const paginasSoPt = ['/publicar'];
+const caminhoAtual = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const paginaSoPt = paginasSoPt.includes(caminhoAtual);
+const caminhoIdioma = (code: Lang) =>
+  paginaSoPt && code !== 'pt'
+    ? getLocalizedPath('/', code)
+    : getLocalizedPath(Astro.url.pathname, code);
 ---
 
 <!doctype html>
@@ -78,13 +110,15 @@ const r = rotulosRodape[lang];
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Links alternativos por idioma para SEO (Google) -->
-    {(Object.keys(LANGUAGES) as Lang[]).map((code) => (
-      <link
-        rel="alternate"
-        hreflang={htmlLangMap[code]}
-        href={new URL(getLocalizedPath(Astro.url.pathname, code), siteBase)}
-      />
-    ))}
+    {(Object.keys(LANGUAGES) as Lang[])
+      .filter((code) => !paginaSoPt || code === 'pt')
+      .map((code) => (
+        <link
+          rel="alternate"
+          hreflang={htmlLangMap[code]}
+          href={new URL(getLocalizedPath(Astro.url.pathname, code), siteBase)}
+        />
+      ))}
     <link
       rel="alternate"
       hreflang="x-default"
@@ -154,13 +188,9 @@ const r = rotulosRodape[lang];
             <a href={getLocalizedPath('/', lang)} class="whitespace-nowrap transition hover:text-amber-400">
               {t.navHome}
             </a>
-            {lang === 'pt' && (
-              <>
-                <a href="/calendario-de-eventos/" class="hidden whitespace-nowrap transition hover:text-amber-400 lg:inline">Calendário</a>
-                <a href="/passeios-gratis-no-rio/" class="hidden whitespace-nowrap transition hover:text-amber-400 lg:inline">Passeios grátis</a>
-                <a href="/rio-com-criancas/" class="hidden whitespace-nowrap transition hover:text-amber-400 lg:inline">Com crianças</a>
-              </>
-            )}
+            <a href={`${prefixoLang}/calendario-de-eventos/`} class="hidden whitespace-nowrap transition hover:text-amber-400 lg:inline">{menu.calendario}</a>
+            <a href={`${prefixoLang}/passeios-gratis-no-rio/`} class="hidden whitespace-nowrap transition hover:text-amber-400 lg:inline">{menu.gratis}</a>
+            <a href={`${prefixoLang}/rio-com-criancas/`} class="hidden whitespace-nowrap transition hover:text-amber-400 lg:inline">{menu.criancas}</a>
             <a href={getLocalizedPath('/midia-kit', lang)} class="whitespace-nowrap transition hover:text-amber-400">
               {t.navMediaKit}
             </a>
@@ -170,7 +200,7 @@ const r = rotulosRodape[lang];
           <div class="hidden items-center gap-1 rounded-full border border-blue-800 bg-blue-900/60 p-0.5 text-xs font-bold sm:flex">
             {(Object.entries(LANGUAGES) as [Lang, string][]).map(([code, label]) => (
               <a
-                href={getLocalizedPath(Astro.url.pathname, code)}
+                href={caminhoIdioma(code)}
                 class:list={[
                   'rounded-full px-2 py-0.5 transition',
                   lang === code
@@ -204,20 +234,18 @@ const r = rotulosRodape[lang];
         </div>
       </div>
 
-      {lang === 'pt' && (
-        <nav class="flex items-center justify-center gap-5 border-t border-blue-900/80 bg-blue-900/40 px-4 py-2 text-[13px] font-bold text-amber-300 lg:hidden" aria-label="Listas de guias por tema">
-          <a href="/calendario-de-eventos/" class="whitespace-nowrap transition hover:text-white">Calendário</a>
-          <a href="/passeios-gratis-no-rio/" class="whitespace-nowrap transition hover:text-white">Passeios grátis</a>
-          <a href="/rio-com-criancas/" class="whitespace-nowrap transition hover:text-white">Com crianças</a>
-        </nav>
-      )}
+      <nav class="flex items-center justify-center gap-5 border-t border-blue-900/80 bg-blue-900/40 px-4 py-2 text-[13px] font-bold text-amber-300 lg:hidden" aria-label="Listas de guias por tema">
+        <a href={`${prefixoLang}/calendario-de-eventos/`} class="whitespace-nowrap transition hover:text-white">{menu.calendario}</a>
+        <a href={`${prefixoLang}/passeios-gratis-no-rio/`} class="whitespace-nowrap transition hover:text-white">{menu.gratis}</a>
+        <a href={`${prefixoLang}/rio-com-criancas/`} class="whitespace-nowrap transition hover:text-white">{menu.criancas}</a>
+      </nav>
 
       <!-- Barra secundária no celular: Seletor de Idiomas + Redes Sociais -->
       <div class="flex flex-wrap items-center justify-between gap-2 border-t border-blue-900/80 bg-blue-900/40 px-4 py-1.5 sm:hidden">
         <div class="flex flex-wrap items-center gap-1 text-[11px] font-bold">
           {(Object.entries(LANGUAGES) as [Lang, string][]).map(([code, label]) => (
             <a
-              href={getLocalizedPath(Astro.url.pathname, code)}
+              href={caminhoIdioma(code)}
               class:list={[
                 'rounded-full px-2 py-0.5 transition',
                 lang === code
@@ -292,10 +320,8 @@ const r = rotulosRodape[lang];
     >
       <div class="mx-auto flex max-w-4xl flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p class="text-sm leading-relaxed text-slate-700">
-          Usamos cookies do Google Analytics para saber quais guias são mais lidos e melhorar o
-          site. São dados agregados, que não identificam você. Você pode recusar — o site
-          funciona do mesmo jeito.
-          <a href="/politica-de-privacidade" class="font-semibold text-blue-900 underline">Saiba mais</a>
+          {cookies.texto}
+          <a href={`${prefixoLang}/politica-de-privacidade/`} class="font-semibold text-blue-900 underline">{cookies.saibaMais}</a>
         </p>
         <div class="flex shrink-0 gap-2">
           <button
@@ -303,14 +329,14 @@ const r = rotulosRodape[lang];
             type="button"
             class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-100"
           >
-            Recusar
+            {cookies.recusar}
           </button>
           <button
             id="cookies-aceitar"
             type="button"
             class="rounded-xl bg-blue-950 px-4 py-2 text-sm font-extrabold text-amber-400 hover:bg-blue-900"
           >
-            Aceitar
+            {cookies.aceitar}
           </button>
         </div>
       </div>
