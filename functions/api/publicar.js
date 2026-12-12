@@ -179,10 +179,13 @@ async function signSession(payload, secret) {
     .replace(/=+$/g, '');
 }
 
-async function criarSessao(secret) {
+async function criarSessao(secret, usuario = 'admin', papel = 'admin', nome = 'Leko Castro') {
   const payload = toBase64Url(
     JSON.stringify({
       exp: Math.floor(Date.now() / 1000) + SESSION_MAX_AGE,
+      usuario,
+      papel,
+      nome,
     })
   );
 
@@ -216,13 +219,65 @@ async function sessaoValida(request, secret) {
 
     const dados = JSON.parse(fromBase64Url(payload));
 
-    return (
-      Number.isSafeInteger(dados.exp) &&
-      dados.exp > Math.floor(Date.now() / 1000)
-    );
+    if (
+      !Number.isSafeInteger(dados.exp) ||
+      dados.exp <= Math.floor(Date.now() / 1000)
+    ) {
+      return false;
+    }
+
+    return {
+      usuario: dados.usuario || 'admin',
+      papel: dados.papel || 'admin',
+      nome: dados.nome || 'Leko Castro',
+    };
   } catch {
     return false;
   }
+}
+
+async function hashSenha(salt, senha) {
+  const hash = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(`${salt}:${senha}`)
+  );
+  return Array.from(new Uint8Array(hash))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+function githubEnv(env) {
+  return {
+    owner: textoObrigatorio(env.GITHUB_OWNER, 'GITHUB_OWNER', 100),
+    repo: textoObrigatorio(env.GITHUB_REPO || 'rj-dicas-site', 'GITHUB_REPO', 100),
+    branch: textoObrigatorio(env.GITHUB_BRANCH || 'main', 'GITHUB_BRANCH', 100),
+    token: textoObrigatorio(env.GITHUB_TOKEN, 'GITHUB_TOKEN', 500),
+  };
+}
+
+async function lerUsuarios(env) {
+  const { owner, repo, branch, token } = githubEnv(env);
+  const response = await fetch(
+    `https://api.github.com/repos/${owner}/${repo}/contents/src/data/usuarios.json?ref=${encodeURIComponent(branch)}`,
+    { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'DicasRio-Admin' } }
+  );
+  if (response.status === 404) return [];
+  if (!response.ok) throw new HttpError('Não foi possível ler os usuários.', 400);
+  const dados = await response.json();
+  const texto = new TextDecoder().decode(
+    Uint8Array.from(atob(dados.content.replace(/\n/g, '')), (c) => c.charCodeAt(0))
+  );
+  const lista = JSON.parse(texto);
+  return Array.isArray(lista.usuarios) ? lista.usuarios : [];
+}
+
+async function salvarUsuarios(env, usuarios, mensagem) {
+  const { owner, repo, branch, token } = githubEnv(env);
+  await criarCommitAtomico({
+    owner, repo, branch, token,
+    files: [{ path: 'src/data/usuarios.json', contentBase64: toBase64Utf8(JSON.stringify({ usuarios }, null, 2) + '\n') }],
+    message: mensagem,
+  });
 }
 
 function cookieDeSessao(token, request) {
@@ -1603,22 +1658,53 @@ export async function onRequestPost(context) {
     }
 
     if (body.action === 'login') {
+      const loginUsuario = typeof body.username === 'string'
+        ? body.username.trim().toLowerCase()
+        : '';
+
+      if (!loginUsuario || loginUsuario === 'admin') {
+        if (
+          typeof body.password !== 'string' ||
+          !(await sameSecret(body.password, env.ADMIN_PASSWORD))
+        ) {
+          return jsonResponse(
+            { error: 'Senha de administrador incorreta.' },
+            401
+          );
+        }
+
+        return jsonResponse(
+          { ok: true, papel: 'admin', nome: 'Leko Castro' },
+          200,
+          {
+            'Set-Cookie': cookieDeSessao(
+              await criarSessao(env.ADMIN_SESSION_SECRET),
+              request
+            ),
+          }
+        );
+      }
+
+      const usuarios = await lerUsuarios(env);
+      const usuario = usuarios.find((u) => u.login === loginUsuario);
+
       if (
+        !usuario ||
         typeof body.password !== 'string' ||
-        !(await sameSecret(body.password, env.ADMIN_PASSWORD))
+        !sameText(await hashSenha(usuario.salt, body.password), usuario.hash)
       ) {
         return jsonResponse(
-          { error: 'Senha de administrador incorreta.' },
+          { error: 'Login ou senha incorretos.' },
           401
         );
       }
 
       return jsonResponse(
-        { ok: true },
+        { ok: true, papel: 'editor', nome: usuario.nome },
         200,
         {
           'Set-Cookie': cookieDeSessao(
-            await criarSessao(env.ADMIN_SESSION_SECRET),
+            await criarSessao(env.ADMIN_SESSION_SECRET, usuario.login, 'editor', usuario.nome),
             request
           ),
         }
@@ -1632,7 +1718,7 @@ export async function onRequestPost(context) {
 
     if (body.action === 'session') {
       return autenticado
-        ? jsonResponse({ ok: true })
+        ? jsonResponse({ ok: true, papel: autenticado.papel, nome: autenticado.nome, usuario: autenticado.usuario })
         : jsonResponse(
             { error: 'Sessão expirada.' },
             401
@@ -1656,6 +1742,60 @@ export async function onRequestPost(context) {
         },
         401
       );
+    }
+
+    if (typeof body.action === 'string' && body.action.startsWith('usuarios_')) {
+      if (autenticado.papel !== 'admin') {
+        return jsonResponse({ error: 'Só o administrador gerencia usuários.' }, 403);
+      }
+
+      const usuarios = await lerUsuarios(env);
+
+      if (body.action === 'usuarios_listar') {
+        return jsonResponse({
+          ok: true,
+          usuarios: usuarios.map((u) => ({ login: u.login, nome: u.nome })),
+        });
+      }
+
+      if (body.action === 'usuarios_criar') {
+        const login = textoObrigatorio(body.login, 'Login', 40).toLowerCase();
+        const nome = textoObrigatorio(body.nome, 'Nome', 80);
+        const senha = textoObrigatorio(body.senha, 'Senha', 100);
+        if (!/^[a-z0-9._-]+$/.test(login) || login === 'admin') {
+          throw new HttpError('Login inválido: use letras minúsculas, números, ponto, hífen ou underline.');
+        }
+        if (senha.length < 8) throw new HttpError('A senha precisa ter pelo menos 8 caracteres.');
+        if (usuarios.some((u) => u.login === login)) throw new HttpError('Já existe um usuário com esse login.', 409);
+        const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)))
+          .map((b) => b.toString(16).padStart(2, '0')).join('');
+        usuarios.push({ login, nome, salt, hash: await hashSenha(salt, senha) });
+        await salvarUsuarios(env, usuarios, `Adiciona usuario editor ${login}`);
+        return jsonResponse({ ok: true });
+      }
+
+      if (body.action === 'usuarios_remover') {
+        const login = textoObrigatorio(body.login, 'Login', 40).toLowerCase();
+        const restantes = usuarios.filter((u) => u.login !== login);
+        if (restantes.length === usuarios.length) throw new HttpError('Usuário não encontrado.', 404);
+        await salvarUsuarios(env, restantes, `Remove usuario editor ${login}`);
+        return jsonResponse({ ok: true });
+      }
+
+      if (body.action === 'usuarios_senha') {
+        const login = textoObrigatorio(body.login, 'Login', 40).toLowerCase();
+        const senha = textoObrigatorio(body.senha, 'Senha', 100);
+        if (senha.length < 8) throw new HttpError('A senha precisa ter pelo menos 8 caracteres.');
+        const usuario = usuarios.find((u) => u.login === login);
+        if (!usuario) throw new HttpError('Usuário não encontrado.', 404);
+        usuario.salt = Array.from(crypto.getRandomValues(new Uint8Array(16)))
+          .map((b) => b.toString(16).padStart(2, '0')).join('');
+        usuario.hash = await hashSenha(usuario.salt, senha);
+        await salvarUsuarios(env, usuarios, `Redefine senha do usuario ${login}`);
+        return jsonResponse({ ok: true });
+      }
+
+      throw new HttpError('Ação inválida.');
     }
 
     if (body.action === 'gerar_ia') {
@@ -1899,7 +2039,23 @@ ${roteiroBruto}`;
         };
       });
 
-      const pubBruta = body.publicidade && typeof body.publicidade === 'object' ? body.publicidade : {};
+      let pubBruta = body.publicidade && typeof body.publicidade === 'object' ? body.publicidade : {};
+      if (autenticado.papel !== 'admin') {
+        // Editor não mexe na publicidade: mantém a que já está publicada.
+        try {
+          const respAtual = await fetch(
+            `https://api.github.com/repos/${owner}/${repo}/contents/src/data/eventos.json?ref=${encodeURIComponent(branch)}`,
+            { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'DicasRio-Admin' } }
+          );
+          if (respAtual.ok) {
+            const dadosAtual = await respAtual.json();
+            const textoAtual = new TextDecoder().decode(
+              Uint8Array.from(atob(dadosAtual.content.replace(/\n/g, '')), (c) => c.charCodeAt(0))
+            );
+            pubBruta = JSON.parse(textoAtual).publicidade || {};
+          }
+        } catch { pubBruta = {}; }
+      }
       const publicidade = {
         ativa: pubBruta.ativa === true,
         titulo: textoOpcional(pubBruta.titulo, 'Título da publicidade', 200),
