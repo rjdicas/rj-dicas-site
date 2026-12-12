@@ -358,6 +358,12 @@ import '../styles/global.css';
                 <input id="utm-stories" type="text" readonly class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
                 <button type="button" data-copiar-utm="utm-stories" class="shrink-0 rounded-xl bg-blue-950 px-3 py-2 text-xs font-bold text-amber-400 hover:bg-blue-900">Copiar</button>
               </div>
+              <button type="button" id="btn-story" class="w-full rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-orange-500 px-3 py-2.5 text-sm font-extrabold text-white hover:opacity-90">
+                Gerar imagem para Stories (1080 × 1920)
+              </button>
+              <p class="text-xs text-slate-500">
+                Baixa a imagem pronta com a foto de capa e o título. No Instagram, poste nos Stories e coloque o adesivo de link (o link de Stories acima) sobre a faixa amarela da imagem.
+              </p>
               <div class="flex items-center gap-2">
                 <span class="w-16 shrink-0 text-xs font-bold text-slate-600">Post</span>
                 <input id="utm-post" type="text" readonly class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
@@ -505,6 +511,122 @@ import '../styles/global.css';
           }
         });
       });
+
+      // Gera a imagem de Stories (1080x1920) do guia aberto:
+      // foto de capa, título e faixa para o adesivo de link.
+      async function gerarStory() {
+        const slug = getVal('f-slug').trim();
+        const titulo = getVal('f-title').trim();
+        if (!slug || !titulo) {
+          alert('Preencha o título e o slug do guia antes de gerar o story.');
+          return;
+        }
+        const btn = getEl('btn-story') as HTMLButtonElement;
+        const textoOriginal = btn.textContent;
+        btn.textContent = 'Gerando imagem...';
+        btn.disabled = true;
+        try {
+          // Foto: a capa recém-enviada, ou a capa já publicada (og:image da página).
+          let fonteFoto = '';
+          if (coverBase64) {
+            fonteFoto = 'data:image/webp;base64,' + coverBase64;
+          } else {
+            const pagina = await fetch('/' + slug + '/').then((r) => r.text());
+            const m = pagina.match(/property="og:image" content="([^"]+)"/);
+            if (m) fonteFoto = m[1];
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = 1080;
+          canvas.height = 1920;
+          const ctx = canvas.getContext('2d')!;
+          const fundo = ctx.createLinearGradient(0, 0, 0, 1920);
+          fundo.addColorStop(0, '#172554');
+          fundo.addColorStop(1, '#0c4a6e');
+          ctx.fillStyle = fundo;
+          ctx.fillRect(0, 0, 1080, 1920);
+
+          if (fonteFoto) {
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            await new Promise<void>((resolve, reject) => {
+              img.onload = () => resolve();
+              img.onerror = () => reject(new Error('foto'));
+              img.src = fonteFoto;
+            });
+            // Foto ocupando o topo (1080x1150), cortando o excesso.
+            const escala = Math.max(1080 / img.width, 1150 / img.height);
+            const largura = img.width * escala;
+            const altura = img.height * escala;
+            ctx.drawImage(img, (1080 - largura) / 2, (1150 - altura) / 2, largura, altura);
+            const sombra = ctx.createLinearGradient(0, 800, 0, 1150);
+            sombra.addColorStop(0, 'rgba(23,37,84,0)');
+            sombra.addColorStop(1, 'rgba(23,37,84,1)');
+            ctx.fillStyle = sombra;
+            ctx.fillRect(0, 800, 1080, 350);
+          }
+
+          ctx.textAlign = 'center';
+          // Selo
+          ctx.fillStyle = '#fbbf24';
+          const selo = 'MATÉRIA COMPLETA NO SITE';
+          ctx.font = 'bold 40px Arial, sans-serif';
+          const seloLargura = ctx.measureText(selo).width + 80;
+          ctx.beginPath();
+          ctx.roundRect((1080 - seloLargura) / 2, 1180, seloLargura, 84, 42);
+          ctx.fill();
+          ctx.fillStyle = '#172554';
+          ctx.fillText(selo, 540, 1238);
+
+          // Título (quebra em linhas)
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 72px Arial, sans-serif';
+          const palavras = titulo.split(' ');
+          const linhas: string[] = [];
+          let linha = '';
+          for (const palavra of palavras) {
+            const tentativa = linha ? linha + ' ' + palavra : palavra;
+            if (ctx.measureText(tentativa).width > 920 && linha) {
+              linhas.push(linha);
+              linha = palavra;
+            } else {
+              linha = tentativa;
+            }
+          }
+          if (linha) linhas.push(linha);
+          linhas.slice(0, 4).forEach((texto, i) => {
+            ctx.fillText(texto, 540, 1380 + i * 92);
+          });
+
+          // Faixa do link (onde entra o adesivo no Instagram)
+          const faixaY = 1380 + Math.min(linhas.length, 4) * 92 + 30;
+          ctx.fillStyle = '#fbbf24';
+          ctx.beginPath();
+          ctx.roundRect(140, faixaY, 800, 110, 55);
+          ctx.fill();
+          ctx.fillStyle = '#172554';
+          ctx.font = 'bold 48px Arial, sans-serif';
+          ctx.fillText('Toque no link para ler', 540, faixaY + 72);
+
+          ctx.fillStyle = '#bfdbfe';
+          ctx.font = 'bold 44px Arial, sans-serif';
+          ctx.fillText('dicasrio.com.br', 540, 1830);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = 'bold 40px Arial, sans-serif';
+          ctx.fillText('@rj.dicas', 540, 1760);
+
+          const link = document.createElement('a');
+          link.download = 'story-' + slug + '.png';
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+        } catch {
+          alert('Não consegui gerar a imagem. Confira se o guia já está publicado (para pegar a foto de capa) ou envie uma foto de capa nova e tente de novo.');
+        } finally {
+          btn.textContent = textoOriginal;
+          btn.disabled = false;
+        }
+      }
+
+      getEl('btn-story').addEventListener('click', gerarStory);
 
       function mostrarPainel() {
         loginScreen.classList.add('hidden');
