@@ -401,6 +401,30 @@ import '../styles/global.css';
           </button>
         </section>
       </form>
+
+      <!-- Calendário de eventos -->
+      <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h2 class="text-lg font-extrabold text-blue-950">📅 Calendário de eventos</h2>
+        <p class="mt-1 text-xs text-slate-500">
+          Eventos da página /calendario-de-eventos/. Importe a lista do briefing,
+          edite, exclua ou adicione na mão. Eventos marcados como manuais sobrevivem à importação.
+        </p>
+
+        <div class="mt-4 flex flex-wrap gap-2">
+          <button type="button" id="btn-carregar-eventos" class="rounded-xl bg-blue-950 px-4 py-2 text-xs font-bold text-amber-400">Carregar eventos atuais</button>
+          <button type="button" id="btn-adicionar-evento" class="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold text-slate-800">+ Adicionar evento</button>
+          <button type="button" id="btn-salvar-eventos" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-extrabold text-white">Salvar calendário no site</button>
+        </div>
+        <p id="eventos-status" class="mt-2 text-xs font-semibold text-slate-600"></p>
+
+        <div id="lista-eventos-editor" class="mt-4 grid gap-3"></div>
+
+        <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <p class="text-xs font-bold text-slate-700">Importar eventos do briefing (cole o JSON que a Mia enviar):</p>
+          <textarea id="eventos-importar" rows="4" class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-xs" placeholder='[{"nome":"...","data":"2026-12-20","hora":"18h","local":"...","preco":"Grátis","gratis":true}]'></textarea>
+          <button type="button" id="btn-importar-eventos" class="mt-2 rounded-xl bg-blue-950 px-4 py-2 text-xs font-bold text-amber-400">Importar (mantém os manuais)</button>
+        </div>
+      </section>
     </main>
 
     <script>
@@ -2190,6 +2214,137 @@ import '../styles/global.css';
           }
         }
       );
+
+      // ===== Calendário de eventos =====
+      type EventoEditor = {
+        nome: string; data: string; hora: string; local: string; preco: string;
+        link: string; gratis: boolean; acessivel: boolean; criancas: boolean;
+        guia: string; destaque: boolean; manual: boolean;
+      };
+      let eventosEditor: EventoEditor[] = [];
+
+      const eventosStatus = (msg: string) => {
+        getEl('eventos-status').textContent = msg;
+      };
+
+      function desenharEventos() {
+        const lista = getEl('lista-eventos-editor');
+        lista.replaceChildren();
+        eventosEditor
+          .slice()
+          .sort((a, b) => a.data.localeCompare(b.data))
+          .forEach((evento) => {
+            const indice = eventosEditor.indexOf(evento);
+            const cartao = document.createElement('div');
+            cartao.className = 'rounded-xl border border-slate-200 bg-slate-50 p-3';
+            const campo = (rotulo: string, chave: keyof EventoEditor, tipo = 'text') =>
+              `<label class="block text-[11px] font-bold text-slate-600">${rotulo}
+                 <input data-ev="${indice}" data-chave="${chave}" type="${tipo}" value="${String(evento[chave] ?? '').replace(/"/g, '&quot;')}"
+                   class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs" />
+               </label>`;
+            const caixa = (rotulo: string, chave: keyof EventoEditor) =>
+              `<label class="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                 <input data-ev="${indice}" data-chave="${chave}" type="checkbox" ${evento[chave] ? 'checked' : ''} /> ${rotulo}
+               </label>`;
+            cartao.innerHTML = `
+              <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                ${campo('Nome', 'nome')}
+                ${campo('Data', 'data', 'date')}
+                ${campo('Hora', 'hora')}
+                ${campo('Local', 'local')}
+                ${campo('Preço', 'preco')}
+                ${campo('Link oficial', 'link')}
+                ${campo('Guia (slug)', 'guia')}
+              </div>
+              <div class="mt-2 flex flex-wrap items-center gap-4">
+                ${caixa('Grátis', 'gratis')}
+                ${caixa('♿ Acessível', 'acessivel')}
+                ${caixa('Com crianças', 'criancas')}
+                ${caixa('⭐ Destaque patrocinado', 'destaque')}
+                ${caixa('Manual (não apagar na importação)', 'manual')}
+                <button type="button" data-excluir-evento="${indice}" class="ml-auto rounded-lg bg-red-50 px-3 py-1.5 text-xs font-bold text-red-700">Excluir</button>
+              </div>`;
+            lista.appendChild(cartao);
+          });
+
+        lista.querySelectorAll('[data-ev]').forEach((input) => {
+          input.addEventListener('change', () => {
+            const el = input as HTMLInputElement;
+            const evento = eventosEditor[Number(el.dataset.ev)];
+            const chave = el.dataset.chave as keyof EventoEditor;
+            (evento as any)[chave] = el.type === 'checkbox' ? el.checked : el.value;
+            evento.manual = true;
+          });
+        });
+        lista.querySelectorAll('[data-excluir-evento]').forEach((botao) => {
+          botao.addEventListener('click', () => {
+            eventosEditor.splice(Number((botao as HTMLElement).dataset.excluirEvento), 1);
+            desenharEventos();
+            eventosStatus('Evento excluído da lista. Clique em "Salvar calendário" para valer no site.');
+          });
+        });
+      }
+
+      getEl('btn-carregar-eventos').addEventListener('click', async () => {
+        eventosStatus('Carregando...');
+        try {
+          const res = await fetch(
+            'https://raw.githubusercontent.com/rjdicas/rj-dicas-site/main/src/data/eventos.json'
+          );
+          if (!res.ok) throw new Error('Arquivo de eventos ainda não existe no site.');
+          const dados = await res.json();
+          eventosEditor = Array.isArray(dados.eventos) ? dados.eventos : [];
+          desenharEventos();
+          eventosStatus(eventosEditor.length + ' eventos carregados.');
+        } catch (err) {
+          eventosStatus((err as Error).message);
+        }
+      });
+
+      getEl('btn-adicionar-evento').addEventListener('click', () => {
+        eventosEditor.push({
+          nome: '', data: new Date().toISOString().slice(0, 10), hora: '', local: '',
+          preco: '', link: '', gratis: false, acessivel: false, criancas: false,
+          guia: '', destaque: false, manual: true,
+        });
+        desenharEventos();
+      });
+
+      getEl('btn-importar-eventos').addEventListener('click', () => {
+        try {
+          const importados = JSON.parse(getVal('eventos-importar'));
+          const lista = Array.isArray(importados) ? importados : importados.eventos;
+          if (!Array.isArray(lista)) throw new Error('JSON sem lista de eventos.');
+          const manuais = eventosEditor.filter((e) => e.manual);
+          eventosEditor = [
+            ...lista.map((e: any) => ({ ...e, manual: false })),
+            ...manuais,
+          ];
+          desenharEventos();
+          eventosStatus(
+            lista.length + ' eventos importados + ' + manuais.length +
+            ' manuais mantidos. Confira e clique em "Salvar calendário".'
+          );
+        } catch (err) {
+          eventosStatus('Não consegui importar: ' + (err as Error).message);
+        }
+      });
+
+      getEl('btn-salvar-eventos').addEventListener('click', async () => {
+        eventosStatus('Salvando no site...');
+        try {
+          const res = await fetch('/api/publicar', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'salvar_eventos', eventos: eventosEditor }),
+          });
+          const dados = await res.json();
+          if (!res.ok) throw new Error(dados.error || 'Erro ao salvar.');
+          eventosStatus('Calendário salvo! Em ~1 minuto estará no ar em /calendario-de-eventos/.');
+        } catch (err) {
+          eventosStatus((err as Error).message);
+        }
+      });
     </script>
   </body>
 </html>

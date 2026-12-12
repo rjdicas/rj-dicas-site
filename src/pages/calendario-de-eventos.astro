@@ -1,0 +1,196 @@
+---
+// Calendário de eventos no Rio: lista por dia, alimentada pelo
+// arquivo src/data/eventos.json (briefing diário + edição manual
+// na seção "Calendário de eventos" do /publicar).
+// Evento que já passou some sozinho da página.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import dados from '../data/eventos.json';
+
+interface Evento {
+  nome: string;
+  data: string;
+  hora?: string;
+  local?: string;
+  preco?: string;
+  link?: string;
+  gratis?: boolean;
+  acessivel?: boolean;
+  criancas?: boolean;
+  guia?: string;
+  destaque?: boolean;
+  manual?: boolean;
+}
+
+const eventos = (dados.eventos as Evento[])
+  .slice()
+  .sort((a, b) => (a.data + (a.hora || '')).localeCompare(b.data + (b.hora || '')));
+
+const destaque = eventos.find((e) => e.destaque);
+
+const atualizado = dados.atualizadoEm
+  ? dados.atualizadoEm.split('-').reverse().join('/')
+  : '';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Calendário de eventos no Rio de Janeiro',
+  itemListElement: eventos.map((e, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: {
+      '@type': 'Event',
+      name: e.nome,
+      startDate: e.data,
+      location: { '@type': 'Place', name: e.local || 'Rio de Janeiro' },
+    },
+  })),
+};
+---
+
+<BaseLayout
+  lang="pt"
+  title="Calendário de eventos no Rio de Janeiro: o que fazer hoje e na semana | Dicas Rio"
+  description="Agenda atualizada de eventos no Rio de Janeiro: shows, feiras, festas e programas grátis hoje, no fim de semana e nos próximos dias, com horário, local e preço."
+>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <section class="mb-6 rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-5 text-white shadow-sm sm:p-8">
+    <h1 class="text-2xl font-extrabold tracking-tight sm:text-4xl">
+      Calendário de eventos no Rio
+    </h1>
+    <p class="mt-2 text-sm text-blue-100 sm:text-base">
+      O que fazer hoje e nos próximos 7 dias: shows, feiras, festas e programas grátis.
+      {atualizado && <> Atualizado em {atualizado}.</>}
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2" id="filtros-calendario">
+      <button type="button" data-filtro="todos" class="rounded-full bg-amber-400 px-4 py-1.5 text-xs font-extrabold text-blue-950">Todos</button>
+      <button type="button" data-filtro="hoje" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">Hoje</button>
+      <button type="button" data-filtro="gratis" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">Gratuito</button>
+      <button type="button" data-filtro="acessivel" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">♿ Acessível</button>
+      <button type="button" data-filtro="criancas" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">Com crianças</button>
+    </div>
+  </section>
+
+  {destaque && (
+    <section data-evento data-data={destaque.data} data-gratis={String(Boolean(destaque.gratis))} data-acessivel={String(Boolean(destaque.acessivel))} data-criancas={String(Boolean(destaque.criancas))} class="mb-6 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
+      <p class="text-[11px] font-extrabold uppercase tracking-wide text-amber-700">⭐ Destaque · Patrocinado</p>
+      <h2 class="mt-1 text-lg font-extrabold text-blue-950">{destaque.nome}</h2>
+      <p class="text-sm text-slate-600">
+        {destaque.data.split('-').reverse().join('/')} · {destaque.hora} · {destaque.local} · {destaque.preco}
+      </p>
+      {destaque.link && (
+        <a href={destaque.link} target="_blank" rel="sponsored noopener" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950">
+          Comprar ingresso
+        </a>
+      )}
+    </section>
+  )}
+
+  <div id="lista-eventos" class="grid gap-3">
+    {eventos.filter((e) => !e.destaque).map((e) => (
+      <article
+        data-evento
+        data-data={e.data}
+        data-gratis={String(Boolean(e.gratis))}
+        data-acessivel={String(Boolean(e.acessivel))}
+        data-criancas={String(Boolean(e.criancas))}
+        class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+      >
+        <div class="min-w-16 text-center">
+          <div class="text-lg font-extrabold leading-tight text-blue-950">
+            {e.data.slice(8, 10)}/{e.data.slice(5, 7)}
+          </div>
+          <div class="text-xs font-semibold text-slate-500">{e.hora}</div>
+        </div>
+        <div>
+          <h2 class="font-extrabold text-slate-900">{e.nome}</h2>
+          <p class="text-sm text-slate-600">{e.local} · {e.preco}</p>
+          <p class="mt-1 flex flex-wrap gap-1">
+            {e.gratis && <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">GRÁTIS</span>}
+            {e.acessivel && <span class="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-900">♿ ACESSÍVEL</span>}
+            {e.criancas && <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">COM CRIANÇAS</span>}
+          </p>
+          <p class="mt-2 flex flex-wrap gap-3 text-sm font-bold">
+            {e.guia && <a href={`/${e.guia}/`} class="text-sky-700 underline">Ver o guia</a>}
+            {e.link && <a href={e.link} target="_blank" rel="noopener" class="text-sky-700 underline">Site oficial</a>}
+          </p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <p id="sem-eventos" class="hidden py-10 text-center text-sm text-slate-500">
+    Nenhum evento com esse filtro nos próximos dias.
+  </p>
+
+  <section class="mt-8 rounded-2xl bg-gradient-to-r from-blue-950 to-sky-900 p-5 text-white">
+    <h2 class="text-lg font-extrabold">Vai ficar no Rio no fim de semana?</h2>
+    <p class="mt-1 text-sm text-blue-100">
+      Veja onde ficar por bairro e compare hospedagem em Copacabana, Centro e Barra.
+    </p>
+    <a href="/onde-ficar-no-rio-de-janeiro/" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950">
+      Ver onde ficar
+    </a>
+  </section>
+
+  <p class="mt-6 text-sm leading-relaxed text-slate-600">
+    A agenda do Dicas Rio reúne os principais eventos da cidade nos próximos 7 dias,
+    conferidos em fontes oficiais. Horários e preços podem mudar: confirme no site
+    oficial antes de sair de casa. Quer divulgar seu evento aqui?
+    <a href="/midia-kit/" class="font-bold text-sky-700 underline">Veja o Mídia Kit</a>.
+  </p>
+</BaseLayout>
+
+<script>
+  const hoje = new Date();
+  const hojeIso =
+    hoje.getFullYear() +
+    '-' +
+    String(hoje.getMonth() + 1).padStart(2, '0') +
+    '-' +
+    String(hoje.getDate()).padStart(2, '0');
+
+  const cards = document.querySelectorAll<HTMLElement>('[data-evento]');
+  const vazio = document.getElementById('sem-eventos');
+  let filtroAtivo = 'todos';
+
+  function atualizar() {
+    let visiveis = 0;
+    cards.forEach((card) => {
+      const data = card.dataset.data || '';
+      const passou = data < hojeIso;
+      const bate =
+        filtroAtivo === 'todos' ||
+        (filtroAtivo === 'hoje' && data === hojeIso) ||
+        card.dataset[filtroAtivo] === 'true';
+      if (!passou && bate) {
+        card.classList.remove('hidden');
+        visiveis++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    vazio?.classList.toggle('hidden', visiveis > 0);
+  }
+
+  document
+    .querySelectorAll<HTMLButtonElement>('#filtros-calendario [data-filtro]')
+    .forEach((botao) => {
+      botao.addEventListener('click', () => {
+        filtroAtivo = botao.dataset.filtro || 'todos';
+        document
+          .querySelectorAll<HTMLButtonElement>('#filtros-calendario [data-filtro]')
+          .forEach((b) => {
+            const ativo = b === botao;
+            b.classList.toggle('bg-amber-400', ativo);
+            b.classList.toggle('text-blue-950', ativo);
+            b.classList.toggle('bg-white/15', !ativo);
+            b.classList.toggle('text-white', !ativo);
+          });
+        atualizar();
+      });
+    });
+
+  atualizar();
+</script>
