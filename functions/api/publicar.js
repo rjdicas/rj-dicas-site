@@ -1857,6 +1857,56 @@ ${roteiroBruto}`;
       return jsonResponse({ ok: true, traducoes });
     }
 
+    if (body.action === 'salvar_eventos') {
+      const owner = textoObrigatorio(env.GITHUB_OWNER, 'GITHUB_OWNER', 100);
+      const repo = textoObrigatorio(env.GITHUB_REPO || 'rj-dicas-site', 'GITHUB_REPO', 100);
+      const branch = textoObrigatorio(env.GITHUB_BRANCH || 'main', 'GITHUB_BRANCH', 100);
+      const token = textoObrigatorio(env.GITHUB_TOKEN, 'GITHUB_TOKEN', 500);
+
+      if (!Array.isArray(body.eventos) || body.eventos.length > 200) {
+        throw new HttpError('Lista de eventos inválida.');
+      }
+
+      const eventos = body.eventos.map((e) => {
+        if (!e || typeof e !== 'object') throw new HttpError('Evento inválido.');
+        const data = textoObrigatorio(e.data, 'Data do evento', 10);
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || Number.isNaN(Date.parse(data))) {
+          throw new HttpError('Data do evento inválida (AAAA-MM-DD).');
+        }
+        return {
+          nome: textoObrigatorio(e.nome, 'Nome do evento', 200),
+          data,
+          hora: textoOpcional(e.hora, 'Hora', 60),
+          local: textoOpcional(e.local, 'Local', 200),
+          preco: textoOpcional(e.preco, 'Preço', 120),
+          link: e.link ? urlSegura(e.link, 'Link do evento', false) : '',
+          gratis: e.gratis === true,
+          acessivel: e.acessivel === true,
+          criancas: e.criancas === true,
+          guia: textoOpcional(e.guia, 'Guia', 120),
+          destaque: e.destaque === true,
+          manual: e.manual === true,
+        };
+      });
+
+      const conteudo = JSON.stringify(
+        { atualizadoEm: new Date().toISOString().slice(0, 10), eventos },
+        null,
+        2
+      ) + '\n';
+
+      await criarCommitAtomico({
+        owner,
+        repo,
+        branch,
+        token,
+        files: [{ path: 'src/data/eventos.json', contentBase64: toBase64Utf8(conteudo) }],
+        message: 'Atualiza calendario de eventos pelo publicar',
+      });
+
+      return jsonResponse({ ok: true, total: eventos.length });
+    }
+
     if (body.action !== 'publish') {
       throw new HttpError('Ação inválida.');
     }

@@ -1,0 +1,11 @@
+{
+  "atualizadoEm": "2026-12-12",
+  "eventos": [
+    { "nome": "Cidade do Encanto — festival grátis com IZA", "data": "2026-12-12", "hora": "16h às 2h", "local": "CCBB, Centro", "preco": "Grátis (retirar ingresso)", "link": "https://ingressosccbb.com.br", "gratis": true, "acessivel": true, "criancas": false, "guia": "ccbb-rio", "destaque": false, "manual": false },
+    { "nome": "Árvore do Rio na Lagoa — Unidos do Viradouro", "data": "2026-12-12", "hora": "17h às 22h", "local": "Lagoon, Lagoa", "preco": "Grátis (ingresso GoDream)", "link": "", "gratis": true, "acessivel": false, "criancas": true, "guia": "arvore-de-natal-lagoa-rodrigo-de-freitas-2026", "destaque": false, "manual": false },
+    { "nome": "Rock 80 Festival", "data": "2026-12-12", "hora": "12h às 22h", "local": "Aterro do Flamengo", "preco": "Entrada solidária", "link": "", "gratis": true, "acessivel": false, "criancas": true, "guia": "", "destaque": false, "manual": false },
+    { "nome": "Árvore do Rio na Lagoa — Sandra Sá", "data": "2026-12-13", "hora": "17h às 22h", "local": "Lagoon, Lagoa", "preco": "Grátis (ingresso GoDream)", "link": "", "gratis": true, "acessivel": false, "criancas": true, "guia": "arvore-de-natal-lagoa-rodrigo-de-freitas-2026", "destaque": false, "manual": false },
+    { "nome": "Junta Local de Natal no CCBB", "data": "2026-12-17", "hora": "12h às 20h", "local": "CCBB, Centro", "preco": "Grátis", "link": "", "gratis": true, "acessivel": true, "criancas": true, "guia": "ccbb-rio", "destaque": false, "manual": false },
+    { "nome": "Feira das Yabás no CCBB", "data": "2026-12-19", "hora": "13h às 20h", "local": "CCBB, Centro", "preco": "Grátis", "link": "", "gratis": true, "acessivel": true, "criancas": true, "guia": "ccbb-rio", "destaque": false, "manual": false }
+  ]
+}
