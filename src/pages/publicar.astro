@@ -24,6 +24,10 @@ import '../styles/global.css';
             Publicador Web (6 Idiomas)
           </span>
         </div>
+        <nav id="menu-abas" class="hidden items-center gap-2">
+          <button type="button" data-aba="artigos" class="rounded-lg bg-amber-400 px-3.5 py-1.5 text-xs font-extrabold text-blue-950">Artigos</button>
+          <button type="button" data-aba="calendario" class="rounded-lg border border-blue-700 px-3.5 py-1.5 text-xs font-bold text-blue-100 hover:bg-blue-900">Calendário</button>
+        </nav>
         <button
           id="btn-logout"
           type="button"
@@ -71,6 +75,7 @@ import '../styles/global.css';
 
     <!-- PAINEL PRINCIPAL -->
     <main id="admin-panel" class="mx-auto hidden max-w-4xl px-4 py-6">
+      <div id="aba-artigos">
       <!-- Barra de Ações Rápidas -->
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4">
         <div>
@@ -402,8 +407,10 @@ import '../styles/global.css';
         </section>
       </form>
 
+      </div>
+
       <!-- Calendário de eventos -->
-      <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <section id="aba-calendario" class="hidden rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 class="text-lg font-extrabold text-blue-950">📅 Calendário de eventos</h2>
         <p class="mt-1 text-xs text-slate-500">
           Eventos da página /calendario-de-eventos/. Importe a lista do briefing,
@@ -419,8 +426,31 @@ import '../styles/global.css';
 
         <div id="lista-eventos-editor" class="mt-4 grid gap-3"></div>
 
+        <div class="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4">
+          <p class="text-xs font-extrabold text-blue-950">📣 Publicidade na página do calendário</p>
+          <p class="mt-1 text-xs text-slate-600">Bloco patrocinado que aparece entre os eventos. Desmarque "ativa" para voltar ao bloco padrão (onde ficar).</p>
+          <label class="mt-3 flex items-center gap-2 text-xs font-bold text-slate-800">
+            <input id="pub-ativa" type="checkbox" /> Publicidade ativa
+          </label>
+          <div class="mt-3 grid gap-2 sm:grid-cols-2">
+            <label class="block text-[11px] font-bold text-slate-600">Título
+              <input id="pub-titulo" type="text" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs" placeholder="Ex.: Show do Fulano no Rio" />
+            </label>
+            <label class="block text-[11px] font-bold text-slate-600">Texto
+              <input id="pub-texto" type="text" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs" placeholder="Ex.: Sábado, 20h, na Marina da Glória" />
+            </label>
+            <label class="block text-[11px] font-bold text-slate-600">Link (ingresso/site)
+              <input id="pub-link" type="text" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs" placeholder="https://..." />
+            </label>
+            <label class="block text-[11px] font-bold text-slate-600">Texto do botão
+              <input id="pub-botao" type="text" class="mt-0.5 w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs" placeholder="Comprar ingresso" />
+            </label>
+          </div>
+        </div>
+
         <div class="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
-          <p class="text-xs font-bold text-slate-700">Importar eventos do briefing (cole o JSON que a Mia enviar):</p>
+          <p class="text-xs font-bold text-slate-700">Importar eventos do briefing: envie o arquivo JSON ou cole o conteúdo:</p>
+          <input id="eventos-arquivo" type="file" accept=".json,application/json" class="mt-2 block w-full text-xs" />
           <textarea id="eventos-importar" rows="4" class="mt-2 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-xs" placeholder='[{"nome":"...","data":"2026-12-20","hora":"18h","local":"...","preco":"Grátis","gratis":true}]'></textarea>
           <button type="button" id="btn-importar-eventos" class="mt-2 rounded-xl bg-blue-950 px-4 py-2 text-xs font-bold text-amber-400">Importar (mantém os manuais)</button>
         </div>
@@ -669,6 +699,8 @@ import '../styles/global.css';
         loginScreen.classList.add('hidden');
         adminPanel.classList.remove('hidden');
         btnLogout.classList.remove('hidden');
+        getEl('menu-abas').classList.remove('hidden');
+        getEl('menu-abas').classList.add('flex');
       }
 
       // Lê a resposta do servidor como JSON. Se o servidor devolver
@@ -2215,6 +2247,21 @@ import '../styles/global.css';
         }
       );
 
+      // ===== Menu de abas (Artigos / Calendário) =====
+      document.querySelectorAll('[data-aba]').forEach((botao) => {
+        botao.addEventListener('click', () => {
+          const aba = (botao as HTMLElement).dataset.aba;
+          getEl('aba-artigos').classList.toggle('hidden', aba !== 'artigos');
+          getEl('aba-calendario').classList.toggle('hidden', aba !== 'calendario');
+          document.querySelectorAll('[data-aba]').forEach((b) => {
+            const ativo = b === botao;
+            b.className = ativo
+              ? 'rounded-lg bg-amber-400 px-3.5 py-1.5 text-xs font-extrabold text-blue-950'
+              : 'rounded-lg border border-blue-700 px-3.5 py-1.5 text-xs font-bold text-blue-100 hover:bg-blue-900';
+          });
+        });
+      });
+
       // ===== Calendário de eventos =====
       type EventoEditor = {
         nome: string; data: string; hora: string; local: string; preco: string;
@@ -2294,6 +2341,12 @@ import '../styles/global.css';
           if (!res.ok) throw new Error('Arquivo de eventos ainda não existe no site.');
           const dados = await res.json();
           eventosEditor = Array.isArray(dados.eventos) ? dados.eventos : [];
+          const pub = dados.publicidade || {};
+          setCheck('pub-ativa', pub.ativa === true);
+          setVal('pub-titulo', pub.titulo || '');
+          setVal('pub-texto', pub.texto || '');
+          setVal('pub-link', pub.link || '');
+          setVal('pub-botao', pub.botao || '');
           desenharEventos();
           eventosStatus(eventosEditor.length + ' eventos carregados.');
         } catch (err) {
@@ -2310,9 +2363,9 @@ import '../styles/global.css';
         desenharEventos();
       });
 
-      getEl('btn-importar-eventos').addEventListener('click', () => {
+      function importarEventosJson(texto: string) {
         try {
-          const importados = JSON.parse(getVal('eventos-importar'));
+          const importados = JSON.parse(texto);
           const lista = Array.isArray(importados) ? importados : importados.eventos;
           if (!Array.isArray(lista)) throw new Error('JSON sem lista de eventos.');
           const manuais = eventosEditor.filter((e) => e.manual);
@@ -2328,6 +2381,16 @@ import '../styles/global.css';
         } catch (err) {
           eventosStatus('Não consegui importar: ' + (err as Error).message);
         }
+      }
+
+      getEl('btn-importar-eventos').addEventListener('click', () => {
+        importarEventosJson(getVal('eventos-importar'));
+      });
+
+      getEl('eventos-arquivo').addEventListener('change', async () => {
+        const arquivo = (getEl('eventos-arquivo') as HTMLInputElement).files?.[0];
+        if (!arquivo) return;
+        importarEventosJson(await arquivo.text());
       });
 
       getEl('btn-salvar-eventos').addEventListener('click', async () => {
@@ -2336,7 +2399,17 @@ import '../styles/global.css';
           const res = await fetch('/api/publicar', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ action: 'salvar_eventos', eventos: eventosEditor }),
+            body: JSON.stringify({
+              action: 'salvar_eventos',
+              eventos: eventosEditor,
+              publicidade: {
+                ativa: getCheck('pub-ativa'),
+                titulo: getVal('pub-titulo'),
+                texto: getVal('pub-texto'),
+                link: getVal('pub-link'),
+                botao: getVal('pub-botao'),
+              },
+            }),
           });
           const dados = await res.json();
           if (!res.ok) throw new Error(dados.error || 'Erro ao salvar.');

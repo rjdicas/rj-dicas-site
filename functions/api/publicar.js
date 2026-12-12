@@ -1889,8 +1889,17 @@ ${roteiroBruto}`;
         };
       });
 
+      const pubBruta = body.publicidade && typeof body.publicidade === 'object' ? body.publicidade : {};
+      const publicidade = {
+        ativa: pubBruta.ativa === true,
+        titulo: textoOpcional(pubBruta.titulo, 'Título da publicidade', 200),
+        texto: textoOpcional(pubBruta.texto, 'Texto da publicidade', 300),
+        link: pubBruta.link ? urlSegura(pubBruta.link, 'Link da publicidade', false) : '',
+        botao: textoOpcional(pubBruta.botao, 'Botão da publicidade', 60),
+      };
+
       const conteudo = JSON.stringify(
-        { atualizadoEm: new Date().toISOString().slice(0, 10), eventos },
+        { atualizadoEm: new Date().toISOString().slice(0, 10), eventos, publicidade },
         null,
         2
       ) + '\n';
