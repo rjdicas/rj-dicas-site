@@ -194,12 +194,16 @@ const t = ROTULOS[lang] ?? ROTULOS.pt;
 
 interface Evento {
   nome: string; data: string; hora?: string; local?: string; preco?: string;
+  traducoes?: Record<string, { nome?: string; preco?: string }>;
   link?: string; gratis?: boolean; acessivel?: boolean; criancas?: boolean;
   guia?: string; destaque?: boolean; manual?: boolean;
 }
 const eventos = (dados.eventos as Evento[]).slice()
   .sort((a, b) => (a.data + (a.hora || '')).localeCompare(b.data + (b.hora || '')));
 const destaque = eventos.find((e) => e.destaque);
+
+const nomeEvento = (e: Evento) => e.traducoes?.[lang]?.nome || e.nome;
+const precoEvento = (e: Evento) => e.traducoes?.[lang]?.preco || e.preco;
 const publicidade = (dados as any).publicidade?.ativa ? (dados as any).publicidade : null;
 const atualizado = dados.atualizadoEm ? dados.atualizadoEm.split('-').reverse().join('/') : '';
 
@@ -207,7 +211,7 @@ const schema = {
   '@context': 'https://schema.org', '@type': 'ItemList', name: t.schemaName,
   itemListElement: eventos.map((e, i) => ({
     '@type': 'ListItem', position: i + 1,
-    item: { '@type': 'Event', name: e.nome, startDate: e.data,
+    item: { '@type': 'Event', name: nomeEvento(e), startDate: e.data,
       location: { '@type': 'Place', name: e.local || 'Rio de Janeiro' } },
   })),
 };
@@ -233,8 +237,8 @@ const schema = {
   {destaque && (
     <section data-evento data-data={destaque.data} data-gratis={String(Boolean(destaque.gratis))} data-acessivel={String(Boolean(destaque.acessivel))} data-criancas={String(Boolean(destaque.criancas))} class="mb-6 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
       <p class="text-[11px] font-extrabold uppercase tracking-wide text-amber-700">{t.destaque}</p>
-      <h2 class="mt-1 text-lg font-extrabold text-blue-950">{destaque.nome}</h2>
-      <p class="text-sm text-slate-600">{destaque.data.split('-').reverse().join('/')} · {destaque.hora} · {destaque.local} · {destaque.preco}</p>
+      <h2 class="mt-1 text-lg font-extrabold text-blue-950">{nomeEvento(destaque)}</h2>
+      <p class="text-sm text-slate-600">{destaque.data.split('-').reverse().join('/')} · {destaque.hora} · {destaque.local} · {precoEvento(destaque)}</p>
       {destaque.link && (
         <a href={destaque.link} target="_blank" rel="sponsored noopener" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950">{t.comprar}</a>
       )}
@@ -249,8 +253,8 @@ const schema = {
           <div class="text-xs font-semibold text-slate-500">{e.hora}</div>
         </div>
         <div>
-          <h2 class="font-extrabold text-slate-900">{e.nome}</h2>
-          <p class="text-sm text-slate-600">{e.local} · {e.preco}</p>
+          <h2 class="font-extrabold text-slate-900">{nomeEvento(e)}</h2>
+          <p class="text-sm text-slate-600">{e.local} · {precoEvento(e)}</p>
           <p class="mt-1 flex flex-wrap gap-1">
             {e.gratis && <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">{t.seloGratis}</span>}
             {e.acessivel && <span class="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-900">{t.seloAcessivel}</span>}

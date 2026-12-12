@@ -1,11 +1,221 @@
 {
   "atualizadoEm": "2026-12-12",
   "eventos": [
-    { "nome": "Cidade do Encanto — festival grátis com IZA", "data": "2026-12-12", "hora": "16h às 2h", "local": "CCBB, Centro", "preco": "Grátis (retirar ingresso)", "link": "https://ingressosccbb.com.br", "gratis": true, "acessivel": true, "criancas": false, "guia": "ccbb-rio", "destaque": false, "manual": false },
-    { "nome": "Árvore do Rio na Lagoa — Unidos do Viradouro", "data": "2026-12-12", "hora": "17h às 22h", "local": "Lagoon, Lagoa", "preco": "Grátis (ingresso GoDream)", "link": "", "gratis": true, "acessivel": false, "criancas": true, "guia": "arvore-de-natal-lagoa-rodrigo-de-freitas-2026", "destaque": false, "manual": false },
-    { "nome": "Rock 80 Festival", "data": "2026-12-12", "hora": "12h às 22h", "local": "Aterro do Flamengo", "preco": "Entrada solidária", "link": "", "gratis": true, "acessivel": false, "criancas": true, "guia": "", "destaque": false, "manual": false },
-    { "nome": "Árvore do Rio na Lagoa — Sandra Sá", "data": "2026-12-13", "hora": "17h às 22h", "local": "Lagoon, Lagoa", "preco": "Grátis (ingresso GoDream)", "link": "", "gratis": true, "acessivel": false, "criancas": true, "guia": "arvore-de-natal-lagoa-rodrigo-de-freitas-2026", "destaque": false, "manual": false },
-    { "nome": "Junta Local de Natal no CCBB", "data": "2026-12-17", "hora": "12h às 20h", "local": "CCBB, Centro", "preco": "Grátis", "link": "", "gratis": true, "acessivel": true, "criancas": true, "guia": "ccbb-rio", "destaque": false, "manual": false },
-    { "nome": "Feira das Yabás no CCBB", "data": "2026-12-19", "hora": "13h às 20h", "local": "CCBB, Centro", "preco": "Grátis", "link": "", "gratis": true, "acessivel": true, "criancas": true, "guia": "ccbb-rio", "destaque": false, "manual": false }
+    {
+      "nome": "Cidade do Encanto — festival grátis com IZA",
+      "data": "2026-12-12",
+      "hora": "16h às 2h",
+      "local": "CCBB, Centro",
+      "preco": "Grátis (retirar ingresso)",
+      "link": "https://ingressosccbb.com.br",
+      "gratis": true,
+      "acessivel": true,
+      "criancas": false,
+      "guia": "ccbb-rio",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Cidade do Encanto — free festival with IZA",
+          "preco": "Free (ticket required)"
+        },
+        "es": {
+          "nome": "Cidade do Encanto — festival gratis con IZA",
+          "preco": "Gratis (retirar entrada)"
+        },
+        "fr": {
+          "nome": "Cidade do Encanto — festival gratuit avec IZA",
+          "preco": "Gratuit (billet requis)"
+        },
+        "ja": {
+          "nome": "Cidade do Encanto — IZA出演の無料フェスティバル",
+          "preco": "無料（チケット必要）"
+        },
+        "zh": {
+          "nome": "Cidade do Encanto — IZA 免费音乐节",
+          "preco": "免费（需取票）"
+        }
+      }
+    },
+    {
+      "nome": "Árvore do Rio na Lagoa — Unidos do Viradouro",
+      "data": "2026-12-12",
+      "hora": "17h às 22h",
+      "local": "Lagoon, Lagoa",
+      "preco": "Grátis (ingresso GoDream)",
+      "link": "",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "arvore-de-natal-lagoa-rodrigo-de-freitas-2026",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Rio Christmas Tree at Lagoa — Unidos do Viradouro",
+          "preco": "Free (GoDream ticket)"
+        },
+        "es": {
+          "nome": "Árbol de Navidad de Río en la Lagoa — Unidos do Viradouro",
+          "preco": "Gratis (entrada GoDream)"
+        },
+        "fr": {
+          "nome": "Sapin de Noël de Rio à la Lagoa — Unidos do Viradouro",
+          "preco": "Gratuit (billet GoDream)"
+        },
+        "ja": {
+          "nome": "ラゴアのリオ・クリスマスツリー — Unidos do Viradouro",
+          "preco": "無料（GoDreamチケット）"
+        },
+        "zh": {
+          "nome": "拉戈阿湖里约圣诞树 — Unidos do Viradouro",
+          "preco": "免费（GoDream 门票）"
+        }
+      }
+    },
+    {
+      "nome": "Rock 80 Festival",
+      "data": "2026-12-12",
+      "hora": "12h às 22h",
+      "local": "Aterro do Flamengo",
+      "preco": "Entrada solidária",
+      "link": "",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Rock 80 Festival",
+          "preco": "Solidarity entry"
+        },
+        "es": {
+          "nome": "Rock 80 Festival",
+          "preco": "Entrada solidaria"
+        },
+        "fr": {
+          "nome": "Rock 80 Festival",
+          "preco": "Entrée solidaire"
+        },
+        "ja": {
+          "nome": "Rock 80 Festival",
+          "preco": "寄付入場"
+        },
+        "zh": {
+          "nome": "Rock 80 Festival",
+          "preco": "公益入场"
+        }
+      }
+    },
+    {
+      "nome": "Árvore do Rio na Lagoa — Sandra Sá",
+      "data": "2026-12-13",
+      "hora": "17h às 22h",
+      "local": "Lagoon, Lagoa",
+      "preco": "Grátis (ingresso GoDream)",
+      "link": "",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "arvore-de-natal-lagoa-rodrigo-de-freitas-2026",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Rio Christmas Tree at Lagoa — Sandra Sá",
+          "preco": "Free (GoDream ticket)"
+        },
+        "es": {
+          "nome": "Árbol de Navidad de Río en la Lagoa — Sandra Sá",
+          "preco": "Gratis (entrada GoDream)"
+        },
+        "fr": {
+          "nome": "Sapin de Noël de Rio à la Lagoa — Sandra Sá",
+          "preco": "Gratuit (billet GoDream)"
+        },
+        "ja": {
+          "nome": "ラゴアのリオ・クリスマスツリー — Sandra Sá",
+          "preco": "無料（GoDreamチケット）"
+        },
+        "zh": {
+          "nome": "拉戈阿湖里约圣诞树 — Sandra Sá",
+          "preco": "免费（GoDream 门票）"
+        }
+      }
+    },
+    {
+      "nome": "Junta Local de Natal no CCBB",
+      "data": "2026-12-17",
+      "hora": "12h às 20h",
+      "local": "CCBB, Centro",
+      "preco": "Grátis",
+      "link": "",
+      "gratis": true,
+      "acessivel": true,
+      "criancas": true,
+      "guia": "ccbb-rio",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Junta Local Christmas Fair at CCBB",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Junta Local de Navidad en el CCBB",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Junta Local de Noël au CCBB",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "CCBBのJunta Localクリスマスマーケット",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "CCBB Junta Local 圣诞市集",
+          "preco": "免费"
+        }
+      }
+    },
+    {
+      "nome": "Feira das Yabás no CCBB",
+      "data": "2026-12-19",
+      "hora": "13h às 20h",
+      "local": "CCBB, Centro",
+      "preco": "Grátis",
+      "link": "",
+      "gratis": true,
+      "acessivel": true,
+      "criancas": true,
+      "guia": "ccbb-rio",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Feira das Yabás at CCBB",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Feira das Yabás en el CCBB",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Feira das Yabás au CCBB",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "CCBBのFeira das Yabás",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "CCBB Feira das Yabás 市集",
+          "preco": "免费"
+        }
+      }
+    }
   ]
 }

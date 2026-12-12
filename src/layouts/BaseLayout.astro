@@ -53,8 +53,8 @@ const redesSociais = [
   { nome: 'X', url: 'https://x.com/RJDicasOficial' },
 ];
 // Rótulos dos links do rodapé por idioma. As páginas Sobre, Contato,
-// Política de Privacidade e Termos de Uso existem só em português, por
-// isso os links apontam para a versão em português em todos os idiomas.
+// Política de Privacidade e Termos de Uso existem nos 6 idiomas, por
+// isso os links levam para a versão do idioma atual da página.
 const rotulosRodape: Record<Lang, { sobre: string; contato: string; privacidade: string; termos: string; direitos: string }> = {
   pt: { sobre: 'Sobre', contato: 'Contato', privacidade: 'Política de Privacidade', termos: 'Termos de Uso', direitos: 'Todos os direitos reservados' },
   en: { sobre: 'About', contato: 'Contact', privacidade: 'Privacy Policy', termos: 'Terms of Use', direitos: 'All rights reserved' },
@@ -90,7 +90,7 @@ const cookies = rotulosCookies[lang];
 // Páginas que existem SÓ em português. Nelas, o seletor de idiomas
 // leva para a página inicial do idioma escolhido (em vez de uma
 // página traduzida que não existe e daria erro 404).
-const paginasSoPt = ['/publicar'];
+const paginasSoPt = ['/publicar', '/rio-acessivel'];
 const caminhoAtual = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const paginaSoPt = paginasSoPt.includes(caminhoAtual);
 const caminhoIdioma = (code: Lang) =>
@@ -303,10 +303,10 @@ const caminhoIdioma = (code: Lang) =>
         </div>
 
         <nav class="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-semibold text-blue-900" aria-label="Links do rodapé">
-          <a href="/sobre" class="transition hover:text-amber-500 hover:underline">{r.sobre}</a>
-          <a href="/contato" class="transition hover:text-amber-500 hover:underline">{r.contato}</a>
-          <a href="/politica-de-privacidade" class="transition hover:text-amber-500 hover:underline">{r.privacidade}</a>
-          <a href="/termos-de-uso" class="transition hover:text-amber-500 hover:underline">{r.termos}</a>
+          <a href={`${prefixoLang}/sobre/`} class="transition hover:text-amber-500 hover:underline">{r.sobre}</a>
+          <a href={`${prefixoLang}/contato/`} class="transition hover:text-amber-500 hover:underline">{r.contato}</a>
+          <a href={`${prefixoLang}/politica-de-privacidade/`} class="transition hover:text-amber-500 hover:underline">{r.privacidade}</a>
+          <a href={`${prefixoLang}/termos-de-uso/`} class="transition hover:text-amber-500 hover:underline">{r.termos}</a>
         </nav>
 
         <p class="mt-6 text-xs text-slate-400">© {new Date().getFullYear()} Dicas Rio — {r.direitos}</p>
