@@ -123,7 +123,6 @@ const rotulosGruposFiltro: Record<Lang, { regiao: string; programa: string }> = 
   zh: { regiao: '地区', programa: '风格' },
 };
 const filtrosRegiao = [
-  { id: 'todas', label: t.filters.todos },
   { id: 'zona-sul', label: t.filters['zona-sul'] },
   { id: 'centro', label: t.filters.centro },
   { id: 'barra-zona-oeste', label: t.filters['barra-zona-oeste'] },
@@ -135,14 +134,21 @@ const filtrosRegiao = [
   { id: 'costa-verde', label: rotuloRegiaoNova('costa-verde') },
 ];
 const filtrosPrograma = [
-  { id: 'todos', label: t.filters.todos },
   { id: 'gratis', label: t.filters.gratis },
   { id: 'metro', label: t.filters.metro },
   { id: 'chuva', label: t.filters.chuva },
   { id: 'criancas', label: t.filters.criancas },
   { id: 'pordosol', label: t.filters.pordosol },
-  { id: 'acessivel', label: lang === 'pt' ? 'Acessível' : lang === 'es' ? 'Accesible' : 'Accessible' },
 ];
+const rotulosAcessibilidadeFiltro: Record<string, { grupo: string; itens: Record<string, string> }> = {
+  pt: { grupo: 'Acessibilidade', itens: { cadeirantes: 'Acesso para cadeirantes', banheiro: 'Banheiro acessível', 'piso-tatil': 'Piso tátil / pessoa cega', libras: 'Libras / pessoa surda', 'meia-pcd': 'Meia/gratuidade PCD' } },
+  en: { grupo: 'Accessibility', itens: { cadeirantes: 'Wheelchair access', banheiro: 'Accessible restroom', 'piso-tatil': 'Tactile paving / blind visitors', libras: 'Sign language / deaf visitors', 'meia-pcd': 'Discounted/free entry (disabled)' } },
+  es: { grupo: 'Accesibilidad', itens: { cadeirantes: 'Acceso para silla de ruedas', banheiro: 'Baño accesible', 'piso-tatil': 'Piso táctil / personas ciegas', libras: 'Lengua de señas / personas sordas', 'meia-pcd': 'Entrada reducida/gratuita PCD' } },
+};
+const rotAcess = rotulosAcessibilidadeFiltro[lang] || rotulosAcessibilidadeFiltro.en;
+const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras', 'meia-pcd'].map(
+  (id) => ({ id, label: rotAcess.itens[id] })
+);
 ---
 
 <BaseLayout
@@ -235,33 +241,37 @@ const filtrosPrograma = [
     {rd.todosOsGuias}
   </h2>
 
-  <div class="mb-6 flex flex-wrap items-end gap-3">
-    <label class="flex min-w-56 flex-1 items-center gap-2 sm:max-w-72">
-      <span class="shrink-0 text-xs font-extrabold uppercase tracking-wide text-slate-500">
-        {rotulosGruposFiltro[lang].regiao}
-      </span>
-      <select
-        id="filtro-regiao"
-        class="w-full rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-blue-300 focus:border-blue-500 focus:outline-none"
-      >
-        {filtrosRegiao.map((filtro) => (
-          <option value={filtro.id}>{filtro.label}</option>
-        ))}
-      </select>
-    </label>
-    <label class="flex min-w-56 flex-1 items-center gap-2 sm:max-w-72">
-      <span class="shrink-0 text-xs font-extrabold uppercase tracking-wide text-slate-500">
-        {rotulosGruposFiltro[lang].programa}
-      </span>
-      <select
-        id="filtro-programa"
-        class="w-full rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-blue-300 focus:border-blue-500 focus:outline-none"
-      >
-        {filtrosPrograma.map((filtro) => (
-          <option value={filtro.id}>{filtro.label}</option>
-        ))}
-      </select>
-    </label>
+  <div class="mb-6 flex flex-wrap items-start gap-3">
+    {[
+      { grupo: 'regiao', rotulo: rotulosGruposFiltro[lang].regiao, opcoes: filtrosRegiao },
+      { grupo: 'programa', rotulo: rotulosGruposFiltro[lang].programa, opcoes: filtrosPrograma },
+      { grupo: 'acessibilidade', rotulo: '♿ ' + rotAcess.grupo, opcoes: filtrosAcessibilidade },
+    ].map((combo) => (
+      <div class="flex min-w-56 flex-1 items-center gap-2 sm:max-w-80">
+        <span class="shrink-0 text-xs font-extrabold uppercase tracking-wide text-slate-500">
+          {combo.rotulo}
+        </span>
+        <details data-combo={combo.grupo} data-todos={t.filters.todos} class="relative w-full">
+          <summary class="flex w-full cursor-pointer list-none items-center justify-between rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-blue-300 [&::-webkit-details-marker]:hidden">
+            <span data-combo-texto>{t.filters.todos}</span>
+            <span aria-hidden="true" class="text-xs">▾</span>
+          </summary>
+          <div class="absolute left-0 z-30 mt-2 w-64 max-w-[85vw] rounded-2xl border border-slate-200 bg-white p-3 shadow-lg">
+            {combo.opcoes.map((opcao) => (
+              <label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold text-slate-700 hover:bg-blue-50">
+                <input
+                  type="checkbox"
+                  data-filtro-grupo={combo.grupo}
+                  value={opcao.id}
+                  class="h-4 w-4 accent-blue-900"
+                />
+                {opcao.label}
+              </label>
+            ))}
+          </div>
+        </details>
+      </div>
+    ))}
   </div>
 
   <section id="lista-dicas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -282,7 +292,7 @@ const filtrosPrograma = [
           data-chuva={String(dica.data.diaDeChuva)}
           data-criancas={String(dica.data.comCriancas)}
           data-pordosol={String(dica.data.porDoSol)}
-          data-acessivel={String(Boolean(dica.data.acessibilidade && dica.data.acessibilidade.length))}
+          data-acessibilidade={(dica.data.acessibilidade ?? []).join(',')}
         >
           <CardDica
             slug={slugLimpo}
@@ -305,6 +315,17 @@ const filtrosPrograma = [
     {demaisGuias.map((dica) => {
       const slugLimpo = dica.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
       return (
+        <div
+          data-card
+          data-texto={`${dica.data.title} ${dica.data.bairro ?? ''} ${dica.data.description}`.toLowerCase()}
+          data-regiao={(dica.data.regiao ?? []).join(',')}
+          data-gratuito={String(dica.data.gratuito)}
+          data-metro={String(dica.data.pertoMetro)}
+          data-chuva={String(dica.data.diaDeChuva)}
+          data-criancas={String(dica.data.comCriancas)}
+          data-pordosol={String(dica.data.porDoSol)}
+          data-acessibilidade={(dica.data.acessibilidade ?? []).join(',')}
+        >
         <CardDica
           slug={slugLimpo}
           lang={lang}
@@ -320,6 +341,7 @@ const filtrosPrograma = [
           cover={dica.data.cover}
           coverAlt={dica.data.coverAlt}
         />
+        </div>
       );
     })}
   </section>
@@ -338,50 +360,71 @@ const filtrosPrograma = [
 
 <script>
   const input = document.getElementById('busca-input') as HTMLInputElement;
-  const comboRegiao = document.getElementById('filtro-regiao') as HTMLSelectElement | null;
-  const comboPrograma = document.getElementById('filtro-programa') as HTMLSelectElement | null;
   const cards = document.querySelectorAll<HTMLElement>('[data-card]');
   const vazio = document.getElementById('sem-resultados');
   const limparBtn = document.getElementById('limpar-filtros-btn');
+  const caixas = document.querySelectorAll<HTMLInputElement>('[data-filtro-grupo]');
 
-  let regiaoAtiva = 'todas';
-  let programaAtivo = 'todos';
+  // Filtros com múltiplas marcações: dentro de Região vale OU
+  // (Zona Sul OU Centro); em Estilo e Acessibilidade vale E
+  // (com crianças E acessível). Entre grupos, sempre E.
+  function marcados(grupo: string): string[] {
+    return Array.from(caixas)
+      .filter((caixa) => caixa.dataset.filtroGrupo === grupo && caixa.checked)
+      .map((caixa) => caixa.value);
+  }
+
+  function atualizarTextosCombos() {
+    document.querySelectorAll<HTMLElement>('[data-combo]').forEach((combo) => {
+      const grupo = combo.dataset.combo || '';
+      const texto = combo.querySelector('[data-combo-texto]');
+      if (!texto) return;
+      const sel = Array.from(caixas).filter(
+        (caixa) => caixa.dataset.filtroGrupo === grupo && caixa.checked
+      );
+      if (!sel.length) {
+        texto.textContent = combo.dataset.todos || 'Todos';
+      } else if (sel.length === 1) {
+        texto.textContent = sel[0].closest('label')?.textContent?.trim() || '';
+      } else {
+        texto.textContent = sel.length + ' selecionados';
+      }
+    });
+  }
 
   function atualizarLista() {
     const termo = input.value.trim().toLowerCase();
+    const regioes = marcados('regiao');
+    const programas = marcados('programa');
+    const acessos = marcados('acessibilidade');
     let visiveis = 0;
 
     cards.forEach((card) => {
       const texto = card.dataset.texto || '';
-      const regiao = card.dataset.regiao || '';
-      const gratuito = card.dataset.gratuito === 'true';
-      const metro = card.dataset.metro === 'true';
-      const chuva = card.dataset.chuva === 'true';
-      const criancas = card.dataset.criancas === 'true';
-      const pordosol = card.dataset.pordosol === 'true';
-      const acessivel = card.dataset.acessivel === 'true';
+      const regiao = (card.dataset.regiao || '').split(',').filter(Boolean);
+      const acessibilidade = (card.dataset.acessibilidade || '').split(',').filter(Boolean);
+      const selos: Record<string, boolean> = {
+        gratis: card.dataset.gratuito === 'true',
+        metro: card.dataset.metro === 'true',
+        chuva: card.dataset.chuva === 'true',
+        criancas: card.dataset.criancas === 'true',
+        pordosol: card.dataset.pordosol === 'true',
+      };
 
       const bateTexto = !termo || texto.includes(termo);
-      const bateRegiao =
-        regiaoAtiva === 'todas' ||
-        regiao.split(',').filter(Boolean).includes(regiaoAtiva);
-      const batePrograma =
-        programaAtivo === 'todos' ||
-        (programaAtivo === 'gratis' && gratuito) ||
-        (programaAtivo === 'metro' && metro) ||
-        (programaAtivo === 'chuva' && chuva) ||
-        (programaAtivo === 'criancas' && criancas) ||
-        (programaAtivo === 'pordosol' && pordosol) ||
-        (programaAtivo === 'acessivel' && acessivel);
+      const bateRegiao = !regioes.length || regioes.some((r) => regiao.includes(r));
+      const batePrograma = programas.every((p) => selos[p]);
+      const bateAcessibilidade = acessos.every((a) => acessibilidade.includes(a));
 
       const ehDestaque = card.dataset.destaque === 'true';
       const buscandoOuFiltrando =
-        termo.length > 0 || regiaoAtiva !== 'todas' || programaAtivo !== 'todos';
+        termo.length > 0 || regioes.length > 0 || programas.length > 0 || acessos.length > 0;
 
       if (
         bateTexto &&
         bateRegiao &&
         batePrograma &&
+        bateAcessibilidade &&
         (!ehDestaque || buscandoOuFiltrando)
       ) {
         card.classList.remove('hidden');
@@ -392,6 +435,7 @@ const filtrosPrograma = [
     });
 
     vazio?.classList.toggle('hidden', visiveis > 0);
+    atualizarTextosCombos();
   }
 
   const carrossel = document.getElementById('destaque-carrossel') as HTMLElement | null;
@@ -438,22 +482,18 @@ const filtrosPrograma = [
 
   input?.addEventListener('input', atualizarLista);
 
-  comboRegiao?.addEventListener('change', () => {
-    regiaoAtiva = comboRegiao.value;
-    atualizarLista();
-  });
+  caixas.forEach((caixa) => caixa.addEventListener('change', atualizarLista));
 
-  comboPrograma?.addEventListener('change', () => {
-    programaAtivo = comboPrograma.value;
-    atualizarLista();
+  // Fecha os combos ao clicar fora deles.
+  document.addEventListener('click', (evento) => {
+    document.querySelectorAll<HTMLDetailsElement>('[data-combo][open]').forEach((combo) => {
+      if (!combo.contains(evento.target as Node)) combo.removeAttribute('open');
+    });
   });
 
   limparBtn?.addEventListener('click', () => {
     if (input) input.value = '';
-    regiaoAtiva = 'todas';
-    programaAtivo = 'todos';
-    if (comboRegiao) comboRegiao.value = 'todas';
-    if (comboPrograma) comboPrograma.value = 'todos';
+    caixas.forEach((caixa) => { caixa.checked = false; });
     atualizarLista();
   });
 </script>
