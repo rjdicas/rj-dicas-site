@@ -43,10 +43,23 @@ import '../styles/global.css';
       <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h1 class="text-xl font-extrabold text-blue-950">Acesso Restrito</h1>
         <p class="mt-1 text-sm text-slate-600">
-          Digite a senha de administrador para publicar no Dicas Rio.
+          Entre com seu login e senha para publicar no Dicas Rio.
+          Administrador: deixe o login vazio.
         </p>
 
         <form id="login-form" class="mt-4 space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">
+              Login
+            </label>
+            <input
+              id="admin-username"
+              type="text"
+              autocomplete="username"
+              class="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-blue-900 focus:outline-none"
+              placeholder="seu login (admin: vazio)"
+            />
+          </div>
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-700">
               Senha
@@ -426,7 +439,7 @@ import '../styles/global.css';
 
         <div id="lista-eventos-editor" class="mt-4 grid gap-3"></div>
 
-        <div class="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4">
+        <div id="caixa-publicidade" class="mt-5 rounded-xl border border-amber-300 bg-amber-50 p-4">
           <p class="text-xs font-extrabold text-blue-950">📣 Publicidade na página do calendário</p>
           <p class="mt-1 text-xs text-slate-600">Bloco patrocinado que aparece entre os eventos. Desmarque "ativa" para voltar ao bloco padrão (onde ficar).</p>
           <label class="mt-3 flex items-center gap-2 text-xs font-bold text-slate-800">
@@ -695,6 +708,15 @@ import '../styles/global.css';
 
       getEl('btn-story').addEventListener('click', gerarStory);
 
+      let papelAtual = 'admin';
+      let nomeAtual = 'Leko Castro';
+      function aplicarPapel(dados: any) {
+        if (dados && dados.papel) papelAtual = dados.papel;
+        if (dados && dados.nome) nomeAtual = dados.nome;
+        const caixaPub = getEl('caixa-publicidade');
+        if (caixaPub) caixaPub.classList.toggle('hidden', papelAtual !== 'admin');
+      }
+
       function mostrarPainel() {
         loginScreen.classList.add('hidden');
         adminPanel.classList.remove('hidden');
@@ -728,6 +750,7 @@ import '../styles/global.css';
           });
 
           if (res.ok) {
+            aplicarPapel(await res.json().catch(() => null));
             mostrarPainel();
           }
         } catch (error) {
@@ -778,6 +801,7 @@ import '../styles/global.css';
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               action: 'login',
+              username: getVal('admin-username'),
               password: pwd,
             }),
           });
@@ -789,6 +813,7 @@ import '../styles/global.css';
           }
 
           (getEl('admin-password') as HTMLInputElement).value = '';
+          aplicarPapel(dados);
           mostrarPainel();
 
         } catch (error) {
@@ -2176,7 +2201,7 @@ import '../styles/global.css';
           const hojeIso = new Date().toISOString().slice(0, 10);
           const payload = {
             action: 'publish',
-            author: 'Leko Castro',
+            author: nomeAtual,
             modoEdicao,
             pubDateOriginal,
             updatedDate: modoEdicao
