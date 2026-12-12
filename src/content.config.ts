@@ -56,6 +56,13 @@ const dicas = defineCollection({
       diaDeChuva: z.boolean().default(false),
       comCriancas: z.boolean().default(false),
       porDoSol: z.boolean().default(false),
+      // Acessibilidade do lugar (opcional, múltipla): marcada no
+      // /publicar só com informação confirmada na fonte oficial.
+      acessibilidade: z
+        .array(
+          z.enum(['cadeirantes', 'banheiro', 'piso-tatil', 'libras', 'meia-pcd'])
+        )
+        .optional(),
       servico: z.object({
         endereco: z.string(),
         horario: z.string(),
