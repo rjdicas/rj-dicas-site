@@ -589,6 +589,28 @@ function validarRegioes(regiao) {
   return limpas;
 }
 
+const ACESSIBILIDADE_VALIDA = [
+  'cadeirantes',
+  'banheiro',
+  'piso-tatil',
+  'libras',
+  'meia-pcd',
+];
+
+function validarAcessibilidade(acessibilidade) {
+  if (acessibilidade === undefined || acessibilidade === null) {
+    return [];
+  }
+
+  if (!Array.isArray(acessibilidade)) {
+    throw new HttpError('Acessibilidade inválida.');
+  }
+
+  return ACESSIBILIDADE_VALIDA.filter((item) =>
+    acessibilidade.includes(item)
+  );
+}
+
 function validarRelacionadas(relacionadas) {
   if (
     !Array.isArray(relacionadas) ||
@@ -857,6 +879,15 @@ function montarMdx(
       if (af.descricao) {
         linhas.push(`    descricao: "${escaparYaml(af.descricao)}"`);
       }
+    }
+  }
+
+  // Acessibilidade do lugar: só grava quando algo foi marcado.
+  if (comum.acessibilidade && comum.acessibilidade.length) {
+    linhas.push('acessibilidade:');
+
+    for (const item of comum.acessibilidade) {
+      linhas.push(`  - "${item}"`);
     }
   }
 
@@ -1924,6 +1955,8 @@ ${roteiroBruto}`;
         body.porDoSol,
         'porDoSol'
       ),
+
+      acessibilidade: validarAcessibilidade(body.acessibilidade),
 
       // Opcional para não quebrar a página /admin antiga, que não envia o campo.
       destaque:

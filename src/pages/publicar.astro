@@ -218,6 +218,19 @@ import '../styles/global.css';
             <label class="flex items-center gap-1.5"><input id="c-pordosol" type="checkbox" /> Pôr do Sol</label>
           </div>
 
+          <!-- Acessibilidade do lugar (só marcar o que estiver confirmado) -->
+          <div class="rounded-xl border border-blue-200 bg-blue-50 p-4">
+            <p class="text-xs font-bold text-blue-950">♿ Acessibilidade do lugar:</p>
+            <p class="mt-1 text-xs text-slate-500">Marque só o que estiver confirmado na fonte oficial do lugar.</p>
+            <div class="mt-2 flex flex-wrap gap-4 text-xs font-semibold text-slate-800">
+              <label class="flex items-center gap-1.5"><input type="checkbox" data-acessibilidade="cadeirantes" /> Acesso para cadeirantes</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" data-acessibilidade="banheiro" /> Banheiro acessível</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" data-acessibilidade="piso-tatil" /> Piso tátil / pessoa cega</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" data-acessibilidade="libras" /> Libras / pessoa surda</label>
+              <label class="flex items-center gap-1.5"><input type="checkbox" data-acessibilidade="meia-pcd" /> Meia/gratuidade PCD</label>
+            </div>
+          </div>
+
           <!-- Destaque na home (carrossel) -->
           <div class="flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-blue-950">
             <input id="c-destaque" type="checkbox" class="h-4 w-4 accent-amber-500" />
@@ -480,7 +493,7 @@ import '../styles/global.css';
       function atualizarLinksUtm() {
         const slug = (document.getElementById('f-slug') as HTMLInputElement | null)?.value.trim() || '';
         const base = slug
-          ? 'https://www.dicasrio.com.br/' + slug + '/'
+          ? 'https://dicasrio.com.br/' + slug + '/'
           : '';
         const montar = (campanha: string) =>
           base
@@ -1083,6 +1096,10 @@ import '../styles/global.css';
           setCheck('c-metro', lerCampo(bloco, 'pertoMetro') === 'true');
           setCheck('c-chuva', lerCampo(bloco, 'diaDeChuva') === 'true');
           setCheck('c-criancas', lerCampo(bloco, 'comCriancas') === 'true');
+          document.querySelectorAll('[data-acessibilidade]').forEach((caixa) => {
+            const valor = (caixa as HTMLInputElement).dataset.acessibilidade || '';
+            (caixa as HTMLInputElement).checked = bloco.includes('- "' + valor + '"');
+          });
           setCheck('c-pordosol', lerCampo(bloco, 'porDoSol') === 'true');
           setCheck('c-destaque', lerCampo(bloco, 'destaque') === 'true');
 
@@ -1566,6 +1583,11 @@ import '../styles/global.css';
           setCheck('c-metro', Boolean(dados.pertoMetro));
           setCheck('c-chuva', Boolean(dados.diaDeChuva));
           setCheck('c-criancas', Boolean(dados.comCriancas));
+          document.querySelectorAll('[data-acessibilidade]').forEach((caixa) => {
+            const valor = (caixa as HTMLInputElement).dataset.acessibilidade || '';
+            (caixa as HTMLInputElement).checked =
+              Array.isArray(dados.acessibilidade) && dados.acessibilidade.includes(valor);
+          });
           setCheck('c-pordosol', Boolean(dados.porDoSol));
           setCheck('c-destaque', Boolean(dados.destaque));
 
@@ -2112,6 +2134,9 @@ import '../styles/global.css';
             pertoMetro: getCheck('c-metro'),
             diaDeChuva: getCheck('c-chuva'),
             comCriancas: getCheck('c-criancas'),
+            acessibilidade: Array.from(
+              document.querySelectorAll('[data-acessibilidade]:checked')
+            ).map((caixa) => (caixa as HTMLInputElement).dataset.acessibilidade),
             porDoSol: getCheck('c-pordosol'),
             destaque: getCheck('c-destaque'),
             endereco: getVal('f-endereco').trim(),

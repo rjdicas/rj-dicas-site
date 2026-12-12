@@ -291,6 +291,45 @@ const schemaFaq =
         })),
       }
     : null;
+
+// Rótulos da caixa de acessibilidade por idioma.
+const ROTULOS_ACESSIBILIDADE: Record<string, { titulo: string; aviso: string; itens: Record<string, string> }> = {
+  pt: {
+    titulo: 'Acessibilidade',
+    aviso: 'Informações conferidas na fonte oficial. Na dúvida, confirme antes de ir.',
+    itens: {
+      cadeirantes: 'Acesso para cadeirantes',
+      banheiro: 'Banheiro acessível',
+      'piso-tatil': 'Piso tátil / recursos para pessoa cega',
+      libras: 'Libras / recursos para pessoa surda',
+      'meia-pcd': 'Meia-entrada ou gratuidade para PCD',
+    },
+  },
+  en: {
+    titulo: 'Accessibility',
+    aviso: 'Checked against official sources. When in doubt, confirm before you go.',
+    itens: {
+      cadeirantes: 'Wheelchair access',
+      banheiro: 'Accessible restroom',
+      'piso-tatil': 'Tactile paving / resources for blind visitors',
+      libras: 'Sign language / resources for deaf visitors',
+      'meia-pcd': 'Discounted or free entry for disabled visitors',
+    },
+  },
+  es: {
+    titulo: 'Accesibilidad',
+    aviso: 'Información verificada en la fuente oficial. Ante la duda, confirma antes de ir.',
+    itens: {
+      cadeirantes: 'Acceso para silla de ruedas',
+      banheiro: 'Baño accesible',
+      'piso-tatil': 'Piso táctil / recursos para personas ciegas',
+      libras: 'Lengua de señas / recursos para personas sordas',
+      'meia-pcd': 'Entrada reducida o gratuita para personas con discapacidad',
+    },
+  },
+};
+const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILIDADE.en;
+
 ---
 
 <BaseLayout
@@ -341,6 +380,11 @@ const schemaFaq =
             {t.badges.sunset}
           </span>
         )}
+        {dica.data.acessibilidade && dica.data.acessibilidade.length > 0 && (
+          <span class="rounded-full bg-blue-100 px-2.5 py-0.5 text-blue-900">
+            ♿ {rotulosAcessibilidade.titulo}
+          </span>
+        )}
       </div>
 
       <h1 class="text-2xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
@@ -358,6 +402,18 @@ const schemaFaq =
         )}
       </p>
     </header>
+
+    {dica.data.acessibilidade && dica.data.acessibilidade.length > 0 && (
+      <section class="mb-6 rounded-2xl border border-blue-200 bg-blue-50 p-5" aria-label={rotulosAcessibilidade.titulo}>
+        <h2 class="text-base font-extrabold text-blue-950">♿ {rotulosAcessibilidade.titulo}</h2>
+        <ul class="mt-3 grid grid-cols-1 gap-2 text-sm font-semibold text-slate-800 sm:grid-cols-2">
+          {dica.data.acessibilidade.map((item) => (
+            <li>✓ {rotulosAcessibilidade.itens[item]}</li>
+          ))}
+        </ul>
+        <p class="mt-3 text-xs text-slate-500">{rotulosAcessibilidade.aviso}</p>
+      </section>
+    )}
 
     <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
       <div class="order-2 space-y-4 text-base leading-relaxed text-slate-700 lg:order-1 lg:col-span-8 [&_h2]:mt-6 [&_h2]:text-xl [&_h2]:font-extrabold [&_h2]:text-slate-900 [&_li]:ml-5 [&_li]:list-disc">
