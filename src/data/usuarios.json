@@ -1,3 +1,10 @@
 {
-  "usuarios": []
+  "usuarios": [
+    {
+      "login": "monique",
+      "nome": "Monique Castro",
+      "salt": "d9307c9ebbb3502af3afb21306919bfc",
+      "hash": "6247feda93327383b3d5d18b99d6cbf77396ff45f108d3b31a18b2bf749f1e73"
+    }
+  ]
 }
