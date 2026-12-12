@@ -389,7 +389,10 @@ function urlSegura(value, nome, obrigatoria = true) {
     throw new HttpError(`${nome} deve ser uma URL válida.`);
   }
 
-  if (url.protocol !== 'https:') {
+  if (url.protocol === 'http:') {
+    // Aceita e converte para HTTPS (sites de agenda ainda usam http).
+    url.protocol = 'https:';
+  } else if (url.protocol !== 'https:') {
     throw new HttpError(`${nome} deve usar HTTPS.`);
   }
 
