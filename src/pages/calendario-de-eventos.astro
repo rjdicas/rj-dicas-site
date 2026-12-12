@@ -26,6 +26,7 @@ const eventos = (dados.eventos as Evento[])
   .sort((a, b) => (a.data + (a.hora || '')).localeCompare(b.data + (b.hora || '')));
 
 const destaque = eventos.find((e) => e.destaque);
+const publicidade = (dados as any).publicidade?.ativa ? (dados as any).publicidade : null;
 
 const atualizado = dados.atualizadoEm
   ? dados.atualizadoEm.split('-').reverse().join('/')
@@ -124,6 +125,18 @@ const schema = {
     Nenhum evento com esse filtro nos próximos dias.
   </p>
 
+  {publicidade ? (
+    <section class="mt-8 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
+      <p class="text-[11px] font-extrabold uppercase tracking-wide text-amber-700">📣 Publicidade</p>
+      <h2 class="mt-1 text-lg font-extrabold text-blue-950">{publicidade.titulo}</h2>
+      <p class="mt-1 text-sm text-slate-600">{publicidade.texto}</p>
+      {publicidade.link && (
+        <a href={publicidade.link} target="_blank" rel="sponsored noopener" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950">
+          {publicidade.botao || 'Saiba mais'}
+        </a>
+      )}
+    </section>
+  ) : (
   <section class="mt-8 rounded-2xl bg-gradient-to-r from-blue-950 to-sky-900 p-5 text-white">
     <h2 class="text-lg font-extrabold">Vai ficar no Rio no fim de semana?</h2>
     <p class="mt-1 text-sm text-blue-100">
@@ -133,6 +146,7 @@ const schema = {
       Ver onde ficar
     </a>
   </section>
+  )}
 
   <p class="mt-6 text-sm leading-relaxed text-slate-600">
     A agenda do Dicas Rio reúne os principais eventos da cidade nos próximos 7 dias,
