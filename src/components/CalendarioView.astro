@@ -1,0 +1,326 @@
+---
+// Calendário de eventos (6 idiomas). Os eventos vêm de
+// src/data/eventos.json; nome/local/preço ficam como cadastrados.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import dados from '../data/eventos.json';
+
+interface Props { lang?: string }
+const { lang = 'pt' } = Astro.props;
+const prefixo = lang === 'pt' ? '' : `/${lang}`;
+
+const ROTULOS: Record<string, Record<string, string>> = {
+  "pt": {
+    "seoTitle": "Calendário de eventos no Rio de Janeiro: o que fazer hoje e na semana | Dicas Rio",
+    "seoDesc": "Agenda atualizada de eventos no Rio de Janeiro: shows, feiras, festas e programas grátis hoje, no fim de semana e nos próximos dias, com horário, local e preço.",
+    "h1": "Calendário de eventos no Rio",
+    "sub": "O que fazer hoje e nos próximos 7 dias: shows, feiras, festas e programas grátis.",
+    "atualizado": "Atualizado em",
+    "todos": "Todos",
+    "hoje": "Hoje",
+    "gratuito": "Gratuito",
+    "acessivel": "♿ Acessível",
+    "criancas": "Com crianças",
+    "destaque": "⭐ Destaque · Patrocinado",
+    "comprar": "Comprar ingresso",
+    "seloGratis": "GRÁTIS",
+    "seloAcessivel": "♿ ACESSÍVEL",
+    "seloCriancas": "COM CRIANÇAS",
+    "verGuia": "Ver o guia",
+    "siteOficial": "Site oficial",
+    "vazio": "Nenhum evento com esse filtro nos próximos dias.",
+    "publicidade": "📣 Publicidade",
+    "saibaMais": "Saiba mais",
+    "ficarTitulo": "Vai ficar no Rio no fim de semana?",
+    "ficarTexto": "Veja onde ficar por bairro e compare hospedagem em Copacabana, Centro e Barra.",
+    "verOndeFicar": "Ver onde ficar",
+    "rodape1": "A agenda do Dicas Rio reúne os principais eventos da cidade nos próximos 7 dias, conferidos em fontes oficiais. Horários e preços podem mudar: confirme no site oficial antes de sair de casa. Procurando os passeios clássicos da cidade?",
+    "linkGuias": "Veja todos os guias do Dicas Rio",
+    "rodape2": "Quer divulgar seu evento aqui?",
+    "linkMidia": "Veja o Mídia Kit",
+    "schemaName": "Calendário de eventos no Rio de Janeiro"
+  },
+  "en": {
+    "seoTitle": "Rio de Janeiro events calendar: what to do today and this week | Dicas Rio",
+    "seoDesc": "Updated Rio de Janeiro events calendar: concerts, fairs, parties and free programs today, this weekend and in the coming days, with times, venues and prices.",
+    "h1": "Rio events calendar",
+    "sub": "What to do today and in the next 7 days: concerts, fairs, parties and free programs.",
+    "atualizado": "Updated on",
+    "todos": "All",
+    "hoje": "Today",
+    "gratuito": "Free",
+    "acessivel": "♿ Accessible",
+    "criancas": "With kids",
+    "destaque": "⭐ Featured · Sponsored",
+    "comprar": "Buy tickets",
+    "seloGratis": "FREE",
+    "seloAcessivel": "♿ ACCESSIBLE",
+    "seloCriancas": "KID-FRIENDLY",
+    "verGuia": "See the guide",
+    "siteOficial": "Official website",
+    "vazio": "No events with this filter in the coming days.",
+    "publicidade": "📣 Advertising",
+    "saibaMais": "Learn more",
+    "ficarTitulo": "Staying in Rio for the weekend?",
+    "ficarTexto": "See where to stay by neighborhood and compare lodging in Copacabana, Downtown and Barra.",
+    "verOndeFicar": "Where to stay",
+    "rodape1": "The Dicas Rio calendar brings together the city’s main events for the next 7 days, checked against official sources. Times and prices can change: confirm on the official website before heading out. Looking for the city’s classic sights?",
+    "linkGuias": "See all Dicas Rio guides",
+    "rodape2": "Want to promote your event here?",
+    "linkMidia": "See the Media Kit",
+    "schemaName": "Rio de Janeiro events calendar"
+  },
+  "es": {
+    "seoTitle": "Calendario de eventos en Río de Janeiro: qué hacer hoy y esta semana | Dicas Rio",
+    "seoDesc": "Agenda actualizada de eventos en Río de Janeiro: conciertos, ferias, fiestas y programas gratis hoy, el fin de semana y los próximos días, con horario, lugar y precio.",
+    "h1": "Calendario de eventos en Río",
+    "sub": "Qué hacer hoy y en los próximos 7 días: conciertos, ferias, fiestas y programas gratis.",
+    "atualizado": "Actualizado el",
+    "todos": "Todos",
+    "hoje": "Hoy",
+    "gratuito": "Gratis",
+    "acessivel": "♿ Accesible",
+    "criancas": "Con niños",
+    "destaque": "⭐ Destacado · Patrocinado",
+    "comprar": "Comprar entradas",
+    "seloGratis": "GRATIS",
+    "seloAcessivel": "♿ ACCESIBLE",
+    "seloCriancas": "CON NIÑOS",
+    "verGuia": "Ver la guía",
+    "siteOficial": "Sitio oficial",
+    "vazio": "Ningún evento con este filtro en los próximos días.",
+    "publicidade": "📣 Publicidad",
+    "saibaMais": "Más información",
+    "ficarTitulo": "¿Te quedas en Río el fin de semana?",
+    "ficarTexto": "Mira dónde alojarte por barrio y compara hospedaje en Copacabana, Centro y Barra.",
+    "verOndeFicar": "Dónde alojarse",
+    "rodape1": "La agenda de Dicas Rio reúne los principales eventos de la ciudad en los próximos 7 días, verificados en fuentes oficiales. Los horarios y precios pueden cambiar: confírmalos en el sitio oficial antes de salir. ¿Buscas los paseos clásicos de la ciudad?",
+    "linkGuias": "Ver todas las guías de Dicas Rio",
+    "rodape2": "¿Quieres difundir tu evento aquí?",
+    "linkMidia": "Ver el Media Kit",
+    "schemaName": "Calendario de eventos en Río de Janeiro"
+  },
+  "fr": {
+    "seoTitle": "Calendrier des événements à Rio de Janeiro : que faire aujourd’hui et cette semaine | Dicas Rio",
+    "seoDesc": "Agenda à jour des événements à Rio de Janeiro : concerts, foires, fêtes et programmes gratuits aujourd’hui, ce week-end et dans les prochains jours, avec horaires, lieux et prix.",
+    "h1": "Calendrier des événements à Rio",
+    "sub": "Que faire aujourd’hui et dans les 7 prochains jours : concerts, foires, fêtes et programmes gratuits.",
+    "atualizado": "Mis à jour le",
+    "todos": "Tous",
+    "hoje": "Aujourd’hui",
+    "gratuito": "Gratuit",
+    "acessivel": "♿ Accessible",
+    "criancas": "Avec enfants",
+    "destaque": "⭐ À la une · Sponsorisé",
+    "comprar": "Acheter des billets",
+    "seloGratis": "GRATUIT",
+    "seloAcessivel": "♿ ACCESSIBLE",
+    "seloCriancas": "AVEC ENFANTS",
+    "verGuia": "Voir le guide",
+    "siteOficial": "Site officiel",
+    "vazio": "Aucun événement avec ce filtre dans les prochains jours.",
+    "publicidade": "📣 Publicité",
+    "saibaMais": "En savoir plus",
+    "ficarTitulo": "Vous restez à Rio ce week-end ?",
+    "ficarTexto": "Voyez où loger par quartier et comparez les hébergements à Copacabana, au Centre et à Barra.",
+    "verOndeFicar": "Où loger",
+    "rodape1": "L’agenda Dicas Rio rassemble les principaux événements de la ville pour les 7 prochains jours, vérifiés auprès de sources officielles. Horaires et prix peuvent changer : confirmez sur le site officiel avant de partir. Vous cherchez les visites classiques de la ville ?",
+    "linkGuias": "Voir tous les guides Dicas Rio",
+    "rodape2": "Vous voulez promouvoir votre événement ici ?",
+    "linkMidia": "Voir le Media Kit",
+    "schemaName": "Calendrier des événements à Rio de Janeiro"
+  },
+  "ja": {
+    "seoTitle": "リオデジャネイロ イベントカレンダー：今日と今週のおすすめ | Dicas Rio",
+    "seoDesc": "リオデジャネイロの最新イベント情報。今日・週末・今後数日間のコンサート、フェア、パーティー、無料プログラムを時間・場所・料金付きで紹介。",
+    "h1": "リオ イベントカレンダー",
+    "sub": "今日から7日間のおすすめ：コンサート、フェア、パーティー、無料プログラム。",
+    "atualizado": "更新日",
+    "todos": "すべて",
+    "hoje": "今日",
+    "gratuito": "無料",
+    "acessivel": "♿ バリアフリー",
+    "criancas": "子ども連れ",
+    "destaque": "⭐ 注目 · スポンサー",
+    "comprar": "チケットを購入",
+    "seloGratis": "無料",
+    "seloAcessivel": "♿ バリアフリー",
+    "seloCriancas": "子ども連れOK",
+    "verGuia": "ガイドを見る",
+    "siteOficial": "公式サイト",
+    "vazio": "この条件のイベントは今後数日間ありません。",
+    "publicidade": "📣 広告",
+    "saibaMais": "詳しく見る",
+    "ficarTitulo": "週末はリオに滞在しますか？",
+    "ficarTexto": "エリア別のおすすめ宿泊先と、コパカバーナ・セントロ・バーハの宿を比較できます。",
+    "verOndeFicar": "宿泊先を見る",
+    "rodape1": "Dicas Rioのカレンダーは、今後7日間のリオの主要イベントを公式情報で確認してまとめています。時間や料金は変更される場合があります。出かける前に公式サイトでご確認ください。定番スポットをお探しですか？",
+    "linkGuias": "Dicas Rioのガイドをすべて見る",
+    "rodape2": "イベントをここで宣伝しませんか？",
+    "linkMidia": "メディアキットを見る",
+    "schemaName": "リオデジャネイロ イベントカレンダー"
+  },
+  "zh": {
+    "seoTitle": "里约热内卢活动日历：今天和本周去哪儿玩 | Dicas Rio",
+    "seoDesc": "里约热内卢最新活动日历：今天、周末和未来几天的演出、市集、派对和免费活动，附时间、地点和价格。",
+    "h1": "里约活动日历",
+    "sub": "今天和未来7天去哪儿玩：演出、市集、派对和免费活动。",
+    "atualizado": "更新于",
+    "todos": "全部",
+    "hoje": "今天",
+    "gratuito": "免费",
+    "acessivel": "♿ 无障碍",
+    "criancas": "亲子",
+    "destaque": "⭐ 精选 · 赞助",
+    "comprar": "购票",
+    "seloGratis": "免费",
+    "seloAcessivel": "♿ 无障碍",
+    "seloCriancas": "亲子友好",
+    "verGuia": "查看指南",
+    "siteOficial": "官方网站",
+    "vazio": "未来几天没有符合此筛选的活动。",
+    "publicidade": "📣 广告",
+    "saibaMais": "了解更多",
+    "ficarTitulo": "周末要留在里约吗？",
+    "ficarTexto": "按街区查看住宿推荐，比较科帕卡巴纳、市中心和巴拉的住宿。",
+    "verOndeFicar": "查看住宿",
+    "rodape1": "Dicas Rio日历汇总了未来7天里约的主要活动，均经官方来源核实。时间和价格可能变动，出门前请在官方网站确认。想找经典景点？",
+    "linkGuias": "查看Dicas Rio全部指南",
+    "rodape2": "想在这里推广您的活动吗？",
+    "linkMidia": "查看媒体资料包",
+    "schemaName": "里约热内卢活动日历"
+  }
+};
+const t = ROTULOS[lang] ?? ROTULOS.pt;
+
+interface Evento {
+  nome: string; data: string; hora?: string; local?: string; preco?: string;
+  link?: string; gratis?: boolean; acessivel?: boolean; criancas?: boolean;
+  guia?: string; destaque?: boolean; manual?: boolean;
+}
+const eventos = (dados.eventos as Evento[]).slice()
+  .sort((a, b) => (a.data + (a.hora || '')).localeCompare(b.data + (b.hora || '')));
+const destaque = eventos.find((e) => e.destaque);
+const publicidade = (dados as any).publicidade?.ativa ? (dados as any).publicidade : null;
+const atualizado = dados.atualizadoEm ? dados.atualizadoEm.split('-').reverse().join('/') : '';
+
+const schema = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: t.schemaName,
+  itemListElement: eventos.map((e, i) => ({
+    '@type': 'ListItem', position: i + 1,
+    item: { '@type': 'Event', name: e.nome, startDate: e.data,
+      location: { '@type': 'Place', name: e.local || 'Rio de Janeiro' } },
+  })),
+};
+---
+
+<BaseLayout lang={lang as any} title={t.seoTitle} description={t.seoDesc}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <section class="mb-6 rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-5 text-white shadow-sm sm:p-8">
+    <h1 class="text-2xl font-extrabold tracking-tight sm:text-4xl">{t.h1}</h1>
+    <p class="mt-2 text-sm text-blue-100 sm:text-base">
+      {t.sub}{atualizado && <> {t.atualizado} {atualizado}.</>}
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2" id="filtros-calendario">
+      <button type="button" data-filtro="todos" class="rounded-full bg-amber-400 px-4 py-1.5 text-xs font-extrabold text-blue-950">{t.todos}</button>
+      <button type="button" data-filtro="hoje" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{t.hoje}</button>
+      <button type="button" data-filtro="gratis" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{t.gratuito}</button>
+      <button type="button" data-filtro="acessivel" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{t.acessivel}</button>
+      <button type="button" data-filtro="criancas" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{t.criancas}</button>
+    </div>
+  </section>
+
+  {destaque && (
+    <section data-evento data-data={destaque.data} data-gratis={String(Boolean(destaque.gratis))} data-acessivel={String(Boolean(destaque.acessivel))} data-criancas={String(Boolean(destaque.criancas))} class="mb-6 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
+      <p class="text-[11px] font-extrabold uppercase tracking-wide text-amber-700">{t.destaque}</p>
+      <h2 class="mt-1 text-lg font-extrabold text-blue-950">{destaque.nome}</h2>
+      <p class="text-sm text-slate-600">{destaque.data.split('-').reverse().join('/')} · {destaque.hora} · {destaque.local} · {destaque.preco}</p>
+      {destaque.link && (
+        <a href={destaque.link} target="_blank" rel="sponsored noopener" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950">{t.comprar}</a>
+      )}
+    </section>
+  )}
+
+  <div id="lista-eventos" class="grid gap-3">
+    {eventos.filter((e) => !e.destaque).map((e) => (
+      <article data-evento data-data={e.data} data-gratis={String(Boolean(e.gratis))} data-acessivel={String(Boolean(e.acessivel))} data-criancas={String(Boolean(e.criancas))} class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div class="min-w-16 text-center">
+          <div class="text-lg font-extrabold leading-tight text-blue-950">{e.data.slice(8, 10)}/{e.data.slice(5, 7)}</div>
+          <div class="text-xs font-semibold text-slate-500">{e.hora}</div>
+        </div>
+        <div>
+          <h2 class="font-extrabold text-slate-900">{e.nome}</h2>
+          <p class="text-sm text-slate-600">{e.local} · {e.preco}</p>
+          <p class="mt-1 flex flex-wrap gap-1">
+            {e.gratis && <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">{t.seloGratis}</span>}
+            {e.acessivel && <span class="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-900">{t.seloAcessivel}</span>}
+            {e.criancas && <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">{t.seloCriancas}</span>}
+          </p>
+          <p class="mt-2 flex flex-wrap gap-3 text-sm font-bold">
+            {e.guia && <a href={`${prefixo}/${e.guia}/`} class="text-sky-700 underline">{t.verGuia}</a>}
+            {e.link && <a href={e.link} target="_blank" rel="noopener" class="text-sky-700 underline">{t.siteOficial}</a>}
+          </p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <p id="sem-eventos" class="hidden py-10 text-center text-sm text-slate-500">{t.vazio}</p>
+
+  {publicidade ? (
+    <section class="mt-8 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
+      <p class="text-[11px] font-extrabold uppercase tracking-wide text-amber-700">{t.publicidade}</p>
+      <h2 class="mt-1 text-lg font-extrabold text-blue-950">{publicidade.titulo}</h2>
+      <p class="mt-1 text-sm text-slate-600">{publicidade.texto}</p>
+      {publicidade.link && (
+        <a href={publicidade.link} target="_blank" rel="sponsored noopener" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950">{publicidade.botao || t.saibaMais}</a>
+      )}
+    </section>
+  ) : (
+  <section class="mt-8 rounded-2xl bg-gradient-to-r from-blue-950 to-sky-900 p-5 text-white">
+    <h2 class="text-lg font-extrabold">{t.ficarTitulo}</h2>
+    <p class="mt-1 text-sm text-blue-100">{t.ficarTexto}</p>
+    <a href={`${prefixo}/onde-ficar-no-rio-de-janeiro/`} class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950">{t.verOndeFicar}</a>
+  </section>
+  )}
+
+  <p class="mt-6 text-sm leading-relaxed text-slate-600">
+    {t.rodape1}
+    <a href={`${prefixo}/o-que-fazer-no-rio/`} class="font-bold text-sky-700 underline">{t.linkGuias}</a>.
+    {t.rodape2}
+    <a href={`${prefixo}/midia-kit/`} class="font-bold text-sky-700 underline">{t.linkMidia}</a>.
+  </p>
+</BaseLayout>
+
+<script>
+  const hoje = new Date();
+  const hojeIso = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0') + '-' + String(hoje.getDate()).padStart(2, '0');
+  const cards = document.querySelectorAll<HTMLElement>('[data-evento]');
+  const vazio = document.getElementById('sem-eventos');
+  let filtroAtivo = 'todos';
+  function atualizar() {
+    let visiveis = 0;
+    cards.forEach((card) => {
+      const data = card.dataset.data || '';
+      const passou = data < hojeIso;
+      const bate = filtroAtivo === 'todos' || (filtroAtivo === 'hoje' && data === hojeIso) || card.dataset[filtroAtivo] === 'true';
+      if (!passou && bate) { card.classList.remove('hidden'); visiveis++; }
+      else card.classList.add('hidden');
+    });
+    vazio?.classList.toggle('hidden', visiveis > 0);
+  }
+  document.querySelectorAll<HTMLButtonElement>('#filtros-calendario [data-filtro]').forEach((botao) => {
+    botao.addEventListener('click', () => {
+      filtroAtivo = botao.dataset.filtro || 'todos';
+      document.querySelectorAll<HTMLButtonElement>('#filtros-calendario [data-filtro]').forEach((b) => {
+        const ativo = b === botao;
+        b.classList.toggle('bg-amber-400', ativo);
+        b.classList.toggle('text-blue-950', ativo);
+        b.classList.toggle('bg-white/15', !ativo);
+        b.classList.toggle('text-white', !ativo);
+      });
+      atualizar();
+    });
+  });
+  atualizar();
+</script>
