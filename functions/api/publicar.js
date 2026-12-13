@@ -2046,6 +2046,7 @@ ${roteiroBruto}`;
           hora: textoOpcional(e.hora, 'Hora', 60),
           local: textoOpcional(e.local, 'Local', 200),
           preco: textoOpcional(e.preco, 'Preço', 120),
+          descricao: textoOpcional(e.descricao, 'Descrição do evento', 1000),
           link: e.link ? urlSegura(e.link, 'Link do evento', false) : '',
           gratis: e.gratis === true,
           acessivel: e.acessivel === true,
@@ -2060,6 +2061,7 @@ ${roteiroBruto}`;
                   .map((l) => [l, {
                     nome: textoOpcional(e.traducoes[l].nome, 'Nome traduzido', 200),
                     preco: textoOpcional(e.traducoes[l].preco, 'Preço traduzido', 120),
+                    descricao: textoOpcional(e.traducoes[l].descricao, 'Descrição traduzida', 1000),
                   }])
               )
             : {},
