@@ -19,10 +19,10 @@ const t = UI[lang];
 
 // CTA final dos guias: convite para Instagram, YouTube e Facebook.
 const ctaRedes: Record<Lang, { antes: string; meio1: string; meio2: string; depois: string }> = {
-  pt: { antes: 'Gostou da dica? Tem muito mais esperando por você: siga o Dicas Rio no', meio1: ', no', meio2: 'e no', depois: ' e receba passeios, roteiros e novidades do Rio toda semana.' },
-  en: { antes: 'Liked this tip? There is much more waiting for you: follow Dicas Rio on', meio1: ',', meio2: 'and', depois: ' for tours, itineraries and Rio news every week.' },
-  es: { antes: '¿Te gustó el consejo? Hay mucho más esperándote: sigue a Dicas Rio en', meio1: ', en', meio2: 'y en', depois: ' y recibe paseos, rutas y novedades de Río cada semana.' },
-  fr: { antes: 'Ce conseil vous a plu ? Il y en a bien d’autres : suivez Dicas Rio sur', meio1: ',', meio2: 'et', depois: ' pour des sorties, des itinéraires et les nouveautés de Rio chaque semaine.' },
+  pt: { antes: 'Gostou da dica? Tem muito mais esperando por você: siga o Dicas Rio no', meio1: ', no', meio2: ' e no', depois: ' e receba passeios, roteiros e novidades do Rio toda semana.' },
+  en: { antes: 'Liked this tip? There is much more waiting for you: follow Dicas Rio on', meio1: ',', meio2: ' and', depois: ' for tours, itineraries and Rio news every week.' },
+  es: { antes: '¿Te gustó el consejo? Hay mucho más esperándote: sigue a Dicas Rio en', meio1: ', en', meio2: ' y en', depois: ' y recibe paseos, rutas y novedades de Río cada semana.' },
+  fr: { antes: 'Ce conseil vous a plu ? Il y en a bien d’autres : suivez Dicas Rio sur', meio1: ',', meio2: ' et', depois: ' pour des sorties, des itinéraires et les nouveautés de Rio chaque semaine.' },
   ja: { antes: 'このヒントは気に入りましたか？まだまだあります。Dicas Rioを', meio1: '、', meio2: '、', depois: 'でフォローして、毎週リオの観光・ルート・最新情報を受け取ってください。' },
   zh: { antes: '喜欢这条小贴士吗？还有更多等着你：在', meio1: '、', meio2: '和', depois: '上关注 Dicas Rio，每周获取里约的游玩、路线和最新资讯。' },
 };
@@ -560,11 +560,11 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
     {/* CTA final: convite para as redes sociais, em todos os guias. */}
     <p class="mt-10 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-base font-bold leading-relaxed text-blue-950">
       {ctaRedes[lang].antes}{' '}
-      <a href="https://www.instagram.com/rj.dicas" target="_blank" rel="noopener noreferrer" class="underline decoration-amber-500 decoration-2 underline-offset-2 hover:text-sky-700">Instagram</a>
+      <a href="https://www.instagram.com/rj.dicas" target="_blank" rel="noopener noreferrer" class="rounded-md bg-white/70 px-1.5 py-0.5 text-lg font-extrabold text-sky-800 underline decoration-amber-500 decoration-[3px] underline-offset-4 transition hover:bg-amber-400 hover:text-blue-950">Instagram</a>
       {ctaRedes[lang].meio1}{' '}
-      <a href="https://www.youtube.com/@RJDicas" target="_blank" rel="noopener noreferrer" class="underline decoration-amber-500 decoration-2 underline-offset-2 hover:text-sky-700">YouTube</a>
+      <a href="https://www.youtube.com/@RJDicas" target="_blank" rel="noopener noreferrer" class="rounded-md bg-white/70 px-1.5 py-0.5 text-lg font-extrabold text-sky-800 underline decoration-amber-500 decoration-[3px] underline-offset-4 transition hover:bg-amber-400 hover:text-blue-950">YouTube</a>
       {ctaRedes[lang].meio2}{' '}
-      <a href="https://www.facebook.com/profile.php?id=61561505334687" target="_blank" rel="noopener noreferrer" class="underline decoration-amber-500 decoration-2 underline-offset-2 hover:text-sky-700">Facebook</a>
+      <a href="https://www.facebook.com/profile.php?id=61561505334687" target="_blank" rel="noopener noreferrer" class="rounded-md bg-white/70 px-1.5 py-0.5 text-lg font-extrabold text-sky-800 underline decoration-amber-500 decoration-[3px] underline-offset-4 transition hover:bg-amber-400 hover:text-blue-950">Facebook</a>
       {ctaRedes[lang].depois}
     </p>
   </article>
