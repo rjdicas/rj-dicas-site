@@ -192,6 +192,16 @@ const ROTULOS: Record<string, Record<string, string>> = {
 };
 const t = ROTULOS[lang] ?? ROTULOS.pt;
 
+const rotulosExtra: Record<string, { fimDeSemana: string; seteDias: string; lista: string; calendario: string }> = {
+  pt: { fimDeSemana: 'Próximo fim de semana', seteDias: 'Próximos 7 dias', lista: '☰ Lista', calendario: '📅 Calendário' },
+  en: { fimDeSemana: 'Next weekend', seteDias: 'Next 7 days', lista: '☰ List', calendario: '📅 Calendar' },
+  es: { fimDeSemana: 'Próximo fin de semana', seteDias: 'Próximos 7 días', lista: '☰ Lista', calendario: '📅 Calendario' },
+  fr: { fimDeSemana: 'Week-end prochain', seteDias: '7 prochains jours', lista: '☰ Liste', calendario: '📅 Calendrier' },
+  ja: { fimDeSemana: '次の週末', seteDias: '今後7日間', lista: '☰ リスト', calendario: '📅 カレンダー' },
+  zh: { fimDeSemana: '下个周末', seteDias: '未来7天', lista: '☰ 列表', calendario: '📅 日历' },
+};
+const rx = rotulosExtra[lang] ?? rotulosExtra.pt;
+
 interface Evento {
   nome: string; data: string; hora?: string; local?: string; preco?: string;
   traducoes?: Record<string, { nome?: string; preco?: string }>;
@@ -231,6 +241,12 @@ const schema = {
       <button type="button" data-filtro="gratis" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{t.gratuito}</button>
       <button type="button" data-filtro="acessivel" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{t.acessivel}</button>
       <button type="button" data-filtro="criancas" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{t.criancas}</button>
+      <button type="button" data-filtro="fimdesemana" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{rx.fimDeSemana}</button>
+      <button type="button" data-filtro="7dias" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{rx.seteDias}</button>
+      <span class="ml-auto flex gap-1 rounded-full bg-white/15 p-1">
+        <button type="button" data-visao="lista" class="rounded-full bg-amber-400 px-3 py-1 text-xs font-extrabold text-blue-950">{rx.lista}</button>
+        <button type="button" data-visao="calendario" class="rounded-full px-3 py-1 text-xs font-extrabold text-white">{rx.calendario}</button>
+      </span>
     </div>
   </section>
 
@@ -244,6 +260,8 @@ const schema = {
       )}
     </section>
   )}
+
+  <section id="visao-calendario" class="mb-6 hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"></section>
 
   <div id="lista-eventos" class="grid gap-3">
     {eventos.filter((e) => !e.destaque).map((e) => (
@@ -302,12 +320,26 @@ const schema = {
   const cards = document.querySelectorAll<HTMLElement>('[data-evento]');
   const vazio = document.getElementById('sem-eventos');
   let filtroAtivo = 'todos';
+  let diaEscolhido = '';
+  const isoDe = (d: Date) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const daquiA = (dias: number) => { const d = new Date(hoje); d.setDate(d.getDate() + dias); return isoDe(d); };
+  // Próximo fim de semana: sábado e domingo que vêm (se hoje é sáb/dom, é este).
+  const diaSemana = hoje.getDay();
+  const ateSabado = diaSemana === 0 ? -1 : 6 - diaSemana;
+  const sabadoIso = daquiA(ateSabado);
+  const domingoIso = daquiA(ateSabado + 1);
   function atualizar() {
     let visiveis = 0;
     cards.forEach((card) => {
       const data = card.dataset.data || '';
       const passou = data < hojeIso;
-      const bate = filtroAtivo === 'todos' || (filtroAtivo === 'hoje' && data === hojeIso) || card.dataset[filtroAtivo] === 'true';
+      const bate = diaEscolhido
+        ? data === diaEscolhido
+        : filtroAtivo === 'todos'
+          || (filtroAtivo === 'hoje' && data === hojeIso)
+          || (filtroAtivo === 'fimdesemana' && data >= sabadoIso && data <= domingoIso)
+          || (filtroAtivo === '7dias' && data <= daquiA(7))
+          || card.dataset[filtroAtivo] === 'true';
       if (!passou && bate) { card.classList.remove('hidden'); visiveis++; }
       else card.classList.add('hidden');
     });
@@ -316,6 +348,7 @@ const schema = {
   document.querySelectorAll<HTMLButtonElement>('#filtros-calendario [data-filtro]').forEach((botao) => {
     botao.addEventListener('click', () => {
       filtroAtivo = botao.dataset.filtro || 'todos';
+      diaEscolhido = '';
       document.querySelectorAll<HTMLButtonElement>('#filtros-calendario [data-filtro]').forEach((b) => {
         const ativo = b === botao;
         b.classList.toggle('bg-amber-400', ativo);
@@ -325,6 +358,61 @@ const schema = {
       });
       atualizar();
     });
+  });
+  // Visualização em calendário: grade do mês com os dias que têm
+  // evento marcados; tocar num dia filtra a lista para aquele dia.
+  const secaoCalendario = document.getElementById('visao-calendario');
+  const listaEventos = document.getElementById('lista-eventos');
+  function montarCalendario() {
+    if (!secaoCalendario) return;
+    const porDia = new Map<string, number>();
+    cards.forEach((card) => {
+      const data = card.dataset.data || '';
+      if (data >= hojeIso) porDia.set(data, (porDia.get(data) || 0) + 1);
+    });
+    const meses = [...new Set([...porDia.keys()].map((d) => d.slice(0, 7)))].sort();
+    const nomesMes = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+    secaoCalendario.innerHTML = meses.map((mes) => {
+      const [ano, m] = mes.split('-').map(Number);
+      const primeiro = new Date(ano, m - 1, 1);
+      const diasNoMes = new Date(ano, m, 0).getDate();
+      let celulas = '';
+      for (let i = 0; i < primeiro.getDay(); i++) celulas += '<span></span>';
+      for (let dia = 1; dia <= diasNoMes; dia++) {
+        const iso = mes + '-' + String(dia).padStart(2, '0');
+        const qtd = porDia.get(iso) || 0;
+        const hojeClasse = iso === hojeIso ? ' ring-2 ring-amber-400' : '';
+        celulas += qtd
+          ? `<button type="button" data-dia="${iso}" class="flex aspect-square flex-col items-center justify-center rounded-xl bg-blue-950 text-sm font-extrabold text-white transition hover:bg-amber-400 hover:text-blue-950${hojeClasse}">${dia}<span class="text-[10px] font-bold text-amber-300">${qtd} ●</span></button>`
+          : `<span class="flex aspect-square items-center justify-center rounded-xl text-sm font-semibold text-slate-300${hojeClasse}">${dia}</span>`;
+      }
+      return `<h2 class="mb-2 mt-4 text-base font-extrabold capitalize text-blue-950 first:mt-0">${nomesMes[m - 1]} de ${ano}</h2>
+        <div class="mb-1 grid grid-cols-7 gap-1 text-center text-[11px] font-extrabold uppercase text-slate-400"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
+        <div class="grid grid-cols-7 gap-1">${celulas}</div>`;
+    }).join('');
+    secaoCalendario.querySelectorAll<HTMLButtonElement>('[data-dia]').forEach((botao) => {
+      botao.addEventListener('click', () => {
+        diaEscolhido = botao.dataset.dia || '';
+        trocarVisao('lista');
+        atualizar();
+        listaEventos?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  }
+  function trocarVisao(visao: string) {
+    const ehCalendario = visao === 'calendario';
+    secaoCalendario?.classList.toggle('hidden', !ehCalendario);
+    listaEventos?.classList.toggle('hidden', ehCalendario);
+    document.querySelectorAll<HTMLButtonElement>('[data-visao]').forEach((b) => {
+      const ativo = b.dataset.visao === visao;
+      b.classList.toggle('bg-amber-400', ativo);
+      b.classList.toggle('text-blue-950', ativo);
+      b.classList.toggle('text-white', !ativo);
+    });
+    if (ehCalendario) montarCalendario();
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-visao]').forEach((botao) => {
+    botao.addEventListener('click', () => trocarVisao(botao.dataset.visao || 'lista'));
   });
   atualizar();
 </script>
