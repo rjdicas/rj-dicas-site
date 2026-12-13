@@ -2148,7 +2148,7 @@ ${roteiroBruto}`;
     function validarDataIso(value, nome) {
       if (!value) return '';
       const texto = String(value).trim();
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(texto) || Number.isNaN(Date.parse(texto))) {
+      if (!/^\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:?\d{2})?)?$/.test(texto) || Number.isNaN(Date.parse(texto))) {
         throw new HttpError(`${nome} deve ser uma data válida (AAAA-MM-DD).`);
       }
       return texto;
@@ -2391,7 +2391,7 @@ ${roteiroBruto}`;
         ? `../../../assets/dicas/${slug}.webp`
         : '';
 
-    const hojeIso = new Date().toISOString().slice(0, 10);
+    const hojeIso = new Date().toISOString(); // com hora: ordem na home entre guias do mesmo dia
     const pubDate = modoEdicao ? pubDateOriginal : hojeIso;
     const updatedDate = modoEdicao
       ? updatedDateEnviada || hojeIso
