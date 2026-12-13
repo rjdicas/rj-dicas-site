@@ -1,402 +1,6 @@
 {
-  "atualizadoEm": "2026-12-12",
+  "atualizadoEm": "2026-12-13",
   "eventos": [
-    {
-      "nome": "Rei e Rainha do Mar — festival de esportes de praia",
-      "data": "2026-12-12",
-      "hora": "a partir das 7h",
-      "local": "Praia de Copacabana, Posto 5",
-      "preco": "Preço não confirmado",
-      "link": "https://agendacarioca.com.br/o-que-fazer-no-rio-neste-fim-de-semana-shows-exposicoes-e-eventos/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Rei e Rainha do Mar — beach sports festival",
-          "preco": "Price not confirmed"
-        },
-        "es": {
-          "nome": "Rei e Rainha do Mar — festival de deportes de playa",
-          "preco": "Precio no confirmado"
-        },
-        "fr": {
-          "nome": "Rei e Rainha do Mar — festival de sports de plage",
-          "preco": "Prix non confirmé"
-        },
-        "ja": {
-          "nome": "Rei e Rainha do Mar — ビーチスポーツフェスティバル",
-          "preco": "料金未確認"
-        },
-        "zh": {
-          "nome": "Rei e Rainha do Mar — 海滩运动节",
-          "preco": "价格未确认"
-        }
-      }
-    },
-    {
-      "nome": "Exagerado Festival — outlet com entrada grátis",
-      "data": "2026-12-12",
-      "hora": "10h às 22h",
-      "local": "Riocentro, Pavilhão 2, Barra da Tijuca",
-      "preco": "Grátis",
-      "link": "https://agendacarioca.com.br/o-que-fazer-no-rio-neste-fim-de-semana-shows-exposicoes-e-eventos/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Exagerado Festival — free-entry outlet",
-          "preco": "Free"
-        },
-        "es": {
-          "nome": "Exagerado Festival — outlet con entrada gratis",
-          "preco": "Gratis"
-        },
-        "fr": {
-          "nome": "Exagerado Festival — outlet à entrée gratuite",
-          "preco": "Gratuit"
-        },
-        "ja": {
-          "nome": "Exagerado Festival — 入場無料アウトレット",
-          "preco": "無料"
-        },
-        "zh": {
-          "nome": "Exagerado Festival — 免费入场奥特莱斯",
-          "preco": "免费"
-        }
-      }
-    },
-    {
-      "nome": "Rock 80 Festival no Aterro do Flamengo",
-      "data": "2026-12-12",
-      "hora": "12h às 22h",
-      "local": "Aterro do Flamengo, Posto 3",
-      "preco": "Entrada solidária (2 kg de alimento)",
-      "link": "https://abihrj.com.br/noticias/rio-rock-80-festival-aterro-do-flamengo-12-13-dezembro-2026",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Rock 80 Festival at Aterro do Flamengo",
-          "preco": "Solidarity entry (2 kg of food)"
-        },
-        "es": {
-          "nome": "Rock 80 Festival en el Aterro do Flamengo",
-          "preco": "Entrada solidaria (2 kg de alimento)"
-        },
-        "fr": {
-          "nome": "Rock 80 Festival à l'Aterro do Flamengo",
-          "preco": "Entrée solidaire (2 kg de nourriture)"
-        },
-        "ja": {
-          "nome": "アテーロ・ド・フラメンゴのRock 80 Festival",
-          "preco": "寄付入場（食品2kg）"
-        },
-        "zh": {
-          "nome": "Aterro do Flamengo的Rock 80 Festival",
-          "preco": "公益入场（2公斤食物）"
-        }
-      }
-    },
-    {
-      "nome": "Cidade do Encanto — festival grátis com IZA e Os Garotin",
-      "data": "2026-12-12",
-      "hora": "16h às 2h",
-      "local": "CCBB, Rua do Mercado e Centro Cultural Lado B, Centro",
-      "preco": "Grátis (retirar ingresso)",
-      "link": "https://riotur.rio/evento-calendario/festival-cidade-do-encanto/",
-      "gratis": true,
-      "acessivel": true,
-      "criancas": false,
-      "guia": "ccbb-rio",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Cidade do Encanto — free festival with IZA and Os Garotin",
-          "preco": "Free (ticket required)"
-        },
-        "es": {
-          "nome": "Cidade do Encanto — festival gratis con IZA y Os Garotin",
-          "preco": "Gratis (retirar entrada)"
-        },
-        "fr": {
-          "nome": "Cidade do Encanto — festival gratuit avec IZA et Os Garotin",
-          "preco": "Gratuit (billet requis)"
-        },
-        "ja": {
-          "nome": "Cidade do Encanto — IZAとOs Garotin出演の無料フェスティバル",
-          "preco": "無料（チケット取得が必要）"
-        },
-        "zh": {
-          "nome": "Cidade do Encanto — IZA与Os Garotin免费音乐节",
-          "preco": "免费（需领取门票）"
-        }
-      }
-    },
-    {
-      "nome": "Árvore do Rio na Lagoa — Mariah Marini e Unidos do Viradouro",
-      "data": "2026-12-12",
-      "hora": "17h às 22h",
-      "local": "Lagoon, Lagoa Rodrigo de Freitas",
-      "preco": "Grátis (ingresso GoDream)",
-      "link": "https://auroracultural.com/noticias/eventos/arvore-do-rio-reune-sandra-sa-e-viradouro-em-shows-gratuitos/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "arvore-de-natal-lagoa-rodrigo-de-freitas-2026",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Árvore do Rio at Lagoa — Mariah Marini and Unidos do Viradouro",
-          "preco": "Free (GoDream ticket)"
-        },
-        "es": {
-          "nome": "Árvore do Rio en la Lagoa — Mariah Marini y Unidos do Viradouro",
-          "preco": "Gratis (entrada GoDream)"
-        },
-        "fr": {
-          "nome": "Árvore do Rio à la Lagoa — Mariah Marini et Unidos do Viradouro",
-          "preco": "Gratuit (billet GoDream)"
-        },
-        "ja": {
-          "nome": "ラゴアのÁrvore do Rio — Mariah MariniとUnidos do Viradouro",
-          "preco": "無料（GoDreamチケット）"
-        },
-        "zh": {
-          "nome": "Lagoa的Árvore do Rio — Mariah Marini与Unidos do Viradouro",
-          "preco": "免费（GoDream门票）"
-        }
-      }
-    },
-    {
-      "nome": "SSL Gold Cup na Marina da Glória — Paulinho Moska e Monobloco",
-      "data": "2026-12-12",
-      "hora": "portões às 18h, show às 21h",
-      "local": "AXIA Marina da Glória, Glória",
-      "preco": "Grátis (ingresso Bilheteria Digital)",
-      "link": "https://abihrj.com.br/noticias/agenda-fim-de-semana-rio-de-janeiro-11-a-13-dezembro-2026",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "SSL Gold Cup at Marina da Glória — Paulinho Moska and Monobloco",
-          "preco": "Free (Bilheteria Digital ticket)"
-        },
-        "es": {
-          "nome": "SSL Gold Cup en la Marina da Glória — Paulinho Moska y Monobloco",
-          "preco": "Gratis (entrada Bilheteria Digital)"
-        },
-        "fr": {
-          "nome": "SSL Gold Cup à la Marina da Glória — Paulinho Moska et Monobloco",
-          "preco": "Gratuit (billet Bilheteria Digital)"
-        },
-        "ja": {
-          "nome": "マリーナ・ダ・グローリアのSSL Gold Cup — Paulinho MoskaとMonobloco",
-          "preco": "無料（Bilheteria Digitalチケット）"
-        },
-        "zh": {
-          "nome": "Marina da Glória的SSL Gold Cup — Paulinho Moska与Monobloco",
-          "preco": "免费（Bilheteria Digital门票）"
-        }
-      }
-    },
-    {
-      "nome": "O Quebra-Nozes — balé no Theatro Municipal",
-      "data": "2026-12-12",
-      "hora": "19h",
-      "local": "Theatro Municipal, Cinelândia, Centro",
-      "preco": "A partir de R$ 20",
-      "link": "https://theatromunicipal.rj.gov.br/2026/12/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "The Nutcracker — ballet at Theatro Municipal",
-          "preco": "From R$20"
-        },
-        "es": {
-          "nome": "El Cascanueces — ballet en el Theatro Municipal",
-          "preco": "Desde R$ 20"
-        },
-        "fr": {
-          "nome": "Casse-Noisette — ballet au Theatro Municipal",
-          "preco": "À partir de 20 R$"
-        },
-        "ja": {
-          "nome": "くるみ割り人形 — Theatro Municipalのバレエ",
-          "preco": "R$20から"
-        },
-        "zh": {
-          "nome": "胡桃夹子 — Theatro Municipal芭蕾舞",
-          "preco": "R$20起"
-        }
-      }
-    },
-    {
-      "nome": "Projeto TEM no MIS Copacabana — Rodrigo Santos",
-      "data": "2026-12-12",
-      "hora": "19h",
-      "local": "MIS Copacabana, Copacabana",
-      "preco": "Grátis",
-      "link": "https://www.portalsplishsplash.com/2026/12/mis-copacabana-programacao-dezembro-2026.html",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Projeto TEM at MIS Copacabana — Rodrigo Santos",
-          "preco": "Free"
-        },
-        "es": {
-          "nome": "Projeto TEM en el MIS Copacabana — Rodrigo Santos",
-          "preco": "Gratis"
-        },
-        "fr": {
-          "nome": "Projeto TEM au MIS Copacabana — Rodrigo Santos",
-          "preco": "Gratuit"
-        },
-        "ja": {
-          "nome": "MISコパカバーナのProjeto TEM — Rodrigo Santos",
-          "preco": "無料"
-        },
-        "zh": {
-          "nome": "MIS Copacabana的Projeto TEM — Rodrigo Santos",
-          "preco": "免费"
-        }
-      }
-    },
-    {
-      "nome": "Roberta Sá no Circo Voador",
-      "data": "2026-12-12",
-      "hora": "20h",
-      "local": "Circo Voador, Lapa",
-      "preco": "Preço não confirmado",
-      "link": "https://agendacarioca.com.br/o-que-fazer-no-rio-neste-fim-de-semana-shows-exposicoes-e-eventos/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Roberta Sá at Circo Voador",
-          "preco": "Price not confirmed"
-        },
-        "es": {
-          "nome": "Roberta Sá en el Circo Voador",
-          "preco": "Precio no confirmado"
-        },
-        "fr": {
-          "nome": "Roberta Sá au Circo Voador",
-          "preco": "Prix non confirmé"
-        },
-        "ja": {
-          "nome": "Circo VoadorのRoberta Sá",
-          "preco": "料金未確認"
-        },
-        "zh": {
-          "nome": "Circo Voador的Roberta Sá",
-          "preco": "价格未确认"
-        }
-      }
-    },
-    {
-      "nome": "Noites de Verão no Morro da Urca — Blitz e Nenhum de Nós",
-      "data": "2026-12-12",
-      "hora": "portões às 22h",
-      "local": "Morro da Urca, Urca",
-      "preco": "A partir de R$ 125 + taxas",
-      "link": "https://radiowebsemeador.suamidia.net/news/viewAuto/homenagens-a-arlindo-wilson-moreira-e-beto-sem-braco-blitz-no-morro-da-urca-exposicao-gordon-parks-o-que-fazer-no-rio",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "pao-de-acucar",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Noites de Verão at Morro da Urca — Blitz and Nenhum de Nós",
-          "preco": "From R$125 + fees"
-        },
-        "es": {
-          "nome": "Noites de Verão en el Morro da Urca — Blitz y Nenhum de Nós",
-          "preco": "Desde R$ 125 + tasas"
-        },
-        "fr": {
-          "nome": "Noites de Verão au Morro da Urca — Blitz et Nenhum de Nós",
-          "preco": "À partir de 125 R$ + frais"
-        },
-        "ja": {
-          "nome": "モーロ・ダ・ウルカのNoites de Verão — BlitzとNenhum de Nós",
-          "preco": "R$125から＋手数料"
-        },
-        "zh": {
-          "nome": "Morro da Urca的Noites de Verão — Blitz与Nenhum de Nós",
-          "preco": "R$125起+手续费"
-        }
-      }
-    },
-    {
-      "nome": "Rei e Rainha do Mar — festival de esportes de praia",
-      "data": "2026-12-13",
-      "hora": "a partir das 7h",
-      "local": "Praia de Copacabana, Posto 5",
-      "preco": "Preço não confirmado",
-      "link": "https://agendacarioca.com.br/o-que-fazer-no-rio-neste-fim-de-semana-shows-exposicoes-e-eventos/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Rei e Rainha do Mar — beach sports festival",
-          "preco": "Price not confirmed"
-        },
-        "es": {
-          "nome": "Rei e Rainha do Mar — festival de deportes de playa",
-          "preco": "Precio no confirmado"
-        },
-        "fr": {
-          "nome": "Rei e Rainha do Mar — festival de sports de plage",
-          "preco": "Prix non confirmé"
-        },
-        "ja": {
-          "nome": "Rei e Rainha do Mar — ビーチスポーツフェスティバル",
-          "preco": "料金未確認"
-        },
-        "zh": {
-          "nome": "Rei e Rainha do Mar — 海滩运动节",
-          "preco": "价格未确认"
-        }
-      }
-    },
     {
       "nome": "Exagerado Festival — outlet com entrada grátis (Xepa)",
       "data": "2026-12-13",
@@ -430,6 +34,42 @@
         "zh": {
           "nome": "Exagerado Festival — 免费入场奥特莱斯（Xepa特卖）",
           "preco": "免费"
+        }
+      }
+    },
+    {
+      "nome": "Ensaio aberto do Céu na Terra",
+      "data": "2026-12-13",
+      "hora": "11h às 15h",
+      "local": "Fundição Progresso, Lapa",
+      "preco": "A partir de R$ 20",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Céu na Terra open rehearsal",
+          "preco": "From R$ 20"
+        },
+        "es": {
+          "nome": "Ensayo abierto de Céu na Terra",
+          "preco": "Desde R$ 20"
+        },
+        "fr": {
+          "nome": "Répétition ouverte de Céu na Terra",
+          "preco": "À partir de R$ 20"
+        },
+        "ja": {
+          "nome": "Céu na Terra 公開リハーサル",
+          "preco": "R$ 20から"
+        },
+        "zh": {
+          "nome": "Céu na Terra 公开排练",
+          "preco": "R$ 20起"
         }
       }
     },
@@ -474,7 +114,7 @@
       "data": "2026-12-13",
       "hora": "13h às 17h30",
       "local": "Teatro Rival Petrobras, Cinelândia, Centro",
-      "preco": "Preço não confirmado",
+      "preco": "A partir de R$ 70",
       "link": "https://auroracultural.com/noticias/eventos/programacao-teatro-rival-petrobras-reune-samba-humor-e-danca/",
       "gratis": false,
       "acessivel": false,
@@ -485,95 +125,23 @@
       "traducoes": {
         "en": {
           "nome": "Feijoada do Rival with Ito Melodia",
-          "preco": "Price not confirmed"
+          "preco": "From R$ 70"
         },
         "es": {
           "nome": "Feijoada do Rival con Ito Melodia",
-          "preco": "Precio no confirmado"
+          "preco": "Desde R$ 70"
         },
         "fr": {
           "nome": "Feijoada do Rival avec Ito Melodia",
-          "preco": "Prix non confirmé"
+          "preco": "À partir de R$ 70"
         },
         "ja": {
           "nome": "Ito Melodia出演のFeijoada do Rival",
-          "preco": "料金未確認"
+          "preco": "R$ 70から"
         },
         "zh": {
           "nome": "Ito Melodia的Feijoada do Rival",
-          "preco": "价格未确认"
-        }
-      }
-    },
-    {
-      "nome": "Árvore do Rio na Lagoa — Sandra Sá",
-      "data": "2026-12-13",
-      "hora": "17h às 22h",
-      "local": "Lagoon, Lagoa Rodrigo de Freitas",
-      "preco": "Grátis (ingresso GoDream)",
-      "link": "https://auroracultural.com/noticias/eventos/arvore-do-rio-reune-sandra-sa-e-viradouro-em-shows-gratuitos/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "arvore-de-natal-lagoa-rodrigo-de-freitas-2026",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Árvore do Rio at Lagoa — Sandra Sá",
-          "preco": "Free (GoDream ticket)"
-        },
-        "es": {
-          "nome": "Árvore do Rio en la Lagoa — Sandra Sá",
-          "preco": "Gratis (entrada GoDream)"
-        },
-        "fr": {
-          "nome": "Árvore do Rio à la Lagoa — Sandra Sá",
-          "preco": "Gratuit (billet GoDream)"
-        },
-        "ja": {
-          "nome": "ラゴアのÁrvore do Rio — Sandra Sá",
-          "preco": "無料（GoDreamチケット）"
-        },
-        "zh": {
-          "nome": "Lagoa的Árvore do Rio — Sandra Sá",
-          "preco": "免费（GoDream门票）"
-        }
-      }
-    },
-    {
-      "nome": "SSL Gold Cup na Marina da Glória — Toni Garrido e Samuel Rosa",
-      "data": "2026-12-13",
-      "hora": "portões às 17h, shows às 19h e 21h",
-      "local": "AXIA Marina da Glória, Glória",
-      "preco": "Grátis (ingresso Bilheteria Digital)",
-      "link": "https://abihrj.com.br/noticias/agenda-fim-de-semana-rio-de-janeiro-11-a-13-dezembro-2026",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "SSL Gold Cup at Marina da Glória — Toni Garrido and Samuel Rosa",
-          "preco": "Free (Bilheteria Digital ticket)"
-        },
-        "es": {
-          "nome": "SSL Gold Cup en la Marina da Glória — Toni Garrido y Samuel Rosa",
-          "preco": "Gratis (entrada Bilheteria Digital)"
-        },
-        "fr": {
-          "nome": "SSL Gold Cup à la Marina da Glória — Toni Garrido et Samuel Rosa",
-          "preco": "Gratuit (billet Bilheteria Digital)"
-        },
-        "ja": {
-          "nome": "マリーナ・ダ・グローリアのSSL Gold Cup — Toni GarridoとSamuel Rosa",
-          "preco": "無料（Bilheteria Digitalチケット）"
-        },
-        "zh": {
-          "nome": "Marina da Glória的SSL Gold Cup — Toni Garrido与Samuel Rosa",
-          "preco": "免费（Bilheteria Digital门票）"
+          "preco": "R$ 70起"
         }
       }
     },
@@ -614,6 +182,78 @@
       }
     },
     {
+      "nome": "Oratório de Natal de Bach — Cantatas I, II e III",
+      "data": "2026-12-13",
+      "hora": "17h",
+      "local": "Cidade das Artes, Barra da Tijuca",
+      "preco": "A partir de R$ 20",
+      "link": "https://muvuca.org/evento/oratorio-de-natal-cantatas-i-ii-e-iii-0c0fb940-382f-40e4-acab-cc1533bf6955",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Bach's Christmas Oratorio — Cantatas I, II and III",
+          "preco": "From R$ 20"
+        },
+        "es": {
+          "nome": "Oratorio de Navidad de Bach — Cantatas I, II y III",
+          "preco": "Desde R$ 20"
+        },
+        "fr": {
+          "nome": "Oratorio de Noël de Bach — Cantates I, II et III",
+          "preco": "À partir de R$ 20"
+        },
+        "ja": {
+          "nome": "バッハ「クリスマス・オラトリオ」第1〜3部",
+          "preco": "R$ 20から"
+        },
+        "zh": {
+          "nome": "巴赫《圣诞清唱剧》第一至三部分",
+          "preco": "R$ 20起"
+        }
+      }
+    },
+    {
+      "nome": "Árvore do Rio na Lagoa — Sandra Sá",
+      "data": "2026-12-13",
+      "hora": "17h às 22h",
+      "local": "Lagoon, Lagoa Rodrigo de Freitas",
+      "preco": "Grátis (ingresso GoDream)",
+      "link": "https://auroracultural.com/noticias/eventos/arvore-do-rio-reune-sandra-sa-e-viradouro-em-shows-gratuitos/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "arvore-de-natal-lagoa-rodrigo-de-freitas-2026",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Árvore do Rio at Lagoa — Sandra Sá",
+          "preco": "Free (GoDream ticket)"
+        },
+        "es": {
+          "nome": "Árvore do Rio en la Lagoa — Sandra Sá",
+          "preco": "Gratis (entrada GoDream)"
+        },
+        "fr": {
+          "nome": "Árvore do Rio à la Lagoa — Sandra Sá",
+          "preco": "Gratuit (billet GoDream)"
+        },
+        "ja": {
+          "nome": "ラゴアのÁrvore do Rio — Sandra Sá",
+          "preco": "無料（GoDreamチケット）"
+        },
+        "zh": {
+          "nome": "Lagoa的Árvore do Rio — Sandra Sá",
+          "preco": "免费（GoDream门票）"
+        }
+      }
+    },
+    {
       "nome": "Projeto TEM no MIS Copacabana — Grupo Choro na Rua",
       "data": "2026-12-13",
       "hora": "18h",
@@ -650,6 +290,222 @@
       }
     },
     {
+      "nome": "Feira das Yabás em Oswaldo Cruz",
+      "data": "2026-12-13",
+      "hora": "a partir das 13h",
+      "local": "Praça Paulo da Portela, Oswaldo Cruz",
+      "preco": "Grátis",
+      "link": "https://roaminrio.com/events/free/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Feira das Yabás in Oswaldo Cruz",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Feira das Yabás en Oswaldo Cruz",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Feira das Yabás à Oswaldo Cruz",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "オズワルド・クルスのFeira das Yabás",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "Oswaldo Cruz 的 Feira das Yabás",
+          "preco": "免费"
+        }
+      }
+    },
+    {
+      "nome": "Samba da Cabaça — especial Dia Nacional do Samba",
+      "data": "2026-12-13",
+      "hora": "a partir das 14h",
+      "local": "Casa da Tia Ciata, Saúde",
+      "preco": "Grátis",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Samba da Cabaça — National Samba Day special",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Samba da Cabaça — especial Día Nacional del Samba",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Samba da Cabaça — spécial Journée nationale du samba",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "Samba da Cabaça — サンバの日スペシャル",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "Samba da Cabaça — 全国桑巴日特辑",
+          "preco": "免费"
+        }
+      }
+    },
+    {
+      "nome": "Rei e Rainha do Mar — festival de esportes de praia",
+      "data": "2026-12-13",
+      "hora": "a partir das 7h",
+      "local": "Praia de Copacabana, Posto 5",
+      "preco": "Preço não confirmado",
+      "link": "https://agendacarioca.com.br/o-que-fazer-no-rio-neste-fim-de-semana-shows-exposicoes-e-eventos/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Rei e Rainha do Mar — beach sports festival",
+          "preco": "Price not confirmed"
+        },
+        "es": {
+          "nome": "Rei e Rainha do Mar — festival de deportes de playa",
+          "preco": "Precio no confirmado"
+        },
+        "fr": {
+          "nome": "Rei e Rainha do Mar — festival de sports de plage",
+          "preco": "Prix non confirmé"
+        },
+        "ja": {
+          "nome": "Rei e Rainha do Mar — ビーチスポーツフェスティバル",
+          "preco": "料金未確認"
+        },
+        "zh": {
+          "nome": "Rei e Rainha do Mar — 海滩运动节",
+          "preco": "价格未确认"
+        }
+      }
+    },
+    {
+      "nome": "Corcovado Tennis Open — final",
+      "data": "2026-12-13",
+      "hora": "horário não confirmado",
+      "local": "Rio Tennis Academy, Laranjeiras",
+      "preco": "Grátis",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Corcovado Tennis Open — final",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Corcovado Tennis Open — final",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Corcovado Tennis Open — finale",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "Corcovado Tennis Open 決勝",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "Corcovado Tennis Open 决赛",
+          "preco": "免费"
+        }
+      }
+    },
+    {
+      "nome": "Belo — Pagode da Feira, 10 anos",
+      "data": "2026-12-13",
+      "hora": "portões às 13h",
+      "local": "Armazém do Engenhão, Engenho de Dentro",
+      "preco": "A partir de R$ 50",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Belo — Pagode da Feira, 10th anniversary",
+          "preco": "From R$ 50"
+        },
+        "es": {
+          "nome": "Belo — Pagode da Feira, 10 años",
+          "preco": "Desde R$ 50"
+        },
+        "fr": {
+          "nome": "Belo — Pagode da Feira, 10 ans",
+          "preco": "À partir de R$ 50"
+        },
+        "ja": {
+          "nome": "Belo — Pagode da Feira 10周年",
+          "preco": "R$ 50から"
+        },
+        "zh": {
+          "nome": "Belo — Pagode da Feira 十周年",
+          "preco": "R$ 50起"
+        }
+      }
+    },
+    {
+      "nome": "SSL Gold Cup na Marina da Glória — Toni Garrido e Samuel Rosa",
+      "data": "2026-12-13",
+      "hora": "portões às 17h, shows às 19h e 21h",
+      "local": "AXIA Marina da Glória, Glória",
+      "preco": "Grátis (ingresso Bilheteria Digital)",
+      "link": "https://abihrj.com.br/noticias/agenda-fim-de-semana-rio-de-janeiro-11-a-13-dezembro-2026",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "SSL Gold Cup at Marina da Glória — Toni Garrido and Samuel Rosa",
+          "preco": "Free (Bilheteria Digital ticket)"
+        },
+        "es": {
+          "nome": "SSL Gold Cup en la Marina da Glória — Toni Garrido y Samuel Rosa",
+          "preco": "Gratis (entrada Bilheteria Digital)"
+        },
+        "fr": {
+          "nome": "SSL Gold Cup à la Marina da Glória — Toni Garrido et Samuel Rosa",
+          "preco": "Gratuit (billet Bilheteria Digital)"
+        },
+        "ja": {
+          "nome": "マリーナ・ダ・グローリアのSSL Gold Cup — Toni GarridoとSamuel Rosa",
+          "preco": "無料（Bilheteria Digitalチケット）"
+        },
+        "zh": {
+          "nome": "Marina da Glória的SSL Gold Cup — Toni Garrido与Samuel Rosa",
+          "preco": "免费（Bilheteria Digital门票）"
+        }
+      }
+    },
+    {
       "nome": "Urca Bossa Jazz",
       "data": "2026-12-14",
       "hora": "18h",
@@ -682,6 +538,78 @@
         "zh": {
           "nome": "Urca Bossa Jazz",
           "preco": "免费"
+        }
+      }
+    },
+    {
+      "nome": "Recital de saxofone de Dominique Rabello",
+      "data": "2026-12-14",
+      "hora": "19h",
+      "local": "Sala Mário Tavares, anexa ao Theatro Municipal, Centro",
+      "preco": "R$ 1 (meia R$ 0,50)",
+      "link": "https://theatromunicipal.rj.gov.br/category/programacao/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Dominique Rabello saxophone recital",
+          "preco": "R$ 1 (meia R$ 0,50)"
+        },
+        "es": {
+          "nome": "Recital de saxofón de Dominique Rabello",
+          "preco": "R$ 1 (meia R$ 0,50)"
+        },
+        "fr": {
+          "nome": "Récital de saxophone de Dominique Rabello",
+          "preco": "R$ 1 (meia R$ 0,50)"
+        },
+        "ja": {
+          "nome": "Dominique Rabello サクソフォン・リサイタル",
+          "preco": "R$ 1 (meia R$ 0,50)"
+        },
+        "zh": {
+          "nome": "Dominique Rabello 萨克斯独奏会",
+          "preco": "R$ 1 (meia R$ 0,50)"
+        }
+      }
+    },
+    {
+      "nome": "Gala des Etoiles — balé na Cidade das Artes",
+      "data": "2026-12-14",
+      "hora": "20h",
+      "local": "Cidade das Artes, Barra da Tijuca",
+      "preco": "Preço não confirmado",
+      "link": "https://muvuca.org/evento/oratorio-de-natal-cantatas-i-ii-e-iii-0c0fb940-382f-40e4-acab-cc1533bf6955",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Gala des Etoiles — ballet at Cidade das Artes",
+          "preco": "Price not confirmed"
+        },
+        "es": {
+          "nome": "Gala des Etoiles — ballet en Cidade das Artes",
+          "preco": "Precio no confirmado"
+        },
+        "fr": {
+          "nome": "Gala des Etoiles — ballet à Cidade das Artes",
+          "preco": "Prix non confirmé"
+        },
+        "ja": {
+          "nome": "Gala des Etoiles — Cidade das Artes のバレエ",
+          "preco": "料金未確認"
+        },
+        "zh": {
+          "nome": "Gala des Etoiles — Cidade das Artes 芭蕾",
+          "preco": "价格未确认"
         }
       }
     },
@@ -758,42 +686,6 @@
       }
     },
     {
-      "nome": "Baile da Renata Santiago no Teatro Rival",
-      "data": "2026-12-15",
-      "hora": "horário não confirmado",
-      "local": "Teatro Rival Petrobras, Cinelândia, Centro",
-      "preco": "Preço não confirmado",
-      "link": "https://auroracultural.com/noticias/eventos/programacao-teatro-rival-petrobras-reune-samba-humor-e-danca/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Baile da Renata Santiago at Teatro Rival",
-          "preco": "Price not confirmed"
-        },
-        "es": {
-          "nome": "Baile da Renata Santiago en el Teatro Rival",
-          "preco": "Precio no confirmado"
-        },
-        "fr": {
-          "nome": "Baile da Renata Santiago au Teatro Rival",
-          "preco": "Prix non confirmé"
-        },
-        "ja": {
-          "nome": "Teatro RivalのBaile da Renata Santiago",
-          "preco": "料金未確認"
-        },
-        "zh": {
-          "nome": "Teatro Rival的Baile da Renata Santiago",
-          "preco": "价格未确认"
-        }
-      }
-    },
-    {
       "nome": "90 anos do Grupo Bandeirantes no MIS Copacabana",
       "data": "2026-12-15",
       "hora": "19h (documentário às 20h)",
@@ -830,12 +722,48 @@
       }
     },
     {
-      "nome": "Vestígios da Paisagem — abertura no Forte de Copacabana",
-      "data": "2026-12-16",
-      "hora": "horário não confirmado",
-      "local": "Museu Histórico do Exército e Forte de Copacabana, Posto 6",
-      "preco": "Preço não confirmado",
-      "link": "https://luxvidigal.com/events",
+      "nome": "O Samba que Elas Fazem — Favela Orquestra e Coro Juvenil",
+      "data": "2026-12-15",
+      "hora": "19h (ingressos a partir das 16h)",
+      "local": "Casa de Cultura Laura Alvim, Ipanema",
+      "preco": "Grátis",
+      "link": "https://auroracultural.com/noticias/cultura/concerto-gratuito-em-ipanema-reune-favela-orquestra-e-coro/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "O Samba que Elas Fazem — Favela Orquestra and Youth Choir",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "O Samba que Elas Fazem — Favela Orquestra y Coro Juvenil",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "O Samba que Elas Fazem — Favela Orquestra et Chœur de jeunes",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "O Samba que Elas Fazem — Favela Orquestra と青少年合唱団",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "O Samba que Elas Fazem — Favela Orquestra 与青年合唱团",
+          "preco": "免费"
+        }
+      }
+    },
+    {
+      "nome": "Baile da Renata Santiago no Teatro Rival",
+      "data": "2026-12-15",
+      "hora": "19h30",
+      "local": "Teatro Rival Petrobras, Cinelândia, Centro",
+      "preco": "A partir de R$ 50",
+      "link": "https://auroracultural.com/noticias/eventos/programacao-teatro-rival-petrobras-reune-samba-humor-e-danca/",
       "gratis": false,
       "acessivel": false,
       "criancas": false,
@@ -844,24 +772,132 @@
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Vestígios da Paisagem — opening at Forte de Copacabana",
-          "preco": "Price not confirmed"
+          "nome": "Baile da Renata Santiago at Teatro Rival",
+          "preco": "From R$ 50"
         },
         "es": {
-          "nome": "Vestígios da Paisagem — inauguración en el Forte de Copacabana",
-          "preco": "Precio no confirmado"
+          "nome": "Baile da Renata Santiago en el Teatro Rival",
+          "preco": "Desde R$ 50"
         },
         "fr": {
-          "nome": "Vestígios da Paisagem — ouverture au Forte de Copacabana",
-          "preco": "Prix non confirmé"
+          "nome": "Baile da Renata Santiago au Teatro Rival",
+          "preco": "À partir de R$ 50"
         },
         "ja": {
-          "nome": "Vestígios da Paisagem — Forte de Copacabanaで開幕",
-          "preco": "料金未確認"
+          "nome": "Teatro RivalのBaile da Renata Santiago",
+          "preco": "R$ 50から"
         },
         "zh": {
-          "nome": "Vestígios da Paisagem — Forte de Copacabana开幕",
-          "preco": "价格未确认"
+          "nome": "Teatro Rival的Baile da Renata Santiago",
+          "preco": "R$ 50起"
+        }
+      }
+    },
+    {
+      "nome": "Cultura que Transforma: Mulheres que Transformam",
+      "data": "2026-12-15",
+      "hora": "a partir das 17h",
+      "local": "Casa Brasil, Centro",
+      "preco": "Grátis",
+      "link": "https://sopacultural.com/instituto-burburinho-cultural-celebra-20-anos-com-lancamento-de-projeto-com-foco-em-empreendedorismo-feminino-no-rio/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Cultura que Transforma: Mulheres que Transformam",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Cultura que Transforma: Mulheres que Transformam",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Cultura que Transforma: Mulheres que Transformam",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "Cultura que Transforma: Mulheres que Transformam",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "Cultura que Transforma: Mulheres que Transformam",
+          "preco": "免费"
+        }
+      }
+    },
+    {
+      "nome": "Visita guiada gratuita às Grandes Galerias do MNBA",
+      "data": "2026-12-16",
+      "hora": "14h às 15h",
+      "local": "Museu Nacional de Belas Artes, Cinelândia",
+      "preco": "Grátis",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Free guided visit to the MNBA Great Galleries",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Visita guiada gratuita a las Grandes Galerías del MNBA",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Visite guidée gratuite des Grandes Galeries du MNBA",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "MNBA 大ギャラリー無料ガイドツアー",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "MNBA 大画廊免费导览",
+          "preco": "免费"
+        }
+      }
+    },
+    {
+      "nome": "Tímpanos em Concerto — Grupo de Percussão da UFRJ",
+      "data": "2026-12-16",
+      "hora": "18h30 às 19h30",
+      "local": "Salão Leopoldo Miguez, Escola de Música da UFRJ, Lapa",
+      "preco": "Grátis",
+      "link": "https://roaminrio.com/events/free/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Tímpanos em Concerto — UFRJ Percussion Group",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Tímpanos em Concerto — Grupo de Percusión de la UFRJ",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Tímpanos em Concerto — Groupe de percussions de l'UFRJ",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "Tímpanos em Concerto — UFRJ パーカッショングループ",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "Tímpanos em Concerto — UFRJ 打击乐团",
+          "preco": "免费"
         }
       }
     },
@@ -938,11 +974,47 @@
       }
     },
     {
+      "nome": "Vestígios da Paisagem — abertura no Forte de Copacabana",
+      "data": "2026-12-16",
+      "hora": "19h",
+      "local": "Museu Histórico do Exército e Forte de Copacabana, Posto 6",
+      "preco": "R$ 10 (meia R$ 5)",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Vestígios da Paisagem — opening at Forte de Copacabana",
+          "preco": "R$ 10 (meia R$ 5)"
+        },
+        "es": {
+          "nome": "Vestígios da Paisagem — inauguración en el Forte de Copacabana",
+          "preco": "R$ 10 (meia R$ 5)"
+        },
+        "fr": {
+          "nome": "Vestígios da Paisagem — ouverture au Forte de Copacabana",
+          "preco": "R$ 10 (meia R$ 5)"
+        },
+        "ja": {
+          "nome": "Vestígios da Paisagem — Forte de Copacabanaで開幕",
+          "preco": "R$ 10 (meia R$ 5)"
+        },
+        "zh": {
+          "nome": "Vestígios da Paisagem — Forte de Copacabana开幕",
+          "preco": "R$ 10 (meia R$ 5)"
+        }
+      }
+    },
+    {
       "nome": "Emerson Ceará — Natal dos Loucos no Teatro Rival",
       "data": "2026-12-16",
-      "hora": "horário não confirmado",
+      "hora": "20h",
       "local": "Teatro Rival Petrobras, Cinelândia, Centro",
-      "preco": "Preço não confirmado",
+      "preco": "A partir de R$ 50",
       "link": "https://auroracultural.com/noticias/eventos/programacao-teatro-rival-petrobras-reune-samba-humor-e-danca/",
       "gratis": false,
       "acessivel": false,
@@ -953,23 +1025,23 @@
       "traducoes": {
         "en": {
           "nome": "Emerson Ceará — Natal dos Loucos at Teatro Rival",
-          "preco": "Price not confirmed"
+          "preco": "From R$ 50"
         },
         "es": {
           "nome": "Emerson Ceará — Natal dos Loucos en el Teatro Rival",
-          "preco": "Precio no confirmado"
+          "preco": "Desde R$ 50"
         },
         "fr": {
           "nome": "Emerson Ceará — Natal dos Loucos au Teatro Rival",
-          "preco": "Prix non confirmé"
+          "preco": "À partir de R$ 50"
         },
         "ja": {
           "nome": "Teatro RivalのEmerson Ceará — Natal dos Loucos",
-          "preco": "料金未確認"
+          "preco": "R$ 50から"
         },
         "zh": {
           "nome": "Teatro Rival的Emerson Ceará — Natal dos Loucos",
-          "preco": "价格未确认"
+          "preco": "R$ 50起"
         }
       }
     },
@@ -1005,6 +1077,42 @@
         },
         "zh": {
           "nome": "CCBB的Junta Local圣诞市集",
+          "preco": "免费"
+        }
+      }
+    },
+    {
+      "nome": "Concerto de Natal da Orquestra Sinfônica da UFRJ",
+      "data": "2026-12-17",
+      "hora": "18h",
+      "local": "Igreja de São Francisco de Paula, Centro",
+      "preco": "Grátis",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "UFRJ Symphony Orchestra Christmas Concert",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Concierto de Navidad de la Orquesta Sinfónica de la UFRJ",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Concert de Noël de l'Orchestre symphonique de l'UFRJ",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "UFRJ交響楽団クリスマスコンサート",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "UFRJ 交响乐团圣诞音乐会",
           "preco": "免费"
         }
       }
@@ -1120,9 +1228,9 @@
     {
       "nome": "Emílio Santiago — 80 anos, no Teatro Rival",
       "data": "2026-12-17",
-      "hora": "horário não confirmado",
+      "hora": "19h30",
       "local": "Teatro Rival Petrobras, Cinelândia, Centro",
-      "preco": "Preço não confirmado",
+      "preco": "A partir de R$ 50",
       "link": "https://auroracultural.com/noticias/eventos/programacao-teatro-rival-petrobras-reune-samba-humor-e-danca/",
       "gratis": false,
       "acessivel": false,
@@ -1133,23 +1241,167 @@
       "traducoes": {
         "en": {
           "nome": "Emílio Santiago — 80 years, at Teatro Rival",
-          "preco": "Price not confirmed"
+          "preco": "From R$ 50"
         },
         "es": {
           "nome": "Emílio Santiago — 80 años, en el Teatro Rival",
-          "preco": "Precio no confirmado"
+          "preco": "Desde R$ 50"
         },
         "fr": {
           "nome": "Emílio Santiago — 80 ans, au Teatro Rival",
-          "preco": "Prix non confirmé"
+          "preco": "À partir de R$ 50"
         },
         "ja": {
           "nome": "Teatro RivalのEmílio Santiago — 80周年",
-          "preco": "料金未確認"
+          "preco": "R$ 50から"
         },
         "zh": {
           "nome": "Teatro Rival的Emílio Santiago — 80周年",
-          "preco": "价格未确认"
+          "preco": "R$ 50起"
+        }
+      }
+    },
+    {
+      "nome": "OSB — Série Mundo Alemanha, encerramento da temporada",
+      "data": "2026-12-17",
+      "hora": "20h",
+      "local": "Cidade das Artes, Barra da Tijuca",
+      "preco": "A partir de R$ 15",
+      "link": "https://muvuca.org/evento/oratorio-de-natal-cantatas-i-ii-e-iii-0c0fb940-382f-40e4-acab-cc1533bf6955",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "OSB — Mundo Alemanha series, season finale",
+          "preco": "From R$ 15"
+        },
+        "es": {
+          "nome": "OSB — Serie Mundo Alemanha, cierre de temporada",
+          "preco": "Desde R$ 15"
+        },
+        "fr": {
+          "nome": "OSB — Série Mundo Alemanha, clôture de saison",
+          "preco": "À partir de R$ 15"
+        },
+        "ja": {
+          "nome": "OSB — Mundo Alemanha シリーズ最終公演",
+          "preco": "R$ 15から"
+        },
+        "zh": {
+          "nome": "OSB — Mundo Alemanha 系列季终演出",
+          "preco": "R$ 15起"
+        }
+      }
+    },
+    {
+      "nome": "Museu do Amanhã 11 anos — entrada grátis e estreia de País Brasa, Planeta Fogo",
+      "data": "2026-12-17",
+      "hora": "durante o dia (Fogueira de História 14h às 17h30)",
+      "local": "Museu do Amanhã, Praça Mauá",
+      "preco": "Grátis",
+      "link": "https://museudoamanha.org.br/projetos/2963/december-program",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Museu do Amanhã 11th birthday — free entry and País Brasa, Planeta Fogo opening",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Museu do Amanhã 11 años — entrada gratis y estreno de País Brasa, Planeta Fogo",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Museu do Amanhã 11 ans — entrée gratuite et ouverture de País Brasa, Planeta Fogo",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "Museu do Amanhã 11周年 — 入場無料と País Brasa, Planeta Fogo 開幕",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "Museu do Amanhã 十一周年 — 免费入场与 País Brasa, Planeta Fogo 开幕",
+          "preco": "免费"
+        }
+      }
+    },
+    {
+      "nome": "Paquetá 471 anos — Natal Luz e acendimento da árvore",
+      "data": "2026-12-18",
+      "hora": "10h às 22h (árvore às 19h)",
+      "local": "Ilha de Paquetá (barca da Praça XV)",
+      "preco": "Grátis (só paga a barca)",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Paquetá 471st birthday — Natal Luz and tree lighting",
+          "preco": "Free (só paga a barca)"
+        },
+        "es": {
+          "nome": "Paquetá 471 años — Natal Luz y encendido del árbol",
+          "preco": "Gratis (só paga a barca)"
+        },
+        "fr": {
+          "nome": "Paquetá 471 ans — Natal Luz et illumination du sapin",
+          "preco": "Gratuit (só paga a barca)"
+        },
+        "ja": {
+          "nome": "Paquetá 471周年 — Natal Luz とツリー点灯",
+          "preco": "無料 (só paga a barca)"
+        },
+        "zh": {
+          "nome": "Paquetá 471周年 — Natal Luz 与圣诞树点灯",
+          "preco": "免费 (só paga a barca)"
+        }
+      }
+    },
+    {
+      "nome": "Candlelight: Clássicos de Natal",
+      "data": "2026-12-18",
+      "hora": "17h, 19h e 21h",
+      "local": "Solar de Botafogo, Botafogo",
+      "preco": "A partir de R$ 56",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Candlelight: Christmas Classics",
+          "preco": "From R$ 56"
+        },
+        "es": {
+          "nome": "Candlelight: Clásicos de Navidad",
+          "preco": "Desde R$ 56"
+        },
+        "fr": {
+          "nome": "Candlelight: Classiques de Noël",
+          "preco": "À partir de R$ 56"
+        },
+        "ja": {
+          "nome": "Candlelight：クリスマス・クラシック",
+          "preco": "R$ 56から"
+        },
+        "zh": {
+          "nome": "Candlelight：圣诞经典",
+          "preco": "R$ 56起"
         }
       }
     },
@@ -1226,12 +1478,12 @@
       }
     },
     {
-      "nome": "Matanza Ritual Fest no Circo Voador",
+      "nome": "Thalita Pertuzatti — Whitney Forever no Teatro Rival",
       "data": "2026-12-18",
-      "hora": "20h",
-      "local": "Circo Voador, Lapa",
-      "preco": "Preço não confirmado",
-      "link": "https://heavymetalonline.com.br/matanza-ritual-fest-reune-peso-caos-e-irreverencia-no-circo-voador-em-dezembro/",
+      "hora": "19h30",
+      "local": "Teatro Rival Petrobras, Cinelândia, Centro",
+      "preco": "A partir de R$ 60",
+      "link": "https://auroracultural.com/noticias/eventos/programacao-teatro-rival-petrobras-reune-samba-humor-e-danca/",
       "gratis": false,
       "acessivel": false,
       "criancas": false,
@@ -1240,24 +1492,24 @@
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Matanza Ritual Fest at Circo Voador",
-          "preco": "Price not confirmed"
+          "nome": "Thalita Pertuzatti — Whitney Forever at Teatro Rival",
+          "preco": "From R$ 60"
         },
         "es": {
-          "nome": "Matanza Ritual Fest en el Circo Voador",
-          "preco": "Precio no confirmado"
+          "nome": "Thalita Pertuzatti — Whitney Forever en el Teatro Rival",
+          "preco": "Desde R$ 60"
         },
         "fr": {
-          "nome": "Matanza Ritual Fest au Circo Voador",
-          "preco": "Prix non confirmé"
+          "nome": "Thalita Pertuzatti — Whitney Forever au Teatro Rival",
+          "preco": "À partir de R$ 60"
         },
         "ja": {
-          "nome": "Circo VoadorのMatanza Ritual Fest",
-          "preco": "料金未確認"
+          "nome": "Teatro RivalのThalita Pertuzatti — Whitney Forever",
+          "preco": "R$ 60から"
         },
         "zh": {
-          "nome": "Circo Voador的Matanza Ritual Fest",
-          "preco": "价格未确认"
+          "nome": "Teatro Rival的Thalita Pertuzatti — Whitney Forever",
+          "preco": "R$ 60起"
         }
       }
     },
@@ -1265,9 +1517,9 @@
       "nome": "Lenine na Brava Arena Jockey",
       "data": "2026-12-18",
       "hora": "20h",
-      "local": "Brava Arena Jockey, Lagoa",
-      "preco": "Preço não confirmado",
-      "link": "https://luxvidigal.com/events",
+      "local": "Brava Arena Jockey, Gávea",
+      "preco": "A partir de R$ 50",
+      "link": "https://auroracultural.com/noticias/musica/show-de-lenine-no-rio-de-janeiro-ganha-nova-data-com-turne-eita/",
       "gratis": false,
       "acessivel": false,
       "criancas": false,
@@ -1277,23 +1529,23 @@
       "traducoes": {
         "en": {
           "nome": "Lenine at Brava Arena Jockey",
-          "preco": "Price not confirmed"
+          "preco": "From R$ 50"
         },
         "es": {
           "nome": "Lenine en la Brava Arena Jockey",
-          "preco": "Precio no confirmado"
+          "preco": "Desde R$ 50"
         },
         "fr": {
           "nome": "Lenine à la Brava Arena Jockey",
-          "preco": "Prix non confirmé"
+          "preco": "À partir de R$ 50"
         },
         "ja": {
           "nome": "Brava Arena JockeyのLenine",
-          "preco": "料金未確認"
+          "preco": "R$ 50から"
         },
         "zh": {
           "nome": "Brava Arena Jockey的Lenine",
-          "preco": "价格未确认"
+          "preco": "R$ 50起"
         }
       }
     },
@@ -1334,12 +1586,12 @@
       }
     },
     {
-      "nome": "Thalita Pertuzatti — Whitney Forever no Teatro Rival",
+      "nome": "Matanza Ritual Fest no Circo Voador",
       "data": "2026-12-18",
-      "hora": "horário não confirmado",
-      "local": "Teatro Rival Petrobras, Cinelândia, Centro",
-      "preco": "Preço não confirmado",
-      "link": "https://auroracultural.com/noticias/eventos/programacao-teatro-rival-petrobras-reune-samba-humor-e-danca/",
+      "hora": "20h",
+      "local": "Circo Voador, Lapa",
+      "preco": "R$ 90 (meia/solidário) / R$ 180",
+      "link": "https://heavymetalonline.com.br/matanza-ritual-fest-reune-peso-caos-e-irreverencia-no-circo-voador-em-dezembro/",
       "gratis": false,
       "acessivel": false,
       "criancas": false,
@@ -1348,24 +1600,60 @@
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Thalita Pertuzatti — Whitney Forever at Teatro Rival",
-          "preco": "Price not confirmed"
+          "nome": "Matanza Ritual Fest at Circo Voador",
+          "preco": "R$ 90 (meia/solidário) / R$ 180"
         },
         "es": {
-          "nome": "Thalita Pertuzatti — Whitney Forever en el Teatro Rival",
-          "preco": "Precio no confirmado"
+          "nome": "Matanza Ritual Fest en el Circo Voador",
+          "preco": "R$ 90 (meia/solidário) / R$ 180"
         },
         "fr": {
-          "nome": "Thalita Pertuzatti — Whitney Forever au Teatro Rival",
-          "preco": "Prix non confirmé"
+          "nome": "Matanza Ritual Fest au Circo Voador",
+          "preco": "R$ 90 (meia/solidário) / R$ 180"
         },
         "ja": {
-          "nome": "Teatro RivalのThalita Pertuzatti — Whitney Forever",
-          "preco": "料金未確認"
+          "nome": "Circo VoadorのMatanza Ritual Fest",
+          "preco": "R$ 90 (meia/solidário) / R$ 180"
         },
         "zh": {
-          "nome": "Teatro Rival的Thalita Pertuzatti — Whitney Forever",
-          "preco": "价格未确认"
+          "nome": "Circo Voador的Matanza Ritual Fest",
+          "preco": "R$ 90 (meia/solidário) / R$ 180"
+        }
+      }
+    },
+    {
+      "nome": "Visita guiada gratuita às Grandes Galerias do MNBA",
+      "data": "2026-12-19",
+      "hora": "11h às 12h",
+      "local": "Museu Nacional de Belas Artes, Cinelândia",
+      "preco": "Grátis",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Free guided visit to the MNBA Great Galleries",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Visita guiada gratuita a las Grandes Galerías del MNBA",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Visite guidée gratuite des Grandes Galeries du MNBA",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "MNBA 大ギャラリー無料ガイドツアー",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "MNBA 大画廊免费导览",
+          "preco": "免费"
         }
       }
     },
@@ -1402,6 +1690,78 @@
         "zh": {
           "nome": "CCBB的Feira das Yabás",
           "preco": "免费（需领取门票）"
+        }
+      }
+    },
+    {
+      "nome": "Candlelight: Clássicos de Natal",
+      "data": "2026-12-19",
+      "hora": "17h, 19h e 21h",
+      "local": "Solar de Botafogo, Botafogo",
+      "preco": "A partir de R$ 56",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Candlelight: Christmas Classics",
+          "preco": "From R$ 56"
+        },
+        "es": {
+          "nome": "Candlelight: Clásicos de Navidad",
+          "preco": "Desde R$ 56"
+        },
+        "fr": {
+          "nome": "Candlelight: Classiques de Noël",
+          "preco": "À partir de R$ 56"
+        },
+        "ja": {
+          "nome": "Candlelight：クリスマス・クラシック",
+          "preco": "R$ 56から"
+        },
+        "zh": {
+          "nome": "Candlelight：圣诞经典",
+          "preco": "R$ 56起"
+        }
+      }
+    },
+    {
+      "nome": "Concerto de Natal da Orquestra Forte de Copacabana",
+      "data": "2026-12-19",
+      "hora": "18h",
+      "local": "Forte de Copacabana, Posto 6",
+      "preco": "Grátis",
+      "link": "https://abihrj.com.br/noticias/rio-orquestra-forte-de-copacabana-concerto-de-natal-gratis-19-dezembro-2026",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Orquestra Forte de Copacabana Christmas Concert",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Concierto de Navidad de la Orquestra Forte de Copacabana",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Concert de Noël de l'Orquestra Forte de Copacabana",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "Orquestra Forte de Copacabana クリスマスコンサート",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "Orquestra Forte de Copacabana 圣诞音乐会",
+          "preco": "免费"
         }
       }
     },
@@ -1478,6 +1838,42 @@
       }
     },
     {
+      "nome": "Identidade — dança flamenca no Teatro Rival",
+      "data": "2026-12-19",
+      "hora": "19h30",
+      "local": "Teatro Rival Petrobras, Cinelândia, Centro",
+      "preco": "A partir de R$ 60",
+      "link": "https://auroracultural.com/noticias/eventos/programacao-teatro-rival-petrobras-reune-samba-humor-e-danca/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Identidade — flamenco dance at Teatro Rival",
+          "preco": "From R$ 60"
+        },
+        "es": {
+          "nome": "Identidade — danza flamenca en el Teatro Rival",
+          "preco": "Desde R$ 60"
+        },
+        "fr": {
+          "nome": "Identidade — danse flamenco au Teatro Rival",
+          "preco": "À partir de R$ 60"
+        },
+        "ja": {
+          "nome": "Teatro RivalのIdentidade — フラメンコダンス",
+          "preco": "R$ 60から"
+        },
+        "zh": {
+          "nome": "Teatro Rival的Identidade — 弗拉门戈舞",
+          "preco": "R$ 60起"
+        }
+      }
+    },
+    {
       "nome": "Barão Vermelho no Circo Voador",
       "data": "2026-12-19",
       "hora": "20h",
@@ -1550,12 +1946,12 @@
       }
     },
     {
-      "nome": "Identidade — dança flamenca no Teatro Rival",
+      "nome": "Festa Ploc 22 anos",
       "data": "2026-12-19",
-      "hora": "horário não confirmado",
-      "local": "Teatro Rival Petrobras, Cinelândia, Centro",
+      "hora": "20h (portões às 18h)",
+      "local": "Brava Arena Jockey, Gávea",
       "preco": "Preço não confirmado",
-      "link": "https://auroracultural.com/noticias/eventos/programacao-teatro-rival-petrobras-reune-samba-humor-e-danca/",
+      "link": "https://www.agendacarioca.com.br/brava-arena-jockey-2026-reune-marisa-monte-kid-abelha-lenine-e-joao-gomes-no-rio/",
       "gratis": false,
       "acessivel": false,
       "criancas": false,
@@ -1564,23 +1960,347 @@
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Identidade — flamenco dance at Teatro Rival",
+          "nome": "Festa Ploc 22nd anniversary",
           "preco": "Price not confirmed"
         },
         "es": {
-          "nome": "Identidade — danza flamenca en el Teatro Rival",
+          "nome": "Festa Ploc 22 años",
           "preco": "Precio no confirmado"
         },
         "fr": {
-          "nome": "Identidade — danse flamenco au Teatro Rival",
+          "nome": "Festa Ploc 22 ans",
           "preco": "Prix non confirmé"
         },
         "ja": {
-          "nome": "Teatro RivalのIdentidade — フラメンコダンス",
+          "nome": "Festa Ploc 22周年",
           "preco": "料金未確認"
         },
         "zh": {
-          "nome": "Teatro Rival的Identidade — 弗拉门戈舞",
+          "nome": "Festa Ploc 22周年",
+          "preco": "价格未确认"
+        }
+      }
+    },
+    {
+      "nome": "Cone Crew Diretoria — show de 20 anos",
+      "data": "2026-12-19",
+      "hora": "a partir das 21h",
+      "local": "Fundição Progresso, Lapa",
+      "preco": "Preço não confirmado",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Cone Crew Diretoria — 20th anniversary show",
+          "preco": "Price not confirmed"
+        },
+        "es": {
+          "nome": "Cone Crew Diretoria — show de 20 años",
+          "preco": "Precio no confirmado"
+        },
+        "fr": {
+          "nome": "Cone Crew Diretoria — concert des 20 ans",
+          "preco": "Prix non confirmé"
+        },
+        "ja": {
+          "nome": "Cone Crew Diretoria — 20周年ライブ",
+          "preco": "料金未確認"
+        },
+        "zh": {
+          "nome": "Cone Crew Diretoria — 二十周年演出",
+          "preco": "价格未确认"
+        }
+      }
+    },
+    {
+      "nome": "Di Ferrero e Charlie Brown Jr. Acústico",
+      "data": "2026-12-19",
+      "hora": "portões às 22h",
+      "local": "Qualistage, Barra da Tijuca",
+      "preco": "A partir de R$ 195",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Di Ferrero and Charlie Brown Jr. Acústico",
+          "preco": "From R$ 195"
+        },
+        "es": {
+          "nome": "Di Ferrero y Charlie Brown Jr. Acústico",
+          "preco": "Desde R$ 195"
+        },
+        "fr": {
+          "nome": "Di Ferrero et Charlie Brown Jr. Acústico",
+          "preco": "À partir de R$ 195"
+        },
+        "ja": {
+          "nome": "Di Ferrero と Charlie Brown Jr. Acústico",
+          "preco": "R$ 195から"
+        },
+        "zh": {
+          "nome": "Di Ferrero 与 Charlie Brown Jr. Acústico",
+          "preco": "R$ 195起"
+        }
+      }
+    },
+    {
+      "nome": "Velejada dos Dez Mil — passeio de vela grátis (último dia)",
+      "data": "2026-12-20",
+      "hora": "10h às 12h",
+      "local": "Axia Marina da Glória, Glória",
+      "preco": "Grátis (reservar no Sympla)",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Velejada dos Dez Mil — free sailing rides (last day)",
+          "preco": "Free (reservar no Sympla)"
+        },
+        "es": {
+          "nome": "Velejada dos Dez Mil — paseos en velero gratis (último día)",
+          "preco": "Gratis (reservar no Sympla)"
+        },
+        "fr": {
+          "nome": "Velejada dos Dez Mil — sorties en voilier gratuites (dernier jour)",
+          "preco": "Gratuit (reservar no Sympla)"
+        },
+        "ja": {
+          "nome": "Velejada dos Dez Mil — 無料セーリング体験（最終日）",
+          "preco": "無料 (reservar no Sympla)"
+        },
+        "zh": {
+          "nome": "Velejada dos Dez Mil — 免费帆船体验（最后一天）",
+          "preco": "免费 (reservar no Sympla)"
+        }
+      }
+    },
+    {
+      "nome": "Feijoada do Cacique de Ramos",
+      "data": "2026-12-20",
+      "hora": "13h",
+      "local": "Cacique de Ramos, Olaria",
+      "preco": "Grátis",
+      "link": "https://roaminrio.com/events/free/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Feijoada do Cacique de Ramos",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Feijoada do Cacique de Ramos",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Feijoada do Cacique de Ramos",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "Feijoada do Cacique de Ramos",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "Feijoada do Cacique de Ramos",
+          "preco": "免费"
+        }
+      }
+    },
+    {
+      "nome": "O Quebra-Nozes — balé no Theatro Municipal",
+      "data": "2026-12-20",
+      "hora": "17h",
+      "local": "Theatro Municipal, Cinelândia, Centro",
+      "preco": "A partir de R$ 20",
+      "link": "https://theatromunicipal.rj.gov.br/category/programacao/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "The Nutcracker — ballet at Theatro Municipal",
+          "preco": "From R$ 20"
+        },
+        "es": {
+          "nome": "El Cascanueces — ballet en el Theatro Municipal",
+          "preco": "Desde R$ 20"
+        },
+        "fr": {
+          "nome": "Casse-Noisette — ballet au Theatro Municipal",
+          "preco": "À partir de R$ 20"
+        },
+        "ja": {
+          "nome": "くるみ割り人形 — Theatro Municipal のバレエ",
+          "preco": "R$ 20から"
+        },
+        "zh": {
+          "nome": "胡桃夹子 — Theatro Municipal 芭蕾",
+          "preco": "R$ 20起"
+        }
+      }
+    },
+    {
+      "nome": "Projeto TEM no MIS Copacabana — Grupo CRIA (infantil)",
+      "data": "2026-12-20",
+      "hora": "17h",
+      "local": "MIS Copacabana, Copacabana",
+      "preco": "Grátis",
+      "link": "https://www.portalsplishsplash.com/2026/12/mis-copacabana-programacao-dezembro-2026.html",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Projeto TEM at MIS Copacabana — Grupo CRIA (children)",
+          "preco": "Free"
+        },
+        "es": {
+          "nome": "Proyecto TEM en el MIS Copacabana — Grupo CRIA (infantil)",
+          "preco": "Gratis"
+        },
+        "fr": {
+          "nome": "Projet TEM au MIS Copacabana — Grupo CRIA (enfants)",
+          "preco": "Gratuit"
+        },
+        "ja": {
+          "nome": "MIS Copacabana Projeto TEM — Grupo CRIA（子ども向け）",
+          "preco": "無料"
+        },
+        "zh": {
+          "nome": "MIS Copacabana Projeto TEM — Grupo CRIA（儿童）",
+          "preco": "免费"
+        }
+      }
+    },
+    {
+      "nome": "Xuxa — O Último Voo da Nave",
+      "data": "2026-12-20",
+      "hora": "19h (portões às 16h)",
+      "local": "Maracanã",
+      "preco": "Esgotado",
+      "link": "https://cenariominas.com.br/cenario-rio/xuxa-anuncia-show-da-turne-o-ultimo-voo-da-nave/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Xuxa — O Último Voo da Nave",
+          "preco": "Sold out"
+        },
+        "es": {
+          "nome": "Xuxa — O Último Voo da Nave",
+          "preco": "Agotado"
+        },
+        "fr": {
+          "nome": "Xuxa — O Último Voo da Nave",
+          "preco": "Complet"
+        },
+        "ja": {
+          "nome": "Xuxa — O Último Voo da Nave",
+          "preco": "完売"
+        },
+        "zh": {
+          "nome": "Xuxa — O Último Voo da Nave",
+          "preco": "已售罄"
+        }
+      }
+    },
+    {
+      "nome": "Awurê Veste Branco",
+      "data": "2026-12-20",
+      "hora": "a partir das 16h",
+      "local": "Fundição Progresso, Lapa",
+      "preco": "A partir de R$ 30",
+      "link": "https://shotgun.live/en/cities/rio-de-janeiro/-/2026-12-12?page=13",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Awurê Veste Branco",
+          "preco": "From R$ 30"
+        },
+        "es": {
+          "nome": "Awurê Veste Branco",
+          "preco": "Desde R$ 30"
+        },
+        "fr": {
+          "nome": "Awurê Veste Branco",
+          "preco": "À partir de R$ 30"
+        },
+        "ja": {
+          "nome": "Awurê Veste Branco",
+          "preco": "R$ 30から"
+        },
+        "zh": {
+          "nome": "Awurê Veste Branco",
+          "preco": "R$ 30起"
+        }
+      }
+    },
+    {
+      "nome": "Natal do Bita com a Orquestra Petrobras Sinfônica",
+      "data": "2026-12-20",
+      "hora": "horário não confirmado",
+      "local": "Vivo Rio, Aterro do Flamengo",
+      "preco": "Preço não confirmado",
+      "link": "https://planrio.com/rio-events-calendar",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Natal do Bita with the Petrobras Symphony Orchestra",
+          "preco": "Price not confirmed"
+        },
+        "es": {
+          "nome": "Natal do Bita con la Orquesta Petrobras Sinfónica",
+          "preco": "Precio no confirmado"
+        },
+        "fr": {
+          "nome": "Natal do Bita avec l'Orchestre Petrobras Sinfônica",
+          "preco": "Prix non confirmé"
+        },
+        "ja": {
+          "nome": "Natal do Bita と Petrobras 交響楽団",
+          "preco": "料金未確認"
+        },
+        "zh": {
+          "nome": "Natal do Bita 与 Petrobras 交响乐团",
           "preco": "价格未确认"
         }
       }
