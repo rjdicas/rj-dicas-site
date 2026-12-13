@@ -2354,6 +2354,9 @@ import '../styles/global.css';
                 ${campo('Link oficial', 'link')}
                 ${campo('Guia (slug)', 'guia')}
               </div>
+              <label class="mt-2 block text-xs font-bold text-slate-700">Descrição (popup Saiba mais)
+                <textarea data-ev="${indice}" data-chave="descricao" rows="2" class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-normal">${(evento.descricao || '').replace(/</g, '&lt;')}</textarea>
+              </label>
               <div class="mt-2 flex flex-wrap items-center gap-4">
                 ${caixa('Grátis', 'gratis')}
                 ${caixa('♿ Acessível', 'acessivel')}
