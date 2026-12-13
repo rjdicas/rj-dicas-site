@@ -19,13 +19,13 @@ const { Content } = await render(dica);
 const t = UI[lang];
 
 // CTA final dos guias: convite para Instagram, YouTube e Facebook.
-const ctaRedes: Record<Lang, { antes: string; meio1: string; meio2: string; depois: string }> = {
-  pt: { antes: 'Gostou da dica? Tem muito mais esperando por você: siga o Dicas Rio no', meio1: ', no', meio2: ' e no', depois: ' e receba passeios, roteiros e novidades do Rio toda semana.' },
-  en: { antes: 'Liked this tip? There is much more waiting for you: follow Dicas Rio on', meio1: ',', meio2: ' and', depois: ' for tours, itineraries and Rio news every week.' },
-  es: { antes: '¿Te gustó el consejo? Hay mucho más esperándote: sigue a Dicas Rio en', meio1: ', en', meio2: ' y en', depois: ' y recibe paseos, rutas y novedades de Río cada semana.' },
-  fr: { antes: 'Ce conseil vous a plu ? Il y en a bien d’autres : suivez Dicas Rio sur', meio1: ',', meio2: ' et', depois: ' pour des sorties, des itinéraires et les nouveautés de Rio chaque semaine.' },
-  ja: { antes: 'このヒントは気に入りましたか？まだまだあります。Dicas Rioを', meio1: '、', meio2: '、', depois: 'でフォローして、毎週リオの観光・ルート・最新情報を受け取ってください。' },
-  zh: { antes: '喜欢这条小贴士吗？还有更多等着你：在', meio1: '、', meio2: '和', depois: '上关注 Dicas Rio，每周获取里约的游玩、路线和最新资讯。' },
+const ctaRedes: Record<Lang, { antes: string; meio1: string; meio2: string; meio3: string; depois: string }> = {
+  pt: { antes: 'Gostou da dica? Tem muito mais esperando por você: siga o Dicas Rio no', meio1: ', no', meio2: ', no', meio3: ' e no', depois: ' e receba passeios, roteiros e novidades do Rio toda semana.' },
+  en: { antes: 'Liked this tip? There is much more waiting for you: follow Dicas Rio on', meio1: ',', meio2: ',', meio3: ' and', depois: ' for tours, itineraries and Rio news every week.' },
+  es: { antes: '¿Te gustó el consejo? Hay mucho más esperándote: sigue a Dicas Rio en', meio1: ', en', meio2: ', en', meio3: ' y en', depois: ' y recibe paseos, rutas y novedades de Río cada semana.' },
+  fr: { antes: 'Ce conseil vous a plu ? Il y en a bien d’autres : suivez Dicas Rio sur', meio1: ',', meio2: ',', meio3: ' et', depois: ' pour des sorties, des itinéraires et les nouveautés de Rio chaque semaine.' },
+  ja: { antes: 'このヒントは気に入りましたか？まだまだあります。Dicas Rioを', meio1: '、', meio2: '、', meio3: '、', depois: 'でフォローして、毎週リオの観光・ルート・最新情報を受け取ってください。' },
+  zh: { antes: '喜欢这条小贴士吗？还有更多等着你：在', meio1: '、', meio2: '、', meio3: '和', depois: '上关注 Dicas Rio，每周获取里约的游玩、路线和最新资讯。' },
 };
 
 const localesMap: Record<Lang, string> = {
@@ -81,7 +81,7 @@ const rotulosProdutos: Record<
     tituloProdutos: 'Produtos indispensáveis pra esse programa',
     tituloPasseios: 'Melhore seu passeio com essas opções!',
     tituloHoteis: 'Reserve sua hospedagem',
-    aviso: 'Links de parceiros: se você comprar ou contratar por eles, você não paga nada a mais — e ajuda a manter o Dicas Rio gratuito.',
+    aviso: 'Links de parceiros: se você comprar ou contratar por eles, o Dicas Rio pode receber uma comissão — sem custo extra para você. É assim que mantemos o site gratuito.',
     botao: 'Ver produto',
     verEm: (nome) => `Ver na ${nome}`,
   },
@@ -90,7 +90,7 @@ const rotulosProdutos: Record<
     tituloProdutos: 'Must-have products for this outing',
     tituloPasseios: 'Make your outing even better with these options!',
     tituloHoteis: 'Book your stay',
-    aviso: 'Partner links: if you buy or book through them, it costs you nothing extra — and it helps keep Dicas Rio free.',
+    aviso: 'Partner links: if you buy or book through them, Dicas Rio may earn a commission — at no extra cost to you. That's how we keep the site free.',
     botao: 'See product',
     verEm: (nome) => `See on ${nome}`,
   },
@@ -99,7 +99,7 @@ const rotulosProdutos: Record<
     tituloProdutos: 'Productos indispensables para este programa',
     tituloPasseios: '¡Mejora tu paseo con estas opciones!',
     tituloHoteis: 'Reserva tu alojamiento',
-    aviso: 'Enlaces de socios: si compras o contratas a través de ellos, no te cuestan nada extra — y ayudas a mantener Dicas Rio gratuito.',
+    aviso: 'Enlaces de socios: si compras o contratas a través de ellos, Dicas Rio puede recibir una comisión — sin costo extra para ti. Así mantenemos el sitio gratuito.',
     botao: 'Ver producto',
     verEm: (nome) => `Ver en ${nome}`,
   },
@@ -108,7 +108,7 @@ const rotulosProdutos: Record<
     tituloProdutos: 'Produits indispensables pour ce programme',
     tituloPasseios: 'Améliorez votre sortie avec ces options !',
     tituloHoteis: 'Réservez votre hébergement',
-    aviso: "Liens partenaires : si vous achetez ou réservez par leur intermédiaire, ils ne vous coûtent rien de plus — et vous aidez à maintenir Dicas Rio gratuit.",
+    aviso: "Liens partenaires : si vous achetez ou réservez par leur intermédiaire, Dicas Rio peut recevoir une commission — sans frais supplémentaires pour vous. C'est ainsi que nous gardons le site gratuit.",
     botao: 'Voir le produit',
     verEm: (nome) => `Voir sur ${nome}`,
   },
@@ -117,7 +117,7 @@ const rotulosProdutos: Record<
     tituloProdutos: 'このプランに欠かせないアイテム',
     tituloPasseios: 'これらのオプションでお出かけをもっと楽しもう！',
     tituloHoteis: '宿泊を予約する',
-    aviso: 'パートナーリンク：こちらから購入・予約しても追加料金はかかりません。Dicas Rioを無料で続ける助けになります。',
+    aviso: 'パートナーリンク：こちらから購入・予約すると、Dicas Rioが手数料を受け取る場合があります。追加料金はかかりません。これがサイトを無料で続ける仕組みです。',
     botao: '商品を見る',
     verEm: (nome) => `${nome}で見る`,
   },
@@ -126,7 +126,7 @@ const rotulosProdutos: Record<
     tituloProdutos: '这个行程必备好物',
     tituloPasseios: '用这些选择让您的出游更精彩！',
     tituloHoteis: '预订您的住宿',
-    aviso: '合作伙伴链接：通过它们购买或预订不会让您多花一分钱，还能帮助 Dicas Rio 保持免费。',
+    aviso: '合作伙伴链接：通过它们购买或预订，Dicas Rio 可能会获得佣金——您无需支付任何额外费用。这正是我们保持网站免费的方式。',
     botao: '查看商品',
     verEm: (nome) => `在 ${nome} 查看`,
   },
@@ -568,6 +568,8 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
       <a href="https://www.youtube.com/@RJDicas" target="_blank" rel="noopener noreferrer" class="rounded-md bg-white/70 px-1.5 py-0.5 text-lg font-extrabold text-sky-800 underline decoration-amber-500 decoration-[3px] underline-offset-4 transition hover:bg-amber-400 hover:text-blue-950">YouTube</a>
       {ctaRedes[lang].meio2}{' '}
       <a href="https://www.facebook.com/profile.php?id=61561505334687" target="_blank" rel="noopener noreferrer" class="rounded-md bg-white/70 px-1.5 py-0.5 text-lg font-extrabold text-sky-800 underline decoration-amber-500 decoration-[3px] underline-offset-4 transition hover:bg-amber-400 hover:text-blue-950">Facebook</a>
+      {ctaRedes[lang].meio3}{' '}
+      <a href="https://whatsapp.com/channel/0029Vb6DkcRChq6SuMH5tu2y" target="_blank" rel="noopener noreferrer" class="rounded-md bg-white/70 px-1.5 py-0.5 text-lg font-extrabold text-sky-800 underline decoration-amber-500 decoration-[3px] underline-offset-4 transition hover:bg-amber-400 hover:text-blue-950">WhatsApp</a>
       {ctaRedes[lang].depois}
     </p>
   </article>
