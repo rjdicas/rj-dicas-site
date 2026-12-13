@@ -201,10 +201,12 @@ const rotulosExtra: Record<string, { fimDeSemana: string; seteDias: string; list
   zh: { fimDeSemana: '下个周末', seteDias: '未来7天', lista: '☰ 列表', calendario: '📅 日历' },
 };
 const rx = rotulosExtra[lang] ?? rotulosExtra.pt;
+const saibaMais: Record<string, string> = { pt: 'Saiba mais', en: 'Learn more', es: 'Saber más', fr: 'En savoir plus', ja: '詳しく見る', zh: '了解更多' };
+const rotuloSaibaMais = saibaMais[lang] ?? saibaMais.pt;
 
 interface Evento {
-  nome: string; data: string; hora?: string; local?: string; preco?: string;
-  traducoes?: Record<string, { nome?: string; preco?: string }>;
+  nome: string; data: string; hora?: string; local?: string; preco?: string; descricao?: string;
+  traducoes?: Record<string, { nome?: string; preco?: string; descricao?: string }>;
   link?: string; gratis?: boolean; acessivel?: boolean; criancas?: boolean;
   guia?: string; destaque?: boolean; manual?: boolean;
 }
@@ -214,6 +216,7 @@ const destaque = eventos.find((e) => e.destaque);
 
 const nomeEvento = (e: Evento) => e.traducoes?.[lang]?.nome || e.nome;
 const precoEvento = (e: Evento) => e.traducoes?.[lang]?.preco || e.preco;
+const descricaoEvento = (e: Evento) => e.traducoes?.[lang]?.descricao || e.descricao || '';
 const publicidade = (dados as any).publicidade?.ativa ? (dados as any).publicidade : null;
 const atualizado = dados.atualizadoEm ? dados.atualizadoEm.split('-').reverse().join('/') : '';
 
@@ -278,13 +281,45 @@ const schema = {
             {e.acessivel && <span class="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-900">{t.seloAcessivel}</span>}
             {e.criancas && <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">{t.seloCriancas}</span>}
           </p>
-          <p class="mt-2 flex flex-wrap gap-3 text-sm font-bold">
+          <p class="mt-2 flex flex-wrap items-center gap-3 text-sm font-bold">
+            <button
+              type="button"
+              data-saiba-mais
+              data-nome={nomeEvento(e)}
+              data-quando={`${e.data.split('-').reverse().join('/')}${e.hora ? ' · ' + e.hora : ''}`}
+              data-local={e.local || ''}
+              data-preco={precoEvento(e) || ''}
+              data-descricao={descricaoEvento(e)}
+              data-link={e.link || ''}
+              data-guia={e.guia ? `${prefixo}/${e.guia}/` : ''}
+              class="rounded-full bg-amber-400 px-3 py-1 text-xs font-extrabold text-blue-950 transition hover:bg-amber-500"
+            >
+              {rotuloSaibaMais}
+            </button>
             {e.guia && <a href={`${prefixo}/${e.guia}/`} class="text-sky-700 underline">{t.verGuia}</a>}
             {e.link && <a href={e.link} target="_blank" rel="noopener" class="text-sky-700 underline">{t.siteOficial}</a>}
           </p>
         </div>
       </article>
     ))}
+  </div>
+
+
+  <div id="popup-evento" class="fixed inset-0 z-50 hidden items-end justify-center bg-blue-950/60 p-3 sm:items-center">
+    <div class="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <h2 id="popup-nome" class="text-lg font-extrabold leading-snug text-blue-950"></h2>
+        <button type="button" id="popup-fechar" aria-label="Fechar" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-lg font-bold text-slate-600 transition hover:bg-amber-400 hover:text-blue-950">✕</button>
+      </div>
+      <p id="popup-quando" class="mt-2 text-sm font-bold text-sky-700"></p>
+      <p id="popup-local" class="mt-1 text-sm text-slate-600"></p>
+      <p id="popup-preco" class="mt-1 text-sm font-semibold text-slate-700"></p>
+      <p id="popup-descricao" class="mt-3 text-sm leading-relaxed text-slate-700"></p>
+      <div class="mt-5 flex flex-wrap gap-2">
+        <a id="popup-link" href="#" target="_blank" rel="noopener" class="hidden rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white transition hover:bg-sky-800">{t.siteOficial}</a>
+        <a id="popup-guia" href="#" class="hidden rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950 transition hover:bg-amber-500">{t.verGuia}</a>
+      </div>
+    </div>
   </div>
 
   <p id="sem-eventos" class="hidden py-10 text-center text-sm text-slate-500">{t.vazio}</p>
@@ -421,5 +456,31 @@ const schema = {
   document.querySelectorAll<HTMLButtonElement>('[data-visao]').forEach((botao) => {
     botao.addEventListener('click', () => trocarVisao(botao.dataset.visao || 'lista'));
   });
+  // Popup "Saiba mais" com o detalhamento do evento.
+  const popup = document.getElementById('popup-evento');
+  const fecharPopup = () => { popup?.classList.add('hidden'); popup?.classList.remove('flex'); };
+  document.querySelectorAll<HTMLButtonElement>('[data-saiba-mais]').forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const d = botao.dataset;
+      const preencher = (id: string, texto: string) => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = texto; el.classList.toggle('hidden', !texto); }
+      };
+      preencher('popup-nome', d.nome || '');
+      preencher('popup-quando', d.quando || '');
+      preencher('popup-local', d.local || '');
+      preencher('popup-preco', d.preco || '');
+      preencher('popup-descricao', d.descricao || '');
+      const link = document.getElementById('popup-link') as HTMLAnchorElement | null;
+      if (link) { link.href = d.link || '#'; link.classList.toggle('hidden', !d.link); }
+      const guia = document.getElementById('popup-guia') as HTMLAnchorElement | null;
+      if (guia) { guia.href = d.guia || '#'; guia.classList.toggle('hidden', !d.guia); }
+      popup?.classList.remove('hidden');
+      popup?.classList.add('flex');
+    });
+  });
+  document.getElementById('popup-fechar')?.addEventListener('click', fecharPopup);
+  popup?.addEventListener('click', (evento) => { if (evento.target === popup) fecharPopup(); });
+  document.addEventListener('keydown', (evento) => { if (evento.key === 'Escape') fecharPopup(); });
   atualizar();
 </script>
