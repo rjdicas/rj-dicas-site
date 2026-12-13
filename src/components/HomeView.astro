@@ -187,7 +187,7 @@ const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras'
           id="destaque-prev"
           type="button"
           aria-label="Destaque anterior"
-          class="absolute left-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl font-bold text-blue-950 shadow-lg transition hover:bg-amber-400"
+          class="absolute left-2 top-[38%] z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-xl font-bold text-blue-950 shadow-lg backdrop-blur transition hover:bg-amber-400 sm:h-11 sm:w-11 sm:text-2xl"
         >
           ‹
         </button>
@@ -195,7 +195,7 @@ const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras'
           id="destaque-next"
           type="button"
           aria-label="Próximo destaque"
-          class="absolute right-2 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-2xl font-bold text-blue-950 shadow-lg transition hover:bg-amber-400"
+          class="absolute right-2 top-[38%] z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/70 text-xl font-bold text-blue-950 shadow-lg backdrop-blur transition hover:bg-amber-400 sm:h-11 sm:w-11 sm:text-2xl"
         >
           ›
         </button>
@@ -206,7 +206,7 @@ const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras'
         {guiasEmDestaque.map((dica) => {
           const slugLimpo = dica.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
           return (
-            <div class="relative w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl shadow-sm sm:w-[70%] lg:w-[55%]">
+            <div class="relative w-[85%] shrink-0 snap-start overflow-hidden rounded-2xl shadow-sm sm:w-[60%] lg:w-[42%] xl:w-[38%]">
               <a href={getLocalizedPath(`/${slugLimpo}`, lang)} class="group block">
                 {dica.data.cover && (
                   <Image
@@ -446,7 +446,9 @@ const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras'
 
   const rolarCarrossel = (direcao: number) => {
     if (!carrossel) return;
-    carrossel.scrollBy({ left: direcao * carrossel.clientWidth * 0.8, behavior: 'smooth' });
+    const cartao = carrossel.firstElementChild as HTMLElement | null;
+    const passo = cartao ? cartao.offsetWidth + 16 : carrossel.clientWidth * 0.8;
+    carrossel.scrollBy({ left: direcao * passo, behavior: 'smooth' });
   };
 
   btnPrev?.addEventListener('click', () => rolarCarrossel(-1));
@@ -479,6 +481,10 @@ const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras'
   carrossel?.addEventListener('mouseenter', pararAuto);
   carrossel?.addEventListener('mouseleave', iniciarAuto);
   carrossel?.addEventListener('touchstart', pararAuto, { passive: true });
+  carrossel?.addEventListener('touchend', () => {
+    pararAuto();
+    window.setTimeout(iniciarAuto, 4000);
+  }, { passive: true });
 
   iniciarAuto();
 
