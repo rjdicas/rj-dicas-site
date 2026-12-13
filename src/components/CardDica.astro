@@ -48,7 +48,7 @@ const href = getLocalizedPath(`/${slug}`, lang);
   data-criancas={comCriancas ? 'true' : 'false'}
   data-pordosol={porDoSol ? 'true' : 'false'}
   data-texto={`${title} ${bairro} ${description}`.toLowerCase()}
-  class="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-amber-400 hover:shadow-md"
+  class="group h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-amber-400 hover:shadow-md"
 >
   <a href={href} class="flex h-full flex-col">
     {cover && (
@@ -64,7 +64,7 @@ const href = getLocalizedPath(`/${slug}`, lang);
     )}
 
     <div class="flex flex-1 flex-col p-4">
-      <div class="mb-2 flex flex-wrap items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-sky-700">
+      <div class="mb-2 flex min-h-[3.5rem] flex-wrap content-start items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-sky-700">
         <span>{bairro}</span>
         {gratuito && (
           <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-800">
@@ -83,11 +83,11 @@ const href = getLocalizedPath(`/${slug}`, lang);
         )}
       </div>
 
-      <h2 class="text-lg font-extrabold leading-snug text-slate-900 transition group-hover:text-blue-900">
+      <h2 class="line-clamp-3 min-h-[5.25rem] text-lg font-extrabold leading-snug text-slate-900 transition group-hover:text-blue-900">
         {title}
       </h2>
 
-      <p class="mt-1.5 line-clamp-2 text-sm leading-relaxed text-slate-600">
+      <p class="mt-1.5 line-clamp-2 min-h-[2.5rem] text-sm leading-relaxed text-slate-600">
         {description}
       </p>
     </div>
