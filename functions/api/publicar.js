@@ -969,6 +969,30 @@ function montarMdx(
   return linhas.join('\n');
 }
 
+// Link de compartilhamento do Instagram (instagram.com/share/...) não
+// funciona no embed do guia. Resolve o redirecionamento e devolve o
+// link direto no formato /p/CODIGO/ ou /reel/CODIGO/.
+async function normalizarReelUrl(url) {
+  if (!url) return url;
+  const direta = url.match(/instagram\.com\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
+  if (direta) {
+    return `https://www.instagram.com/${direta[1] === 'p' ? 'p' : 'reel'}/${direta[2]}/`;
+  }
+  if (/instagram\.com\/share\//.test(url)) {
+    try {
+      const resposta = await fetch(url, { redirect: 'manual' });
+      const destino = resposta.headers.get('location') || '';
+      const achou = destino.match(/\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
+      if (achou) {
+        return `https://www.instagram.com/${achou[1] === 'p' ? 'p' : 'reel'}/${achou[2]}/`;
+      }
+    } catch {
+      // Se não resolver, mantém o link original.
+    }
+  }
+  return url;
+}
+
 async function githubRequest(
   owner,
   repo,
@@ -2204,10 +2228,12 @@ ${roteiroBruto}`;
         false
       ),
 
-      reelUrl: urlSegura(
-        body.reelUrl,
-        'Link do Reel',
-        false
+      reelUrl: await normalizarReelUrl(
+        urlSegura(
+          body.reelUrl,
+          'Link do Reel',
+          false
+        )
       ),
 
       coverCredit: textoOpcional(
