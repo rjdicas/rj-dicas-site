@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CartaoServico from './CartaoServico.astro';
 import EmbedReel from './EmbedReel.astro';
+import InstagramCarrossel from './InstagramCarrossel.astro';
 import CardDica from './CardDica.astro';
 import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
 
@@ -551,8 +552,10 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
           />
         </div>
 
-        {dica.data.reelUrl && (
+        {dica.data.reelUrl ? (
           <EmbedReel url={dica.data.reelUrl} titulo={dica.data.title} lang={lang} />
+        ) : (
+          <InstagramCarrossel lang={lang} />
         )}
       </div>
     </div>
