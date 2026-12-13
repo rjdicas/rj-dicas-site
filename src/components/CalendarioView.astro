@@ -386,10 +386,12 @@ const schema = {
       for (let dia = Math.max(1, diaInicial); dia <= diasNoMes; dia++) {
         const iso = mes + '-' + String(dia).padStart(2, '0');
         const qtd = porDia.get(iso) || 0;
-        const hojeClasse = iso === hojeIso ? ' ring-2 ring-amber-400' : '';
+        const ehHoje = iso === hojeIso;
+        const hojeClasse = ehHoje ? ' ring-2 ring-blue-950 ring-offset-1' : '';
+        const rotuloHoje = ehHoje ? '<span class="absolute left-1 top-1 rounded-full bg-blue-950 px-1.5 text-[9px] font-extrabold uppercase leading-4 text-amber-300">hoje</span>' : '';
         celulas += qtd
-          ? `<button type="button" data-dia="${iso}" class="relative flex aspect-square flex-col items-center justify-center gap-0.5 rounded-2xl border border-amber-300 bg-amber-50 text-base font-extrabold text-blue-950 shadow-sm transition hover:border-amber-400 hover:bg-amber-100${hojeClasse}">${dia}<span class="flex gap-0.5">${'<span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>'.repeat(Math.min(qtd, 3))}</span><span class="absolute right-1 top-1 rounded-full bg-blue-950 px-1.5 text-[10px] font-extrabold leading-4 text-white">${qtd}</span></button>`
-          : `<span class="flex aspect-square items-center justify-center rounded-2xl text-sm font-semibold ${iso < hojeIso ? 'text-slate-200' : 'text-slate-400'}${hojeClasse}">${dia}</span>`;
+          ? `<button type="button" data-dia="${iso}" class="relative flex min-h-24 flex-col items-center justify-start rounded-2xl border ${ehHoje ? 'border-blue-950 bg-amber-100' : 'border-amber-300 bg-amber-50'} px-1 pb-1.5 pt-2 shadow-sm transition hover:border-amber-400 hover:bg-amber-100${hojeClasse}">${rotuloHoje}<span class="text-lg font-extrabold leading-none text-blue-950">${dia}</span><span class="mt-1 flex gap-0.5">${'<span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>'.repeat(Math.min(qtd, 3))}</span><span class="mt-1 text-center text-[10px] font-bold leading-tight text-slate-600">${qtd} ${qtd === 1 ? 'evento' : 'eventos'} nesse dia</span><span class="text-center text-[9px] font-semibold leading-tight text-sky-700">Clique para ver quais</span></button>`
+          : `<span class="relative flex min-h-24 flex-col items-center justify-start rounded-2xl px-1 pt-2 text-sm font-semibold ${iso < hojeIso ? 'text-slate-200' : 'text-slate-400'}${hojeClasse}">${rotuloHoje}<span class="text-base font-bold leading-none">${dia}</span></span>`;
       }
       return `<h2 class="mb-2 mt-4 text-base font-extrabold capitalize text-blue-950 first:mt-0">${nomesMes[m - 1]} de ${ano}</h2>
         <div class="mb-1 grid grid-cols-7 gap-1 text-center text-[11px] font-extrabold uppercase text-slate-400"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
