@@ -25,9 +25,9 @@ export function getLocalizedPath(pathname: string, targetLang: Lang): string {
   }
   const cleanPath = '/' + segments.join('/');
   if (targetLang === DEFAULT_LANG) {
-    return cleanPath === '/' ? '/' : cleanPath;
+    return cleanPath === '/' ? '/' : `${cleanPath}/`;
   }
-  return cleanPath === '/' ? `/${targetLang}` : `/${targetLang}${cleanPath}`;
+  return cleanPath === '/' ? `/${targetLang}/` : `/${targetLang}${cleanPath}/`;
 }
 
 export const UI: Record<Lang, any> = {
