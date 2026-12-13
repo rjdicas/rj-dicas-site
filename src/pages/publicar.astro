@@ -546,7 +546,7 @@ import '../styles/global.css';
         if (parceiro !== 'getyourguide') return url;
         try {
           const u = new URL(url);
-          if (!u.hostname.endsWith('getyourguide.com')) return url;
+          if (!/(^|\.)getyourguide\.[a-z.]+$/.test(u.hostname)) return url;
           if (!u.searchParams.get('partner_id')) {
             u.searchParams.set('partner_id', GYG_PARTNER_ID);
           }

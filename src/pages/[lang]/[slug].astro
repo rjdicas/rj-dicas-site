@@ -13,12 +13,12 @@ export async function getStaticPaths() {
     return dicasDoIdioma.map((dica) => {
       const outras = dicasDoIdioma.filter((d) => d.id !== dica.id);
       const mesmoBairro = outras.filter(
-        (d) => d.data.bairro.toLowerCase() === dica.data.bairro.toLowerCase()
+        (d) => (d.data.bairro ?? '').toLowerCase() === (dica.data.bairro ?? '').toLowerCase()
       );
       const mesmaRegiao = outras.filter(
         (d) =>
           d.data.regiao === dica.data.regiao &&
-          d.data.bairro.toLowerCase() !== dica.data.bairro.toLowerCase()
+          (d.data.bairro ?? '').toLowerCase() !== (dica.data.bairro ?? '').toLowerCase()
       );
 
       return {
