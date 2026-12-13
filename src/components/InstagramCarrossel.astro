@@ -1,0 +1,103 @@
+---
+import { DEFAULT_LANG, type Lang } from '../i18n/ui';
+import dados from '../data/instagram-posts.json';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+
+const titulos: Record<Lang, string> = {
+  pt: 'Veja mais no nosso Instagram 📸',
+  en: 'See more on our Instagram 📸',
+  es: 'Mira más en nuestro Instagram 📸',
+  fr: 'Voyez-en plus sur notre Instagram 📸',
+  ja: 'Instagramでもっと見る 📸',
+  zh: '在我们的 Instagram 上查看更多 📸',
+};
+
+// Converte cada link em URL de embed oficial do Instagram.
+const embeds = dados.posts
+  .map((url) => {
+    const m = url.match(/\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
+    return m ? `https://www.instagram.com/${m[1] === 'p' ? 'p' : 'reel'}/${m[2]}/embed/` : null;
+  })
+  .filter(Boolean);
+---
+
+{embeds.length > 0 && (
+  <section class="my-6 flex flex-col items-center">
+    <h2 class="mb-3 text-lg font-extrabold text-blue-950">{titulos[lang]}</h2>
+    <div class="relative w-full max-w-[340px]">
+      <button
+        type="button"
+        data-ig-prev
+        aria-label="Post anterior"
+        class="absolute -left-3 top-[38%] z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-xl font-bold text-blue-950 shadow-lg backdrop-blur transition hover:bg-amber-400"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        data-ig-next
+        aria-label="Próximo post"
+        class="absolute -right-3 top-[38%] z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-xl font-bold text-blue-950 shadow-lg backdrop-blur transition hover:bg-amber-400"
+      >
+        ›
+      </button>
+      <div data-ig-carrossel class="no-scrollbar flex snap-x snap-mandatory overflow-x-auto">
+        {embeds.map((embedUrl) => (
+          <div class="w-full shrink-0 snap-start overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <iframe
+              src={embedUrl}
+              title="@rj.dicas no Instagram"
+              class="h-[720px] w-full border-0"
+              loading="lazy"
+              allowtransparency="true"
+              allow="encrypted-media"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+    <a
+      href="https://www.instagram.com/rj.dicas"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-2.5 text-sm font-bold text-sky-700 hover:underline"
+    >
+      @rj.dicas
+    </a>
+    <script is:inline>
+      (function () {
+        var carrossel = document.querySelector('[data-ig-carrossel]');
+        if (!carrossel) return;
+        function rolar(direcao) {
+          carrossel.scrollBy({ left: direcao * carrossel.clientWidth, behavior: 'smooth' });
+        }
+        var prev = document.querySelector('[data-ig-prev]');
+        var next = document.querySelector('[data-ig-next]');
+        if (prev) prev.addEventListener('click', function () { rolar(-1); });
+        if (next) next.addEventListener('click', function () { rolar(1); });
+        var timer;
+        function iniciar() {
+          timer = setInterval(function () {
+            var noFim = carrossel.scrollLeft + carrossel.clientWidth >= carrossel.scrollWidth - 10;
+            if (noFim) carrossel.scrollTo({ left: 0, behavior: 'smooth' });
+            else rolar(1);
+          }, 6000);
+        }
+        function parar() { if (timer) clearInterval(timer); }
+        carrossel.addEventListener('mouseenter', parar);
+        carrossel.addEventListener('mouseleave', iniciar);
+        carrossel.addEventListener('touchstart', parar, { passive: true });
+        carrossel.addEventListener('touchend', function () {
+          parar();
+          setTimeout(iniciar, 4000);
+        }, { passive: true });
+        iniciar();
+      })();
+    </script>
+  </section>
+)}
