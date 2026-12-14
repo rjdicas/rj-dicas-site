@@ -203,6 +203,15 @@ const rotulosExtra: Record<string, { fimDeSemana: string; seteDias: string; list
 const rx = rotulosExtra[lang] ?? rotulosExtra.pt;
 const saibaMais: Record<string, string> = { pt: 'Saiba mais', en: 'Learn more', es: 'Saber más', fr: 'En savoir plus', ja: '詳しく見る', zh: '了解更多' };
 const rotuloSaibaMais = saibaMais[lang] ?? saibaMais.pt;
+const rotulosAgenda: Record<string, { titulo: string; google: string; apple: string }> = {
+  pt: { titulo: 'Adicionar à agenda:', google: 'Google Agenda', apple: 'Apple / iPhone' },
+  en: { titulo: 'Add to calendar:', google: 'Google Calendar', apple: 'Apple / iPhone' },
+  es: { titulo: 'Añadir al calendario:', google: 'Google Calendar', apple: 'Apple / iPhone' },
+  fr: { titulo: "Ajouter au calendrier :", google: 'Google Agenda', apple: 'Apple / iPhone' },
+  ja: { titulo: 'カレンダーに追加：', google: 'Googleカレンダー', apple: 'Apple / iPhone' },
+  zh: { titulo: '添加到日历：', google: 'Google 日历', apple: 'Apple / iPhone' },
+};
+const ra = rotulosAgenda[lang] ?? rotulosAgenda.pt;
 
 interface Evento {
   nome: string; data: string; hora?: string; local?: string; preco?: string; descricao?: string;
@@ -291,6 +300,8 @@ const schema = {
               data-preco={precoEvento(e) || ''}
               data-descricao={descricaoEvento(e)}
               data-link={e.link || ''}
+              data-data={e.data}
+              data-hora={e.hora || ''}
               data-guia={e.guia ? `${prefixo}/${e.guia}/` : ''}
               class="text-sky-700 underline"
             >
@@ -317,6 +328,11 @@ const schema = {
       <div class="mt-5 flex flex-wrap gap-2">
         <a id="popup-link" href="#" target="_blank" rel="noopener" class="hidden rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white transition hover:bg-sky-800">{t.siteOficial}</a>
         <a id="popup-guia" href="#" class="hidden rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950 transition hover:bg-amber-500">{t.verGuia}</a>
+      </div>
+      <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+        <span class="text-xs font-bold uppercase tracking-wide text-slate-500">{ra.titulo}</span>
+        <a id="popup-google" href="#" target="_blank" rel="noopener" class="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-bold text-slate-700 transition hover:border-sky-400 hover:text-sky-800">{ra.google}</a>
+        <button type="button" id="popup-apple" class="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-bold text-slate-700 transition hover:border-sky-400 hover:text-sky-800">{ra.apple}</button>
       </div>
     </div>
   </div>
@@ -474,6 +490,35 @@ const schema = {
       if (link) { link.href = d.link || '#'; link.classList.toggle('hidden', !d.link); }
       const guia = document.getElementById('popup-guia') as HTMLAnchorElement | null;
       if (guia) { guia.href = d.guia || '#'; guia.classList.toggle('hidden', !d.guia); }
+      // Botões de agenda: Google (link) e Apple/iPhone (arquivo .ics).
+      const horaMatch = (d.hora || '').match(/(\d{1,2})h(\d{2})?/);
+      const inicio = new Date(`${d.data}T${horaMatch ? String(horaMatch[1]).padStart(2, '0') + ':' + (horaMatch[2] || '00') : '19:00'}:00-03:00`);
+      const fim = new Date(inicio.getTime() + 2 * 60 * 60 * 1000);
+      const fmt = (dt: Date) => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const detalhes = [d.descricao || '', d.link || ''].filter(Boolean).join('\n');
+      const google = document.getElementById('popup-google') as HTMLAnchorElement | null;
+      if (google) {
+        google.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+          + '&text=' + encodeURIComponent(d.nome || '')
+          + '&dates=' + fmt(inicio) + '/' + fmt(fim)
+          + '&details=' + encodeURIComponent(detalhes)
+          + '&location=' + encodeURIComponent(d.local || 'Rio de Janeiro');
+      }
+      const apple = document.getElementById('popup-apple');
+      if (apple) {
+        apple.onclick = () => {
+          const esc = (v: string) => v.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+          const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dicas Rio//Calendario//PT', 'BEGIN:VEVENT',
+            'UID:' + fmt(inicio) + '-' + Math.random().toString(36).slice(2) + '@dicasrio.com.br',
+            'DTSTAMP:' + fmt(new Date()), 'DTSTART:' + fmt(inicio), 'DTEND:' + fmt(fim),
+            'SUMMARY:' + esc(d.nome || ''), 'LOCATION:' + esc(d.local || 'Rio de Janeiro'),
+            'DESCRIPTION:' + esc(detalhes), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+          const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+          const a = document.createElement('a');
+          a.href = url; a.download = 'evento-dicas-rio.ics'; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+        };
+      }
       popup?.classList.remove('hidden');
       popup?.classList.add('flex');
     });
