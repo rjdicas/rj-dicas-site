@@ -831,6 +831,43 @@ function validarImagemBase64(value, nome = 'A capa', tamanhoMaximo = 4 * 1024 * 
   return base64;
 }
 
+// Valida imagem de identidade (logo PNG ou compartilhamento JPEG) em Base64.
+function validarImagemIdentidade(value, nome, tipo) {
+  if (typeof value !== 'string' || !value) {
+    throw new HttpError(`${nome} deve ser uma imagem em Base64.`);
+  }
+  const base64 = value.replace(/\s/g, '');
+  if (
+    base64.length === 0 ||
+    base64.length % 4 !== 0 ||
+    !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(base64)
+  ) {
+    throw new HttpError(`${nome} possui codificação Base64 inválida.`);
+  }
+  let bytes;
+  try {
+    bytes = atob(base64);
+  } catch {
+    throw new HttpError('Não foi possível decodificar a imagem enviada.');
+  }
+  if (bytes.length > 3 * 1024 * 1024) {
+    throw new HttpError(`${nome} excede o limite de 3 MB.`);
+  }
+  const byte = (i) => bytes.charCodeAt(i);
+  if (tipo === 'png') {
+    const ok = bytes.length > 8 &&
+      byte(0) === 0x89 && byte(1) === 0x50 && byte(2) === 0x4e && byte(3) === 0x47 &&
+      byte(4) === 0x0d && byte(5) === 0x0a && byte(6) === 0x1a && byte(7) === 0x0a;
+    if (!ok) throw new HttpError(`${nome}: o arquivo enviado não é um PNG válido.`);
+  } else {
+    const ok = bytes.length > 4 &&
+      byte(0) === 0xff && byte(1) === 0xd8 && byte(2) === 0xff &&
+      byte(bytes.length - 2) === 0xff && byte(bytes.length - 1) === 0xd9;
+    if (!ok) throw new HttpError(`${nome}: o arquivo enviado não é um JPEG válido.`);
+  }
+  return base64;
+}
+
 function montarMdx(
   dadosIdioma,
   comum,
@@ -1823,6 +1860,34 @@ export async function onRequestPost(context) {
       }
 
       throw new HttpError('Ação inválida.');
+    }
+
+    if (body.action === 'identidade_salvar') {
+      if (autenticado.papel !== 'admin') {
+        return jsonResponse({ error: 'Só o administrador altera a identidade visual.' }, 403);
+      }
+      const files = [];
+      if (body.logo) {
+        files.push({
+          path: 'public/logo.png',
+          contentBase64: validarImagemIdentidade(body.logo, 'A logo', 'png'),
+        });
+      }
+      if (body.og) {
+        files.push({
+          path: 'public/og-default.jpg',
+          contentBase64: validarImagemIdentidade(body.og, 'A imagem de compartilhamento', 'jpeg'),
+        });
+      }
+      if (!files.length) {
+        throw new HttpError('Envie a logo, a imagem de compartilhamento ou as duas.');
+      }
+      const { owner, repo, branch, token } = githubEnv(env);
+      await criarCommitAtomico({
+        owner, repo, branch, token, files,
+        message: 'Atualiza identidade visual do site (logo/compartilhamento)',
+      });
+      return jsonResponse({ ok: true, arquivos: files.map((f) => f.path) });
     }
 
     if (body.action === 'gerar_ia') {
