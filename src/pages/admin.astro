@@ -1,5 +1,15 @@
 ---
 import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import dadosDestaques from '../data/destaques.json';
+
+const guiasPt = (await getCollection('dicas'))
+  .filter((dica) => dica.id.startsWith('pt/'))
+  .map((dica) => ({
+    slug: dica.id.replace(/^pt\//, '').replace(/\.mdx$/, ''),
+    titulo: dica.data.title,
+  }))
+  .sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'));
 ---
 
 <!doctype html>
@@ -47,6 +57,48 @@ import '../styles/global.css';
         <h2 class="text-sm font-extrabold text-blue-950">Editores com acesso</h2>
         <div id="lista-usuarios" class="mt-3 grid gap-2 text-sm text-slate-600">Carregando…</div>
       </div>
+
+      <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="text-sm font-extrabold text-blue-950">Identidade visual do site</h2>
+        <p class="mt-1 text-xs text-slate-600">
+          Troque a logo (cabeçalho e ícone do site) e a imagem de compartilhamento
+          (a que aparece ao mandar o link no WhatsApp). Envie uma ou as duas;
+          o ajuste de tamanho é automático. Depois de salvar, leva cerca de
+          1 minuto para aparecer no site.
+        </p>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-700">Logo (quadrada)</p>
+            <img id="previa-logo" src="/logo.png" alt="Logo atual" class="mt-2 h-28 w-28 rounded-full border border-slate-200 object-cover" />
+            <input id="arquivo-logo" type="file" accept="image/*" class="mt-2 block w-full text-xs" />
+          </div>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-700">Imagem de compartilhamento</p>
+            <img id="previa-og" src="/og-default.jpg" alt="Imagem de compartilhamento atual" class="mt-2 aspect-[1200/630] w-full rounded-xl border border-slate-200 object-cover" />
+            <input id="arquivo-og" type="file" accept="image/*" class="mt-2 block w-full text-xs" />
+          </div>
+        </div>
+        <button id="btn-identidade" class="mt-4 rounded-xl bg-blue-950 px-4 py-2.5 text-xs font-extrabold text-amber-400">Salvar identidade visual</button>
+        <p id="identidade-status" class="mt-2 text-xs font-semibold text-slate-600"></p>
+      </div>
+
+      <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="text-sm font-extrabold text-blue-950">Destaques da home</h2>
+        <p class="mt-1 text-xs text-slate-600">
+          Estes guias aparecem no carrossel "Em destaque" da página inicial,
+          nesta ordem. Use as setas para reordenar. Depois de salvar, leva
+          cerca de 1 minuto para aparecer no site.
+        </p>
+        <div id="lista-destaques" class="mt-3 grid gap-2 text-sm"></div>
+        <label class="mt-4 block text-xs font-bold uppercase tracking-wider text-slate-700">Adicionar guia aos destaques</label>
+        <div class="mt-1 flex gap-2">
+          <select id="select-guia" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></select>
+          <button id="btn-add-destaque" class="shrink-0 rounded-xl bg-slate-200 px-4 py-2 text-xs font-extrabold">Adicionar</button>
+        </div>
+        <button id="btn-destaques" class="mt-4 rounded-xl bg-blue-950 px-4 py-2.5 text-xs font-extrabold text-amber-400">Salvar destaques</button>
+        <p id="destaques-status" class="mt-2 text-xs font-semibold text-slate-600"></p>
+      </div>
+      <script type="application/json" id="dados-destaques" set:html={JSON.stringify({ guias: guiasPt, destaques: dadosDestaques.destaques })}></script>
       <p id="admin-status" class="mt-3 text-xs font-semibold text-slate-600"></p>
     </div>
   </main>
@@ -136,6 +188,115 @@ import '../styles/global.css';
         ($('nova-senha') as HTMLInputElement).value = '';
         listar();
       } catch (e: any) { status(e.message); }
+    });
+
+
+    // --- Identidade visual: logo e imagem de compartilhamento ---
+    function lerImagem(file: File): Promise<HTMLImageElement> {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Não foi possível ler a imagem.'));
+        img.src = URL.createObjectURL(file);
+      });
+    }
+    // Recorta o centro na proporção pedida e devolve Base64 (sem o prefixo data:).
+    async function prepararImagem(file: File, largura: number, altura: number, tipo: string) {
+      const img = await lerImagem(file);
+      const escala = Math.max(largura / img.width, altura / img.height);
+      const canvas = document.createElement('canvas');
+      canvas.width = largura;
+      canvas.height = altura;
+      const ctx = canvas.getContext('2d')!;
+      const w = img.width * escala;
+      const h = img.height * escala;
+      ctx.drawImage(img, (largura - w) / 2, (altura - h) / 2, w, h);
+      return canvas.toDataURL(tipo, 0.85).split(',')[1];
+    }
+    function previa(inputId: string, imgId: string) {
+      ($(inputId) as HTMLInputElement).addEventListener('change', (e: any) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) ($(imgId) as HTMLImageElement).src = URL.createObjectURL(file);
+      });
+    }
+    previa('arquivo-logo', 'previa-logo');
+    previa('arquivo-og', 'previa-og');
+    $('btn-identidade').addEventListener('click', async () => {
+      const statusId = $('identidade-status');
+      try {
+        const logoFile = ($('arquivo-logo') as HTMLInputElement).files?.[0];
+        const ogFile = ($('arquivo-og') as HTMLInputElement).files?.[0];
+        if (!logoFile && !ogFile) {
+          statusId.textContent = 'Escolha a logo, a imagem de compartilhamento ou as duas.';
+          return;
+        }
+        statusId.textContent = 'Salvando…';
+        const body: any = { action: 'identidade_salvar' };
+        if (logoFile) body.logo = await prepararImagem(logoFile, 512, 512, 'image/png');
+        if (ogFile) body.og = await prepararImagem(ogFile, 1200, 630, 'image/jpeg');
+        await api(body);
+        statusId.textContent = 'Identidade visual salva! Em cerca de 1 minuto aparece no site (pode precisar atualizar a página com Ctrl+F5).';
+      } catch (e: any) {
+        statusId.textContent = e.message;
+      }
+    });
+
+
+    // --- Destaques da home ---
+    const dadosDest = JSON.parse(document.getElementById('dados-destaques')!.textContent || '{}');
+    const tituloPorSlug: Record<string, string> = {};
+    for (const g of dadosDest.guias || []) tituloPorSlug[g.slug] = g.titulo;
+    let destaques: string[] = [...(dadosDest.destaques || [])];
+    function desenharDestaques() {
+      const lista = $('lista-destaques');
+      lista.innerHTML = '';
+      if (!destaques.length) lista.textContent = 'Nenhum guia em destaque.';
+      destaques.forEach((slug, i) => {
+        const linha = document.createElement('div');
+        linha.className = 'flex items-center justify-between gap-2 rounded-xl bg-amber-50 px-3 py-2';
+        const info = document.createElement('span');
+        info.textContent = (i + 1) + 'º ' + (tituloPorSlug[slug] || slug);
+        const botoes = document.createElement('span');
+        botoes.className = 'flex shrink-0 gap-1';
+        const mk = (rotulo: string, fn: () => void) => {
+          const b = document.createElement('button');
+          b.textContent = rotulo;
+          b.className = 'rounded-lg bg-white px-2.5 py-1 text-xs font-extrabold shadow-sm';
+          b.onclick = fn;
+          return b;
+        };
+        botoes.append(
+          mk('↑', () => { if (i > 0) { [destaques[i - 1], destaques[i]] = [destaques[i], destaques[i - 1]]; desenharDestaques(); } }),
+          mk('↓', () => { if (i < destaques.length - 1) { [destaques[i + 1], destaques[i]] = [destaques[i], destaques[i + 1]]; desenharDestaques(); } }),
+          mk('Remover', () => { destaques.splice(i, 1); desenharDestaques(); }),
+        );
+        linha.append(info, botoes);
+        lista.append(linha);
+      });
+      const select = $('select-guia') as HTMLSelectElement;
+      select.innerHTML = '';
+      for (const g of dadosDest.guias || []) {
+        if (destaques.includes(g.slug)) continue;
+        const opt = document.createElement('option');
+        opt.value = g.slug;
+        opt.textContent = g.titulo;
+        select.append(opt);
+      }
+    }
+    desenharDestaques();
+    $('btn-add-destaque').addEventListener('click', () => {
+      const slug = ($('select-guia') as HTMLSelectElement).value;
+      if (slug && !destaques.includes(slug)) { destaques.push(slug); desenharDestaques(); }
+    });
+    $('btn-destaques').addEventListener('click', async () => {
+      const statusDest = $('destaques-status');
+      try {
+        statusDest.textContent = 'Salvando…';
+        await api({ action: 'destaques_salvar', destaques });
+        statusDest.textContent = 'Destaques salvos! Em cerca de 1 minuto aparecem na home.';
+      } catch (e: any) {
+        statusDest.textContent = e.message;
+      }
     });
 
     // Se já houver sessão de admin, abre direto.
