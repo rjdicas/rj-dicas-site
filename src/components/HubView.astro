@@ -12,24 +12,32 @@ interface Props {
   intro: string[];
   filtro: 'todos' | 'gratuito' | 'criancas';
   lang?: string;
+  slugs?: string[];
+  linkExtra?: { href: string; rotulo: string };
 }
 
-const { titulo, descricao, intro, filtro, lang = 'pt' } = Astro.props;
+const { titulo, descricao, intro, filtro, lang = 'pt', slugs, linkExtra } = Astro.props;
 const prefixo = lang === 'pt' ? '' : `/${lang}`;
 
 const todas = await getCollection('dicas');
-const guias = todas
-  .filter((dica) => dica.id.startsWith(`${lang}/`))
-  .filter((dica) => {
-    if (filtro === 'gratuito') return dica.data.gratuito;
-    if (filtro === 'criancas') return dica.data.comCriancas;
-    return true;
-  })
-  .sort(
-    (a, b) =>
-      (b.data.updatedDate ?? b.data.pubDate).valueOf() -
-      (a.data.updatedDate ?? a.data.pubDate).valueOf(),
-  );
+const doIdioma = todas.filter((dica) => dica.id.startsWith(`${lang}/`));
+// Hub temática (ex.: Natal): lista manual de slugs, na ordem dada.
+// Hubs por marcação: filtro automático, como sempre foi.
+const guias = slugs
+  ? slugs
+      .map((slug) => doIdioma.find((dica) => dica.id === `${lang}/${slug}` || dica.id === `${lang}/${slug}.mdx`))
+      .filter(Boolean)
+  : doIdioma
+      .filter((dica) => {
+        if (filtro === 'gratuito') return dica.data.gratuito;
+        if (filtro === 'criancas') return dica.data.comCriancas;
+        return true;
+      })
+      .sort(
+        (a, b) =>
+          (b.data.updatedDate ?? b.data.pubDate).valueOf() -
+          (a.data.updatedDate ?? a.data.pubDate).valueOf(),
+      );
 
 const slugDoGuia = (id: string) =>
   id.replace(new RegExp(`^${lang}/`), '').replace(/\.mdx?$/, '');
@@ -111,6 +119,14 @@ const outrosHubs = [
         {hub.rotulo}
       </a>
     ))}
+    {linkExtra && (
+      <a
+        href={linkExtra.href}
+        class="rounded-full border border-amber-400 bg-amber-50 px-4 py-2 text-sm font-bold text-amber-800 transition hover:bg-amber-100"
+      >
+        {linkExtra.rotulo}
+      </a>
+    )}
   </nav>
 
   <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
