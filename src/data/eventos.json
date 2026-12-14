@@ -2354,48 +2354,6 @@
       }
     },
     {
-      "nome": "Awurê Veste Branco",
-      "data": "2026-12-20",
-      "hora": "a partir das 16h",
-      "local": "Fundição Progresso, Lapa",
-      "preco": "A partir de R$ 30",
-      "descricao": "Awurê Veste Branco na Fundição Progresso, na Lapa, a partir das 16h. Ingressos a partir de R$ 30.",
-      "link": "https://shotgun.live/en/cities/rio-de-janeiro/-/2026-12-12?page=13",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Awurê Veste Branco",
-          "preco": "From R$ 30",
-          "descricao": "Awurê Veste Branco at Fundição Progresso, Lapa, from 4pm. Tickets from R$ 30."
-        },
-        "es": {
-          "nome": "Awurê Veste Branco",
-          "preco": "Desde R$ 30",
-          "descricao": "Awurê Veste Branco en la Fundição Progresso, Lapa, desde las 16h. Entradas desde R$ 30."
-        },
-        "fr": {
-          "nome": "Awurê Veste Branco",
-          "preco": "À partir de R$ 30",
-          "descricao": "Awurê Veste Branco à la Fundição Progresso, Lapa, dès 16h. Billets dès 30 R$."
-        },
-        "ja": {
-          "nome": "Awurê Veste Branco",
-          "preco": "R$ 30から",
-          "descricao": "LapaのFundição Progressoで16時から「Awurê Veste Branco」。チケットは30レアルからです。"
-        },
-        "zh": {
-          "nome": "Awurê Veste Branco",
-          "preco": "R$ 30起",
-          "descricao": "Awurê Veste Branco，16时起在Lapa的Fundição Progresso举行。门票30雷亚尔起。"
-        }
-      }
-    },
-    {
       "nome": "Samba in Rio — Sons & Vozes das Damas do Samba",
       "data": "2026-12-21",
       "hora": "19h30 (casa abre às 18h30)",
