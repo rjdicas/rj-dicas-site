@@ -79,7 +79,7 @@ const nomesRegiao: Record<string, Record<Lang, string>> = {
 const prefixoLang = lang === 'pt' ? '' : `/${lang}`;
 const regiaoGuia = (dica.data.regiao ?? [])[0] as string | undefined;
 const nomeRegiao = regiaoGuia ? nomesRegiao[regiaoGuia]?.[lang] : undefined;
-const slugGuia = dica.id.replace(new RegExp(`^${lang}/`), '').replace(/\.mdx?$/, '');
+const slugBreadcrumb = dica.id.replace(new RegExp(`^${lang}/`), '').replace(/\.mdx?$/, '');
 const tituloCurto = dica.data.title.split(':')[0];
 const schemaBreadcrumb = {
   '@context': 'https://schema.org',
@@ -87,7 +87,7 @@ const schemaBreadcrumb = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: rotulosInicio[lang], item: `https://dicasrio.com.br${prefixoLang}/` },
     ...(nomeRegiao ? [{ '@type': 'ListItem', position: 2, name: nomeRegiao, item: `https://dicasrio.com.br${prefixoLang}/o-que-fazer-no-rio/` }] : []),
-    { '@type': 'ListItem', position: nomeRegiao ? 3 : 2, name: tituloCurto, item: `https://dicasrio.com.br${prefixoLang}/${slugGuia}/` },
+    { '@type': 'ListItem', position: nomeRegiao ? 3 : 2, name: tituloCurto, item: `https://dicasrio.com.br${prefixoLang}/${slugBreadcrumb}/` },
   ],
 };
 
