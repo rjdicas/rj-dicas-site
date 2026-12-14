@@ -63,6 +63,34 @@ const rotulosAutor: Record<
 };
 const r = rotulosAutor[lang];
 
+// Breadcrumbs: Início › Região › guia (visual + JSON-LD).
+const rotulosInicio: Record<Lang, string> = { pt: 'Início', en: 'Home', es: 'Inicio', fr: 'Accueil', ja: 'ホーム', zh: '首页' };
+const nomesRegiao: Record<string, Record<Lang, string>> = {
+  'zona-sul': { pt: 'Zona Sul', en: 'South Zone', es: 'Zona Sur', fr: 'Zone Sud', ja: 'ゾーナ・スール', zh: '南区' },
+  centro: { pt: 'Centro', en: 'Downtown', es: 'Centro', fr: 'Centre', ja: 'セントロ', zh: '市中心' },
+  'barra-zona-oeste': { pt: 'Barra & Zona Oeste', en: 'Barra & West Zone', es: 'Barra y Zona Oeste', fr: 'Barra et Zone Ouest', ja: 'バーハ＆西部', zh: '巴哈与西区' },
+  'zona-norte': { pt: 'Zona Norte', en: 'North Zone', es: 'Zona Norte', fr: 'Zone Nord', ja: 'ゾーナ・ノルチ', zh: '北区' },
+  arredores: { pt: 'Niterói e Arredores', en: 'Niterói & Surroundings', es: 'Niterói y alrededores', fr: 'Niterói et environs', ja: 'ニテロイ周辺', zh: '尼泰罗伊及周边' },
+  'regiao-serrana': { pt: 'Região Serrana', en: 'Mountain Region', es: 'Región Serrana', fr: 'Région montagneuse', ja: '山岳地帯', zh: '山区' },
+  'regiao-dos-lagos': { pt: 'Região dos Lagos', en: 'Lakes Region', es: 'Región de los Lagos', fr: 'Région des Lacs', ja: '湖沼地帯', zh: '湖区' },
+  'costa-verde': { pt: 'Costa Verde', en: 'Costa Verde', es: 'Costa Verde', fr: 'Costa Verde', ja: 'コスタ・ヴェルデ', zh: '绿海岸' },
+  'baixada-fluminense': { pt: 'Baixada Fluminense', en: 'Baixada Fluminense', es: 'Baixada Fluminense', fr: 'Baixada Fluminense', ja: 'バイシャーダ', zh: '拜沙达' },
+};
+const prefixoLang = lang === 'pt' ? '' : `/${lang}`;
+const regiaoGuia = (dica.data.regiao ?? [])[0] as string | undefined;
+const nomeRegiao = regiaoGuia ? nomesRegiao[regiaoGuia]?.[lang] : undefined;
+const slugGuia = dica.id.replace(new RegExp(`^${lang}/`), '').replace(/\.mdx?$/, '');
+const tituloCurto = dica.data.title.split(':')[0];
+const schemaBreadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: rotulosInicio[lang], item: `https://dicasrio.com.br${prefixoLang}/` },
+    ...(nomeRegiao ? [{ '@type': 'ListItem', position: 2, name: nomeRegiao, item: `https://dicasrio.com.br${prefixoLang}/o-que-fazer-no-rio/` }] : []),
+    { '@type': 'ListItem', position: nomeRegiao ? 3 : 2, name: tituloCurto, item: `https://dicasrio.com.br${prefixoLang}/${slugGuia}/` },
+  ],
+};
+
 // Rótulos da seção de produtos (cartões com foto).
 const rotulosProdutos: Record<
   Lang,
@@ -364,6 +392,11 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
       set:html={JSON.stringify(schemaEvento)}
     />
   )}
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(schemaBreadcrumb)}
+  />
   {schemaFaq && (
     <script
       slot="head"
@@ -373,6 +406,19 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
   )}
 
   <article>
+    <nav aria-label="breadcrumb" class="mb-3 text-xs font-semibold text-slate-500">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a href={`${prefixoLang}/`} class="transition hover:text-sky-800 hover:underline">{rotulosInicio[lang]}</a></li>
+        {nomeRegiao && (
+          <>
+            <li aria-hidden="true">›</li>
+            <li><a href={`${prefixoLang}/o-que-fazer-no-rio/`} class="transition hover:text-sky-800 hover:underline">{nomeRegiao}</a></li>
+          </>
+        )}
+        <li aria-hidden="true">›</li>
+        <li aria-current="page" class="text-slate-700">{tituloCurto}</li>
+      </ol>
+    </nav>
     <header class="mb-6">
       <div class="mb-2 flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wide text-sky-700">
         {dica.data.bairro && <span>{dica.data.bairro}</span>}
