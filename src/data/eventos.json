@@ -968,48 +968,6 @@
       }
     },
     {
-      "nome": "Final da Corte LGBT+ do Carnaval 2027",
-      "data": "2026-12-17",
-      "hora": "19h",
-      "local": "Cidade do Samba, Gamboa",
-      "preco": "Ingresso não informado",
-      "descricao": "Final da Corte LGBT+ do Carnaval 2027 na Cidade do Samba, na Gamboa, às 19h. Preço do ingresso não informado.",
-      "link": "https://riotur.rio/editorial/concurso-corte-real-carnaval-2027/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Carnival 2027 LGBT+ Court final",
-          "preco": "Ticket info not announced",
-          "descricao": "Final of the LGBT+ Court of Carnival 2027 at Cidade do Samba, Gamboa, at 7pm. Ticket price not announced."
-        },
-        "es": {
-          "nome": "Final de la Corte LGBT+ del Carnaval 2027",
-          "preco": "Entrada no informada",
-          "descricao": "Final de la Corte LGBT+ del Carnaval 2027 en la Cidade do Samba, Gamboa, a las 19h. Precio de la entrada no informado."
-        },
-        "fr": {
-          "nome": "Finale de la Cour LGBT+ du Carnaval 2027",
-          "preco": "Billet non annoncé",
-          "descricao": "Finale de la Cour LGBT+ du Carnaval 2027 à la Cidade do Samba, Gamboa, à 19h. Prix du billet non annoncé."
-        },
-        "ja": {
-          "nome": "カーニバル2027 LGBT+コート決勝",
-          "preco": "チケット情報未発表",
-          "descricao": "GamboaのCidade do Sambaで19時から、2027年カーニバルLGBT+コートの決勝。チケット料金は未発表です。"
-        },
-        "zh": {
-          "nome": "2027狂欢节LGBT+宫廷决赛",
-          "preco": "门票信息未公布",
-          "descricao": "2027年狂欢节LGBT+宫廷决赛，19时在Gamboa的Cidade do Samba举行。票价未公布。"
-        }
-      }
-    },
-    {
       "nome": "O Quebra-Nozes — balé no Theatro Municipal",
       "data": "2026-12-17",
       "hora": "19h",
@@ -2392,48 +2350,6 @@
           "nome": "MIS Copacabana Projeto TEM — Grupo CRIA（儿童）",
           "preco": "免费",
           "descricao": "MIS Copacabana免费Projeto TEM儿童演出，由Grupo CRIA演出，17时开演。"
-        }
-      }
-    },
-    {
-      "nome": "Xuxa — O Último Voo da Nave",
-      "data": "2026-12-20",
-      "hora": "19h (portões às 15h)",
-      "local": "Maracanã",
-      "preco": "Esgotado",
-      "descricao": "Xuxa — O Último Voo da Nave no Maracanã, às 19h, com portões às 15h. Esgotado; indicado para crianças e fãs nostálgicos.",
-      "link": "https://cenariominas.com.br/cenario-rio/xuxa-anuncia-show-da-turne-o-ultimo-voo-da-nave/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Xuxa — O Último Voo da Nave",
-          "preco": "Sold out",
-          "descricao": "Xuxa — O Último Voo da Nave at Maracanã, at 7pm, gates at 3pm. Sold out; suitable for children and nostalgic fans."
-        },
-        "es": {
-          "nome": "Xuxa — O Último Voo da Nave",
-          "preco": "Agotado",
-          "descricao": "Xuxa — O Último Voo da Nave en el Maracanã, a las 19h, puertas a las 15h. Agotado; apto para niños y fans nostálgicos."
-        },
-        "fr": {
-          "nome": "Xuxa — O Último Voo da Nave",
-          "preco": "Complet",
-          "descricao": "Xuxa — O Último Voo da Nave au Maracanã, à 19h, portes à 15h. Complet ; adapté aux enfants et aux fans nostalgiques."
-        },
-        "ja": {
-          "nome": "Xuxa — O Último Voo da Nave",
-          "preco": "完売",
-          "descricao": "Maracanãで19時から（15時開場）「Xuxa — O Último Voo da Nave」。チケットは完売で、子どもや懐かしむファン向けです。"
-        },
-        "zh": {
-          "nome": "Xuxa — O Último Voo da Nave",
-          "preco": "已售罄",
-          "descricao": "Xuxa — O Último Voo da Nave，19时在Maracanã举行，15时开门。门票已售罄，适合儿童和怀旧粉丝。"
         }
       }
     },
