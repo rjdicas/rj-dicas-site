@@ -1890,6 +1890,32 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: true, arquivos: files.map((f) => f.path) });
     }
 
+    if (body.action === 'destaques_salvar') {
+      if (autenticado.papel !== 'admin') {
+        return jsonResponse({ error: 'Só o administrador altera os destaques.' }, 403);
+      }
+      if (!Array.isArray(body.destaques) || body.destaques.length > 10) {
+        throw new HttpError('Envie a lista de destaques (máximo 10 guias).');
+      }
+      const slugs = [];
+      for (const item of body.destaques) {
+        if (typeof item !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item)) {
+          throw new HttpError('Slug de guia inválido na lista de destaques.');
+        }
+        if (!slugs.includes(item)) slugs.push(item);
+      }
+      const { owner, repo, branch, token } = githubEnv(env);
+      await criarCommitAtomico({
+        owner, repo, branch, token,
+        files: [{
+          path: 'src/data/destaques.json',
+          contentBase64: toBase64Utf8(JSON.stringify({ destaques: slugs }, null, 2) + '\n'),
+        }],
+        message: 'Atualiza destaques da home',
+      });
+      return jsonResponse({ ok: true, destaques: slugs });
+    }
+
     if (body.action === 'gerar_ia') {
       if (!env.GEMINI_API_KEY) {
         return jsonResponse(
