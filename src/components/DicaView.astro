@@ -344,10 +344,10 @@ const schemaFaq =
     : null;
 
 // Rótulos da caixa de acessibilidade por idioma.
-const ROTULOS_ACESSIBILIDADE: Record<string, { titulo: string; aviso: string; itens: Record<string, string> }> = {
+const ROTULOS_ACESSIBILIDADE: Record<string, { titulo: string; aviso: (data: string) => string; itens: Record<string, string> }> = {
   pt: {
     titulo: 'Acessibilidade',
-    aviso: 'Informações conferidas na fonte oficial. Na dúvida, confirme antes de ir.',
+    aviso: (d) => `Informações conferidas na fonte oficial em ${d}. Na dúvida, confirme antes de ir.`,
     itens: {
       cadeirantes: 'Acesso para cadeirantes',
       banheiro: 'Banheiro acessível',
@@ -358,7 +358,7 @@ const ROTULOS_ACESSIBILIDADE: Record<string, { titulo: string; aviso: string; it
   },
   en: {
     titulo: 'Accessibility',
-    aviso: 'Checked against official sources. When in doubt, confirm before you go.',
+    aviso: (d) => `Information checked against the official source on ${d}. When in doubt, confirm before you go.`,
     itens: {
       cadeirantes: 'Wheelchair access',
       banheiro: 'Accessible restroom',
@@ -369,13 +369,46 @@ const ROTULOS_ACESSIBILIDADE: Record<string, { titulo: string; aviso: string; it
   },
   es: {
     titulo: 'Accesibilidad',
-    aviso: 'Información verificada en la fuente oficial. Ante la duda, confirma antes de ir.',
+    aviso: (d) => `Información verificada en la fuente oficial el ${d}. Ante la duda, confirma antes de ir.`,
     itens: {
       cadeirantes: 'Acceso para silla de ruedas',
       banheiro: 'Baño accesible',
       'piso-tatil': 'Piso táctil / recursos para personas ciegas',
       libras: 'Lengua de señas / recursos para personas sordas',
       'meia-pcd': 'Entrada reducida o gratuita para personas con discapacidad',
+    },
+  },
+  fr: {
+    titulo: 'Accessibilité',
+    aviso: (d) => `Informations vérifiées auprès de la source officielle le ${d}. En cas de doute, confirmez avant de partir.`,
+    itens: {
+      cadeirantes: 'Accès en fauteuil roulant',
+      banheiro: 'Toilettes accessibles',
+      'piso-tatil': 'Bandes podotactiles / ressources pour personnes aveugles',
+      libras: 'Langue des signes / ressources pour personnes sourdes',
+      'meia-pcd': 'Entrée réduite ou gratuite pour personnes handicapées',
+    },
+  },
+  ja: {
+    titulo: 'バリアフリー',
+    aviso: (d) => `公式情報源で${d}に確認した情報です。不安な場合は、行く前にご確認ください。`,
+    itens: {
+      cadeirantes: '車椅子対応',
+      banheiro: 'バリアフリートイレ',
+      'piso-tatil': '点字ブロック／視覚障害者向け設備',
+      libras: '手話／聴覚障害者向け設備',
+      'meia-pcd': '障害者割引・無料入場',
+    },
+  },
+  zh: {
+    titulo: '无障碍设施',
+    aviso: (d) => `信息已于 ${d} 在官方来源核实。如有疑问，请在出发前确认。`,
+    itens: {
+      cadeirantes: '无障碍轮椅通道',
+      banheiro: '无障碍卫生间',
+      'piso-tatil': '盲道／视障人士设施',
+      libras: '手语／听障人士设施',
+      'meia-pcd': '残障人士优惠或免费门票',
     },
   },
 };
@@ -493,14 +526,14 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
     </section>
 
     {dica.data.acessibilidade && dica.data.acessibilidade.length > 0 && (
-      <section class="mb-6 rounded-2xl border border-blue-200 bg-blue-50 p-5" aria-label={rotulosAcessibilidade.titulo}>
-        <h2 class="text-base font-extrabold text-blue-950">♿ {rotulosAcessibilidade.titulo}</h2>
-        <ul class="mt-3 grid grid-cols-1 gap-2 text-sm font-semibold text-slate-800 sm:grid-cols-2">
+      <section class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3" aria-label={rotulosAcessibilidade.titulo}>
+        <h2 class="text-sm font-extrabold text-blue-950">♿ {rotulosAcessibilidade.titulo}:</h2>
+        <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-slate-800">
           {dica.data.acessibilidade.map((item) => (
             <li>✓ {rotulosAcessibilidade.itens[item]}</li>
           ))}
         </ul>
-        <p class="mt-3 text-xs text-slate-500">{rotulosAcessibilidade.aviso}</p>
+        <p class="w-full text-xs text-slate-500">{rotulosAcessibilidade.aviso(dataAtualizacao ?? dataPublicacao)}</p>
       </section>
     )}
 
@@ -560,26 +593,38 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
                 const rotuloBotao = nomeParceiro
                   ? rp.verEm(nomeParceiro)
                   : rp.botao;
+                // Cartão sem foto (ou com foto que não carrega) mostra a
+                // logo do parceiro, para nunca ficar sem imagem.
+                const logoParceiro =
+                  item.parceiro === 'getyourguide'
+                    ? '/afiliados/logo-getyourguide.svg'
+                    : item.parceiro === 'awin'
+                      ? '/afiliados/logo-trivago.svg'
+                      : item.parceiro === 'mercadolivre'
+                        ? '/afiliados/logo-mercadolivre.svg'
+                        : item.parceiro === 'amazon'
+                          ? '/afiliados/logo-amazon.svg'
+                          : '/logo.png';
+                const imagemCartao = item.imagem || logoParceiro;
                 return (
                 <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                  {item.imagem && (
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      class="block bg-white p-2"
-                      data-afiliado
-                      data-parceiro={item.parceiro}
-                      data-item={item.texto}
-                    >
-                      <img
-                        src={item.imagem}
-                        alt={item.texto}
-                        loading="lazy"
-                        class="h-28 w-full object-contain"
-                      />
-                    </a>
-                  )}
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    class="block bg-white p-2"
+                    data-afiliado
+                    data-parceiro={item.parceiro}
+                    data-item={item.texto}
+                  >
+                    <img
+                      src={imagemCartao}
+                      alt={item.imagem ? item.texto : nomeParceiro || item.texto}
+                      loading="lazy"
+                      class="h-28 w-full object-contain"
+                      onerror={`this.onerror=null;if(!this.src.endsWith('${logoParceiro}'))this.src='${logoParceiro}'`}
+                    />
+                  </a>
                   <div class="flex flex-1 flex-col p-3">
                     <h3 class="text-sm font-bold leading-snug text-blue-950">
                       <a
@@ -616,10 +661,33 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
             </div>
           </section>
         )}
+
+        {/* Instagram no celular: depois dos afiliados, na coluna do
+          texto. No computador ele fica na lateral, abaixo do cartão
+          "Serviço rápido" (ver lateral). */}
+        <div class="lg:hidden">
+          {dica.data.reelUrl ? (
+            <EmbedReel url={dica.data.reelUrl} titulo={dica.data.title} lang={lang} />
+          ) : (
+            <InstagramCarrossel lang={lang} />
+          )}
+        </div>
       </div>
 
       <div class="order-1 lg:order-2 lg:col-span-4">
-        <div class="[&>aside]:mt-0 lg:sticky lg:top-24">
+        {/* Lateral no computador: "Serviço rápido" e, logo abaixo,
+          o Instagram, dentro do mesmo bloco para um nunca deslizar
+          por cima do outro. O bloco tem a altura do conteúdo
+          inteiro (sem limite de altura nem rolagem interna, que
+          escondia o Instagram): como os dois juntos são mais altos
+          que a tela, o sticky usa um "top" negativo calculado pelo
+          script abaixo — o bloco acompanha a rolagem da página até
+          o fim dele aparecer e só então fixa. O top no CSS é só a
+          reserva caso o script não rode. */}
+        <div
+          data-lateral-guia
+          class="[&>aside]:mt-0 lg:sticky lg:top-[min(6rem,calc(100vh-84rem))] lg:z-[5]"
+        >
           <CartaoServico
             {...dica.data.servico}
             titulo={dica.data.title}
@@ -628,13 +696,41 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
             afiliados={[]}
             lang={lang}
           />
+          <div class="hidden lg:block">
+            {dica.data.reelUrl ? (
+              <EmbedReel url={dica.data.reelUrl} titulo={dica.data.title} lang={lang} />
+            ) : (
+              <InstagramCarrossel lang={lang} />
+            )}
+          </div>
         </div>
-
-        {dica.data.reelUrl ? (
-          <EmbedReel url={dica.data.reelUrl} titulo={dica.data.title} lang={lang} />
-        ) : (
-          <InstagramCarrossel lang={lang} />
-        )}
+        <script is:inline>
+          // Lateral mais alta que a tela: ajusta o "top" do sticky
+          // para o bloco rolar com a página até o fim dele (o
+          // Instagram) aparecer, e só então fixar — sem rolagem
+          // interna escondendo conteúdo. Se couber na tela, fixa
+          // logo abaixo do cabeçalho, como antes.
+          (function () {
+            var bloco = document.querySelector('[data-lateral-guia]');
+            if (!bloco) return;
+            function ajustar() {
+              if (window.innerWidth < 1024) {
+                bloco.style.top = '';
+                return;
+              }
+              var topoCabecalho = 96;
+              var altura = bloco.offsetHeight;
+              var disponivel = window.innerHeight - topoCabecalho - 16;
+              bloco.style.top =
+                (altura <= disponivel
+                  ? topoCabecalho
+                  : window.innerHeight - altura - 16) + 'px';
+            }
+            ajustar();
+            window.addEventListener('resize', ajustar);
+            window.addEventListener('load', ajustar);
+          })();
+        </script>
       </div>
     </div>
 
