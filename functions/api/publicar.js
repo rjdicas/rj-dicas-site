@@ -1017,8 +1017,22 @@ async function normalizarReelUrl(url) {
   }
   if (/instagram\.com\/share\//.test(url)) {
     try {
-      const resposta = await fetch(url, { redirect: 'manual' });
-      const destino = resposta.headers.get('location') || '';
+      const cabecalhos = {
+        'User-Agent':
+          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
+        'Accept-Language': 'pt-BR,pt;q=0.9',
+      };
+      let resposta = await fetch(url, {
+        redirect: 'manual',
+        headers: cabecalhos,
+      });
+      let destino = resposta.headers.get('location') || '';
+      if (!/\/(reel|reels|p)\//.test(destino)) {
+        // Sem Location aproveitavel: segue o redirecionamento e usa
+        // a URL final da resposta.
+        resposta = await fetch(url, { headers: cabecalhos });
+        destino = resposta.url || destino;
+      }
       const achou = destino.match(/\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
       if (achou) {
         return `https://www.instagram.com/${achou[1] === 'p' ? 'p' : 'reel'}/${achou[2]}/`;
