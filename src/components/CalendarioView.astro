@@ -192,13 +192,13 @@ const ROTULOS: Record<string, Record<string, string>> = {
 };
 const t = ROTULOS[lang] ?? ROTULOS.pt;
 
-const rotulosExtra: Record<string, { fimDeSemana: string; seteDias: string; lista: string; calendario: string }> = {
-  pt: { fimDeSemana: 'Próximo fim de semana', seteDias: 'Próximos 7 dias', lista: '☰ Lista', calendario: '📅 Calendário' },
-  en: { fimDeSemana: 'Next weekend', seteDias: 'Next 7 days', lista: '☰ List', calendario: '📅 Calendar' },
-  es: { fimDeSemana: 'Próximo fin de semana', seteDias: 'Próximos 7 días', lista: '☰ Lista', calendario: '📅 Calendario' },
-  fr: { fimDeSemana: 'Week-end prochain', seteDias: '7 prochains jours', lista: '☰ Liste', calendario: '📅 Calendrier' },
-  ja: { fimDeSemana: '次の週末', seteDias: '今後7日間', lista: '☰ リスト', calendario: '📅 カレンダー' },
-  zh: { fimDeSemana: '下个周末', seteDias: '未来7天', lista: '☰ 列表', calendario: '📅 日历' },
+const rotulosExtra: Record<string, { fimDeSemana: string; seteDias: string; quatorzeDias: string; lista: string; calendario: string }> = {
+  pt: { fimDeSemana: 'Próximo fim de semana', seteDias: 'Próximos 7 dias', quatorzeDias: 'Próximos 14 dias', lista: '☰ Lista', calendario: '📅 Calendário' },
+  en: { fimDeSemana: 'Next weekend', seteDias: 'Next 7 days', quatorzeDias: 'Next 14 days', lista: '☰ List', calendario: '📅 Calendar' },
+  es: { fimDeSemana: 'Próximo fin de semana', seteDias: 'Próximos 7 días', quatorzeDias: 'Próximos 14 días', lista: '☰ Lista', calendario: '📅 Calendario' },
+  fr: { fimDeSemana: 'Week-end prochain', seteDias: '7 prochains jours', quatorzeDias: '14 prochains jours', lista: '☰ Liste', calendario: '📅 Calendrier' },
+  ja: { fimDeSemana: '次の週末', seteDias: '今後7日間', quatorzeDias: '今後14日間', lista: '☰ リスト', calendario: '📅 カレンダー' },
+  zh: { fimDeSemana: '下个周末', seteDias: '未来7天', quatorzeDias: '未来14天', lista: '☰ 列表', calendario: '📅 日历' },
 };
 const rx = rotulosExtra[lang] ?? rotulosExtra.pt;
 const saibaMais: Record<string, string> = { pt: 'Saiba mais', en: 'Learn more', es: 'Saber más', fr: 'En savoir plus', ja: '詳しく見る', zh: '了解更多' };
@@ -303,6 +303,7 @@ const schema = {
             <button type="button" data-periodo="hoje" class="filtro-btn shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.hoje}</button>
             <button type="button" data-periodo="fimdesemana" class="filtro-btn shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{rx.fimDeSemana}</button>
             <button type="button" data-periodo="7dias" class="filtro-btn shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{rx.seteDias}</button>
+            <button type="button" data-periodo="14dias" class="filtro-btn shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{rx.quatorzeDias}</button>
           </div>
         </div>
         <div class="contents lg:mt-4 lg:block lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-4 lg:shadow-sm">
@@ -457,7 +458,8 @@ const schema = {
       const batePeriodo = periodoAtivo === 'todos'
         || (periodoAtivo === 'hoje' && data === hojeIso)
         || (periodoAtivo === 'fimdesemana' && data >= sabadoIso && data <= domingoIso)
-        || (periodoAtivo === '7dias' && data >= hojeIso && data <= daquiA(7));
+        || (periodoAtivo === '7dias' && data >= hojeIso && data <= daquiA(7))
+        || (periodoAtivo === '14dias' && data >= hojeIso && data <= daquiA(14));
       const bateAtributos = [...atributosAtivos].every((a) => card.dataset[a] === 'true');
       if (!passou && batePeriodo && bateAtributos) { card.classList.remove('hidden'); visiveis++; }
       else card.classList.add('hidden');
