@@ -79,6 +79,17 @@ const rotulosMenu: Record<Lang, { hoje: string; guias: string; calendario: strin
 };
 const menu = rotulosMenu[lang];
 
+// Nome de cada idioma no próprio idioma, para o menu suspenso
+// do celular (padrão dos sites: globo + código atual).
+const nomesIdiomas: Record<Lang, string> = {
+  pt: 'Português',
+  en: 'English',
+  es: 'Español',
+  fr: 'Français',
+  ja: '日本語',
+  zh: '中文',
+};
+
 const rotulosWhatsapp: Record<Lang, string> = {
   pt: 'Canal no WhatsApp',
   en: 'WhatsApp channel',
@@ -216,7 +227,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
           </span>
         </a>
 
-        <div class="flex items-center gap-3 sm:gap-5">
+        <div class="flex items-center gap-1.5 sm:gap-5">
           <nav class="hidden items-center gap-5 text-sm font-semibold text-blue-100 lg:flex" aria-label="Menu principal">
             <a href={getLocalizedPath('/', lang)} class="whitespace-nowrap transition hover:text-amber-400">
               {t.navHome}
@@ -272,7 +283,48 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
             </a>
           </div>
 
-          <!-- Celular/tablet: lupa (busca de guias) e menu sanduíche -->
+          <!-- Celular/tablet: idioma visível no cabeçalho (globo + código),
+               lupa (busca de guias) e menu sanduíche -->
+          <div class="relative lg:hidden">
+            <button
+              id="botao-idioma"
+              type="button"
+              aria-label={`${menu.idioma}: ${nomesIdiomas[lang]}`}
+              title={menu.idioma}
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="menu-idioma"
+              class="flex h-10 items-center gap-1 rounded-full border border-blue-800 bg-blue-900/60 px-2 text-xs font-extrabold text-blue-100 transition hover:border-amber-400 hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <span>{LANGUAGES[lang]}</span>
+              <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div
+              id="menu-idioma"
+              role="menu"
+              aria-label={menu.idioma}
+              class="absolute right-0 top-full z-20 mt-2 hidden w-48 overflow-hidden rounded-2xl border border-slate-200 bg-white py-1.5 text-blue-950 shadow-xl"
+            >
+              {(Object.entries(LANGUAGES) as [Lang, string][]).map(([code, label]) => (
+                <a
+                  href={caminhoIdioma(code)}
+                  role="menuitem"
+                  aria-current={lang === code ? 'true' : undefined}
+                  lang={htmlLangMap[code]}
+                  class:list={[
+                    'flex items-center justify-between px-4 py-2.5 text-sm font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400',
+                    lang === code
+                      ? 'bg-amber-400 text-blue-950'
+                      : 'text-blue-950 hover:bg-amber-50',
+                  ]}
+                >
+                  <span>{nomesIdiomas[code]}</span>
+                  <span class="text-xs font-extrabold opacity-70">{label}</span>
+                </a>
+              ))}
+            </div>
+          </div>
           <a
             href={`${prefixoLang}/todos-os-guias/#busca`}
             aria-label={menu.buscar}
@@ -437,6 +489,28 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
       (function () {
         var botao = document.getElementById('botao-menu');
         var gaveta = document.getElementById('menu-gaveta');
+        var botaoIdioma = document.getElementById('botao-idioma');
+        var menuIdioma = document.getElementById('menu-idioma');
+        function fecharIdioma() {
+          if (!botaoIdioma || !menuIdioma) return;
+          menuIdioma.classList.add('hidden');
+          botaoIdioma.setAttribute('aria-expanded', 'false');
+        }
+        if (botaoIdioma && menuIdioma) {
+          botaoIdioma.addEventListener('click', function (evento) {
+            evento.stopPropagation();
+            var aberto = menuIdioma.classList.toggle('hidden') === false;
+            botaoIdioma.setAttribute('aria-expanded', String(aberto));
+            if (aberto && gaveta && botao) {
+              gaveta.classList.add('hidden');
+              botao.setAttribute('aria-expanded', 'false');
+              botao.setAttribute('aria-label', botao.dataset.rotuloAbrir || 'Menu');
+            }
+          });
+          document.addEventListener('click', function (evento) {
+            if (!menuIdioma.contains(evento.target)) fecharIdioma();
+          });
+        }
         if (!botao || !gaveta) return;
         function fechar() {
           gaveta.classList.add('hidden');
@@ -444,6 +518,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
           botao.setAttribute('aria-label', botao.dataset.rotuloAbrir || 'Menu');
         }
         botao.addEventListener('click', function () {
+          fecharIdioma();
           var aberta = gaveta.classList.toggle('hidden') === false;
           botao.setAttribute('aria-expanded', String(aberta));
           botao.setAttribute(
@@ -457,7 +532,12 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
           link.addEventListener('click', fechar);
         });
         document.addEventListener('keydown', function (evento) {
-          if (evento.key === 'Escape') fechar();
+          if (evento.key !== 'Escape') return;
+          var idiomaAberto =
+            menuIdioma && !menuIdioma.classList.contains('hidden');
+          fecharIdioma();
+          fechar();
+          if (idiomaAberto && botaoIdioma) botaoIdioma.focus();
         });
       })();
     </script>
