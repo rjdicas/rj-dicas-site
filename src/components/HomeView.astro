@@ -6,6 +6,7 @@ import { Image } from 'astro:assets';
 import { UI, DEFAULT_LANG, getLocalizedPath, type Lang } from '../i18n/ui';
 import dadosDestaques from '../data/destaques.json';
 import dadosEventos from '../data/eventos.json';
+import faixaDeslizante from '../data/faixa-deslizante.json';
 
 interface Props {
   lang?: Lang;
@@ -223,6 +224,16 @@ const rotuloDataEvento = (data: string) =>
         month: 'short',
         timeZone: 'UTC',
       }).format(new Date(`${data}T12:00:00Z`));
+
+// Faixa estreita deslizante (ticker) logo abaixo do módulo
+// "Hoje no Rio". Para trocar o aviso, basta editar
+// src/data/faixa-deslizante.json: "ativa": false esconde a faixa;
+// "href" é o caminho em português (o prefixo do idioma é
+// adicionado aqui); "textos" tem o texto de cada idioma.
+const textoFaixaDeslizante =
+  (faixaDeslizante.textos as Record<string, string>)[lang] ??
+  faixaDeslizante.textos.pt;
+const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
 ---
 
 <BaseLayout
@@ -294,6 +305,23 @@ const rotuloDataEvento = (data: string) =>
         ))}
       </div>
     </section>
+  )}
+
+  {faixaDeslizante.ativa && (
+    <a
+      href={hrefFaixaDeslizante}
+      aria-label={textoFaixaDeslizante}
+      class="faixa-deslizante mb-6 block overflow-hidden rounded-full bg-amber-400 py-1.5 text-[13px] font-extrabold text-blue-950 shadow-sm transition hover:bg-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-950 focus-visible:ring-offset-2 sm:text-sm"
+    >
+      <span class="faixa-deslizante-trilho" aria-hidden="true">
+        {[0, 1, 2, 3].map(() => (
+          <span class="faixa-deslizante-item">
+            {textoFaixaDeslizante}
+            <span class="faixa-deslizante-separador">✦</span>
+          </span>
+        ))}
+      </span>
+    </a>
   )}
 
   {guiasEmDestaque.length > 0 && (
@@ -477,6 +505,78 @@ const rotuloDataEvento = (data: string) =>
       {t.filters.clear}
     </button>
   </div>
+  <style>
+    /* Faixa deslizante: o trilho tem 4 cópias idênticas do texto e
+       anda até -50% (2 cópias), então o loop não tem emenda.
+       Pausa com o mouse em cima, com o foco do teclado e enquanto
+       o dedo está tocando. */
+    .faixa-deslizante {
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 2.5rem,
+        black calc(100% - 2.5rem),
+        transparent
+      );
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 2.5rem,
+        black calc(100% - 2.5rem),
+        transparent
+      );
+    }
+    .faixa-deslizante-trilho {
+      display: flex;
+      width: max-content;
+      animation: faixa-deslizante-andar 40s linear infinite;
+      will-change: transform;
+    }
+    .faixa-deslizante-item {
+      white-space: nowrap;
+      padding-left: 1rem;
+    }
+    .faixa-deslizante-separador {
+      margin-left: 1rem;
+    }
+    .faixa-deslizante:hover .faixa-deslizante-trilho,
+    .faixa-deslizante:focus-visible .faixa-deslizante-trilho,
+    .faixa-deslizante:active .faixa-deslizante-trilho {
+      animation-play-state: paused;
+    }
+    @keyframes faixa-deslizante-andar {
+      from {
+        transform: translateX(0);
+      }
+      to {
+        transform: translateX(-50%);
+      }
+    }
+    /* Quem prefere menos movimento vê o aviso parado, uma vez só,
+       centralizado e quebrando linha se precisar. */
+    @media (prefers-reduced-motion: reduce) {
+      .faixa-deslizante {
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+      .faixa-deslizante-trilho {
+        display: block;
+        width: auto;
+        animation: none;
+        text-align: center;
+      }
+      .faixa-deslizante-item {
+        white-space: normal;
+        padding: 0 1rem;
+      }
+      .faixa-deslizante-item:not(:first-child) {
+        display: none;
+      }
+      .faixa-deslizante-separador {
+        display: none;
+      }
+    }
+  </style>
 </BaseLayout>
 
 <script>
