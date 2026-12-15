@@ -378,7 +378,7 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
   image={dica.data.cover?.src}
   ogType="article"
   articlePublishedTime={dica.data.pubDate.toISOString()}
-  articleModifiedTime={dica.data.updatedDate?.toISOString()}
+  articleModifiedTime={(dica.data.updatedDate ?? dica.data.pubDate).toISOString()}
 >
   <script
     slot="head"
