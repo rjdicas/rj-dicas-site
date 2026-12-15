@@ -675,12 +675,19 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
       </div>
 
       <div class="order-1 lg:order-2 lg:col-span-4">
-        {/* Lateral fixa no computador: "Serviço rápido" e, logo
-          abaixo, o Instagram, dentro do mesmo bloco fixo (sticky)
-          para um nunca deslizar por cima do outro. Como os dois
-          juntos são mais altos que a tela, o bloco rola por dentro
-          no computador. */}
-        <div class="[&>aside]:mt-0 lg:sticky lg:top-24 lg:z-[5] lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-1 lg:pb-2 no-scrollbar">
+        {/* Lateral no computador: "Serviço rápido" e, logo abaixo,
+          o Instagram, dentro do mesmo bloco para um nunca deslizar
+          por cima do outro. O bloco tem a altura do conteúdo
+          inteiro (sem limite de altura nem rolagem interna, que
+          escondia o Instagram): como os dois juntos são mais altos
+          que a tela, o sticky usa um "top" negativo calculado pelo
+          script abaixo — o bloco acompanha a rolagem da página até
+          o fim dele aparecer e só então fixa. O top no CSS é só a
+          reserva caso o script não rode. */}
+        <div
+          data-lateral-guia
+          class="[&>aside]:mt-0 lg:sticky lg:top-[min(6rem,calc(100vh-84rem))] lg:z-[5]"
+        >
           <CartaoServico
             {...dica.data.servico}
             titulo={dica.data.title}
@@ -697,7 +704,33 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
             )}
           </div>
         </div>
-
+        <script is:inline>
+          // Lateral mais alta que a tela: ajusta o "top" do sticky
+          // para o bloco rolar com a página até o fim dele (o
+          // Instagram) aparecer, e só então fixar — sem rolagem
+          // interna escondendo conteúdo. Se couber na tela, fixa
+          // logo abaixo do cabeçalho, como antes.
+          (function () {
+            var bloco = document.querySelector('[data-lateral-guia]');
+            if (!bloco) return;
+            function ajustar() {
+              if (window.innerWidth < 1024) {
+                bloco.style.top = '';
+                return;
+              }
+              var topoCabecalho = 96;
+              var altura = bloco.offsetHeight;
+              var disponivel = window.innerHeight - topoCabecalho - 16;
+              bloco.style.top =
+                (altura <= disponivel
+                  ? topoCabecalho
+                  : window.innerHeight - altura - 16) + 'px';
+            }
+            ajustar();
+            window.addEventListener('resize', ajustar);
+            window.addEventListener('load', ajustar);
+          })();
+        </script>
       </div>
     </div>
 
