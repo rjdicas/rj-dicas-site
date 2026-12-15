@@ -315,19 +315,19 @@ const schema = {
         <div class="contents lg:block lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-4 lg:shadow-sm">
           <h2 class="mb-2 hidden text-sm font-extrabold text-blue-950 lg:block">{rn.quando}</h2>
           <div class="contents lg:flex lg:flex-col lg:gap-2">
-            <button type="button" data-periodo="todos" class="filtro-btn shrink-0 rounded-full border border-blue-950 bg-blue-950 px-4 py-2 text-left text-xs font-extrabold text-white lg:w-full">{t.todos}</button>
-            <button type="button" data-periodo="hoje" class="filtro-btn shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.hoje}</button>
-            <button type="button" data-periodo="fimdesemana" class="filtro-btn shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{rx.fimDeSemana}</button>
-            <button type="button" data-periodo="7dias" class="filtro-btn shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{rx.seteDias}</button>
-            <button type="button" data-periodo="14dias" class="filtro-btn shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{rx.quatorzeDias}</button>
+            <button type="button" data-periodo="todos" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-blue-950 bg-blue-950 px-4 py-2 text-left text-xs font-extrabold text-white lg:w-full">{t.todos}</button>
+            <button type="button" data-periodo="hoje" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.hoje}</button>
+            <button type="button" data-periodo="fimdesemana" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{rx.fimDeSemana}</button>
+            <button type="button" data-periodo="7dias" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{rx.seteDias}</button>
+            <button type="button" data-periodo="14dias" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{rx.quatorzeDias}</button>
           </div>
         </div>
         <div class="contents lg:mt-4 lg:block lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-4 lg:shadow-sm">
           <h2 class="mb-2 hidden text-sm font-extrabold text-blue-950 lg:block">{rn.filtros}</h2>
           <div class="contents lg:flex lg:flex-col lg:gap-2">
-            <button type="button" data-atributo="gratis" class="filtro-btn shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.gratuito}</button>
-            <button type="button" data-atributo="acessivel" class="filtro-btn shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.acessivel}</button>
-            <button type="button" data-atributo="criancas" class="filtro-btn shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.criancas}</button>
+            <button type="button" data-atributo="gratis" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.gratuito}</button>
+            <button type="button" data-atributo="acessivel" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.acessivel}</button>
+            <button type="button" data-atributo="criancas" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.criancas}</button>
           </div>
         </div>
         <div class="hidden lg:mt-4 lg:block lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-4 lg:shadow-sm">
@@ -347,7 +347,7 @@ const schema = {
       <h2 class="mt-1 text-lg font-extrabold text-blue-950">{nomeEvento(destaque)}</h2>
       <p class="text-sm text-slate-600">{destaque.data.split('-').reverse().join('/')} · {destaque.hora} · {destaque.local} · {precoEvento(destaque)}</p>
       {destaque.link && (
-        <a href={destaque.link} target="_blank" rel="sponsored noopener" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950">{t.comprar}</a>
+        <a href={destaque.link} target="_blank" rel="sponsored noopener" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950 transition hover:bg-amber-500">{t.comprar}</a>
       )}
     </section>
   )}
@@ -381,11 +381,11 @@ const schema = {
                 data-data={e.data}
                 data-hora={e.hora || ''}
                 data-guia={e.guia ? `${prefixo}/${e.guia}/` : ''}
-                class="text-sky-700 underline decoration-amber-400 decoration-2 underline-offset-2"
+                class="cursor-pointer text-sky-700 underline decoration-amber-400 decoration-2 underline-offset-2 transition hover:text-amber-700 hover:decoration-amber-500 focus-visible:text-amber-700 focus-visible:decoration-amber-500"
               >
                 {rotuloSaibaMais}
               </button>
-              {e.guia && <a href={`${prefixo}/${e.guia}/`} class="text-sky-700 underline decoration-amber-400 decoration-2 underline-offset-2">{t.verGuia}</a>}
+              {e.guia && <a href={`${prefixo}/${e.guia}/`} class="cursor-pointer text-sky-700 underline decoration-amber-400 decoration-2 underline-offset-2 transition hover:text-amber-700 hover:decoration-amber-500 focus-visible:text-amber-700 focus-visible:decoration-amber-500">{t.verGuia}</a>}
             </p>
           </article>
         ))}
@@ -407,13 +407,13 @@ const schema = {
       <p id="popup-preco" class="mt-1 text-sm font-semibold text-slate-700"></p>
       <p id="popup-descricao" class="mt-3 text-sm leading-relaxed text-slate-700"></p>
       <div class="mt-5 flex flex-wrap gap-2">
-        <a id="popup-link" href="#" target="_blank" rel="noopener" class="hidden rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white transition hover:bg-sky-800">{t.siteOficial}</a>
+        <a id="popup-link" href="#" target="_blank" rel="noopener" class="hidden rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white transition hover:bg-amber-400 hover:text-blue-950">{t.siteOficial}</a>
         <a id="popup-guia" href="#" class="hidden rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950 transition hover:bg-amber-500">{t.verGuia}</a>
       </div>
       <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
         <span class="text-xs font-bold uppercase tracking-wide text-slate-500">{ra.titulo}</span>
-        <a id="popup-google" href="#" target="_blank" rel="noopener" class="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-bold text-slate-700 transition hover:border-sky-400 hover:text-sky-800">{ra.google}</a>
-        <button type="button" id="popup-apple" class="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-bold text-slate-700 transition hover:border-sky-400 hover:text-sky-800">{ra.apple}</button>
+        <a id="popup-google" href="#" target="_blank" rel="noopener" class="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-bold text-slate-700 transition hover:border-amber-500 hover:bg-amber-50 hover:text-amber-700">{ra.google}</a>
+        <button type="button" id="popup-apple" class="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-bold text-slate-700 transition hover:border-amber-500 hover:bg-amber-50 hover:text-amber-700">{ra.apple}</button>
       </div>
     </div>
   </div>
@@ -433,22 +433,22 @@ const schema = {
       <h2 class="mt-1 text-lg font-extrabold text-blue-950">{publicidade.titulo}</h2>
       <p class="mt-1 text-sm text-slate-600">{publicidade.texto}</p>
       {publicidade.link && (
-        <a href={publicidade.link} target="_blank" rel="sponsored noopener" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950">{publicidade.botao || t.saibaMais}</a>
+        <a href={publicidade.link} target="_blank" rel="sponsored noopener" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950 transition hover:bg-amber-500">{publicidade.botao || t.saibaMais}</a>
       )}
     </section>
   ) : (
   <section class="mt-8 rounded-2xl bg-gradient-to-r from-blue-950 to-sky-900 p-5 text-white">
     <h2 class="text-lg font-extrabold">{t.ficarTitulo}</h2>
     <p class="mt-1 text-sm text-blue-100">{t.ficarTexto}</p>
-    <a href={`${prefixo}/onde-ficar-no-rio-de-janeiro/`} class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950">{t.verOndeFicar}</a>
+    <a href={`${prefixo}/onde-ficar-no-rio-de-janeiro/`} class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950 transition hover:bg-amber-500">{t.verOndeFicar}</a>
   </section>
   )}
 
   <p class="mt-6 text-sm leading-relaxed text-slate-600">
     {t.rodape1}{' '}
-    <a href={`${prefixo}/o-que-fazer-no-rio/`} class="font-bold text-sky-700 underline">{t.linkGuias}</a>.{' '}
+    <a href={`${prefixo}/o-que-fazer-no-rio/`} class="font-bold text-sky-700 underline decoration-amber-400 decoration-2 underline-offset-2 transition hover:text-amber-700 hover:decoration-amber-500">{t.linkGuias}</a>.{' '}
     {t.rodape2}{' '}
-    <a href={`${prefixo}/midia-kit/`} class="font-bold text-sky-700 underline">{t.linkMidia}</a>.
+    <a href={`${prefixo}/midia-kit/`} class="font-bold text-sky-700 underline decoration-amber-400 decoration-2 underline-offset-2 transition hover:text-amber-700 hover:decoration-amber-500">{t.linkMidia}</a>.
   </p>
 </BaseLayout>
 
