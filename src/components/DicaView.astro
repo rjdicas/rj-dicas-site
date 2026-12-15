@@ -560,26 +560,38 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
                 const rotuloBotao = nomeParceiro
                   ? rp.verEm(nomeParceiro)
                   : rp.botao;
+                // Cartão sem foto (ou com foto que não carrega) mostra a
+                // logo do parceiro, para nunca ficar sem imagem.
+                const logoParceiro =
+                  item.parceiro === 'getyourguide'
+                    ? '/afiliados/logo-getyourguide.svg'
+                    : item.parceiro === 'awin'
+                      ? '/afiliados/logo-trivago.svg'
+                      : item.parceiro === 'mercadolivre'
+                        ? '/afiliados/logo-mercadolivre.svg'
+                        : item.parceiro === 'amazon'
+                          ? '/afiliados/logo-amazon.svg'
+                          : '/logo.png';
+                const imagemCartao = item.imagem || logoParceiro;
                 return (
                 <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-                  {item.imagem && (
-                    <a
-                      href={item.url}
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      class="block bg-white p-2"
-                      data-afiliado
-                      data-parceiro={item.parceiro}
-                      data-item={item.texto}
-                    >
-                      <img
-                        src={item.imagem}
-                        alt={item.texto}
-                        loading="lazy"
-                        class="h-28 w-full object-contain"
-                      />
-                    </a>
-                  )}
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    class="block bg-white p-2"
+                    data-afiliado
+                    data-parceiro={item.parceiro}
+                    data-item={item.texto}
+                  >
+                    <img
+                      src={imagemCartao}
+                      alt={item.imagem ? item.texto : nomeParceiro || item.texto}
+                      loading="lazy"
+                      class="h-28 w-full object-contain"
+                      onerror={`this.onerror=null;if(!this.src.endsWith('${logoParceiro}'))this.src='${logoParceiro}'`}
+                    />
+                  </a>
                   <div class="flex flex-1 flex-col p-3">
                     <h3 class="text-sm font-bold leading-snug text-blue-950">
                       <a
