@@ -8,6 +8,7 @@ import {
   getLocalizedPath,
   type Lang,
 } from '../i18n/ui';
+import faixaSazonal from '../data/faixa-sazonal.json';
 
 interface Props {
   title: string;
@@ -109,6 +110,16 @@ const caminhoIdioma = (code: Lang) =>
   paginaSoPt && code !== 'pt'
     ? getLocalizedPath('/', code)
     : getLocalizedPath(Astro.url.pathname, code);
+
+// Faixa sazonal fina no topo de todas as páginas. Para trocar o
+// tema (ex.: Carnaval), basta editar src/data/faixa-sazonal.json:
+// "ativa": false esconde a faixa; "href" é o caminho em português
+// (o prefixo do idioma é adicionado aqui); "textos" tem o texto
+// de cada idioma.
+const textoFaixa =
+  (faixaSazonal.textos as Record<string, string>)[lang] ??
+  faixaSazonal.textos.pt;
+const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
 ---
 
 <!doctype html>
@@ -182,6 +193,14 @@ const caminhoIdioma = (code: Lang) =>
     <script async defer src="https://widget.getyourguide.com/dist/pa.umd.production.min.js" data-gyg-partner-id="GNC9WBP"></script>
   </head>
   <body class="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased">
+    {faixaSazonal.ativa && (
+      <a
+        href={hrefFaixa}
+        class="block bg-amber-400 px-4 py-2 text-center text-sm font-extrabold text-blue-950 transition hover:bg-amber-300"
+      >
+        {textoFaixa} <span aria-hidden="true">→</span>
+      </a>
+    )}
     <header class="sticky top-0 z-10 border-b border-blue-900 bg-blue-950 text-white shadow-sm">
       <div class="flex w-full items-center justify-between px-4 py-3 sm:px-8 lg:px-12">
         <a href={getLocalizedPath('/', lang)} class="flex shrink-0 items-center gap-2.5">
