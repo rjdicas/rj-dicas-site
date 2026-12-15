@@ -1,5 +1,6 @@
 ---
 import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
+import InstagramCarrossel from './InstagramCarrossel.astro';
 
 interface Props {
   url: string;
@@ -12,10 +13,12 @@ const t = UI[lang].reel;
 
 const match = url.match(/\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
 const codigo = match ? match[2] : null;
-const embedUrl = codigo ? `https://www.instagram.com/reel/${codigo}/embed/` : null;
+const embedUrl = codigo
+  ? `https://www.instagram.com/${match[1] === 'p' ? 'p' : 'reel'}/${codigo}/embed/`
+  : null;
 ---
 
-{embedUrl && (
+{embedUrl ? (
   <section class="my-6 flex flex-col items-center lg:my-4">
     <div class="w-full max-w-[340px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <iframe
@@ -37,4 +40,6 @@ const embedUrl = codigo ? `https://www.instagram.com/reel/${codigo}/embed/` : nu
       {t.openApp}
     </a>
   </section>
+) : (
+  <InstagramCarrossel lang={lang} />
 )}
