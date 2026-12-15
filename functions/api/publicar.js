@@ -1890,30 +1890,87 @@ export async function onRequestPost(context) {
       return jsonResponse({ ok: true, arquivos: files.map((f) => f.path) });
     }
 
-    if (body.action === 'destaques_salvar') {
+    if (body.action === 'home_blocos_salvar') {
       if (autenticado.papel !== 'admin') {
-        return jsonResponse({ error: 'Só o administrador altera os destaques.' }, 403);
+        return jsonResponse({ error: 'Só o administrador altera os blocos da home.' }, 403);
       }
-      if (!Array.isArray(body.destaques) || body.destaques.length > 10) {
-        throw new HttpError('Envie a lista de destaques (máximo 10 guias).');
+      const entrada = body.blocos;
+      if (!entrada || typeof entrada !== 'object' || Array.isArray(entrada)) {
+        throw new HttpError('Envie os blocos da home.');
       }
-      const slugs = [];
-      for (const item of body.destaques) {
-        if (typeof item !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item)) {
-          throw new HttpError('Slug de guia inválido na lista de destaques.');
+      const limites = { emAlta: 4, classicos: 12, bateVolta: 8 };
+      const camposPorSecao = {
+        emAlta: ['linhas', 'titulos'],
+        classicos: ['linhas'],
+        bateVolta: ['nomes'],
+      };
+      const idiomasBlocos = ['pt', 'en', 'es', 'fr', 'ja', 'zh'];
+      const blocos = {};
+      for (const secao of Object.keys(limites)) {
+        const lista = entrada[secao];
+        if (!Array.isArray(lista) || lista.length > limites[secao]) {
+          throw new HttpError(
+            'Lista inválida em ' + secao + ' (máximo ' + limites[secao] + ' itens).'
+          );
         }
-        if (!slugs.includes(item)) slugs.push(item);
+        const vistos = new Set();
+        blocos[secao] = lista.map((item) => {
+          if (
+            !item || typeof item !== 'object' ||
+            typeof item.slug !== 'string' ||
+            !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(item.slug)
+          ) {
+            throw new HttpError('Slug de guia inválido nos blocos da home.');
+          }
+          if (vistos.has(item.slug)) {
+            throw new HttpError('Guia repetido no mesmo bloco da home: ' + item.slug);
+          }
+          vistos.add(item.slug);
+          const saida = { slug: item.slug };
+          if (secao === 'emAlta' && item.href) {
+            const href = typeof item.href === 'string' ? item.href.trim() : '';
+            if (!/^\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*)*\/?$/.test(href)) {
+              throw new HttpError('Link inválido no Em alta agora: use um caminho do site, ex.: /natal-no-rio');
+            }
+            saida.href = href;
+          }
+          for (const campo of camposPorSecao[secao]) {
+            const origem = item[campo];
+            if (origem != null && (typeof origem !== 'object' || Array.isArray(origem))) {
+              throw new HttpError('Texto inválido nos blocos da home.');
+            }
+            const textos = {};
+            for (const idioma of idiomasBlocos) {
+              const valor = origem ? origem[idioma] : null;
+              if (valor == null) continue;
+              if (typeof valor !== 'string') {
+                throw new HttpError('Texto inválido nos blocos da home.');
+              }
+              const limpo = valor.trim();
+              const maximo = campo === 'linhas' ? 160 : 120;
+              if (limpo.length > maximo) {
+                throw new HttpError('Texto longo demais nos blocos da home (máximo ' + maximo + ' caracteres).');
+              }
+              if (limpo) textos[idioma] = limpo;
+            }
+            if (campo !== 'titulos' && !textos.pt) {
+              throw new HttpError('Preencha o texto em português de todos os itens dos blocos da home.');
+            }
+            if (Object.keys(textos).length) saida[campo] = textos;
+          }
+          return saida;
+        });
       }
       const { owner, repo, branch, token } = githubEnv(env);
       await criarCommitAtomico({
         owner, repo, branch, token,
         files: [{
-          path: 'src/data/destaques.json',
-          contentBase64: toBase64Utf8(JSON.stringify({ destaques: slugs }, null, 2) + '\n'),
+          path: 'src/data/home-blocos.json',
+          contentBase64: toBase64Utf8(JSON.stringify(blocos, null, 2) + '\n'),
         }],
-        message: 'Atualiza destaques da home',
+        message: 'Atualiza blocos da home pelo admin',
       });
-      return jsonResponse({ ok: true, destaques: slugs });
+      return jsonResponse({ ok: true, blocos });
     }
 
     if (body.action === 'gerar_ia') {

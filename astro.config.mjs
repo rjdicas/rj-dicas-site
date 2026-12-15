@@ -79,6 +79,7 @@ const paginasDeListagem = new Set([
   '/o-que-fazer-no-rio/',
   '/passeios-gratis-no-rio/',
   '/rio-com-criancas/',
+  '/todos-os-guias/',
 ]);
 
 

@@ -63,6 +63,18 @@ const rotulosAutor: Record<
 };
 const r = rotulosAutor[lang];
 
+// Barra fixa do celular (Compartilhar / Como chegar) e serviço
+// rápido compacto no topo do guia.
+const rotulosBarra: Record<Lang, { compartilhar: string; comoChegar: string; linkCopiado: string }> = {
+  pt: { compartilhar: 'Compartilhar', comoChegar: 'Como chegar', linkCopiado: 'Link copiado!' },
+  en: { compartilhar: 'Share', comoChegar: 'How to get there', linkCopiado: 'Link copied!' },
+  es: { compartilhar: 'Compartir', comoChegar: 'Cómo llegar', linkCopiado: '¡Enlace copiado!' },
+  fr: { compartilhar: 'Partager', comoChegar: 'Comment y aller', linkCopiado: 'Lien copié !' },
+  ja: { compartilhar: 'シェア', comoChegar: 'アクセス', linkCopiado: 'リンクをコピーしました' },
+  zh: { compartilhar: '分享', comoChegar: '如何到达', linkCopiado: '链接已复制' },
+};
+const rb = rotulosBarra[lang];
+
 // Breadcrumbs: Início › Região › guia (visual + JSON-LD).
 const rotulosInicio: Record<Lang, string> = { pt: 'Início', en: 'Home', es: 'Inicio', fr: 'Accueil', ja: 'ホーム', zh: '首页' };
 const nomesRegiao: Record<string, Record<Lang, string>> = {
@@ -460,6 +472,26 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
       </p>
     </header>
 
+    {/* Serviço rápido compacto no topo (celular/tablet): endereço,
+        horário e preço sem precisar rolar. No computador, o cartão
+        completo fica na lateral fixa. */}
+    <section class="mb-6 rounded-2xl border border-amber-300 bg-amber-50 p-4 shadow-sm lg:hidden" aria-label={t.service.heading}>
+      <h2 class="text-sm font-extrabold uppercase tracking-wide text-blue-950">{t.service.heading}</h2>
+      <dl class="mt-2 space-y-1.5 text-sm text-slate-800">
+        <div class="flex gap-2"><dt aria-hidden="true">📍</dt><dd>{dica.data.servico.endereco}</dd></div>
+        <div class="flex gap-2"><dt aria-hidden="true">🕐</dt><dd>{dica.data.servico.horario}</dd></div>
+        <div class="flex gap-2"><dt aria-hidden="true">🎟️</dt><dd class="font-semibold">{dica.data.servico.ingresso}</dd></div>
+      </dl>
+      <a
+        href={dica.data.servico.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-3 flex w-full items-center justify-center rounded-xl bg-blue-950 px-4 py-2.5 text-sm font-extrabold text-amber-400 shadow-sm transition hover:bg-blue-900"
+      >
+        {rb.comoChegar} →
+      </a>
+    </section>
+
     {dica.data.acessibilidade && dica.data.acessibilidade.length > 0 && (
       <section class="mb-6 rounded-2xl border border-blue-200 bg-blue-50 p-5" aria-label={rotulosAcessibilidade.titulo}>
         <h2 class="text-base font-extrabold text-blue-950">♿ {rotulosAcessibilidade.titulo}</h2>
@@ -587,7 +619,7 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
       </div>
 
       <div class="order-1 lg:order-2 lg:col-span-4">
-        <div class="[&>aside]:mt-0">
+        <div class="[&>aside]:mt-0 lg:sticky lg:top-24">
           <CartaoServico
             {...dica.data.servico}
             titulo={dica.data.title}
@@ -656,6 +688,33 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
     </section>
   )}
 
+  {/* Barra fixa do celular: Compartilhar + Como chegar sempre à mão. */}
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pt-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden" style="padding-bottom: calc(0.5rem + env(safe-area-inset-bottom))">
+    <div class="mx-auto grid max-w-xl grid-cols-2 gap-2">
+      <button
+        id="barra-compartilhar"
+        type="button"
+        data-rotulo={rb.compartilhar}
+        data-copiado={rb.linkCopiado}
+        data-titulo={dica.data.title}
+        class="flex items-center justify-center gap-2 rounded-xl border border-blue-950 bg-white px-4 py-2.5 text-sm font-extrabold text-blue-950 transition active:scale-[0.98]"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>
+        <span id="barra-compartilhar-texto">{rb.compartilhar}</span>
+      </button>
+      <a
+        href={dica.data.servico.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-extrabold text-blue-950 shadow-sm transition hover:bg-amber-300 active:scale-[0.98]"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        {rb.comoChegar}
+      </a>
+    </div>
+  </div>
+  <div class="h-16 lg:hidden" aria-hidden="true"></div>
+
   <script is:inline>
     // Mede cliques nos cartões de afiliados no GA4 (só registra se o
     // visitante aceitou os cookies; sem aceite, o gtag descarta).
@@ -670,5 +729,27 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
         }
       });
     });
+    // Botão Compartilhar da barra fixa do celular: usa a folha de
+    // compartilhamento do aparelho; sem ela, copia o link.
+    var btnCompartilhar = document.getElementById('barra-compartilhar');
+    if (btnCompartilhar) {
+      btnCompartilhar.addEventListener('click', function () {
+        var url = window.location.href;
+        var titulo = btnCompartilhar.getAttribute('data-titulo') || document.title;
+        if (navigator.share) {
+          navigator.share({ title: titulo, url: url }).catch(function () {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(url).then(function () {
+            var texto = document.getElementById('barra-compartilhar-texto');
+            if (texto) {
+              texto.textContent = btnCompartilhar.getAttribute('data-copiado') || 'OK';
+              window.setTimeout(function () {
+                texto.textContent = btnCompartilhar.getAttribute('data-rotulo') || '';
+              }, 2000);
+            }
+          });
+        }
+      });
+    }
   </script>
 </BaseLayout>

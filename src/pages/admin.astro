@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { getCollection } from 'astro:content';
-import dadosDestaques from '../data/destaques.json';
+import dadosBlocosHome from '../data/home-blocos.json';
 
 const guiasPt = (await getCollection('dicas'))
   .filter((dica) => dica.id.startsWith('pt/'))
@@ -83,22 +83,20 @@ const guiasPt = (await getCollection('dicas'))
       </div>
 
       <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 class="text-sm font-extrabold text-blue-950">Destaques da home</h2>
+        <h2 class="text-sm font-extrabold text-blue-950">Blocos da home</h2>
         <p class="mt-1 text-xs text-slate-600">
-          Estes guias aparecem no carrossel "Em destaque" da página inicial,
-          nesta ordem. Use as setas para reordenar. Depois de salvar, leva
-          cerca de 1 minuto para aparecer no site.
+          Edite os blocos "Em alta agora", "Clássicos do Rio" e
+          "Bate e volta saindo do Rio" da página inicial: escolha o guia
+          (a foto vem dele), reordene com as setas e ajuste os textos.
+          Tradução em branco usa o português — ao trocar um cartão,
+          apague as traduções antigas dele. Depois de salvar, leva cerca
+          de 1 minuto para aparecer no site.
         </p>
-        <div id="lista-destaques" class="mt-3 grid gap-2 text-sm"></div>
-        <label class="mt-4 block text-xs font-bold uppercase tracking-wider text-slate-700">Adicionar guia aos destaques</label>
-        <div class="mt-1 flex gap-2">
-          <select id="select-guia" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"></select>
-          <button id="btn-add-destaque" class="shrink-0 rounded-xl bg-slate-200 px-4 py-2 text-xs font-extrabold">Adicionar</button>
-        </div>
-        <button id="btn-destaques" class="mt-4 rounded-xl bg-blue-950 px-4 py-2.5 text-xs font-extrabold text-amber-400">Salvar destaques</button>
-        <p id="destaques-status" class="mt-2 text-xs font-semibold text-slate-600"></p>
+        <div id="editor-blocos-home" class="mt-4 grid gap-6"></div>
+        <button id="btn-blocos-home" class="mt-5 rounded-xl bg-blue-950 px-4 py-2.5 text-xs font-extrabold text-amber-400">Salvar blocos da home</button>
+        <p id="blocos-home-status" class="mt-2 text-xs font-semibold text-slate-600"></p>
       </div>
-      <script type="application/json" id="dados-destaques" set:html={JSON.stringify({ guias: guiasPt, destaques: dadosDestaques.destaques })}></script>
+      <script type="application/json" id="dados-blocos-home" set:html={JSON.stringify({ guias: guiasPt, blocos: dadosBlocosHome })}></script>
       <p id="admin-status" class="mt-3 text-xs font-semibold text-slate-600"></p>
     </div>
   </main>
@@ -242,60 +240,152 @@ const guiasPt = (await getCollection('dicas'))
     });
 
 
-    // --- Destaques da home ---
-    const dadosDest = JSON.parse(document.getElementById('dados-destaques')!.textContent || '{}');
-    const tituloPorSlug: Record<string, string> = {};
-    for (const g of dadosDest.guias || []) tituloPorSlug[g.slug] = g.titulo;
-    let destaques: string[] = [...(dadosDest.destaques || [])];
-    function desenharDestaques() {
-      const lista = $('lista-destaques');
-      lista.innerHTML = '';
-      if (!destaques.length) lista.textContent = 'Nenhum guia em destaque.';
-      destaques.forEach((slug, i) => {
-        const linha = document.createElement('div');
-        linha.className = 'flex items-center justify-between gap-2 rounded-xl bg-amber-50 px-3 py-2';
-        const info = document.createElement('span');
-        info.textContent = (i + 1) + 'º ' + (tituloPorSlug[slug] || slug);
-        const botoes = document.createElement('span');
-        botoes.className = 'flex shrink-0 gap-1';
-        const mk = (rotulo: string, fn: () => void) => {
-          const b = document.createElement('button');
-          b.textContent = rotulo;
-          b.className = 'rounded-lg bg-white px-2.5 py-1 text-xs font-extrabold shadow-sm';
-          b.onclick = fn;
-          return b;
-        };
-        botoes.append(
-          mk('↑', () => { if (i > 0) { [destaques[i - 1], destaques[i]] = [destaques[i], destaques[i - 1]]; desenharDestaques(); } }),
-          mk('↓', () => { if (i < destaques.length - 1) { [destaques[i + 1], destaques[i]] = [destaques[i], destaques[i + 1]]; desenharDestaques(); } }),
-          mk('Remover', () => { destaques.splice(i, 1); desenharDestaques(); }),
-        );
-        linha.append(info, botoes);
-        lista.append(linha);
-      });
-      const select = $('select-guia') as HTMLSelectElement;
-      select.innerHTML = '';
-      for (const g of dadosDest.guias || []) {
-        if (destaques.includes(g.slug)) continue;
-        const opt = document.createElement('option');
-        opt.value = g.slug;
-        opt.textContent = g.titulo;
-        select.append(opt);
+    // --- Blocos da home (Em alta agora, Clássicos, Bate e volta) ---
+    const dadosBlocos = JSON.parse(document.getElementById('dados-blocos-home')!.textContent || '{}');
+    const idiomasBlocos: [string, string][] = [
+      ['en', 'Inglês'], ['es', 'Espanhol'], ['fr', 'Francês'],
+      ['ja', 'Japonês'], ['zh', 'Chinês'],
+    ];
+    const secoesBlocos: any[] = [
+      {
+        chave: 'emAlta', rotulo: '🔥 Em alta agora', max: 4, comHref: true,
+        ajuda: 'Cartões grandes sazonais (ex.: Natal e Réveillon). O título é opcional: em branco, usa o título do guia. O link também é opcional: em branco, abre a página do guia.',
+        campos: [['titulos', 'Título do cartão (opcional)'], ['linhas', 'Linha útil']],
+      },
+      {
+        chave: 'classicos', rotulo: '⭐ Clássicos do Rio', max: 12, comHref: false,
+        ajuda: 'Grade de guias curados, cada um com uma linha de preço ou dica.',
+        campos: [['linhas', 'Linha de preço/dica']],
+      },
+      {
+        chave: 'bateVolta', rotulo: '🚌 Bate e volta saindo do Rio', max: 8, comHref: false,
+        ajuda: 'Pílulas de destinos perto do Rio.',
+        campos: [['nomes', 'Nome na pílula']],
+      },
+    ];
+    const blocosHome: any = JSON.parse(JSON.stringify(dadosBlocos.blocos || {}));
+    for (const secao of secoesBlocos) {
+      if (!Array.isArray(blocosHome[secao.chave])) blocosHome[secao.chave] = [];
+    }
+    function campoBloco(item: any, campo: string, idioma: string, rotulo: string) {
+      if (!item[campo] || typeof item[campo] !== 'object') item[campo] = {};
+      const label = document.createElement('label');
+      label.className = 'block text-xs font-bold text-slate-600';
+      label.textContent = rotulo;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.value = item[campo][idioma] || '';
+      input.className = 'mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-normal';
+      input.addEventListener('input', () => { item[campo][idioma] = input.value; });
+      label.append(input);
+      return label;
+    }
+    function desenharBlocosHome() {
+      const editor = $('editor-blocos-home');
+      editor.innerHTML = '';
+      for (const secao of secoesBlocos) {
+        const lista: any[] = blocosHome[secao.chave];
+        const bloco = document.createElement('div');
+        const titulo = document.createElement('h3');
+        titulo.className = 'text-sm font-extrabold text-blue-950';
+        titulo.textContent = secao.rotulo + ' (' + lista.length + '/' + secao.max + ')';
+        const ajuda = document.createElement('p');
+        ajuda.className = 'mt-1 text-xs text-slate-600';
+        ajuda.textContent = secao.ajuda;
+        bloco.append(titulo, ajuda);
+        lista.forEach((item: any, i: number) => {
+          const cartao = document.createElement('div');
+          cartao.className = 'mt-3 grid gap-3 rounded-xl bg-amber-50 p-3';
+          const topo = document.createElement('div');
+          topo.className = 'flex items-center gap-2';
+          const select = document.createElement('select');
+          select.className = 'w-full rounded-xl border border-slate-300 px-3 py-2 text-sm';
+          const guias = [...(dadosBlocos.guias || [])];
+          if (!guias.some((g: any) => g.slug === item.slug)) {
+            guias.unshift({ slug: item.slug, titulo: item.slug });
+          }
+          for (const g of guias) {
+            const opt = document.createElement('option');
+            opt.value = g.slug;
+            opt.textContent = g.titulo;
+            select.append(opt);
+          }
+          select.value = item.slug;
+          select.addEventListener('change', () => { item.slug = select.value; });
+          const botoes = document.createElement('span');
+          botoes.className = 'flex shrink-0 gap-1';
+          const mk = (rotulo: string, fn: () => void) => {
+            const b = document.createElement('button');
+            b.textContent = rotulo;
+            b.className = 'rounded-lg bg-white px-2.5 py-1 text-xs font-extrabold shadow-sm';
+            b.onclick = fn;
+            return b;
+          };
+          botoes.append(
+            mk('↑', () => { if (i > 0) { [lista[i - 1], lista[i]] = [lista[i], lista[i - 1]]; desenharBlocosHome(); } }),
+            mk('↓', () => { if (i < lista.length - 1) { [lista[i + 1], lista[i]] = [lista[i], lista[i + 1]]; desenharBlocosHome(); } }),
+            mk('Remover', () => { lista.splice(i, 1); desenharBlocosHome(); }),
+          );
+          topo.append(select, botoes);
+          cartao.append(topo);
+          if (secao.comHref) {
+            const label = document.createElement('label');
+            label.className = 'block text-xs font-bold text-slate-600';
+            label.textContent = 'Link do cartão (opcional)';
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.placeholder = '/natal-no-rio — vazio abre a página do guia';
+            input.value = item.href || '';
+            input.className = 'mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-normal';
+            input.addEventListener('input', () => { item.href = input.value; });
+            label.append(input);
+            cartao.append(label);
+          }
+          for (const [campo, rotulo] of secao.campos) {
+            cartao.append(campoBloco(item, campo, 'pt', rotulo + ' (português)'));
+          }
+          const detalhes = document.createElement('details');
+          const resumo = document.createElement('summary');
+          resumo.className = 'cursor-pointer text-xs font-bold text-slate-600';
+          resumo.textContent = 'Traduções (opcional — em branco usa o português)';
+          detalhes.append(resumo);
+          const grade = document.createElement('div');
+          grade.className = 'mt-2 grid gap-3';
+          for (const [idioma, nomeIdioma] of idiomasBlocos) {
+            for (const [campo, rotulo] of secao.campos) {
+              grade.append(campoBloco(item, campo, idioma, rotulo + ' — ' + nomeIdioma));
+            }
+          }
+          detalhes.append(grade);
+          cartao.append(detalhes);
+          bloco.append(cartao);
+        });
+        if (lista.length < secao.max) {
+          const btnAdd = document.createElement('button');
+          btnAdd.textContent = '+ Adicionar item';
+          btnAdd.className = 'mt-3 rounded-xl bg-slate-200 px-4 py-2 text-xs font-extrabold';
+          btnAdd.onclick = () => {
+            const usados = new Set(lista.map((item: any) => item.slug));
+            const livre = (dadosBlocos.guias || []).find((g: any) => !usados.has(g.slug));
+            const novo: any = { slug: livre ? livre.slug : '' };
+            for (const [campo] of secao.campos) novo[campo] = { pt: '' };
+            lista.push(novo);
+            desenharBlocosHome();
+          };
+          bloco.append(btnAdd);
+        }
+        editor.append(bloco);
       }
     }
-    desenharDestaques();
-    $('btn-add-destaque').addEventListener('click', () => {
-      const slug = ($('select-guia') as HTMLSelectElement).value;
-      if (slug && !destaques.includes(slug)) { destaques.push(slug); desenharDestaques(); }
-    });
-    $('btn-destaques').addEventListener('click', async () => {
-      const statusDest = $('destaques-status');
+    desenharBlocosHome();
+    $('btn-blocos-home').addEventListener('click', async () => {
+      const statusBlocos = $('blocos-home-status');
       try {
-        statusDest.textContent = 'Salvando…';
-        await api({ action: 'destaques_salvar', destaques });
-        statusDest.textContent = 'Destaques salvos! Em cerca de 1 minuto aparecem na home.';
+        statusBlocos.textContent = 'Salvando…';
+        await api({ action: 'home_blocos_salvar', blocos: blocosHome });
+        statusBlocos.textContent = 'Blocos da home salvos! Em cerca de 1 minuto aparecem na página inicial.';
       } catch (e: any) {
-        statusDest.textContent = e.message;
+        statusBlocos.textContent = e.message;
       }
     });
 

@@ -1,0 +1,179 @@
+{
+  "emAlta": [
+    {
+      "slug": "arvore-de-natal-lagoa-rodrigo-de-freitas-2026",
+      "href": "/natal-no-rio",
+      "linhas": {
+        "pt": "Árvore da Lagoa acesa até 6 de janeiro · grátis",
+        "en": "Lagoa Christmas tree lit until January 6 · free",
+        "es": "Árbol de la Lagoa encendido hasta el 6 de enero · gratis",
+        "fr": "Sapin de la Lagoa illuminé jusqu'au 6 janvier · gratuit",
+        "ja": "ラゴアのクリスマスツリーは1月6日まで点灯 · 無料",
+        "zh": "拉戈阿圣诞树亮灯至1月6日 · 免费"
+      },
+      "titulos": {
+        "pt": "Natal no Rio 2026",
+        "en": "Christmas in Rio 2026",
+        "es": "Navidad en Río 2026",
+        "fr": "Noël à Rio 2026",
+        "ja": "リオのクリスマス2026",
+        "zh": "里约2026圣诞节"
+      }
+    },
+    {
+      "slug": "reveillon-de-copacabana",
+      "linhas": {
+        "pt": "Fogos de 19 balsas · metrô só com passaporte de R$ 15,80",
+        "en": "Fireworks from 19 barges · metro only with the R$15.80 pass",
+        "es": "Fuegos desde 19 barcazas · metro solo con el pase de R$ 15,80",
+        "fr": "Feu d'artifice depuis 19 barges · métro uniquement avec le pass à 15,80 R$",
+        "ja": "19隻の台船から花火 · 地下鉄は15.80レアルのパス必須",
+        "zh": "19艘驳船烟花 · 地铁需15.80雷亚尔通票"
+      },
+      "titulos": {
+        "pt": "Réveillon 2027 em Copacabana",
+        "en": "New Year's Eve 2027 in Copacabana",
+        "es": "Año Nuevo 2027 en Copacabana",
+        "fr": "Nouvel An 2027 à Copacabana",
+        "ja": "コパカバーナで年越し2027",
+        "zh": "科帕卡巴纳2027跨年"
+      }
+    }
+  ],
+  "classicos": [
+    {
+      "slug": "cristo-redentor",
+      "linhas": {
+        "pt": "Trem a partir de R$ 139",
+        "en": "Train from R$139",
+        "es": "Tren desde R$ 139",
+        "fr": "Train à partir de 139 R$",
+        "ja": "登山電車139レアル〜",
+        "zh": "小火车139雷亚尔起"
+      }
+    },
+    {
+      "slug": "pao-de-acucar",
+      "linhas": {
+        "pt": "Bondinho a partir de R$ 205",
+        "en": "Cable car from R$205",
+        "es": "Teleférico desde R$ 205",
+        "fr": "Téléphérique à partir de 205 R$",
+        "ja": "ロープウェイ205レアル〜",
+        "zh": "缆车205雷亚尔起"
+      }
+    },
+    {
+      "slug": "escadaria-selaron",
+      "linhas": {
+        "pt": "Grátis · vá cedo para fotos sem fila",
+        "en": "Free · go early for photos without crowds",
+        "es": "Gratis · ve temprano para fotos sin fila",
+        "fr": "Gratuit · allez-y tôt pour des photos sans foule",
+        "ja": "無料 · 人混みを避けるなら朝早く",
+        "zh": "免费 · 早去拍照不用排队"
+      }
+    },
+    {
+      "slug": "santa-teresa",
+      "linhas": {
+        "pt": "Bonde R$ 20 ida e volta",
+        "en": "Tram R$20 round trip",
+        "es": "Tranvía R$ 20 ida y vuelta",
+        "fr": "Tramway 20 R$ aller-retour",
+        "ja": "路面電車往復20レアル",
+        "zh": "电车往返20雷亚尔"
+      }
+    },
+    {
+      "slug": "ilha-de-paqueta",
+      "linhas": {
+        "pt": "Barca de R$ 5 por trecho",
+        "en": "Ferry R$5 each way",
+        "es": "Barco R$ 5 por trayecto",
+        "fr": "Ferry 5 R$ par trajet",
+        "ja": "フェリー片道5レアル",
+        "zh": "渡轮单程5雷亚尔"
+      }
+    },
+    {
+      "slug": "mureta-da-urca",
+      "linhas": {
+        "pt": "Grátis · pôr do sol na Baía de Guanabara",
+        "en": "Free · sunset over Guanabara Bay",
+        "es": "Gratis · atardecer en la bahía de Guanabara",
+        "fr": "Gratuit · coucher de soleil sur la baie de Guanabara",
+        "ja": "無料 · グアナバラ湾の夕日",
+        "zh": "免费 · 瓜纳巴拉湾日落"
+      }
+    },
+    {
+      "slug": "ccbb-rio",
+      "linhas": {
+        "pt": "Exposições grátis no Centro",
+        "en": "Free exhibitions downtown",
+        "es": "Exposiciones gratis en el Centro",
+        "fr": "Expositions gratuites au centre-ville",
+        "ja": "中心部で無料の展覧会",
+        "zh": "市中心免费展览"
+      }
+    },
+    {
+      "slug": "parque-das-ruinas",
+      "linhas": {
+        "pt": "Grátis · vista 360° de Santa Teresa",
+        "en": "Free · 360° views from Santa Teresa",
+        "es": "Gratis · vista 360° desde Santa Teresa",
+        "fr": "Gratuit · vue à 360° depuis Santa Teresa",
+        "ja": "無料 · サンタテレーザから360°の眺め",
+        "zh": "免费 · 圣特雷莎360°全景"
+      }
+    }
+  ],
+  "bateVolta": [
+    {
+      "slug": "petropolis",
+      "nomes": {
+        "pt": "Petrópolis",
+        "en": "Petrópolis",
+        "es": "Petrópolis",
+        "fr": "Petrópolis",
+        "ja": "ペトロポリス",
+        "zh": "彼得罗波利斯"
+      }
+    },
+    {
+      "slug": "paraty",
+      "nomes": {
+        "pt": "Paraty",
+        "en": "Paraty",
+        "es": "Paraty",
+        "fr": "Paraty",
+        "ja": "パラチー",
+        "zh": "帕拉蒂"
+      }
+    },
+    {
+      "slug": "ilha-grande",
+      "nomes": {
+        "pt": "Ilha Grande",
+        "en": "Ilha Grande",
+        "es": "Ilha Grande",
+        "fr": "Ilha Grande",
+        "ja": "イーリャ・グランデ",
+        "zh": "大岛"
+      }
+    },
+    {
+      "slug": "arraial-do-cabo",
+      "nomes": {
+        "pt": "Arraial do Cabo",
+        "en": "Arraial do Cabo",
+        "es": "Arraial do Cabo",
+        "fr": "Arraial do Cabo",
+        "ja": "アハイアウ・ド・カボ",
+        "zh": "阿拉亚尔-杜卡布"
+      }
+    }
+  ]
+}
