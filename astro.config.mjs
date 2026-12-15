@@ -45,10 +45,10 @@ function lerDatasDosGuias() {
       }
 
       // Só olha o cabeçalho (frontmatter) do guia.
-      const cabecalho = texto.split(/^---[ \t]*$/m)[1] || '';
+      const cabecalho = texto.split(/^---[ \t]*\r?$/m)[1] || '';
       const lerData = (chave) => {
         const m = cabecalho.match(
-          new RegExp('^' + chave + ':\\s*"?([^"\\n]+)"?\\s*$', 'm')
+          new RegExp('^' + chave + ':\\s*"?([^"\\r\\n]+)"?[ \\t\\r]*$', 'm')
         );
         return m ? m[1].trim() : '';
       };
@@ -66,6 +66,20 @@ function lerDatasDosGuias() {
 }
 
 const datasDosGuias = lerDatasDosGuias();
+
+// Páginas de listagem (home, hubs, Natal e calendário) mudam quando um
+// guia novo entra ou é atualizado, então o lastmod delas é a data do
+// guia mais recente. As páginas institucionais (sobre, contato etc.)
+// seguem sem lastmod, que é opcional no sitemap.
+const dataMaisRecente = [...datasDosGuias.values()].sort().at(-1);
+const paginasDeListagem = new Set([
+  '/',
+  '/calendario-de-eventos/',
+  '/natal-no-rio/',
+  '/o-que-fazer-no-rio/',
+  '/passeios-gratis-no-rio/',
+  '/rio-com-criancas/',
+]);
 
 
 export default defineConfig({
@@ -87,7 +101,10 @@ export default defineConfig({
       // Data de atualização de cada guia no sitemap (lastmod).
       serialize(item) {
         const caminho = new URL(item.url).pathname;
-        const data = datasDosGuias.get(caminho);
+        const semIdioma = caminho.replace(/^\/(en|es|fr|ja|zh)(?=\/|$)/, '') || '/';
+        const data =
+          datasDosGuias.get(caminho) ||
+          (paginasDeListagem.has(semIdioma) ? dataMaisRecente : undefined);
         if (data) {
           item.lastmod = data;
         }
