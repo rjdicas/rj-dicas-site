@@ -28,13 +28,13 @@ const dicasDoIdioma = todasAsDicas
   );
 
 // Rótulos da seção de destaques por idioma.
-const rotulosDestaque: Record<Lang, { emDestaque: string; todosOsGuias: string }> = {
-  pt: { emDestaque: 'Em destaque', todosOsGuias: 'Todos os guias' },
-  en: { emDestaque: 'Featured', todosOsGuias: 'All guides' },
-  es: { emDestaque: 'Destacados', todosOsGuias: 'Todas las guías' },
-  fr: { emDestaque: 'À la une', todosOsGuias: 'Tous les guides' },
-  ja: { emDestaque: '注目', todosOsGuias: 'すべてのガイド' },
-  zh: { emDestaque: '精选', todosOsGuias: '全部指南' },
+const rotulosDestaque: Record<Lang, { emDestaque: string; recentes: string; verTodos: (n: number) => string; buscar: string }> = {
+  pt: { emDestaque: 'Em destaque', recentes: 'Guias recentes', verTodos: (n) => `Ver todos os ${n} guias`, buscar: 'Buscar' },
+  en: { emDestaque: 'Featured', recentes: 'Recent guides', verTodos: (n) => `See all ${n} guides`, buscar: 'Search' },
+  es: { emDestaque: 'Destacados', recentes: 'Guías recientes', verTodos: (n) => `Ver las ${n} guías`, buscar: 'Buscar' },
+  fr: { emDestaque: 'À la une', recentes: 'Guides récents', verTodos: (n) => `Voir les ${n} guides`, buscar: 'Rechercher' },
+  ja: { emDestaque: '注目', recentes: '新着ガイド', verTodos: (n) => `全${n}ガイドを見る`, buscar: '検索' },
+  zh: { emDestaque: '精选', recentes: '最新指南', verTodos: (n) => `查看全部 ${n} 篇指南`, buscar: '搜索' },
 };
 
 const rd = rotulosDestaque[lang];
@@ -51,98 +51,10 @@ const guiasEmDestaque = dicasDoIdioma
       ordemDestaques.indexOf(slugDoGuia(a.id)) -
       ordemDestaques.indexOf(slugDoGuia(b.id)),
   );
-const demaisGuias = dicasDoIdioma.filter(
-  (dica) => !ordemDestaques.includes(slugDoGuia(dica.id)),
-);
-
-// Rótulos das regiões novas (ainda não estão no arquivo de idiomas;
-// quando entrarem lá, estes textos servem de reserva).
-const rotulosRegioesNovas: Record<Lang, Record<string, string>> = {
-  pt: {
-    'arredores': 'Niterói e Arredores',
-    'regiao-serrana': 'Região Serrana',
-    'regiao-dos-lagos': 'Região dos Lagos',
-    'baixada-fluminense': 'Baixada Fluminense',
-    'costa-verde': 'Costa Verde',
-  },
-  en: {
-    'arredores': 'Niterói & Surroundings',
-    'regiao-serrana': 'Mountain Region',
-    'regiao-dos-lagos': 'Lakes Region',
-    'baixada-fluminense': 'Baixada Fluminense',
-    'costa-verde': 'Costa Verde',
-  },
-  es: {
-    'arredores': 'Niterói y alrededores',
-    'regiao-serrana': 'Región Serrana',
-    'regiao-dos-lagos': 'Región de los Lagos',
-    'baixada-fluminense': 'Baixada Fluminense',
-    'costa-verde': 'Costa Verde',
-  },
-  fr: {
-    'arredores': 'Niterói et environs',
-    'regiao-serrana': 'Région montagneuse',
-    'regiao-dos-lagos': 'Région des Lacs',
-    'baixada-fluminense': 'Baixada Fluminense',
-    'costa-verde': 'Costa Verde',
-  },
-  ja: {
-    'arredores': 'ニテロイと周辺',
-    'regiao-serrana': '山岳地域',
-    'regiao-dos-lagos': '湖水地方',
-    'baixada-fluminense': 'バイシャーダ・フルミネンセ',
-    'costa-verde': 'コスタ・ヴェルデ',
-  },
-  zh: {
-    'arredores': '尼泰罗伊及周边',
-    'regiao-serrana': '山区',
-    'regiao-dos-lagos': '湖区',
-    'baixada-fluminense': 'Baixada Fluminense',
-    'costa-verde': 'Costa Verde',
-  },
-};
-const rotuloRegiaoNova = (id: string) =>
-  (t.filters as Record<string, string>)[id] ??
-  rotulosRegioesNovas[lang][id] ??
-  id;
-
-// Filtros em dois grupos independentes: região e tipo de programa.
-// Dá para combinar um de cada (ex.: Zona Sul + Pôr do Sol).
-const rotulosGruposFiltro: Record<Lang, { regiao: string; programa: string }> = {
-  pt: { regiao: 'Região', programa: 'Estilo' },
-  en: { regiao: 'Region', programa: 'Style' },
-  es: { regiao: 'Región', programa: 'Estilo' },
-  fr: { regiao: 'Région', programa: 'Style' },
-  ja: { regiao: '地域', programa: 'スタイル' },
-  zh: { regiao: '地区', programa: '风格' },
-};
-const filtrosRegiao = [
-  { id: 'zona-sul', label: t.filters['zona-sul'] },
-  { id: 'centro', label: t.filters.centro },
-  { id: 'barra-zona-oeste', label: t.filters['barra-zona-oeste'] },
-  { id: 'zona-norte', label: t.filters['zona-norte'] },
-  { id: 'arredores', label: rotulosRegioesNovas[lang]['arredores'] },
-  { id: 'regiao-serrana', label: rotuloRegiaoNova('regiao-serrana') },
-  { id: 'regiao-dos-lagos', label: rotuloRegiaoNova('regiao-dos-lagos') },
-  { id: 'baixada-fluminense', label: rotuloRegiaoNova('baixada-fluminense') },
-  { id: 'costa-verde', label: rotuloRegiaoNova('costa-verde') },
-];
-const filtrosPrograma = [
-  { id: 'gratis', label: t.filters.gratis },
-  { id: 'metro', label: t.filters.metro },
-  { id: 'chuva', label: t.filters.chuva },
-  { id: 'criancas', label: t.filters.criancas },
-  { id: 'pordosol', label: t.filters.pordosol },
-];
-const rotulosAcessibilidadeFiltro: Record<string, { grupo: string; itens: Record<string, string> }> = {
-  pt: { grupo: 'Acessibilidade', itens: { cadeirantes: 'Acesso para cadeirantes', banheiro: 'Banheiro acessível', 'piso-tatil': 'Piso tátil / pessoa cega', libras: 'Libras / pessoa surda', 'meia-pcd': 'Meia/gratuidade PCD' } },
-  en: { grupo: 'Accessibility', itens: { cadeirantes: 'Wheelchair access', banheiro: 'Accessible restroom', 'piso-tatil': 'Tactile paving / blind visitors', libras: 'Sign language / deaf visitors', 'meia-pcd': 'Discounted/free entry (disabled)' } },
-  es: { grupo: 'Accesibilidad', itens: { cadeirantes: 'Acceso para silla de ruedas', banheiro: 'Baño accesible', 'piso-tatil': 'Piso táctil / personas ciegas', libras: 'Lengua de señas / personas sordas', 'meia-pcd': 'Entrada reducida/gratuita PCD' } },
-};
-const rotAcess = rotulosAcessibilidadeFiltro[lang] || rotulosAcessibilidadeFiltro.en;
-const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras', 'meia-pcd'].map(
-  (id) => ({ id, label: rotAcess.itens[id] })
-);
+// Seleção da home: os 8 guias mais recentes. A lista completa, com
+// busca e filtros, fica na página /todos-os-guias/.
+const guiasRecentes = dicasDoIdioma.slice(0, 8);
+const hrefTodosGuias = getLocalizedPath('/todos-os-guias', lang);
 
 // JSON-LD da home: site + organização (redes oficiais no sameAs).
 const schemaHome = {
@@ -254,18 +166,27 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
       {t.heroSubtitle}
     </p>
 
-    <div class="mt-5">
+    <form action={hrefTodosGuias} method="get" class="mt-5 flex gap-2">
       <input
         id="busca-input"
+        name="q"
         type="search"
         placeholder={t.searchPlaceholder}
-        class="w-full rounded-xl border-2 border-transparent bg-white px-4 py-3 text-base text-slate-900 placeholder-slate-400 shadow-sm focus:border-amber-400 focus:outline-none"
+        class="min-w-0 flex-1 rounded-xl border-2 border-transparent bg-white px-4 py-3 text-base text-slate-900 placeholder-slate-400 shadow-sm focus:border-amber-400 focus:outline-none"
       />
-    </div>
+      <button
+        type="submit"
+        aria-label={rd.buscar}
+        title={rd.buscar}
+        class="flex shrink-0 items-center justify-center rounded-xl bg-amber-400 px-4 text-blue-950 shadow-sm transition hover:bg-amber-300"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+    </form>
   </section>
 
   {eventosHoje.length > 0 && (
-    <section class="mb-6" aria-label={rh.titulo}>
+    <section id="hoje-no-rio" class="mb-6 scroll-mt-36" aria-label={rh.titulo}>
       <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-blue-950 sm:text-xl">
           <span aria-hidden="true">📅</span> {rh.titulo}
@@ -385,96 +306,13 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
   )}
 
   <h2 class="mb-3 text-lg font-extrabold tracking-tight text-blue-950 sm:text-xl">
-    {rd.todosOsGuias}
+    {rd.recentes}
   </h2>
 
-  <div class="mb-6 flex flex-wrap items-start gap-3">
-    {[
-      { grupo: 'regiao', rotulo: rotulosGruposFiltro[lang].regiao, opcoes: filtrosRegiao },
-      { grupo: 'programa', rotulo: rotulosGruposFiltro[lang].programa, opcoes: filtrosPrograma },
-      { grupo: 'acessibilidade', rotulo: '♿ ' + rotAcess.grupo, opcoes: filtrosAcessibilidade },
-    ].map((combo) => (
-      <div class="flex min-w-56 flex-1 items-center gap-2 sm:max-w-80">
-        <span class="shrink-0 text-xs font-extrabold uppercase tracking-wide text-slate-500">
-          {combo.rotulo}
-        </span>
-        <details data-combo={combo.grupo} data-todos={t.filters.todos} class="relative w-full">
-          <summary class="flex w-full cursor-pointer list-none items-center justify-between rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-blue-300 [&::-webkit-details-marker]:hidden">
-            <span data-combo-texto>{t.filters.todos}</span>
-            <span aria-hidden="true" class="text-xs">▾</span>
-          </summary>
-          <div class="absolute left-0 z-30 mt-2 w-64 max-w-[85vw] rounded-2xl border border-slate-200 bg-white p-3 shadow-lg">
-            {combo.opcoes.map((opcao) => (
-              <label class="flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-sm font-semibold text-slate-700 hover:bg-blue-50">
-                <input
-                  type="checkbox"
-                  data-filtro-grupo={combo.grupo}
-                  value={opcao.id}
-                  class="h-4 w-4 accent-blue-900"
-                />
-                {opcao.label}
-              </label>
-            ))}
-          </div>
-        </details>
-      </div>
-    ))}
-  </div>
-
-  <section id="lista-dicas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-    {/* Guias em destaque também entram na lista, escondidos: eles só
-        aparecem aqui quando a pessoa busca ou filtra, para a busca
-        encontrar todos os guias, não só os fora do carrossel. */}
-    {guiasEmDestaque.map((dica) => {
+  <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+    {guiasRecentes.map((dica) => {
       const slugLimpo = dica.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
       return (
-        <div
-          class="hidden"
-          data-card
-          data-filtro-card
-          data-destaque="true"
-          data-texto={`${dica.data.title} ${dica.data.bairro ?? ''} ${dica.data.description}`.toLowerCase()}
-          data-regiao={(dica.data.regiao ?? []).join(',')}
-          data-gratuito={String(dica.data.gratuito)}
-          data-metro={String(dica.data.pertoMetro)}
-          data-chuva={String(dica.data.diaDeChuva)}
-          data-criancas={String(dica.data.comCriancas)}
-          data-pordosol={String(dica.data.porDoSol)}
-          data-acessibilidade={(dica.data.acessibilidade ?? []).join(',')}
-        >
-          <CardDica
-            slug={slugLimpo}
-            lang={lang}
-            title={dica.data.title}
-            description={dica.data.description}
-            bairro={dica.data.bairro ?? ''}
-            regiao={(dica.data.regiao ?? []).join(',')}
-            gratuito={dica.data.gratuito}
-            pertoMetro={dica.data.pertoMetro}
-            diaDeChuva={dica.data.diaDeChuva}
-            comCriancas={dica.data.comCriancas}
-            porDoSol={dica.data.porDoSol}
-            cover={dica.data.cover}
-            coverAlt={dica.data.coverAlt}
-          />
-        </div>
-      );
-    })}
-    {demaisGuias.map((dica) => {
-      const slugLimpo = dica.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
-      return (
-        <div
-          data-card
-          data-filtro-card
-          data-texto={`${dica.data.title} ${dica.data.bairro ?? ''} ${dica.data.description}`.toLowerCase()}
-          data-regiao={(dica.data.regiao ?? []).join(',')}
-          data-gratuito={String(dica.data.gratuito)}
-          data-metro={String(dica.data.pertoMetro)}
-          data-chuva={String(dica.data.diaDeChuva)}
-          data-criancas={String(dica.data.comCriancas)}
-          data-pordosol={String(dica.data.porDoSol)}
-          data-acessibilidade={(dica.data.acessibilidade ?? []).join(',')}
-        >
         <CardDica
           slug={slugLimpo}
           lang={lang}
@@ -490,20 +328,17 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
           cover={dica.data.cover}
           coverAlt={dica.data.coverAlt}
         />
-        </div>
       );
     })}
   </section>
 
-  <div id="sem-resultados" class="hidden py-12 text-center">
-    <p class="text-sm text-slate-500">{t.noResults}</p>
-    <button
-      id="limpar-filtros-btn"
-      type="button"
-      class="mt-3 rounded-full bg-blue-900 px-4 py-1.5 text-xs font-bold text-amber-300 shadow-sm transition hover:bg-blue-800"
+  <div class="mt-6 text-center">
+    <a
+      href={hrefTodosGuias}
+      class="inline-block rounded-full bg-blue-950 px-6 py-3 text-sm font-extrabold text-amber-400 shadow-sm transition hover:bg-blue-900"
     >
-      {t.filters.clear}
-    </button>
+      {rd.verTodos(dicasDoIdioma.length)} →
+    </a>
   </div>
   <style>
     /* Faixa deslizante: o trilho tem 4 cópias idênticas do texto e
@@ -580,85 +415,6 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
 </BaseLayout>
 
 <script>
-  const input = document.getElementById('busca-input') as HTMLInputElement;
-  const cards = document.querySelectorAll<HTMLElement>('[data-filtro-card]');
-  const vazio = document.getElementById('sem-resultados');
-  const limparBtn = document.getElementById('limpar-filtros-btn');
-  const caixas = document.querySelectorAll<HTMLInputElement>('[data-filtro-grupo]');
-
-  // Filtros com múltiplas marcações: dentro de Região vale OU
-  // (Zona Sul OU Centro); em Estilo e Acessibilidade vale E
-  // (com crianças E acessível). Entre grupos, sempre E.
-  function marcados(grupo: string): string[] {
-    return Array.from(caixas)
-      .filter((caixa) => caixa.dataset.filtroGrupo === grupo && caixa.checked)
-      .map((caixa) => caixa.value);
-  }
-
-  function atualizarTextosCombos() {
-    document.querySelectorAll<HTMLElement>('[data-combo]').forEach((combo) => {
-      const grupo = combo.dataset.combo || '';
-      const texto = combo.querySelector('[data-combo-texto]');
-      if (!texto) return;
-      const sel = Array.from(caixas).filter(
-        (caixa) => caixa.dataset.filtroGrupo === grupo && caixa.checked
-      );
-      if (!sel.length) {
-        texto.textContent = combo.dataset.todos || 'Todos';
-      } else if (sel.length === 1) {
-        texto.textContent = sel[0].closest('label')?.textContent?.trim() || '';
-      } else {
-        texto.textContent = sel.length + ' selecionados';
-      }
-    });
-  }
-
-  function atualizarLista() {
-    const termo = input.value.trim().toLowerCase();
-    const regioes = marcados('regiao');
-    const programas = marcados('programa');
-    const acessos = marcados('acessibilidade');
-    let visiveis = 0;
-
-    cards.forEach((card) => {
-      const texto = card.dataset.texto || '';
-      const regiao = (card.dataset.regiao || '').split(',').filter(Boolean);
-      const acessibilidade = (card.dataset.acessibilidade || '').split(',').filter(Boolean);
-      const selos: Record<string, boolean> = {
-        gratis: card.dataset.gratuito === 'true',
-        metro: card.dataset.metro === 'true',
-        chuva: card.dataset.chuva === 'true',
-        criancas: card.dataset.criancas === 'true',
-        pordosol: card.dataset.pordosol === 'true',
-      };
-
-      const bateTexto = !termo || texto.includes(termo);
-      const bateRegiao = !regioes.length || regioes.some((r) => regiao.includes(r));
-      const batePrograma = programas.every((p) => selos[p]);
-      const bateAcessibilidade = acessos.every((a) => acessibilidade.includes(a));
-
-      const ehDestaque = card.dataset.destaque === 'true';
-      const buscandoOuFiltrando =
-        termo.length > 0 || regioes.length > 0 || programas.length > 0 || acessos.length > 0;
-
-      if (
-        bateTexto &&
-        bateRegiao &&
-        batePrograma &&
-        bateAcessibilidade &&
-        (!ehDestaque || buscandoOuFiltrando)
-      ) {
-        card.classList.remove('hidden');
-        visiveis++;
-      } else {
-        card.classList.add('hidden');
-      }
-    });
-
-    vazio?.classList.toggle('hidden', visiveis > 0);
-    atualizarTextosCombos();
-  }
-
   const carrossel = document.getElementById('destaque-carrossel') as HTMLElement | null;
   const btnPrev = document.getElementById('destaque-prev') as HTMLButtonElement | null;
   const btnNext = document.getElementById('destaque-next') as HTMLButtonElement | null;
@@ -706,21 +462,4 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
   }, { passive: true });
 
   iniciarAuto();
-
-  input?.addEventListener('input', atualizarLista);
-
-  caixas.forEach((caixa) => caixa.addEventListener('change', atualizarLista));
-
-  // Fecha os combos ao clicar fora deles.
-  document.addEventListener('click', (evento) => {
-    document.querySelectorAll<HTMLDetailsElement>('[data-combo][open]').forEach((combo) => {
-      if (!combo.contains(evento.target as Node)) combo.removeAttribute('open');
-    });
-  });
-
-  limparBtn?.addEventListener('click', () => {
-    if (input) input.value = '';
-    caixas.forEach((caixa) => { caixa.checked = false; });
-    atualizarLista();
-  });
 </script>
