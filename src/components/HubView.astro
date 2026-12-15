@@ -17,6 +17,11 @@ interface Props {
 }
 
 const { titulo, descricao, intro, filtro, lang = 'pt', slugs, linkExtra } = Astro.props;
+// Hub Natal (slugs das árvores de Natal): og:image própria; os demais
+// hubs seguem com a og-default do BaseLayout.
+const ogImage = slugs?.some((slug) => slug.includes('arvore-de-natal'))
+  ? '/og-natal.jpg'
+  : undefined;
 const prefixo = lang === 'pt' ? '' : `/${lang}`;
 
 const todas = await getCollection('dicas');
@@ -102,7 +107,7 @@ const outrosHubs = [
 ];
 ---
 
-<BaseLayout lang={lang as any} title={`${titulo} | Dicas Rio`} description={descricao}>
+<BaseLayout lang={lang as any} title={`${titulo} | Dicas Rio`} description={descricao} image={ogImage}>
   <script type="application/ld+json" set:html={JSON.stringify(listaSchema)} />
 
   <section class="mb-6 rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-5 text-white shadow-sm sm:p-8">
