@@ -113,7 +113,10 @@ interface EventoHome {
   hora?: string;
   local?: string;
   preco?: string;
-  traducoes?: Record<string, { nome?: string; preco?: string }>;
+  descricao?: string;
+  link?: string;
+  guia?: string;
+  traducoes?: Record<string, { nome?: string; preco?: string; descricao?: string }>;
 }
 const partesHoje = new Intl.DateTimeFormat('en-US', {
   timeZone: 'America/Sao_Paulo',
@@ -132,6 +135,18 @@ const nomeEventoHome = (evento: EventoHome) =>
   evento.traducoes?.[lang]?.nome || evento.nome;
 const precoEventoHome = (evento: EventoHome) =>
   evento.traducoes?.[lang]?.preco || evento.preco;
+const descricaoEventoHome = (evento: EventoHome) =>
+  evento.traducoes?.[lang]?.descricao || evento.descricao || '';
+// Rótulos do popup "Saiba mais" (mesmos do calendário).
+const rotulosPopup: Record<Lang, { saibaMais: string; siteOficial: string; verGuia: string; fechar: string; agenda: string; google: string }> = {
+  pt: { saibaMais: 'Saiba mais', siteOficial: 'Site oficial', verGuia: 'Ver o guia', fechar: 'Fechar', agenda: 'Adicionar à agenda:', google: 'Google Agenda' },
+  en: { saibaMais: 'Learn more', siteOficial: 'Official website', verGuia: 'See the guide', fechar: 'Close', agenda: 'Add to calendar:', google: 'Google Calendar' },
+  es: { saibaMais: 'Saber más', siteOficial: 'Sitio oficial', verGuia: 'Ver la guía', fechar: 'Cerrar', agenda: 'Añadir al calendario:', google: 'Google Calendar' },
+  fr: { saibaMais: 'En savoir plus', siteOficial: 'Site officiel', verGuia: 'Voir le guide', fechar: 'Fermer', agenda: 'Ajouter au calendrier :', google: 'Google Agenda' },
+  ja: { saibaMais: '詳しく見る', siteOficial: '公式サイト', verGuia: 'ガイドを見る', fechar: '閉じる', agenda: 'カレンダーに追加：', google: 'Googleカレンダー' },
+  zh: { saibaMais: '了解更多', siteOficial: '官方网站', verGuia: '查看指南', fechar: '关闭', agenda: '添加到日历：', google: 'Google 日历' },
+};
+const rp = rotulosPopup[lang];
 const rotulosHoje: Record<Lang, { titulo: string; verCalendario: string; hoje: string }> = {
   pt: { titulo: 'Hoje no Rio', verCalendario: 'Ver calendário completo', hoje: 'Hoje' },
   en: { titulo: 'Today in Rio', verCalendario: 'See the full calendar', hoje: 'Today' },
@@ -254,8 +269,48 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
                 <span aria-hidden="true">🎟️</span> {precoEventoHome(evento)}
               </p>
             )}
+            <p class="mt-2.5 text-sm font-bold">
+              <button
+                type="button"
+                data-saiba-mais-home
+                data-nome={nomeEventoHome(evento)}
+                data-quando={`${evento.data.split('-').reverse().join('/')}${evento.hora ? ' · ' + evento.hora : ''}`}
+                data-local={evento.local || ''}
+                data-preco={precoEventoHome(evento) || ''}
+                data-descricao={descricaoEventoHome(evento)}
+                data-link={evento.link || ''}
+                data-data={evento.data}
+                data-hora={evento.hora || ''}
+                data-guia={evento.guia ? getLocalizedPath(`/${evento.guia}`, lang) : ''}
+                class="text-blue-900 underline decoration-amber-400 decoration-2 underline-offset-4 transition hover:text-blue-700"
+              >
+                {rp.saibaMais} →
+              </button>
+            </p>
           </article>
         ))}
+      </div>
+
+      <div id="popup-evento-home" class="fixed inset-0 z-50 hidden items-end justify-center bg-blue-950/60 p-3 sm:items-center">
+        <div class="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
+          <div class="flex items-start justify-between gap-3">
+            <h2 id="popup-home-nome" class="text-lg font-extrabold leading-snug text-blue-950"></h2>
+            <button type="button" id="popup-home-fechar" aria-label={rp.fechar} class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-lg font-bold text-slate-600 transition hover:bg-amber-400 hover:text-blue-950">✕</button>
+          </div>
+          <p id="popup-home-quando" class="mt-2 text-sm font-bold text-sky-700"></p>
+          <p id="popup-home-local" class="mt-1 text-sm text-slate-600"></p>
+          <p id="popup-home-preco" class="mt-1 text-sm font-semibold text-slate-700"></p>
+          <p id="popup-home-descricao" class="mt-3 text-sm leading-relaxed text-slate-700"></p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a id="popup-home-link" href="#" target="_blank" rel="noopener" class="hidden rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white transition hover:bg-sky-800">{rp.siteOficial}</a>
+            <a id="popup-home-guia" href="#" class="hidden rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950 transition hover:bg-amber-500">{rp.verGuia}</a>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
+            <span class="text-xs font-bold uppercase tracking-wide text-slate-500">{rp.agenda}</span>
+            <a id="popup-home-google" href="#" target="_blank" rel="noopener" class="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-bold text-slate-700 transition hover:border-amber-400 hover:text-blue-950">{rp.google}</a>
+            <button type="button" id="popup-home-apple" class="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-bold text-slate-700 transition hover:border-amber-400 hover:text-blue-950">Apple / iPhone</button>
+          </div>
+        </div>
       </div>
     </section>
   )}
@@ -431,3 +486,62 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
     }
   </style>
 </BaseLayout>
+
+<script>
+  // Popup "Saiba mais" dos cartões do "Hoje no Rio" (mesmo
+  // detalhamento do calendário: descrição, site oficial, guia
+  // relacionado e botões de agenda).
+  const popupHome = document.getElementById('popup-evento-home');
+  const fecharPopupHome = () => { popupHome?.classList.add('hidden'); popupHome?.classList.remove('flex'); };
+  document.querySelectorAll<HTMLButtonElement>('[data-saiba-mais-home]').forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const d = botao.dataset;
+      const preencher = (id: string, texto: string) => {
+        const el = document.getElementById(id);
+        if (el) { el.textContent = texto; el.classList.toggle('hidden', !texto); }
+      };
+      preencher('popup-home-nome', d.nome || '');
+      preencher('popup-home-quando', d.quando || '');
+      preencher('popup-home-local', d.local || '');
+      preencher('popup-home-preco', d.preco || '');
+      preencher('popup-home-descricao', d.descricao || '');
+      const link = document.getElementById('popup-home-link') as HTMLAnchorElement | null;
+      if (link) { link.href = d.link || '#'; link.classList.toggle('hidden', !d.link); }
+      const guia = document.getElementById('popup-home-guia') as HTMLAnchorElement | null;
+      if (guia) { guia.href = d.guia || '#'; guia.classList.toggle('hidden', !d.guia); }
+      const horaMatch = (d.hora || '').match(/(\d{1,2})h(\d{2})?/);
+      const inicio = new Date(`${d.data}T${horaMatch ? String(horaMatch[1]).padStart(2, '0') + ':' + (horaMatch[2] || '00') : '19:00'}:00-03:00`);
+      const fim = new Date(inicio.getTime() + 2 * 60 * 60 * 1000);
+      const fmt = (dt: Date) => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const detalhes = [d.descricao || '', d.link || ''].filter(Boolean).join('\n');
+      const google = document.getElementById('popup-home-google') as HTMLAnchorElement | null;
+      if (google) {
+        google.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+          + '&text=' + encodeURIComponent(d.nome || '')
+          + '&dates=' + fmt(inicio) + '/' + fmt(fim)
+          + '&details=' + encodeURIComponent(detalhes)
+          + '&location=' + encodeURIComponent(d.local || 'Rio de Janeiro');
+      }
+      const apple = document.getElementById('popup-home-apple');
+      if (apple) {
+        apple.onclick = () => {
+          const esc = (v: string) => v.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+          const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dicas Rio//Calendario//PT', 'BEGIN:VEVENT',
+            'UID:' + fmt(inicio) + '-' + Math.random().toString(36).slice(2) + '@dicasrio.com.br',
+            'DTSTAMP:' + fmt(new Date()), 'DTSTART:' + fmt(inicio), 'DTEND:' + fmt(fim),
+            'SUMMARY:' + esc(d.nome || ''), 'LOCATION:' + esc(d.local || 'Rio de Janeiro'),
+            'DESCRIPTION:' + esc(detalhes), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+          const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+          const a = document.createElement('a');
+          a.href = url; a.download = 'evento-dicas-rio.ics'; a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+        };
+      }
+      popupHome?.classList.remove('hidden');
+      popupHome?.classList.add('flex');
+    });
+  });
+  document.getElementById('popup-home-fechar')?.addEventListener('click', fecharPopupHome);
+  popupHome?.addEventListener('click', (evento) => { if (evento.target === popupHome) fecharPopupHome(); });
+  document.addEventListener('keydown', (evento) => { if (evento.key === 'Escape') fecharPopupHome(); });
+</script>
