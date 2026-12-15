@@ -10,7 +10,7 @@ const prefixo = lang === 'pt' ? '' : `/${lang}`;
 
 const ROTULOS: Record<string, Record<string, string>> = {
   "pt": {
-    "seoTitle": "Calendário de eventos no Rio de Janeiro: o que fazer hoje e nos próximos 14 dias | Dicas Rio",
+    "seoTitle": "Calendário de eventos do Rio: hoje + 14 dias | Dicas Rio",
     "seoDesc": "Agenda atualizada de eventos no Rio de Janeiro: shows, feiras, festas e programas grátis hoje, no fim de semana e nos próximos dias, com horário, local e preço.",
     "h1": "Calendário de eventos no Rio",
     "sub": "O que fazer hoje e nos próximos 14 dias: shows, feiras, festas e programas grátis.",
@@ -40,7 +40,7 @@ const ROTULOS: Record<string, Record<string, string>> = {
     "schemaName": "Calendário de eventos no Rio de Janeiro"
   },
   "en": {
-    "seoTitle": "Rio de Janeiro events calendar: what to do today and in the next 14 days | Dicas Rio",
+    "seoTitle": "Rio events calendar: today and next 14 days | Dicas Rio",
     "seoDesc": "Updated Rio de Janeiro events calendar: concerts, fairs, parties and free programs today, this weekend and in the coming days, with times, venues and prices.",
     "h1": "Rio events calendar",
     "sub": "What to do today and in the next 14 days: concerts, fairs, parties and free programs.",
@@ -70,7 +70,7 @@ const ROTULOS: Record<string, Record<string, string>> = {
     "schemaName": "Rio de Janeiro events calendar"
   },
   "es": {
-    "seoTitle": "Calendario de eventos en Río de Janeiro: qué hacer hoy y en los próximos 14 días | Dicas Rio",
+    "seoTitle": "Calendario de eventos de Río: hoy y 14 días | Dicas Rio",
     "seoDesc": "Agenda actualizada de eventos en Río de Janeiro: conciertos, ferias, fiestas y programas gratis hoy, el fin de semana y los próximos días, con horario, lugar y precio.",
     "h1": "Calendario de eventos en Río",
     "sub": "Qué hacer hoy y en los próximos 14 días: conciertos, ferias, fiestas y programas gratis.",
@@ -100,7 +100,7 @@ const ROTULOS: Record<string, Record<string, string>> = {
     "schemaName": "Calendario de eventos en Río de Janeiro"
   },
   "fr": {
-    "seoTitle": "Calendrier des événements à Rio de Janeiro : que faire aujourd’hui et dans les 14 prochains jours | Dicas Rio",
+    "seoTitle": "Événements à Rio : aujourd’hui et 14 jours | Dicas Rio",
     "seoDesc": "Agenda à jour des événements à Rio de Janeiro : concerts, foires, fêtes et programmes gratuits aujourd’hui, ce week-end et dans les prochains jours, avec horaires, lieux et prix.",
     "h1": "Calendrier des événements à Rio",
     "sub": "Que faire aujourd’hui et dans les 14 prochains jours : concerts, foires, fêtes et programmes gratuits.",
@@ -130,7 +130,7 @@ const ROTULOS: Record<string, Record<string, string>> = {
     "schemaName": "Calendrier des événements à Rio de Janeiro"
   },
   "ja": {
-    "seoTitle": "リオデジャネイロ イベントカレンダー：今日と今後14日間のおすすめ | Dicas Rio",
+    "seoTitle": "リオ イベントカレンダー：今日と今後14日間 | Dicas Rio",
     "seoDesc": "リオデジャネイロの最新イベント情報。今日・週末・今後数日間のコンサート、フェア、パーティー、無料プログラムを時間・場所・料金付きで紹介。",
     "h1": "リオ イベントカレンダー",
     "sub": "今日から14日間のおすすめ：コンサート、フェア、パーティー、無料プログラム。",
@@ -160,7 +160,7 @@ const ROTULOS: Record<string, Record<string, string>> = {
     "schemaName": "リオデジャネイロ イベントカレンダー"
   },
   "zh": {
-    "seoTitle": "里约热内卢活动日历：今天和未来14天去哪儿玩 | Dicas Rio",
+    "seoTitle": "里约活动日历：今天和未来14天 | Dicas Rio",
     "seoDesc": "里约热内卢最新活动日历：今天、周末和未来几天的演出、市集、派对和免费活动，附时间、地点和价格。",
     "h1": "里约活动日历",
     "sub": "今天和未来14天去哪儿玩：演出、市集、派对和免费活动。",
@@ -239,7 +239,7 @@ const schema = {
 };
 ---
 
-<BaseLayout lang={lang as any} title={t.seoTitle} description={t.seoDesc}>
+<BaseLayout lang={lang as any} title={t.seoTitle} description={t.seoDesc} image="/og-calendario.jpg">
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
   <section class="mb-6 rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-5 text-white shadow-sm sm:p-8">
