@@ -212,6 +212,15 @@ const rotulosAgenda: Record<string, { titulo: string; google: string; apple: str
   zh: { titulo: '添加到日历：', google: 'Google 日历', apple: 'Apple / iPhone' },
 };
 const ra = rotulosAgenda[lang] ?? rotulosAgenda.pt;
+const rotulosMinhaAgenda: Record<string, string> = {
+  pt: 'Adicionar à minha agenda (.ics)',
+  en: 'Add to my calendar (.ics)',
+  es: 'Añadir a mi calendario (.ics)',
+  fr: 'Ajouter à mon agenda (.ics)',
+  ja: 'マイカレンダーに追加（.ics）',
+  zh: '添加到我的日历（.ics）',
+};
+const rotuloMinhaAgenda = rotulosMinhaAgenda[lang] ?? rotulosMinhaAgenda.pt;
 
 interface Evento {
   nome: string; data: string; hora?: string; local?: string; preco?: string; descricao?: string;
@@ -254,6 +263,14 @@ const tituloDia = (iso: string) => {
   return `${rotulo ? rotulo + ' · ' : ''}${semana}, ${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 };
 const diasComEventos = [...new Set(eventos.filter((e) => !e.destaque).map((e) => e.data))].sort();
+// Eventos dos próximos 14 dias para o botão "Adicionar à minha agenda (.ics)"
+// no final da página (celular).
+const eventosAgenda = eventos
+  .filter((e) => e.data >= hojeRio && e.data <= somaDias(hojeRio, 14))
+  .map((e) => ({
+    nome: nomeEvento(e), data: e.data, hora: e.hora || '', local: e.local || '',
+    descricao: descricaoEvento(e), link: e.link || '',
+  }));
 
 const schema = {
   '@context': 'https://schema.org', '@type': 'ItemList', name: t.schemaName,
@@ -378,6 +395,13 @@ const schema = {
   </div>
 
   <p id="sem-eventos" class="hidden py-10 text-center text-sm text-slate-500">{t.vazio}</p>
+
+  <section class="mt-2 lg:hidden">
+    <button type="button" id="adicionar-minha-agenda" class="w-full rounded-2xl border-2 border-blue-950 bg-white px-5 py-3 text-sm font-extrabold text-blue-950 transition hover:bg-amber-400">
+      {rotuloMinhaAgenda}
+    </button>
+  </section>
+  <script type="application/json" id="eventos-agenda" set:html={JSON.stringify(eventosAgenda).replace(/</g, '\\u003c')} />
 
   {publicidade ? (
     <section class="mt-8 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
@@ -518,5 +542,29 @@ const schema = {
   document.getElementById('popup-fechar')?.addEventListener('click', fecharPopup);
   popup?.addEventListener('click', (evento) => { if (evento.target === popup) fecharPopup(); });
   document.addEventListener('keydown', (evento) => { if (evento.key === 'Escape') fecharPopup(); });
+  // Botão no final da página (celular): baixa um .ics com os eventos
+  // dos próximos 14 dias para importar na agenda do aparelho.
+  document.getElementById('adicionar-minha-agenda')?.addEventListener('click', () => {
+    const dadosAgenda = JSON.parse(document.getElementById('eventos-agenda')?.textContent || '[]');
+    const esc = (v: string) => v.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    const fmt = (dt: Date) => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dicas Rio//Calendario//PT'];
+    dadosAgenda.forEach((e: any, i: number) => {
+      const horaMatch = (e.hora || '').match(/(\d{1,2})h(\d{2})?/);
+      const inicio = new Date(`${e.data}T${horaMatch ? String(horaMatch[1]).padStart(2, '0') + ':' + (horaMatch[2] || '00') : '19:00'}:00-03:00`);
+      const fim = new Date(inicio.getTime() + 2 * 60 * 60 * 1000);
+      const detalhes = [e.descricao || '', e.link || ''].filter(Boolean).join('\n');
+      linhas.push('BEGIN:VEVENT',
+        'UID:' + e.data + '-' + i + '@dicasrio.com.br',
+        'DTSTAMP:' + fmt(new Date()), 'DTSTART:' + fmt(inicio), 'DTEND:' + fmt(fim),
+        'SUMMARY:' + esc(e.nome || ''), 'LOCATION:' + esc(e.local || 'Rio de Janeiro'),
+        'DESCRIPTION:' + esc(detalhes), 'END:VEVENT');
+    });
+    linhas.push('END:VCALENDAR');
+    const url = URL.createObjectURL(new Blob([linhas.join('\r\n')], { type: 'text/calendar' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'dicas-rio-eventos.ics'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  });
   atualizar();
 </script>
