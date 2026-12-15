@@ -628,10 +628,20 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
             </div>
           </section>
         )}
+
+        {/* Instagram na coluna do texto, depois dos afiliados: na
+          lateral ele rolava por cima do cartão "Serviço rápido"
+          fixo (sticky) no computador. Aqui os dois convivem sem
+          sobreposição. */}
+        {dica.data.reelUrl ? (
+          <EmbedReel url={dica.data.reelUrl} titulo={dica.data.title} lang={lang} />
+        ) : (
+          <InstagramCarrossel lang={lang} />
+        )}
       </div>
 
       <div class="order-1 lg:order-2 lg:col-span-4">
-        <div class="[&>aside]:mt-0 lg:sticky lg:top-24">
+        <div class="[&>aside]:mt-0 lg:sticky lg:top-24 lg:z-[5]">
           <CartaoServico
             {...dica.data.servico}
             titulo={dica.data.title}
@@ -642,11 +652,6 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
           />
         </div>
 
-        {dica.data.reelUrl ? (
-          <EmbedReel url={dica.data.reelUrl} titulo={dica.data.title} lang={lang} />
-        ) : (
-          <InstagramCarrossel lang={lang} />
-        )}
       </div>
     </div>
 
