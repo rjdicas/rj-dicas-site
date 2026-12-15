@@ -253,7 +253,17 @@ const listaSchema = {
   const contador = document.getElementById('contador-guias');
 
   // Chegou pela lupa do topo ou pela busca da home: já entra filtrando.
-  const termoInicial = new URLSearchParams(window.location.search).get('q');
+  const parametros = new URLSearchParams(window.location.search);
+  const termoInicial = parametros.get('q');
+  // Atalho da home (?estilo=chuva): já entra com o filtro marcado.
+  const estiloInicial = parametros.get('estilo');
+  if (estiloInicial) {
+    caixas.forEach((caixa) => {
+      if (caixa.dataset.filtroGrupo === 'programa' && caixa.value === estiloInicial) {
+        caixa.checked = true;
+      }
+    });
+  }
   if (input && termoInicial) input.value = termoInicial;
   if (input && window.location.hash === '#busca') {
     window.setTimeout(() => input.focus({ preventScroll: true }), 50);
