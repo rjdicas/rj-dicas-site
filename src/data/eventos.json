@@ -1,56 +1,14 @@
 {
-  "atualizadoEm": "2026-12-14",
+  "atualizadoEm": "2026-12-15",
   "eventos": [
     {
-      "nome": "Moacyr Luz e Samba do Trabalhador",
-      "data": "2026-12-14",
-      "hora": "16h30 às 21h30",
-      "local": "Renascença Clube, Andaraí",
-      "preco": "R$ 80 (meia/promo R$ 40)",
-      "descricao": "A tradicional roda de samba de segunda-feira com Moacyr Luz e o Samba do Trabalhador, no Renascença Clube. Programa clássico para quem quer samba de raiz fora do circuito turístico. Chegue cedo: a casa lota.",
-      "link": "https://sopacultural.com/o-que-fazer-no-rio-14-de-dezembro-2026/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Moacyr Luz and Samba do Trabalhador",
-          "preco": "R$ 80 (half/promo R$ 40)",
-          "descricao": "The traditional Monday samba circle with Moacyr Luz and Samba do Trabalhador at Renascença Clube. A classic for roots samba away from the tourist circuit. Arrive early: it fills up."
-        },
-        "es": {
-          "nome": "Moacyr Luz y Samba do Trabalhador",
-          "preco": "R$ 80 (mitad/promo R$ 40)",
-          "descricao": "La tradicional rueda de samba de los lunes con Moacyr Luz y Samba do Trabalhador en el Renascença Clube. Un clásico del samba de raíz fuera del circuito turístico. Llega temprano: se llena."
-        },
-        "fr": {
-          "nome": "Moacyr Luz et Samba do Trabalhador",
-          "preco": "80 R$ (demi-tarif/promo 40 R$)",
-          "descricao": "La traditionnelle roda de samba du lundi avec Moacyr Luz et Samba do Trabalhador au Renascença Clube. Un classique du samba de racine hors circuit touristique. Arrivez tôt : la salle se remplit."
-        },
-        "ja": {
-          "nome": "Moacyr LuzとSamba do Trabalhador",
-          "preco": "80レアル（半額/プロモ40レアル）",
-          "descricao": "Renascença Clubeで開かれる月曜恒例のサンバ・サークル。観光ルートから離れた本格サンバの定番です。混雑するので早めにどうぞ。"
-        },
-        "zh": {
-          "nome": "Moacyr Luz与Samba do Trabalhador",
-          "preco": "80雷亚尔（半价/优惠40雷亚尔）",
-          "descricao": "Renascença Clube周一传统的桑巴圈，由Moacyr Luz与Samba do Trabalhador主持。远离旅游线路的原汁原味桑巴经典。建议早到，现场会满座。"
-        }
-      }
-    },
-    {
-      "nome": "Urca Bossa Jazz",
-      "data": "2026-12-14",
-      "hora": "18h",
-      "local": "Centro Cultural do Poder Judiciário, Centro",
+      "nome": "Hip Hop e Cultura de Rua — debate e documentário Providência",
+      "data": "2026-12-15",
+      "hora": "14h às 16h",
+      "local": "Centro Coreográfico da Cidade do Rio de Janeiro, Tijuca",
       "preco": "Grátis",
-      "descricao": "Show gratuito do Urca Bossa Jazz no Centro Cultural do Poder Judiciário, no Centro, às 18h. Programa tranquilo de fim de tarde para quem gosta de bossa nova e jazz.",
-      "link": "https://www.lacumbuca.com/?m",
+      "descricao": "Encontro gratuito sobre hip hop, danças urbanas e território, com exibição do documentário Providência, no Centro Coreográfico, na Tijuca. Classificação livre.",
+      "link": "https://muvuca.org/evento/hip-hop-e-cultura-de-rua-arte-territorio-e-movimento-a7773d5c-9997-4c6a-b5b0-b97b2f1ce581",
       "gratis": true,
       "acessivel": false,
       "criancas": false,
@@ -59,197 +17,29 @@
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Urca Bossa Jazz",
+          "nome": "Hip Hop and Street Culture — debate and documentary Providência",
           "preco": "Free",
-          "descricao": "Free Urca Bossa Jazz concert at Centro Cultural do Poder Judiciário, in Centro, at 6pm. A relaxed early-evening program for bossa nova and jazz lovers."
+          "descricao": "Free meeting on hip hop, urban dance and territory, with a screening of the documentary Providência, at Centro Coreográfico in Tijuca. All ages."
         },
         "es": {
-          "nome": "Urca Bossa Jazz",
+          "nome": "Hip Hop y Cultura de Calle — debate y documental Providência",
           "preco": "Gratis",
-          "descricao": "Concierto gratuito de Urca Bossa Jazz en el Centro Cultural do Poder Judiciário, en el Centro, a las 18h. Un programa tranquilo de fin de tarde para amantes de la bossa nova y el jazz."
+          "descricao": "Encuentro gratuito sobre hip hop, danzas urbanas y territorio, con exhibición del documental Providência, en el Centro Coreográfico, en Tijuca. Para todas las edades."
         },
         "fr": {
-          "nome": "Urca Bossa Jazz",
+          "nome": "Hip Hop et Culture de Rue — débat et documentaire Providência",
           "preco": "Gratuit",
-          "descricao": "Concert gratuit d'Urca Bossa Jazz au Centro Cultural do Poder Judiciário, dans le Centro, à 18h. Un programme détendu en début de soirée pour les amateurs de bossa nova et de jazz."
+          "descricao": "Rencontre gratuite sur le hip hop, les danses urbaines et le territoire, avec projection du documentaire Providência, au Centro Coreográfico, à Tijuca. Tout public."
         },
         "ja": {
-          "nome": "Urca Bossa Jazz",
+          "nome": "ヒップホップとストリート文化 ― 討論とドキュメンタリー『Providência』",
           "preco": "無料",
-          "descricao": "CentroのCentro Cultural do Poder Judiciárioで18時から開かれる、Urca Bossa Jazzの無料コンサート。ボサノヴァとジャズ好きにうれしい夕方のプログラムです。"
+          "descricao": "TijucaのCentro Coreográficoで、ヒップホップ、ストリートダンスと地域をめぐる無料イベント。ドキュメンタリー『Providência』を上映。全年齢対象。"
         },
         "zh": {
-          "nome": "Urca Bossa Jazz",
+          "nome": "嘻哈与街头文化——讨论与纪录片《Providência》",
           "preco": "免费",
-          "descricao": "Urca Bossa Jazz免费音乐会，18时在Centro的Centro Cultural do Poder Judiciário举行。适合喜欢巴萨诺瓦和爵士乐的人的轻松傍晚节目。"
-        }
-      }
-    },
-    {
-      "nome": "Arlindinho das Antigas no Beco do Rato",
-      "data": "2026-12-14",
-      "hora": "18h à 1h",
-      "local": "Beco do Rato, Lapa",
-      "preco": "R$ 35 antecipado + taxa",
-      "descricao": "Arlindinho canta os clássicos do pai, Arlindo Cruz, e do Fundo de Quintal no Beco do Rato, um dos redutos do samba na Lapa. Noite para quem gosta de pagode das antigas em casa pequena e cheia.",
-      "link": "https://sopacultural.com/o-que-fazer-no-rio-14-de-dezembro-2026/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Arlindinho das Antigas at Beco do Rato",
-          "preco": "R$ 35 in advance + fee",
-          "descricao": "Arlindinho sings classics by his father Arlindo Cruz and Fundo de Quintal at Beco do Rato, a samba stronghold in Lapa. A night for lovers of old-school pagode in a small, packed venue."
-        },
-        "es": {
-          "nome": "Arlindinho das Antigas en Beco do Rato",
-          "preco": "R$ 35 anticipado + tasa",
-          "descricao": "Arlindinho canta clásicos de su padre Arlindo Cruz y de Fundo de Quintal en Beco do Rato, bastión del samba en Lapa. Noche para amantes del pagode clásico en un local pequeño y lleno."
-        },
-        "fr": {
-          "nome": "Arlindinho das Antigas au Beco do Rato",
-          "preco": "35 R$ en prévente + frais",
-          "descricao": "Arlindinho chante les classiques de son père Arlindo Cruz et de Fundo de Quintal au Beco do Rato, bastion du samba à Lapa. Une soirée pagode old school dans une petite salle pleine."
-        },
-        "ja": {
-          "nome": "Beco do RatoでArlindinho das Antigas",
-          "preco": "前売り35レアル＋手数料",
-          "descricao": "Arlindinhoが父Arlindo CruzやFundo de Quintalの名曲を、ラパのサンバ拠点Beco do Ratoで歌います。小さな会場で昔ながらのパゴージを楽しむ夜です。"
-        },
-        "zh": {
-          "nome": "Arlindinho das Antigas在Beco do Rato",
-          "preco": "预售35雷亚尔+手续费",
-          "descricao": "Arlindinho在拉帕桑巴据点Beco do Rato演唱父亲Arlindo Cruz与Fundo de Quintal的经典。在小而热闹的场地享受老派帕戈德之夜。"
-        }
-      }
-    },
-    {
-      "nome": "Recital de saxofone de Dominique Rabello",
-      "data": "2026-12-14",
-      "hora": "19h",
-      "local": "Sala Mário Tavares, anexa ao Theatro Municipal, Centro",
-      "preco": "R$ 1 (meia R$ 0,50)",
-      "descricao": "Recital de saxofone de Dominique Rabello na Sala Mário Tavares, anexa ao Theatro Municipal, às 19h. O ingresso custa só R$ 1 (meia R$ 0,50).",
-      "link": "https://theatromunicipal.rj.gov.br/category/programacao/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Dominique Rabello saxophone recital",
-          "preco": "R$ 1 (meia R$ 0,50)",
-          "descricao": "Saxophone recital by Dominique Rabello at Sala Mário Tavares, next to Theatro Municipal, at 7pm. Tickets cost just R$ 1 (half price R$ 0.50)."
-        },
-        "es": {
-          "nome": "Recital de saxofón de Dominique Rabello",
-          "preco": "R$ 1 (meia R$ 0,50)",
-          "descricao": "Recital de saxofón de Dominique Rabello en la Sala Mário Tavares, junto al Theatro Municipal, a las 19h. La entrada cuesta solo R$ 1 (media R$ 0,50)."
-        },
-        "fr": {
-          "nome": "Récital de saxophone de Dominique Rabello",
-          "preco": "R$ 1 (meia R$ 0,50)",
-          "descricao": "Récital de saxophone de Dominique Rabello à la Sala Mário Tavares, annexe du Theatro Municipal, à 19h. Billet à seulement 1 R$ (demi-tarif 0,50 R$)."
-        },
-        "ja": {
-          "nome": "Dominique Rabello サクソフォン・リサイタル",
-          "preco": "R$ 1 (meia R$ 0,50)",
-          "descricao": "Theatro Municipalに隣接するSala Mário Tavaresで19時から、Dominique Rabelloのサクソフォン・リサイタル。チケットはわずか1レアル（半額0.50レアル）です。"
-        },
-        "zh": {
-          "nome": "Dominique Rabello 萨克斯独奏会",
-          "preco": "R$ 1 (meia R$ 0,50)",
-          "descricao": "Dominique Rabello萨克斯独奏会，19时在Theatro Municipal旁的Sala Mário Tavares举行。门票仅1雷亚尔（半价0.5雷亚尔）。"
-        }
-      }
-    },
-    {
-      "nome": "Quarteto Maogani e Daniel Migliavacca na Casa do Choro",
-      "data": "2026-12-14",
-      "hora": "19h às 20h",
-      "local": "Casa do Choro, Centro",
-      "preco": "R$ 10 (meia R$ 5)",
-      "descricao": "O Quarteto Maogani recebe o bandolinista Daniel Migliavacca na Casa do Choro, no Centro. Show curto e barato, ideal para emendar com um passeio pelo Centro no fim da tarde.",
-      "link": "https://sopacultural.com/o-que-fazer-no-rio-14-de-dezembro-2026/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Quarteto Maogani and Daniel Migliavacca at Casa do Choro",
-          "preco": "R$ 10 (half R$ 5)",
-          "descricao": "Quarteto Maogani hosts mandolinist Daniel Migliavacca at Casa do Choro in Centro. A short, cheap concert, ideal after an afternoon downtown."
-        },
-        "es": {
-          "nome": "Quarteto Maogani y Daniel Migliavacca en Casa do Choro",
-          "preco": "R$ 10 (mitad R$ 5)",
-          "descricao": "El Quarteto Maogani recibe al mandolinista Daniel Migliavacca en la Casa do Choro, en el Centro. Concierto corto y barato, ideal tras una tarde en el centro."
-        },
-        "fr": {
-          "nome": "Quarteto Maogani et Daniel Migliavacca à la Casa do Choro",
-          "preco": "10 R$ (demi-tarif 5 R$)",
-          "descricao": "Le Quarteto Maogani accueille le mandoliniste Daniel Migliavacca à la Casa do Choro, dans le Centro. Concert court et bon marché, idéal après une après-midi au centre."
-        },
-        "ja": {
-          "nome": "Casa do ChoroでQuarteto MaoganiとDaniel Migliavacca",
-          "preco": "10レアル（半額5レアル）",
-          "descricao": "セントロのCasa do Choroで、Quarteto Maoganiがマンドリン奏者Daniel Migliavaccaを迎えます。短くて安い公演で、午後のセントロ散策の締めに最適です。"
-        },
-        "zh": {
-          "nome": "Quarteto Maogani与Daniel Migliavacca在Casa do Choro",
-          "preco": "10雷亚尔（半价5雷亚尔）",
-          "descricao": "Quarteto Maogani在市中心的Casa do Choro迎接曼陀林演奏家Daniel Migliavacca。演出短且便宜，适合下午逛完市中心后前往。"
-        }
-      }
-    },
-    {
-      "nome": "Gala des Etoiles — balé na Cidade das Artes",
-      "data": "2026-12-14",
-      "hora": "20h",
-      "local": "Cidade das Artes, Barra da Tijuca",
-      "preco": "A partir de R$ 15",
-      "descricao": "Gala de balé Gala des Etoiles na Cidade das Artes, na Barra da Tijuca, às 20h. Ingressos a partir de R$ 15; boa opção para quem gosta de dança e para famílias.",
-      "link": "https://muvuca.org/evento/oratorio-de-natal-cantatas-i-ii-e-iii-0c0fb940-382f-40e4-acab-cc1533bf6955",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Gala des Etoiles — ballet at Cidade das Artes",
-          "preco": "From R$ 15",
-          "descricao": "Gala des Etoiles ballet gala at Cidade das Artes, Barra da Tijuca, at 8pm. Tickets from R$ 15; a good pick for dance lovers and families."
-        },
-        "es": {
-          "nome": "Gala des Etoiles — ballet en Cidade das Artes",
-          "preco": "Desde R$ 15",
-          "descricao": "Gala de ballet Gala des Etoiles en la Cidade das Artes, Barra da Tijuca, a las 20h. Entradas desde R$ 15; buena opción para amantes de la danza y familias."
-        },
-        "fr": {
-          "nome": "Gala des Etoiles — ballet à Cidade das Artes",
-          "preco": "À partir de 15 R$",
-          "descricao": "Gala de ballet Gala des Etoiles à la Cidade das Artes, Barra da Tijuca, à 20h. Billets dès 15 R$ ; un bon choix pour les amateurs de danse et les familles."
-        },
-        "ja": {
-          "nome": "Gala des Etoiles — Cidade das Artes のバレエ",
-          "preco": "15レアルから",
-          "descricao": "Barra da TijucaのCidade das Artesで20時から、バレエ・ガラ「Gala des Etoiles」。チケットは15レアルからで、ダンス好きや家族連れにおすすめです。"
-        },
-        "zh": {
-          "nome": "Gala des Etoiles — Cidade das Artes 芭蕾",
-          "preco": "15雷亚尔起",
-          "descricao": "芭蕾晚会Gala des Etoiles，20时在Barra da Tijuca的Cidade das Artes举行。门票15雷亚尔起，适合舞蹈爱好者和家庭。"
+          "descricao": "在Tijuca的Centro Coreográfico举行的免费活动，讨论嘻哈、街舞与社区，并放映纪录片《Providência》。全年龄。"
         }
       }
     },
@@ -548,6 +338,48 @@
       }
     },
     {
+      "nome": "Miss Universo Rio de Janeiro 2027 — etapa estadual",
+      "data": "2026-12-15",
+      "hora": "20h",
+      "local": "Cidade das Artes (Teatro de Câmara), Barra da Tijuca",
+      "preco": "A partir de R$ 100",
+      "descricao": "Final estadual que elege a representante do Rio no Miss Universo, no Teatro de Câmara da Cidade das Artes, às 20h. Classificação livre e duração de cerca de 2 horas.",
+      "link": "https://muvuca.org/evento/miss-universo-rio-de-janeiro-2027-etapa-estadual-1e322244-fd28-44aa-a59f-f9b675cbb65b",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Miss Universe Rio de Janeiro 2027 — state final",
+          "preco": "From R$ 100",
+          "descricao": "State final electing Rio's representative for Miss Universe, at Cidade das Artes' Teatro de Câmara, at 8pm. All ages, about 2 hours."
+        },
+        "es": {
+          "nome": "Miss Universo Río de Janeiro 2027 — final estatal",
+          "preco": "Desde R$ 100",
+          "descricao": "Final estatal que elige a la representante de Río en Miss Universo, en el Teatro de Câmara de la Cidade das Artes, a las 20h. Para todas las edades, unas 2 horas."
+        },
+        "fr": {
+          "nome": "Miss Univers Rio de Janeiro 2027 — finale de l'État",
+          "preco": "À partir de 100 R$",
+          "descricao": "Finale qui élit la représentante de Rio à Miss Univers, au Teatro de Câmara de la Cidade das Artes, à 20h. Tout public, environ 2 heures."
+        },
+        "ja": {
+          "nome": "ミス・ユニバース リオデジャネイロ2027 州大会決勝",
+          "preco": "100レアルから",
+          "descricao": "Cidade das ArtesのTeatro de Câmaraで20時から、ミス・ユニバースのリオ代表を決める州大会決勝。全年齢対象、約2時間。"
+        },
+        "zh": {
+          "nome": "2027里约热内卢环球小姐州决赛",
+          "preco": "100雷亚尔起",
+          "descricao": "在Cidade das Artes的Teatro de Câmara于20时举行，选出里约参加环球小姐的代表。全年龄，约2小时。"
+        }
+      }
+    },
+    {
       "nome": "Cultura que Transforma: Mulheres que Transformam",
       "data": "2026-12-15",
       "hora": "a partir das 17h",
@@ -800,6 +632,48 @@
       }
     },
     {
+      "nome": "90 anos do Grupo Bandeirantes no MIS Copacabana",
+      "data": "2026-12-16",
+      "hora": "19h (documentário às 20h)",
+      "local": "MIS Copacabana, Copacabana",
+      "preco": "Preço não confirmado",
+      "descricao": "Celebração dos 90 anos do Grupo Bandeirantes no MIS Copacabana, a partir das 19h, com documentário às 20h. Preço não confirmado.",
+      "link": "https://www.portalsplishsplash.com/2026/12/mis-copacabana-programacao-dezembro-2026.html",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "90 years of Grupo Bandeirantes at MIS Copacabana",
+          "preco": "Price not confirmed",
+          "descricao": "Celebration of 90 years of Grupo Bandeirantes at MIS Copacabana, from 7pm, with a documentary at 8pm. Price not confirmed."
+        },
+        "es": {
+          "nome": "90 años del Grupo Bandeirantes en el MIS Copacabana",
+          "preco": "Precio no confirmado",
+          "descricao": "Celebración de los 90 años del Grupo Bandeirantes en el MIS Copacabana, desde las 19h, con documental a las 20h. Precio no confirmado."
+        },
+        "fr": {
+          "nome": "90 ans du Grupo Bandeirantes au MIS Copacabana",
+          "preco": "Prix non confirmé",
+          "descricao": "Célébration des 90 ans du Grupo Bandeirantes au MIS Copacabana, dès 19h, avec un documentaire à 20h. Prix non confirmé."
+        },
+        "ja": {
+          "nome": "MISコパカバーナのGrupo Bandeirantes 90周年",
+          "preco": "料金未確認",
+          "descricao": "MIS Copacabanaで19時からGrupo Bandeirantes創立90周年イベント、20時からドキュメンタリー上映。料金は未確認です。"
+        },
+        "zh": {
+          "nome": "MIS Copacabana的Grupo Bandeirantes 90周年",
+          "preco": "价格未确认",
+          "descricao": "Grupo Bandeirantes成立90周年庆祝活动，19时起在MIS Copacabana举行，20时放映纪录片。价格未确认。"
+        }
+      }
+    },
+    {
       "nome": "Emerson Ceará — Natal dos Loucos no Teatro Rival",
       "data": "2026-12-16",
       "hora": "20h",
@@ -838,6 +712,48 @@
           "nome": "Teatro Rival的Emerson Ceará — Natal dos Loucos",
           "preco": "R$ 50起",
           "descricao": "喜剧演员Emerson Ceará演出Natal dos Loucos，20时在Cinelândia的Teatro Rival Petrobras举行。门票50雷亚尔起。"
+        }
+      }
+    },
+    {
+      "nome": "Lançamento de livros sobre Parque Lage e patrimônio fluminense",
+      "data": "2026-12-17",
+      "hora": "10h",
+      "local": "Sesc Copacabana (mezanino), Copacabana",
+      "preco": "Grátis",
+      "descricao": "Lançamento gratuito dos livros “Palacete Lage: Restauração e História”, da EAV Parque Lage, e “Patrimônio Cultural Imaterial Fluminense”, do Inepac. No mezanino do Sesc Copacabana, a partir das 10h.",
+      "link": "https://cultura.rj.gov.br/2026/12/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Book launch on Parque Lage and Rio state heritage",
+          "preco": "Free",
+          "descricao": "Free launch of the books “Palacete Lage: Restauração e História” (EAV Parque Lage) and “Patrimônio Cultural Imaterial Fluminense” (Inepac), at Sesc Copacabana from 10am."
+        },
+        "es": {
+          "nome": "Lanzamiento de libros sobre Parque Lage y patrimonio fluminense",
+          "preco": "Gratis",
+          "descricao": "Lanzamiento gratuito de los libros “Palacete Lage: Restauração e História” (EAV Parque Lage) y “Patrimônio Cultural Imaterial Fluminense” (Inepac), en el Sesc Copacabana desde las 10h."
+        },
+        "fr": {
+          "nome": "Lancement de livres sur le Parque Lage et le patrimoine de l'État de Rio",
+          "preco": "Gratuit",
+          "descricao": "Lancement gratuit des livres « Palacete Lage: Restauração e História » (EAV Parque Lage) et « Patrimônio Cultural Imaterial Fluminense » (Inepac), au Sesc Copacabana dès 10h."
+        },
+        "ja": {
+          "nome": "Parque Lageとリオ州文化遺産の書籍発売イベント",
+          "preco": "無料",
+          "descricao": "EAV Parque Lageの『Palacete Lage: Restauração e História』とInepacの『Patrimônio Cultural Imaterial Fluminense』の無料発売イベント。Sesc Copacabanaで10時から。"
+        },
+        "zh": {
+          "nome": "Parque Lage与里约州遗产新书发布",
+          "preco": "免费",
+          "descricao": "免费发布EAV Parque Lage的《Palacete Lage: Restauração e História》和Inepac的《Patrimônio Cultural Imaterial Fluminense》，10时起在Sesc Copacabana举行。"
         }
       }
     },
@@ -1006,6 +922,48 @@
           "nome": "胡桃夹子 — Theatro Municipal芭蕾舞",
           "preco": "R$20起",
           "descricao": "芭蕾舞剧《胡桃夹子》，19h在Cinelândia的Theatro Municipal上演。门票20雷亚尔起，是适合全家的圣诞经典。"
+        }
+      }
+    },
+    {
+      "nome": "90 anos do Grupo Bandeirantes no MIS Copacabana",
+      "data": "2026-12-17",
+      "hora": "19h (documentário às 20h)",
+      "local": "MIS Copacabana, Copacabana",
+      "preco": "Preço não confirmado",
+      "descricao": "Celebração dos 90 anos do Grupo Bandeirantes no MIS Copacabana, a partir das 19h, com documentário às 20h. Preço não confirmado.",
+      "link": "https://www.portalsplishsplash.com/2026/12/mis-copacabana-programacao-dezembro-2026.html",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "90 years of Grupo Bandeirantes at MIS Copacabana",
+          "preco": "Price not confirmed",
+          "descricao": "Celebration of 90 years of Grupo Bandeirantes at MIS Copacabana, from 7pm, with a documentary at 8pm. Price not confirmed."
+        },
+        "es": {
+          "nome": "90 años del Grupo Bandeirantes en el MIS Copacabana",
+          "preco": "Precio no confirmado",
+          "descricao": "Celebración de los 90 años del Grupo Bandeirantes en el MIS Copacabana, desde las 19h, con documental a las 20h. Precio no confirmado."
+        },
+        "fr": {
+          "nome": "90 ans du Grupo Bandeirantes au MIS Copacabana",
+          "preco": "Prix non confirmé",
+          "descricao": "Célébration des 90 ans du Grupo Bandeirantes au MIS Copacabana, dès 19h, avec un documentaire à 20h. Prix non confirmé."
+        },
+        "ja": {
+          "nome": "MISコパカバーナのGrupo Bandeirantes 90周年",
+          "preco": "料金未確認",
+          "descricao": "MIS Copacabanaで19時からGrupo Bandeirantes創立90周年イベント、20時からドキュメンタリー上映。料金は未確認です。"
+        },
+        "zh": {
+          "nome": "MIS Copacabana的Grupo Bandeirantes 90周年",
+          "preco": "价格未确认",
+          "descricao": "Grupo Bandeirantes成立90周年庆祝活动，19时起在MIS Copacabana举行，20时放映纪录片。价格未确认。"
         }
       }
     },
@@ -1468,6 +1426,48 @@
           "nome": "Circo Voador的Matanza Ritual Fest",
           "preco": "R$ 90 (meia/solidário) / R$ 180",
           "descricao": "Matanza Ritual Fest，20时在Lapa的Circo Voador举行。门票90雷亚尔（半价/公益票）/180雷亚尔。"
+        }
+      }
+    },
+    {
+      "nome": "Oficina de Fotografia com Diego Insfran no MIS Copacabana",
+      "data": "2026-12-19",
+      "hora": "10h",
+      "local": "MIS Copacabana (terraço), Copacabana",
+      "preco": "Grátis",
+      "descricao": "Oficina gratuita de fotografia com Diego Insfran no terraço do MIS Copacabana, dentro da Temporada de Encontros e Memórias (TEM). Sujeita à lotação.",
+      "link": "https://auroracultural.com/noticias/cultura/tributo-aos-secos-molhados-ocupa-o-mis-em-show-gratuito/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Photography workshop with Diego Insfran at MIS Copacabana",
+          "preco": "Free",
+          "descricao": "Free photography workshop with Diego Insfran on the terrace of MIS Copacabana, part of the Temporada de Encontros e Memórias (TEM). Subject to capacity."
+        },
+        "es": {
+          "nome": "Taller de Fotografía con Diego Insfran en el MIS Copacabana",
+          "preco": "Gratis",
+          "descricao": "Taller gratuito de fotografía con Diego Insfran en la terraza del MIS Copacabana, dentro de la Temporada de Encontros e Memórias (TEM). Sujeto a aforo."
+        },
+        "fr": {
+          "nome": "Atelier de photographie avec Diego Insfran au MIS Copacabana",
+          "preco": "Gratuit",
+          "descricao": "Atelier gratuit de photographie avec Diego Insfran sur la terrasse du MIS Copacabana, dans le cadre de la Temporada de Encontros e Memórias (TEM). Dans la limite des places."
+        },
+        "ja": {
+          "nome": "MIS CopacabanaでDiego Insfranの写真ワークショップ",
+          "preco": "無料",
+          "descricao": "MIS Copacabanaのテラスで開かれるDiego Insfranの無料写真ワークショップ。Temporada de Encontros e Memórias（TEM）の一環。定員制。"
+        },
+        "zh": {
+          "nome": "MIS Copacabana的Diego Insfran摄影工作坊",
+          "preco": "免费",
+          "descricao": "在MIS Copacabana露台举行的Diego Insfran免费摄影工作坊，属于Temporada de Encontros e Memórias（TEM）活动。名额有限。"
         }
       }
     },
@@ -2102,6 +2102,48 @@
       }
     },
     {
+      "nome": "Fogos da Árvore de Natal da Enseada de Botafogo",
+      "data": "2026-12-19",
+      "hora": "à noite (horário não confirmado)",
+      "local": "Praia de Botafogo, Enseada de Botafogo",
+      "preco": "Grátis",
+      "descricao": "Queima de fogos de Natal na árvore de 80 metros da Enseada de Botafogo, que fica acesa diariamente das 19h à meia-noite até 6 de janeiro. Horário exato dos fogos não confirmado: chegue no início da noite.",
+      "link": "https://pequenosnorio.com.br/programacao-infantil-de-dezembro-de-2026-no-rio-de-janeiro/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Fireworks at the Botafogo Cove Christmas tree",
+          "preco": "Free",
+          "descricao": "Christmas fireworks at the 80-metre tree in Botafogo Cove, lit daily from 7pm to midnight until 6 January. Exact fireworks time not confirmed: arrive early in the evening."
+        },
+        "es": {
+          "nome": "Fuegos artificiales del árbol de Navidad de la Ensenada de Botafogo",
+          "preco": "Gratis",
+          "descricao": "Fuegos de Navidad en el árbol de 80 metros de la Ensenada de Botafogo, encendido a diario de 19h a medianoche hasta el 6 de enero. Hora exacta no confirmada: llega al inicio de la noche."
+        },
+        "fr": {
+          "nome": "Feu d’artifice du sapin de Noël de l’anse de Botafogo",
+          "preco": "Gratuit",
+          "descricao": "Feu d’artifice de Noël au sapin de 80 mètres de l’anse de Botafogo, allumé chaque jour de 19h à minuit jusqu’au 6 janvier. Heure exacte non confirmée : arrivez en début de soirée."
+        },
+        "ja": {
+          "nome": "ボタフォゴ湾クリスマスツリーの花火",
+          "preco": "無料",
+          "descricao": "ボタフォゴ湾の高さ80メートルのツリーでクリスマス花火。ツリーは1月6日まで毎日19時から深夜まで点灯。花火の正確な時刻は未確認のため、夕方早めにどうぞ。"
+        },
+        "zh": {
+          "nome": "博塔弗戈湾圣诞树烟花",
+          "preco": "免费",
+          "descricao": "博塔弗戈湾80米圣诞树的圣诞烟花，圣诞树1月6日前每天19点至午夜亮灯。烟花确切时间未确认，建议傍晚早到。"
+        }
+      }
+    },
+    {
       "nome": "Velejada dos Dez Mil — passeio de vela grátis (último dia)",
       "data": "2026-12-20",
       "hora": "10h às 12h",
@@ -2354,6 +2396,90 @@
       }
     },
     {
+      "nome": "Fogos da Árvore de Natal da Enseada de Botafogo",
+      "data": "2026-12-20",
+      "hora": "à noite (horário não confirmado)",
+      "local": "Praia de Botafogo, Enseada de Botafogo",
+      "preco": "Grátis",
+      "descricao": "Queima de fogos de Natal na árvore de 80 metros da Enseada de Botafogo, que fica acesa diariamente das 19h à meia-noite até 6 de janeiro. Horário exato dos fogos não confirmado: chegue no início da noite.",
+      "link": "https://pequenosnorio.com.br/programacao-infantil-de-dezembro-de-2026-no-rio-de-janeiro/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Fireworks at the Botafogo Cove Christmas tree",
+          "preco": "Free",
+          "descricao": "Christmas fireworks at the 80-metre tree in Botafogo Cove, lit daily from 7pm to midnight until 6 January. Exact fireworks time not confirmed: arrive early in the evening."
+        },
+        "es": {
+          "nome": "Fuegos artificiales del árbol de Navidad de la Ensenada de Botafogo",
+          "preco": "Gratis",
+          "descricao": "Fuegos de Navidad en el árbol de 80 metros de la Ensenada de Botafogo, encendido a diario de 19h a medianoche hasta el 6 de enero. Hora exacta no confirmada: llega al inicio de la noche."
+        },
+        "fr": {
+          "nome": "Feu d’artifice du sapin de Noël de l’anse de Botafogo",
+          "preco": "Gratuit",
+          "descricao": "Feu d’artifice de Noël au sapin de 80 mètres de l’anse de Botafogo, allumé chaque jour de 19h à minuit jusqu’au 6 janvier. Heure exacte non confirmée : arrivez en début de soirée."
+        },
+        "ja": {
+          "nome": "ボタフォゴ湾クリスマスツリーの花火",
+          "preco": "無料",
+          "descricao": "ボタフォゴ湾の高さ80メートルのツリーでクリスマス花火。ツリーは1月6日まで毎日19時から深夜まで点灯。花火の正確な時刻は未確認のため、夕方早めにどうぞ。"
+        },
+        "zh": {
+          "nome": "博塔弗戈湾圣诞树烟花",
+          "preco": "免费",
+          "descricao": "博塔弗戈湾80米圣诞树的圣诞烟花，圣诞树1月6日前每天19点至午夜亮灯。烟花确切时间未确认，建议傍晚早到。"
+        }
+      }
+    },
+    {
+      "nome": "Tres a Varejo no Bar Carioca da Gema",
+      "data": "2026-12-21",
+      "hora": "18h30",
+      "local": "Bar Carioca da Gema, Centro",
+      "preco": "Preço não confirmado",
+      "descricao": "Show do Tres a Varejo no Bar Carioca da Gema, no Centro, às 18h30. Preço não confirmado — confira no link de ingressos.",
+      "link": "https://zig.tickets/en-US/eventos/rj/rio-de-janeiro",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Tres a Varejo at Bar Carioca da Gema",
+          "preco": "Price not confirmed",
+          "descricao": "Tres a Varejo concert at Bar Carioca da Gema, downtown, at 6:30pm. Price not confirmed — check the ticket link."
+        },
+        "es": {
+          "nome": "Tres a Varejo en el Bar Carioca da Gema",
+          "preco": "Precio no confirmado",
+          "descricao": "Show de Tres a Varejo en el Bar Carioca da Gema, en el Centro, a las 18h30. Precio no confirmado: consultá el enlace de entradas."
+        },
+        "fr": {
+          "nome": "Tres a Varejo au Bar Carioca da Gema",
+          "preco": "Prix non confirmé",
+          "descricao": "Concert de Tres a Varejo au Bar Carioca da Gema, dans le centre, à 18h30. Prix non confirmé — vérifiez le lien de billetterie."
+        },
+        "ja": {
+          "nome": "Bar Carioca da GemaでTres a Varejo",
+          "preco": "料金未確認",
+          "descricao": "中心部のBar Carioca da Gemaで18時30分からTres a Varejoのライブ。料金は未確認のため、チケットリンクでご確認ください。"
+        },
+        "zh": {
+          "nome": "Tres a Varejo在Bar Carioca da Gema演出",
+          "preco": "价格未确认",
+          "descricao": "Tres a Varejo于18时30分在市中心Bar Carioca da Gema演出。价格未确认，请查看购票链接。"
+        }
+      }
+    },
+    {
       "nome": "Samba in Rio — Sons & Vozes das Damas do Samba",
       "data": "2026-12-21",
       "hora": "19h30 (casa abre às 18h30)",
@@ -2476,6 +2602,48 @@
           "nome": "毕加索——天才的构建在Sesc RJ开幕",
           "preco": "免费",
           "descricao": "免费展览开幕，展出巴勃罗·毕加索及罗伯特·卡帕、多拉·玛尔等相关人物的120件作品与文献。展至2027年2月14日，周二至周日，设有无障碍设施。"
+        }
+      }
+    },
+    {
+      "nome": "Fernando Jovem e Samba Trombonado no Bar Carioca da Gema",
+      "data": "2026-12-22",
+      "hora": "18h30",
+      "local": "Bar Carioca da Gema, Centro",
+      "preco": "Preço não confirmado",
+      "descricao": "Fernando Jovem e Samba Trombonado no Bar Carioca da Gema, no Centro, às 18h30. Preço não confirmado — confira no link de ingressos.",
+      "link": "https://zig.tickets/en-US/eventos/rj/rio-de-janeiro",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Fernando Jovem e Samba Trombonado at Bar Carioca da Gema",
+          "preco": "Price not confirmed",
+          "descricao": "Fernando Jovem e Samba Trombonado at Bar Carioca da Gema, downtown, at 6:30pm. Price not confirmed — check the ticket link."
+        },
+        "es": {
+          "nome": "Fernando Jovem e Samba Trombonado en el Bar Carioca da Gema",
+          "preco": "Precio no confirmado",
+          "descricao": "Fernando Jovem e Samba Trombonado en el Bar Carioca da Gema, en el Centro, a las 18h30. Precio no confirmado: consultá el enlace de entradas."
+        },
+        "fr": {
+          "nome": "Fernando Jovem e Samba Trombonado au Bar Carioca da Gema",
+          "preco": "Prix non confirmé",
+          "descricao": "Fernando Jovem e Samba Trombonado au Bar Carioca da Gema, dans le centre, à 18h30. Prix non confirmé — vérifiez le lien de billetterie."
+        },
+        "ja": {
+          "nome": "Bar Carioca da GemaでFernando Jovem e Samba Trombonado",
+          "preco": "料金未確認",
+          "descricao": "中心部のBar Carioca da Gemaで18時30分からFernando Jovem e Samba Trombonado。料金は未確認のため、チケットリンクでご確認ください。"
+        },
+        "zh": {
+          "nome": "Fernando Jovem e Samba Trombonado在Bar Carioca da Gema演出",
+          "preco": "价格未确认",
+          "descricao": "Fernando Jovem e Samba Trombonado于18时30分在市中心Bar Carioca da Gema演出。价格未确认，请查看购票链接。"
         }
       }
     },
@@ -2732,6 +2900,90 @@
       }
     },
     {
+      "nome": "Rock 80 Festival grátis na Praça do Lido, Copacabana",
+      "data": "2026-12-26",
+      "hora": "12h às 22h",
+      "local": "Praça do Lido, Posto 2, Copacabana",
+      "preco": "Grátis (doação solidária de 2 kg de alimento)",
+      "descricao": "Última edição do ano do Rock 80 Festival, ao ar livre na Praça do Lido, com rock ao vivo, gastronomia, feira de moda e artesanato e espaço infantil. Entrada gratuita e solidária: leve 2 kg de alimento não perecível.",
+      "link": "https://rock80festival.com.br/novidades/o-que-fazer-no-rio-entre-natal-e-ano-novo-rock-80-copacabana-26-27-dezembro",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Free Rock 80 Festival at Praça do Lido, Copacabana",
+          "preco": "Free (solidarity donation of 2 kg of food)",
+          "descricao": "Last edition of the year of Rock 80 Festival, outdoors at Praça do Lido, with live rock, food, a fashion and crafts fair and a children's area. Free entry with a solidarity donation of 2 kg of non-perishable food."
+        },
+        "es": {
+          "nome": "Rock 80 Festival gratis en la Praça do Lido, Copacabana",
+          "preco": "Gratis (donación solidaria de 2 kg de alimentos)",
+          "descricao": "Última edición del año del Rock 80 Festival, al aire libre en la Praça do Lido, con rock en vivo, gastronomía, feria de moda y artesanía y espacio infantil. Entrada gratuita y solidaria: llevá 2 kg de alimentos no perecederos."
+        },
+        "fr": {
+          "nome": "Rock 80 Festival gratuit à la Praça do Lido, Copacabana",
+          "preco": "Gratuit (don solidaire de 2 kg de nourriture)",
+          "descricao": "Dernière édition de l'année du Rock 80 Festival, en plein air à la Praça do Lido, avec rock live, gastronomie, marché mode et artisanat et espace enfants. Entrée gratuite et solidaire : apportez 2 kg de denrées non périssables."
+        },
+        "ja": {
+          "nome": "CopacabanaのPraça do Lidoで無料Rock 80 Festival",
+          "preco": "無料（食品2kgの寄付）",
+          "descricao": "Praça do Lidoの屋外で開かれる今年最後のRock 80 Festival。ライブロック、グルメ、ファッション・手工芸フェア、子どもエリアがあります。入場無料、保存食品2kgの寄付にご協力ください。"
+        },
+        "zh": {
+          "nome": "Copacabana Praça do Lido免费Rock 80 Festival",
+          "preco": "免费（捐赠2公斤食品）",
+          "descricao": "Rock 80 Festival今年最后一场，在Praça do Lido户外举行，有现场摇滚、美食、时尚手工艺市集和儿童区。免费入场，请捐赠2公斤不易腐食品。"
+        }
+      }
+    },
+    {
+      "nome": "Aula aberta com Luiz Antonio Simas no MIS Copacabana",
+      "data": "2026-12-26",
+      "hora": "16h",
+      "local": "MIS Copacabana (terraço), Copacabana",
+      "preco": "Grátis",
+      "descricao": "Aula aberta gratuita do historiador Luiz Antonio Simas — “Brasilidades, a cultura como caminho da transformação social” — no terraço do MIS Copacabana, dentro da Temporada de Encontros e Memórias (TEM).",
+      "link": "https://auroracultural.com/noticias/cultura/tributo-aos-secos-molhados-ocupa-o-mis-em-show-gratuito/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Open lecture with Luiz Antonio Simas at MIS Copacabana",
+          "preco": "Free",
+          "descricao": "Free open lecture by historian Luiz Antonio Simas — “Brasilidades, culture as a path to social transformation” — on the terrace of MIS Copacabana, part of TEM."
+        },
+        "es": {
+          "nome": "Clase abierta con Luiz Antonio Simas en el MIS Copacabana",
+          "preco": "Gratis",
+          "descricao": "Clase abierta gratuita del historiador Luiz Antonio Simas —“Brasilidades, la cultura como camino de transformación social”— en la terraza del MIS Copacabana, dentro de la TEM."
+        },
+        "fr": {
+          "nome": "Cours ouvert avec Luiz Antonio Simas au MIS Copacabana",
+          "preco": "Gratuit",
+          "descricao": "Cours ouvert gratuit de l'historien Luiz Antonio Simas — « Brasilidades, la culture comme voie de transformation sociale » — sur la terrasse du MIS Copacabana, dans le cadre de la TEM."
+        },
+        "ja": {
+          "nome": "MIS CopacabanaでLuiz Antonio Simasの公開講座",
+          "preco": "無料",
+          "descricao": "歴史家Luiz Antonio Simasによる無料公開講座「Brasilidades――社会変革への道としての文化」。MIS Copacabanaのテラスで、TEMの一環として開催。"
+        },
+        "zh": {
+          "nome": "MIS Copacabana的Luiz Antonio Simas公开讲座",
+          "preco": "免费",
+          "descricao": "历史学家Luiz Antonio Simas的免费公开讲座《Brasilidades：文化作为社会变革之路》，在MIS Copacabana露台举行，属于TEM活动。"
+        }
+      }
+    },
+    {
       "nome": "O Quebra-Nozes — Cia. de Dança Thiago Soares",
       "data": "2026-12-26",
       "hora": "17h e 20h",
@@ -2858,6 +3110,48 @@
       }
     },
     {
+      "nome": "Pré-Réveillon 2027 no Rio Scenarium",
+      "data": "2026-12-26",
+      "hora": "20h às 3h",
+      "local": "Rio Scenarium, Rua do Lavradio, 20, Centro",
+      "preco": "R$ 70 (antecipado R$ 55 / meia R$ 35) + taxa",
+      "descricao": "Noite do pré-Réveillon do Rio Scenarium, casarão da Rua do Lavradio: abertura das cinco noites de pré-Réveillon, com dois palcos simultâneos de samba, MPB e rock. Ingressos por noite; programação sujeita a alterações.",
+      "link": "https://bileto.sympla.com.br/event/129363",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Pre-New Year's Eve 2027 at Rio Scenarium",
+          "preco": "R$ 70 (advance R$ 55 / half R$ 35) + fee",
+          "descricao": "A pre-New Year's Eve night at Rio Scenarium, the historic house on Rua do Lavradio: opening of five pre-New Year's Eve nights, with two simultaneous stages of samba, MPB and rock. Tickets per night; line-up subject to change."
+        },
+        "es": {
+          "nome": "Pre-Réveillon 2027 en el Rio Scenarium",
+          "preco": "R$ 70 (anticipada R$ 55 / media R$ 35) + tasa",
+          "descricao": "Noche de pre-Réveillon en el Rio Scenarium, casona de la Rua do Lavradio, con dos escenarios de samba, MPB y rock. Entradas por noche; programación sujeta a cambios."
+        },
+        "fr": {
+          "nome": "Pré-Réveillon 2027 au Rio Scenarium",
+          "preco": "70 R$ (prévente 55 R$ / tarif réduit 35 R$) + frais",
+          "descricao": "Soirée de pré-Réveillon au Rio Scenarium, demeure historique de la Rua do Lavradio, avec deux scènes de samba, MPB et rock. Billets par soirée ; programmation susceptible de changer."
+        },
+        "ja": {
+          "nome": "Rio Scenariumのプレ・レヴェイヨン2027",
+          "preco": "70レアル（前売り55／半額35）＋手数料",
+          "descricao": "Rua do Lavradioの歴史的邸宅Rio Scenariumでのプレ・レヴェイヨンの夜。サンバ、MPB、ロックの2ステージ。チケットは夜ごと、プログラムは変更の場合があります。"
+        },
+        "zh": {
+          "nome": "Rio Scenarium 2027跨年前夜派对",
+          "preco": "70雷亚尔（预售55／半价35）+手续费",
+          "descricao": "在Rua do Lavradio历史建筑Rio Scenarium举行的跨年前夜派对，两个舞台有桑巴、MPB和摇滚。按晚售票，节目可能变更。"
+        }
+      }
+    },
+    {
       "nome": "Encontro de Natal em Copacabana — Zeca Pagodinho, Alcione e Jorge Aragão",
       "data": "2026-12-26",
       "hora": "a partir das 17h (show principal às 19h30)",
@@ -2896,6 +3190,48 @@
           "nome": "科帕卡巴纳圣诞相聚——Zeca Pagodinho、Alcione与Jorge Aragão",
           "preco": "免费",
           "descricao": "科帕卡巴纳沙滩免费演出，Zeca Pagodinho、Alcione与Jorge Aragão的O Maior Encontro do Samba巡演，另有Pretinho da Serrinha与DJ。Palco Rio跨年季的开场。建议乘地铁前往。"
+        }
+      }
+    },
+    {
+      "nome": "Rock 80 Festival grátis na Praça do Lido, Copacabana",
+      "data": "2026-12-27",
+      "hora": "12h às 22h",
+      "local": "Praça do Lido, Posto 2, Copacabana",
+      "preco": "Grátis (doação solidária de 2 kg de alimento)",
+      "descricao": "Última edição do ano do Rock 80 Festival, ao ar livre na Praça do Lido, com rock ao vivo, gastronomia, feira de moda e artesanato e espaço infantil. No domingo, às 15h, tem o show infantil Dinossauros do Rock. Entrada gratuita e solidária: leve 2 kg de alimento não perecível.",
+      "link": "https://rock80festival.com.br/novidades/o-que-fazer-no-rio-entre-natal-e-ano-novo-rock-80-copacabana-26-27-dezembro",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Free Rock 80 Festival at Praça do Lido, Copacabana",
+          "preco": "Free (solidarity donation of 2 kg of food)",
+          "descricao": "Last edition of the year of Rock 80 Festival, outdoors at Praça do Lido, with live rock, food, a fashion and crafts fair and a children's area. On Sunday at 3pm there is the children's show Dinossauros do Rock. Free entry with a solidarity donation of 2 kg of non-perishable food."
+        },
+        "es": {
+          "nome": "Rock 80 Festival gratis en la Praça do Lido, Copacabana",
+          "preco": "Gratis (donación solidaria de 2 kg de alimentos)",
+          "descricao": "Última edición del año del Rock 80 Festival, al aire libre en la Praça do Lido, con rock en vivo, gastronomía, feria de moda y artesanía y espacio infantil. Entrada gratuita y solidaria: llevá 2 kg de alimentos no perecederos."
+        },
+        "fr": {
+          "nome": "Rock 80 Festival gratuit à la Praça do Lido, Copacabana",
+          "preco": "Gratuit (don solidaire de 2 kg de nourriture)",
+          "descricao": "Dernière édition de l'année du Rock 80 Festival, en plein air à la Praça do Lido, avec rock live, gastronomie, marché mode et artisanat et espace enfants. Entrée gratuite et solidaire : apportez 2 kg de denrées non périssables."
+        },
+        "ja": {
+          "nome": "CopacabanaのPraça do Lidoで無料Rock 80 Festival",
+          "preco": "無料（食品2kgの寄付）",
+          "descricao": "Praça do Lidoの屋外で開かれる今年最後のRock 80 Festival。ライブロック、グルメ、ファッション・手工芸フェア、子どもエリアがあります。入場無料、保存食品2kgの寄付にご協力ください。"
+        },
+        "zh": {
+          "nome": "Copacabana Praça do Lido免费Rock 80 Festival",
+          "preco": "免费（捐赠2公斤食品）",
+          "descricao": "Rock 80 Festival今年最后一场，在Praça do Lido户外举行，有现场摇滚、美食、时尚手工艺市集和儿童区。免费入场，请捐赠2公斤不易腐食品。"
         }
       }
     },
@@ -3026,6 +3362,90 @@
       }
     },
     {
+      "nome": "Pré-Réveillon 2027 no Rio Scenarium",
+      "data": "2026-12-27",
+      "hora": "20h às 3h",
+      "local": "Rio Scenarium, Rua do Lavradio, 20, Centro",
+      "preco": "R$ 70 (antecipado R$ 55 / meia R$ 35) + taxa",
+      "descricao": "Noite do pré-Réveillon do Rio Scenarium, casarão da Rua do Lavradio: Baile do Zen e, depois da meia-noite, a Bateria do Salgueiro (0h30 à 1h30). Ingressos por noite; programação sujeita a alterações.",
+      "link": "https://bileto.sympla.com.br/event/129363",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Pre-New Year's Eve 2027 at Rio Scenarium",
+          "preco": "R$ 70 (advance R$ 55 / half R$ 35) + fee",
+          "descricao": "A pre-New Year's Eve night at Rio Scenarium, the historic house on Rua do Lavradio: Baile do Zen and, after midnight, the Salgueiro samba-school drum section (12:30–1:30am). Tickets per night; line-up subject to change."
+        },
+        "es": {
+          "nome": "Pre-Réveillon 2027 en el Rio Scenarium",
+          "preco": "R$ 70 (anticipada R$ 55 / media R$ 35) + tasa",
+          "descricao": "Noche de pre-Réveillon en el Rio Scenarium, casona de la Rua do Lavradio, con dos escenarios de samba, MPB y rock. Entradas por noche; programación sujeta a cambios."
+        },
+        "fr": {
+          "nome": "Pré-Réveillon 2027 au Rio Scenarium",
+          "preco": "70 R$ (prévente 55 R$ / tarif réduit 35 R$) + frais",
+          "descricao": "Soirée de pré-Réveillon au Rio Scenarium, demeure historique de la Rua do Lavradio, avec deux scènes de samba, MPB et rock. Billets par soirée ; programmation susceptible de changer."
+        },
+        "ja": {
+          "nome": "Rio Scenariumのプレ・レヴェイヨン2027",
+          "preco": "70レアル（前売り55／半額35）＋手数料",
+          "descricao": "Rua do Lavradioの歴史的邸宅Rio Scenariumでのプレ・レヴェイヨンの夜。サンバ、MPB、ロックの2ステージ。チケットは夜ごと、プログラムは変更の場合があります。"
+        },
+        "zh": {
+          "nome": "Rio Scenarium 2027跨年前夜派对",
+          "preco": "70雷亚尔（预售55／半价35）+手续费",
+          "descricao": "在Rua do Lavradio历史建筑Rio Scenarium举行的跨年前夜派对，两个舞台有桑巴、MPB和摇滚。按晚售票，节目可能变更。"
+        }
+      }
+    },
+    {
+      "nome": "Samba du Black no MIS Copacabana",
+      "data": "2026-12-27",
+      "hora": "Horário a definir",
+      "local": "MIS Copacabana (terraço), Copacabana",
+      "preco": "Grátis",
+      "descricao": "Samba du Black no terraço do MIS Copacabana, dentro da Temporada de Encontros e Memórias (TEM), com entrada gratuita. Horário ainda a definir — confira antes de ir.",
+      "link": "https://auroracultural.com/noticias/cultura/tributo-aos-secos-molhados-ocupa-o-mis-em-show-gratuito/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Samba du Black at MIS Copacabana",
+          "preco": "Free",
+          "descricao": "Samba du Black on the terrace of MIS Copacabana, part of the Temporada de Encontros e Memórias (TEM), with free entry. Time still to be announced — check before going."
+        },
+        "es": {
+          "nome": "Samba du Black en el MIS Copacabana",
+          "preco": "Gratis",
+          "descricao": "Samba du Black en la terraza del MIS Copacabana, dentro de la Temporada de Encontros e Memórias (TEM), con entrada gratuita. Horario aún por definir: confirmá antes de ir."
+        },
+        "fr": {
+          "nome": "Samba du Black au MIS Copacabana",
+          "preco": "Gratuit",
+          "descricao": "Samba du Black sur la terrasse du MIS Copacabana, dans le cadre de la Temporada de Encontros e Memórias (TEM), entrée gratuite. Horaire à définir — vérifiez avant de partir."
+        },
+        "ja": {
+          "nome": "MIS CopacabanaでSamba du Black",
+          "preco": "無料",
+          "descricao": "MIS CopacabanaのテラスでSamba du Black。Temporada de Encontros e Memórias（TEM）の一環で入場無料。時間は未定のため、事前にご確認ください。"
+        },
+        "zh": {
+          "nome": "Samba du Black在MIS Copacabana演出",
+          "preco": "免费",
+          "descricao": "Samba du Black在MIS Copacabana露台演出，属于Temporada de Encontros e Memórias（TEM），免费入场。时间待定，出发前请确认。"
+        }
+      }
+    },
+    {
       "nome": "O Quebra-Nozes — Cia. de Dança Thiago Soares",
       "data": "2026-12-28",
       "hora": "17h e 20h",
@@ -3064,6 +3484,132 @@
           "nome": "胡桃夹子——Thiago Soares舞蹈团",
           "preco": "50雷亚尔起（大众票50/25雷亚尔）",
           "descricao": "前皇家芭蕾舞团首席Thiago Soares与他的里约舞团打造的全新胡桃夹子。充满巴西圣诞气息，适合全家。时长1小时45分，含中场休息。"
+        }
+      }
+    },
+    {
+      "nome": "Pré-Réveillon 2027 no Rio Scenarium",
+      "data": "2026-12-28",
+      "hora": "20h às 3h",
+      "local": "Rio Scenarium, Rua do Lavradio, 20, Centro",
+      "preco": "R$ 70 (antecipado R$ 55 / meia R$ 35) + taxa",
+      "descricao": "Noite do pré-Réveillon do Rio Scenarium, casarão da Rua do Lavradio: depois da meia-noite, o Cordão da Bola Preta (0h30 à 1h30); no Espaço Dolores, Miriam Ruperti canta Rita Lee. Ingressos por noite; programação sujeita a alterações.",
+      "link": "https://bileto.sympla.com.br/event/129363",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Pre-New Year's Eve 2027 at Rio Scenarium",
+          "preco": "R$ 70 (advance R$ 55 / half R$ 35) + fee",
+          "descricao": "A pre-New Year's Eve night at Rio Scenarium, the historic house on Rua do Lavradio: after midnight, Cordão da Bola Preta (12:30–1:30am); at Espaço Dolores, Miriam Ruperti sings Rita Lee. Tickets per night; line-up subject to change."
+        },
+        "es": {
+          "nome": "Pre-Réveillon 2027 en el Rio Scenarium",
+          "preco": "R$ 70 (anticipada R$ 55 / media R$ 35) + tasa",
+          "descricao": "Noche de pre-Réveillon en el Rio Scenarium, casona de la Rua do Lavradio, con dos escenarios de samba, MPB y rock. Entradas por noche; programación sujeta a cambios."
+        },
+        "fr": {
+          "nome": "Pré-Réveillon 2027 au Rio Scenarium",
+          "preco": "70 R$ (prévente 55 R$ / tarif réduit 35 R$) + frais",
+          "descricao": "Soirée de pré-Réveillon au Rio Scenarium, demeure historique de la Rua do Lavradio, avec deux scènes de samba, MPB et rock. Billets par soirée ; programmation susceptible de changer."
+        },
+        "ja": {
+          "nome": "Rio Scenariumのプレ・レヴェイヨン2027",
+          "preco": "70レアル（前売り55／半額35）＋手数料",
+          "descricao": "Rua do Lavradioの歴史的邸宅Rio Scenariumでのプレ・レヴェイヨンの夜。サンバ、MPB、ロックの2ステージ。チケットは夜ごと、プログラムは変更の場合があります。"
+        },
+        "zh": {
+          "nome": "Rio Scenarium 2027跨年前夜派对",
+          "preco": "70雷亚尔（预售55／半价35）+手续费",
+          "descricao": "在Rua do Lavradio历史建筑Rio Scenarium举行的跨年前夜派对，两个舞台有桑巴、MPB和摇滚。按晚售票，节目可能变更。"
+        }
+      }
+    },
+    {
+      "nome": "Pré-Réveillon 2027 no Rio Scenarium",
+      "data": "2026-12-29",
+      "hora": "20h às 3h",
+      "local": "Rio Scenarium, Rua do Lavradio, 20, Centro",
+      "preco": "R$ 70 (antecipado R$ 55 / meia R$ 35) + taxa",
+      "descricao": "Noite do pré-Réveillon do Rio Scenarium, casarão da Rua do Lavradio: Yago Costa e Enzo Belmonte e, depois da meia-noite, a Bateria da Estação Primeira de Mangueira (0h30 à 1h30). Ingressos por noite; programação sujeita a alterações.",
+      "link": "https://bileto.sympla.com.br/event/129363",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Pre-New Year's Eve 2027 at Rio Scenarium",
+          "preco": "R$ 70 (advance R$ 55 / half R$ 35) + fee",
+          "descricao": "A pre-New Year's Eve night at Rio Scenarium, the historic house on Rua do Lavradio: Yago Costa and Enzo Belmonte and, after midnight, the Mangueira samba-school drum section (12:30–1:30am). Tickets per night; line-up subject to change."
+        },
+        "es": {
+          "nome": "Pre-Réveillon 2027 en el Rio Scenarium",
+          "preco": "R$ 70 (anticipada R$ 55 / media R$ 35) + tasa",
+          "descricao": "Noche de pre-Réveillon en el Rio Scenarium, casona de la Rua do Lavradio, con dos escenarios de samba, MPB y rock. Entradas por noche; programación sujeta a cambios."
+        },
+        "fr": {
+          "nome": "Pré-Réveillon 2027 au Rio Scenarium",
+          "preco": "70 R$ (prévente 55 R$ / tarif réduit 35 R$) + frais",
+          "descricao": "Soirée de pré-Réveillon au Rio Scenarium, demeure historique de la Rua do Lavradio, avec deux scènes de samba, MPB et rock. Billets par soirée ; programmation susceptible de changer."
+        },
+        "ja": {
+          "nome": "Rio Scenariumのプレ・レヴェイヨン2027",
+          "preco": "70レアル（前売り55／半額35）＋手数料",
+          "descricao": "Rua do Lavradioの歴史的邸宅Rio Scenariumでのプレ・レヴェイヨンの夜。サンバ、MPB、ロックの2ステージ。チケットは夜ごと、プログラムは変更の場合があります。"
+        },
+        "zh": {
+          "nome": "Rio Scenarium 2027跨年前夜派对",
+          "preco": "70雷亚尔（预售55／半价35）+手续费",
+          "descricao": "在Rua do Lavradio历史建筑Rio Scenarium举行的跨年前夜派对，两个舞台有桑巴、MPB和摇滚。按晚售票，节目可能变更。"
+        }
+      }
+    },
+    {
+      "nome": "BRESH Réveillon Latina na Villa Gávea",
+      "data": "2026-12-29",
+      "hora": "23h (horário a confirmar)",
+      "local": "Villa Gávea, Planetário da Gávea, Gávea",
+      "preco": "Preço não confirmado",
+      "descricao": "Festa BRESH em edição pré-Réveillon na Villa Gávea, no Planetário da Gávea, com hits latinos e pop para dançar. Evento para maiores de 18 anos; preço não confirmado.",
+      "link": "https://www.ingresse.com/latina2612/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "BRESH Réveillon Latina at Villa Gávea",
+          "preco": "Price not confirmed",
+          "descricao": "BRESH party in a pre-New Year's Eve edition at Villa Gávea, at Planetário da Gávea, with Latin and pop hits for dancing. 18+ only; price not confirmed."
+        },
+        "es": {
+          "nome": "BRESH Réveillon Latina en Villa Gávea",
+          "preco": "Precio no confirmado",
+          "descricao": "Fiesta BRESH en edición pre-Réveillon en Villa Gávea, en el Planetário da Gávea, con hits latinos y pop para bailar. Solo mayores de 18 años; precio no confirmado."
+        },
+        "fr": {
+          "nome": "BRESH Réveillon Latina à la Villa Gávea",
+          "preco": "Prix non confirmé",
+          "descricao": "Soirée BRESH en édition pré-Réveillon à la Villa Gávea, au Planetário da Gávea, avec des hits latinos et pop pour danser. Réservé aux plus de 18 ans ; prix non confirmé."
+        },
+        "ja": {
+          "nome": "Villa GáveaでBRESH Réveillon Latina",
+          "preco": "料金未確認",
+          "descricao": "Planetário da GáveaのVilla Gáveaで開かれるBRESHのプレ・レヴェイヨン版。ラテンとポップのヒットで踊れるパーティー。18歳以上、料金未確認。"
+        },
+        "zh": {
+          "nome": "BRESH Réveillon Latina在Villa Gávea",
+          "preco": "价格未确认",
+          "descricao": "BRESH跨年前夜版派对在Planetário da Gávea的Villa Gávea举行，有拉丁和流行金曲。仅限18岁以上，价格未确认。"
         }
       }
     }
