@@ -8,3 +8,38 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+/* Links clicáveis com destaque ao passar o mouse (hover) e no foco do
+   teclado: sublinhado âmbar consistente no menu, nos cartões, no texto
+   dos guias e no rodapé. O :where() mantém a especificidade baixa, então
+   os hovers próprios de cada componente (Tailwind) continuam valendo.
+   Links com cara de botão/cartão (rounded, bg, border, flex, block, grid)
+   ficam de fora do sublinhado de texto. */
+a:where(:not([class*="rounded"]):not([class*="bg-"]):not([class*="border"]):not([class*="flex"]):not([class*="block"]):not([class*="grid"])):hover,
+a:where(:not([class*="rounded"]):not([class*="bg-"]):not([class*="border"]):not([class*="flex"]):not([class*="block"]):not([class*="grid"])):focus-visible {
+  color: #b45309; /* amber-700, legível no fundo claro */
+  text-decoration-line: underline;
+  text-decoration-color: #f59e0b; /* amber-500 */
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Links do texto dos guias (markdown, sem classe): visíveis como link
+   mesmo sem passar o mouse, no mesmo padrão do "Saiba mais". */
+a:not([class]) {
+  color: #0369a1; /* sky-700 */
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: #fbbf24; /* amber-400 */
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* Cartões clicáveis: o título ganha sublinhado âmbar no hover do cartão,
+   sem sublinhar o cartão inteiro. */
+a.group:hover :where(h2, h3),
+a.group:focus-visible :where(h2, h3) {
+  text-decoration-line: underline;
+  text-decoration-color: #f59e0b; /* amber-500 */
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}

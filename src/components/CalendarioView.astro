@@ -192,13 +192,13 @@ const ROTULOS: Record<string, Record<string, string>> = {
 };
 const t = ROTULOS[lang] ?? ROTULOS.pt;
 
-const rotulosExtra: Record<string, { fimDeSemana: string; seteDias: string; lista: string; calendario: string }> = {
-  pt: { fimDeSemana: 'Próximo fim de semana', seteDias: 'Próximos 7 dias', lista: '☰ Lista', calendario: '📅 Calendário' },
-  en: { fimDeSemana: 'Next weekend', seteDias: 'Next 7 days', lista: '☰ List', calendario: '📅 Calendar' },
-  es: { fimDeSemana: 'Próximo fin de semana', seteDias: 'Próximos 7 días', lista: '☰ Lista', calendario: '📅 Calendario' },
-  fr: { fimDeSemana: 'Week-end prochain', seteDias: '7 prochains jours', lista: '☰ Liste', calendario: '📅 Calendrier' },
-  ja: { fimDeSemana: '次の週末', seteDias: '今後7日間', lista: '☰ リスト', calendario: '📅 カレンダー' },
-  zh: { fimDeSemana: '下个周末', seteDias: '未来7天', lista: '☰ 列表', calendario: '📅 日历' },
+const rotulosExtra: Record<string, { fimDeSemana: string; seteDias: string; quatorzeDias: string; lista: string; calendario: string }> = {
+  pt: { fimDeSemana: 'Próximo fim de semana', seteDias: 'Próximos 7 dias', quatorzeDias: 'Próximos 14 dias', lista: '☰ Lista', calendario: '📅 Calendário' },
+  en: { fimDeSemana: 'Next weekend', seteDias: 'Next 7 days', quatorzeDias: 'Next 14 days', lista: '☰ List', calendario: '📅 Calendar' },
+  es: { fimDeSemana: 'Próximo fin de semana', seteDias: 'Próximos 7 días', quatorzeDias: 'Próximos 14 días', lista: '☰ Lista', calendario: '📅 Calendario' },
+  fr: { fimDeSemana: 'Week-end prochain', seteDias: '7 prochains jours', quatorzeDias: '14 prochains jours', lista: '☰ Liste', calendario: '📅 Calendrier' },
+  ja: { fimDeSemana: '次の週末', seteDias: '今後7日間', quatorzeDias: '今後14日間', lista: '☰ リスト', calendario: '📅 カレンダー' },
+  zh: { fimDeSemana: '下个周末', seteDias: '未来7天', quatorzeDias: '未来14天', lista: '☰ 列表', calendario: '📅 日历' },
 };
 const rx = rotulosExtra[lang] ?? rotulosExtra.pt;
 const saibaMais: Record<string, string> = { pt: 'Saiba mais', en: 'Learn more', es: 'Saber más', fr: 'En savoir plus', ja: '詳しく見る', zh: '了解更多' };
@@ -212,6 +212,24 @@ const rotulosAgenda: Record<string, { titulo: string; google: string; apple: str
   zh: { titulo: '添加到日历：', google: 'Google 日历', apple: 'Apple / iPhone' },
 };
 const ra = rotulosAgenda[lang] ?? rotulosAgenda.pt;
+const rotulosMinhaAgenda: Record<string, string> = {
+  pt: 'Adicionar à minha agenda (.ics)',
+  en: 'Add to my calendar (.ics)',
+  es: 'Añadir a mi calendario (.ics)',
+  fr: 'Ajouter à mon agenda (.ics)',
+  ja: 'マイカレンダーに追加（.ics）',
+  zh: '添加到我的日历（.ics）',
+};
+const rotuloMinhaAgenda = rotulosMinhaAgenda[lang] ?? rotulosMinhaAgenda.pt;
+const rotulosBairro: Record<string, { titulo: string; placeholder: string }> = {
+  pt: { titulo: 'Bairro', placeholder: 'Digite o bairro (ex.: Copacabana)' },
+  en: { titulo: 'Neighborhood', placeholder: 'Type a neighborhood (e.g. Copacabana)' },
+  es: { titulo: 'Barrio', placeholder: 'Escribe el barrio (ej.: Copacabana)' },
+  fr: { titulo: 'Quartier', placeholder: 'Tapez un quartier (ex. : Copacabana)' },
+  ja: { titulo: 'エリア', placeholder: 'エリア名を入力（例：Copacabana）' },
+  zh: { titulo: '街区', placeholder: '输入街区（例如 Copacabana）' },
+};
+const rb = rotulosBairro[lang] ?? rotulosBairro.pt;
 
 interface Evento {
   nome: string; data: string; hora?: string; local?: string; preco?: string; descricao?: string;
@@ -229,6 +247,47 @@ const descricaoEvento = (e: Evento) => e.traducoes?.[lang]?.descricao || e.descr
 const publicidade = (dados as any).publicidade?.ativa ? (dados as any).publicidade : null;
 const atualizado = dados.atualizadoEm ? dados.atualizadoEm.split('-').reverse().join('/') : '';
 
+const rotulosNovos: Record<string, { quando: string; filtros: string; amanha: string; meta: string }> = {
+  pt: { quando: 'Quando', filtros: 'Filtros', amanha: 'Amanhã', meta: 'eventos nos próximos 14 dias' },
+  en: { quando: 'When', filtros: 'Filters', amanha: 'Tomorrow', meta: 'events in the next 14 days' },
+  es: { quando: 'Cuándo', filtros: 'Filtros', amanha: 'Mañana', meta: 'eventos en los próximos 14 días' },
+  fr: { quando: 'Quand', filtros: 'Filtres', amanha: 'Demain', meta: 'événements dans les 14 prochains jours' },
+  ja: { quando: 'いつ', filtros: 'フィルター', amanha: '明日', meta: '今後14日間のイベント' },
+  zh: { quando: '时间', filtros: '筛选', amanha: '明天', meta: '未来14天的活动' },
+};
+const rn = rotulosNovos[lang] ?? rotulosNovos.pt;
+const locales: Record<string, string> = { pt: 'pt-BR', en: 'en-US', es: 'es-ES', fr: 'fr-FR', ja: 'ja-JP', zh: 'zh-CN' };
+// Hoje no fuso do Rio (o build roda em UTC).
+const hojeRio = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+const somaDias = (iso: string, dias: number) => {
+  const d = new Date(iso + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + dias);
+  return d.toISOString().slice(0, 10);
+};
+const amanhaRio = somaDias(hojeRio, 1);
+const totalProximos = eventos.filter((e) => e.data >= hojeRio && e.data <= somaDias(hojeRio, 14)).length;
+const tituloDia = (iso: string) => {
+  const semana = new Intl.DateTimeFormat(locales[lang] ?? 'pt-BR', { weekday: 'long', timeZone: 'UTC' })
+    .format(new Date(iso + 'T12:00:00Z'));
+  const rotulo = iso === hojeRio ? t.hoje : iso === amanhaRio ? rn.amanha : '';
+  return `${rotulo ? rotulo + ' · ' : ''}${semana}, ${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+};
+const diasComEventos = [...new Set(eventos.filter((e) => !e.destaque).map((e) => e.data))].sort();
+// Bairros para o autocomplete do filtro: trecho depois da última vírgula
+// do campo local (ex.: "Praia de Copacabana, Copacabana" -> "Copacabana").
+const bairros = [...new Set(eventos.map((e) => {
+  const local = (e.local || '').trim();
+  const trecho = local.includes(',') ? local.slice(local.lastIndexOf(',') + 1) : local.split('(')[0];
+  return trecho.trim();
+}).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+// Eventos dos próximos 14 dias para o botão "Adicionar à minha agenda (.ics)"
+// no final da página (celular).
+const eventosAgenda = eventos
+  .filter((e) => e.data >= hojeRio && e.data <= somaDias(hojeRio, 14))
+  .map((e) => ({
+    nome: nomeEvento(e), data: e.data, hora: e.hora || '', local: e.local || '',
+    descricao: descricaoEvento(e), link: e.link || '',
+  }));
+
 const schema = {
   '@context': 'https://schema.org', '@type': 'ItemList', name: t.schemaName,
   itemListElement: eventos.map((e, i) => ({
@@ -242,78 +301,100 @@ const schema = {
 <BaseLayout lang={lang as any} title={t.seoTitle} description={t.seoDesc} image="/og-calendario.jpg">
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 
-  <section class="mb-6 rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-5 text-white shadow-sm sm:p-8">
-    <h1 class="text-2xl font-extrabold tracking-tight sm:text-4xl">{t.h1}</h1>
-    <p class="mt-2 text-sm text-blue-100 sm:text-base">
-      {t.sub}{atualizado && <> {t.atualizado} {atualizado}.</>}
+  <section class="mb-6">
+    <h1 class="text-3xl font-extrabold tracking-tight text-blue-950 sm:text-4xl">{t.h1}</h1>
+    <p class="mt-2 text-sm text-slate-500">
+      {atualizado && <>{t.atualizado} {atualizado} · </>}{totalProximos} {rn.meta}
     </p>
-    <div class="mt-4 flex flex-wrap gap-2" id="filtros-calendario">
-      <button type="button" data-filtro="todos" class="rounded-full bg-amber-400 px-4 py-1.5 text-xs font-extrabold text-blue-950">{t.todos}</button>
-      <button type="button" data-filtro="hoje" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{t.hoje}</button>
-      <button type="button" data-filtro="fimdesemana" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{rx.fimDeSemana}</button>
-      <button type="button" data-filtro="7dias" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{rx.seteDias}</button>
-      <button type="button" data-filtro="gratis" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{t.gratuito}</button>
-      <button type="button" data-filtro="acessivel" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{t.acessivel}</button>
-      <button type="button" data-filtro="criancas" class="rounded-full bg-white/15 px-4 py-1.5 text-xs font-extrabold text-white">{t.criancas}</button>
-      <span class="ml-auto flex gap-1 rounded-full bg-white/15 p-1">
-        <button type="button" data-visao="lista" class="rounded-full bg-amber-400 px-3 py-1 text-xs font-extrabold text-blue-950">{rx.lista}</button>
-        <button type="button" data-visao="calendario" class="rounded-full px-3 py-1 text-xs font-extrabold text-white">{rx.calendario}</button>
-      </span>
-    </div>
+    <p class="mt-1 text-sm text-slate-600">{t.sub}</p>
   </section>
 
+  <div class="grid items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+    <aside class="lg:sticky lg:top-24">
+      <div id="filtros-calendario" class="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
+        <div class="contents lg:block lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-4 lg:shadow-sm">
+          <h2 class="mb-2 hidden text-sm font-extrabold text-blue-950 lg:block">{rn.quando}</h2>
+          <div class="contents lg:flex lg:flex-col lg:gap-2">
+            <button type="button" data-periodo="todos" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-blue-950 bg-blue-950 px-4 py-2 text-left text-xs font-extrabold text-white lg:w-full">{t.todos}</button>
+            <button type="button" data-periodo="hoje" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.hoje}</button>
+            <button type="button" data-periodo="fimdesemana" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{rx.fimDeSemana}</button>
+            <button type="button" data-periodo="7dias" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{rx.seteDias}</button>
+            <button type="button" data-periodo="14dias" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{rx.quatorzeDias}</button>
+          </div>
+        </div>
+        <div class="contents lg:mt-4 lg:block lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-4 lg:shadow-sm">
+          <h2 class="mb-2 hidden text-sm font-extrabold text-blue-950 lg:block">{rn.filtros}</h2>
+          <div class="contents lg:flex lg:flex-col lg:gap-2">
+            <button type="button" data-atributo="gratis" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.gratuito}</button>
+            <button type="button" data-atributo="acessivel" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.acessivel}</button>
+            <button type="button" data-atributo="criancas" class="filtro-btn shrink-0 cursor-pointer rounded-full border transition hover:border-amber-500 border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.criancas}</button>
+          </div>
+        </div>
+        <div class="hidden lg:mt-4 lg:block lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-4 lg:shadow-sm">
+          <h2 class="mb-2 text-sm font-extrabold text-blue-950">{rb.titulo}</h2>
+          <input id="filtro-bairro" type="search" list="bairros-calendario" placeholder={rb.placeholder} autocomplete="off" class="w-full rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-blue-950 placeholder:font-semibold placeholder:text-slate-400 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+          <datalist id="bairros-calendario">
+            {bairros.map((b) => <option value={b} />)}
+          </datalist>
+        </div>
+      </div>
+    </aside>
+
+    <div class="min-w-0">
   {destaque && (
-    <section data-evento data-data={destaque.data} data-gratis={String(Boolean(destaque.gratis))} data-acessivel={String(Boolean(destaque.acessivel))} data-criancas={String(Boolean(destaque.criancas))} class="mb-6 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
+    <section data-evento data-local={destaque.local || ''} data-data={destaque.data} data-gratis={String(Boolean(destaque.gratis))} data-acessivel={String(Boolean(destaque.acessivel))} data-criancas={String(Boolean(destaque.criancas))} class="mb-6 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
       <p class="text-[11px] font-extrabold uppercase tracking-wide text-amber-700">{t.destaque}</p>
       <h2 class="mt-1 text-lg font-extrabold text-blue-950">{nomeEvento(destaque)}</h2>
       <p class="text-sm text-slate-600">{destaque.data.split('-').reverse().join('/')} · {destaque.hora} · {destaque.local} · {precoEvento(destaque)}</p>
       {destaque.link && (
-        <a href={destaque.link} target="_blank" rel="sponsored noopener" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950">{t.comprar}</a>
+        <a href={destaque.link} target="_blank" rel="sponsored noopener" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950 transition hover:bg-amber-500">{t.comprar}</a>
       )}
     </section>
   )}
 
-  <section id="visao-calendario" class="mb-6 hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"></section>
-
-  <div id="lista-eventos" class="grid gap-3">
-    {eventos.filter((e) => !e.destaque).map((e) => (
-      <article data-evento data-data={e.data} data-gratis={String(Boolean(e.gratis))} data-acessivel={String(Boolean(e.acessivel))} data-criancas={String(Boolean(e.criancas))} class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div class="w-20 shrink-0 text-center">
-          <div class="text-lg font-extrabold leading-tight text-blue-950">{e.data.slice(8, 10)}/{e.data.slice(5, 7)}</div>
-          <div class="mt-0.5 text-[11px] font-semibold leading-snug text-slate-500 [overflow-wrap:anywhere]">{e.hora}</div>
+  <div id="lista-eventos">
+    {diasComEventos.map((dia) => (
+      <section data-dia-secao={dia} class="mb-8">
+        <h2 class="mb-3 text-xl font-extrabold capitalize text-blue-950">{tituloDia(dia)}</h2>
+        <div class="grid gap-3 md:grid-cols-2">
+        {eventos.filter((e) => !e.destaque && e.data === dia).map((e) => (
+          <article data-evento data-local={e.local || ''} data-data={e.data} data-gratis={String(Boolean(e.gratis))} data-acessivel={String(Boolean(e.acessivel))} data-criancas={String(Boolean(e.criancas))} class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <h3 class="font-extrabold leading-snug text-blue-950 [overflow-wrap:anywhere]">{e.hora ? `${e.hora} · ` : ''}{nomeEvento(e)}</h3>
+            <p class="mt-1 text-sm leading-snug text-slate-600 [overflow-wrap:anywhere]">{[e.local, precoEvento(e)].filter(Boolean).join(' · ')}</p>
+            {(e.gratis || e.acessivel || e.criancas) && (
+              <p class="mt-2 flex flex-wrap gap-1">
+                {e.gratis && <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">{t.seloGratis}</span>}
+                {e.acessivel && <span class="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-900">{t.seloAcessivel}</span>}
+                {e.criancas && <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">{t.seloCriancas}</span>}
+              </p>
+            )}
+            <p class="mt-2 flex flex-wrap items-center gap-3 text-sm font-bold">
+              <button
+                type="button"
+                data-saiba-mais
+                data-nome={nomeEvento(e)}
+                data-quando={`${e.data.split('-').reverse().join('/')}${e.hora ? ' · ' + e.hora : ''}`}
+                data-local={e.local || ''}
+                data-preco={precoEvento(e) || ''}
+                data-descricao={descricaoEvento(e)}
+                data-link={e.link || ''}
+                data-data={e.data}
+                data-hora={e.hora || ''}
+                data-guia={e.guia ? `${prefixo}/${e.guia}/` : ''}
+                class="cursor-pointer text-sky-700 underline decoration-amber-400 decoration-2 underline-offset-2 transition hover:text-amber-700 hover:decoration-amber-500 focus-visible:text-amber-700 focus-visible:decoration-amber-500"
+              >
+                {rotuloSaibaMais}
+              </button>
+              {e.guia && <a href={`${prefixo}/${e.guia}/`} class="cursor-pointer text-sky-700 underline decoration-amber-400 decoration-2 underline-offset-2 transition hover:text-amber-700 hover:decoration-amber-500 focus-visible:text-amber-700 focus-visible:decoration-amber-500">{t.verGuia}</a>}
+            </p>
+          </article>
+        ))}
         </div>
-        <div class="min-w-0 flex-1">
-          <h2 class="font-extrabold leading-snug text-slate-900 [overflow-wrap:anywhere]">{nomeEvento(e)}</h2>
-          <p class="text-sm leading-snug text-slate-600 [overflow-wrap:anywhere]">{e.local} · {precoEvento(e)}</p>
-          <p class="mt-1 flex flex-wrap gap-1">
-            {e.gratis && <span class="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">{t.seloGratis}</span>}
-            {e.acessivel && <span class="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-900">{t.seloAcessivel}</span>}
-            {e.criancas && <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-bold text-amber-900">{t.seloCriancas}</span>}
-          </p>
-          <p class="mt-2 flex flex-wrap items-center gap-3 text-sm font-bold">
-            <button
-              type="button"
-              data-saiba-mais
-              data-nome={nomeEvento(e)}
-              data-quando={`${e.data.split('-').reverse().join('/')}${e.hora ? ' · ' + e.hora : ''}`}
-              data-local={e.local || ''}
-              data-preco={precoEvento(e) || ''}
-              data-descricao={descricaoEvento(e)}
-              data-link={e.link || ''}
-              data-data={e.data}
-              data-hora={e.hora || ''}
-              data-guia={e.guia ? `${prefixo}/${e.guia}/` : ''}
-              class="text-sky-700 underline"
-            >
-              {rotuloSaibaMais}
-            </button>
-            {e.guia && <a href={`${prefixo}/${e.guia}/`} class="text-sky-700 underline">{t.verGuia}</a>}
-          </p>
-        </div>
-      </article>
+      </section>
     ))}
   </div>
-
+    </div>
+  </div>
 
   <div id="popup-evento" class="fixed inset-0 z-50 hidden items-end justify-center bg-blue-950/60 p-3 sm:items-center">
     <div class="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
@@ -326,18 +407,25 @@ const schema = {
       <p id="popup-preco" class="mt-1 text-sm font-semibold text-slate-700"></p>
       <p id="popup-descricao" class="mt-3 text-sm leading-relaxed text-slate-700"></p>
       <div class="mt-5 flex flex-wrap gap-2">
-        <a id="popup-link" href="#" target="_blank" rel="noopener" class="hidden rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white transition hover:bg-sky-800">{t.siteOficial}</a>
+        <a id="popup-link" href="#" target="_blank" rel="noopener" class="hidden rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white transition hover:bg-amber-400 hover:text-blue-950">{t.siteOficial}</a>
         <a id="popup-guia" href="#" class="hidden rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950 transition hover:bg-amber-500">{t.verGuia}</a>
       </div>
       <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-4">
         <span class="text-xs font-bold uppercase tracking-wide text-slate-500">{ra.titulo}</span>
-        <a id="popup-google" href="#" target="_blank" rel="noopener" class="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-bold text-slate-700 transition hover:border-sky-400 hover:text-sky-800">{ra.google}</a>
-        <button type="button" id="popup-apple" class="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-bold text-slate-700 transition hover:border-sky-400 hover:text-sky-800">{ra.apple}</button>
+        <a id="popup-google" href="#" target="_blank" rel="noopener" class="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-bold text-slate-700 transition hover:border-amber-500 hover:bg-amber-50 hover:text-amber-700">{ra.google}</a>
+        <button type="button" id="popup-apple" class="rounded-full border border-slate-300 px-4 py-1.5 text-sm font-bold text-slate-700 transition hover:border-amber-500 hover:bg-amber-50 hover:text-amber-700">{ra.apple}</button>
       </div>
     </div>
   </div>
 
   <p id="sem-eventos" class="hidden py-10 text-center text-sm text-slate-500">{t.vazio}</p>
+
+  <section class="mt-2 lg:hidden">
+    <button type="button" id="adicionar-minha-agenda" class="w-full rounded-2xl border-2 border-blue-950 bg-white px-5 py-3 text-sm font-extrabold text-blue-950 transition hover:bg-amber-400">
+      {rotuloMinhaAgenda}
+    </button>
+  </section>
+  <script type="application/json" id="eventos-agenda" set:html={JSON.stringify(eventosAgenda).replace(/</g, '\\u003c')} />
 
   {publicidade ? (
     <section class="mt-8 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
@@ -345,22 +433,22 @@ const schema = {
       <h2 class="mt-1 text-lg font-extrabold text-blue-950">{publicidade.titulo}</h2>
       <p class="mt-1 text-sm text-slate-600">{publicidade.texto}</p>
       {publicidade.link && (
-        <a href={publicidade.link} target="_blank" rel="sponsored noopener" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950">{publicidade.botao || t.saibaMais}</a>
+        <a href={publicidade.link} target="_blank" rel="sponsored noopener" class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950 transition hover:bg-amber-500">{publicidade.botao || t.saibaMais}</a>
       )}
     </section>
   ) : (
   <section class="mt-8 rounded-2xl bg-gradient-to-r from-blue-950 to-sky-900 p-5 text-white">
     <h2 class="text-lg font-extrabold">{t.ficarTitulo}</h2>
     <p class="mt-1 text-sm text-blue-100">{t.ficarTexto}</p>
-    <a href={`${prefixo}/onde-ficar-no-rio-de-janeiro/`} class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950">{t.verOndeFicar}</a>
+    <a href={`${prefixo}/onde-ficar-no-rio-de-janeiro/`} class="mt-3 inline-block rounded-full bg-amber-400 px-5 py-2 text-sm font-extrabold text-blue-950 transition hover:bg-amber-500">{t.verOndeFicar}</a>
   </section>
   )}
 
   <p class="mt-6 text-sm leading-relaxed text-slate-600">
     {t.rodape1}{' '}
-    <a href={`${prefixo}/o-que-fazer-no-rio/`} class="font-bold text-sky-700 underline">{t.linkGuias}</a>.{' '}
+    <a href={`${prefixo}/o-que-fazer-no-rio/`} class="font-bold text-sky-700 underline decoration-amber-400 decoration-2 underline-offset-2 transition hover:text-amber-700 hover:decoration-amber-500">{t.linkGuias}</a>.{' '}
     {t.rodape2}{' '}
-    <a href={`${prefixo}/midia-kit/`} class="font-bold text-sky-700 underline">{t.linkMidia}</a>.
+    <a href={`${prefixo}/midia-kit/`} class="font-bold text-sky-700 underline decoration-amber-400 decoration-2 underline-offset-2 transition hover:text-amber-700 hover:decoration-amber-500">{t.linkMidia}</a>.
   </p>
 </BaseLayout>
 
@@ -369,107 +457,69 @@ const schema = {
   const hojeIso = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0') + '-' + String(hoje.getDate()).padStart(2, '0');
   const cards = document.querySelectorAll<HTMLElement>('[data-evento]');
   const vazio = document.getElementById('sem-eventos');
-  let filtroAtivo = 'todos';
-  let diaEscolhido = '';
+  let periodoAtivo = 'todos';
+  let bairroDigitado = '';
+  const normalizar = (texto: string) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const atributosAtivos = new Set<string>();
   const isoDe = (d: Date) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const daquiA = (dias: number) => { const d = new Date(hoje); d.setDate(d.getDate() + dias); return isoDe(d); };
-  // Próximo fim de semana: sábado e domingo que vêm (se hoje é sáb/dom, é este).
   const diaSemana = hoje.getDay();
   const ateSabado = diaSemana === 0 ? -1 : 6 - diaSemana;
   const sabadoIso = daquiA(ateSabado);
   const domingoIso = daquiA(ateSabado + 1);
+  function pintarBotao(botao: HTMLButtonElement, ativo: boolean) {
+    botao.classList.toggle('bg-blue-950', ativo);
+    botao.classList.toggle('border-blue-950', ativo);
+    botao.classList.toggle('text-white', ativo);
+    botao.classList.toggle('bg-white', !ativo);
+    botao.classList.toggle('border-slate-300', !ativo);
+    botao.classList.toggle('text-blue-950', !ativo);
+  }
   function atualizar() {
     let visiveis = 0;
     cards.forEach((card) => {
       const data = card.dataset.data || '';
       const passou = data < hojeIso;
-      const bate = diaEscolhido
-        ? data === diaEscolhido
-        : filtroAtivo === 'todos'
-          || (filtroAtivo === 'hoje' && data === hojeIso)
-          || (filtroAtivo === 'fimdesemana' && data >= sabadoIso && data <= domingoIso)
-          || (filtroAtivo === '7dias' && data <= daquiA(7))
-          || card.dataset[filtroAtivo] === 'true';
-      if (!passou && bate) { card.classList.remove('hidden'); visiveis++; }
+      const batePeriodo = periodoAtivo === 'todos'
+        || (periodoAtivo === 'hoje' && data === hojeIso)
+        || (periodoAtivo === 'fimdesemana' && data >= sabadoIso && data <= domingoIso)
+        || (periodoAtivo === '7dias' && data >= hojeIso && data <= daquiA(7))
+        || (periodoAtivo === '14dias' && data >= hojeIso && data <= daquiA(14));
+      const bateAtributos = [...atributosAtivos].every((a) => card.dataset[a] === 'true');
+      const localNormalizado = normalizar(card.dataset.local || '');
+      const bateBairro = !bairroDigitado
+        || bairroDigitado.split(/\s+/).every((palavra) => localNormalizado.includes(palavra));
+      if (!passou && batePeriodo && bateAtributos && bateBairro) { card.classList.remove('hidden'); visiveis++; }
       else card.classList.add('hidden');
+    });
+    // Esconde o título do dia quando nenhum evento dele está visível.
+    document.querySelectorAll<HTMLElement>('[data-dia-secao]').forEach((secao) => {
+      const algum = [...secao.querySelectorAll<HTMLElement>('[data-evento]')]
+        .some((c) => !c.classList.contains('hidden'));
+      secao.classList.toggle('hidden', !algum);
     });
     vazio?.classList.toggle('hidden', visiveis > 0);
   }
-  document.querySelectorAll<HTMLButtonElement>('#filtros-calendario [data-filtro]').forEach((botao) => {
+  document.querySelectorAll<HTMLButtonElement>('#filtros-calendario [data-periodo]').forEach((botao) => {
     botao.addEventListener('click', () => {
-      filtroAtivo = botao.dataset.filtro || 'todos';
-      diaEscolhido = '';
-      document.querySelectorAll<HTMLButtonElement>('#filtros-calendario [data-filtro]').forEach((b) => {
-        const ativo = b === botao;
-        b.classList.toggle('bg-amber-400', ativo);
-        b.classList.toggle('text-blue-950', ativo);
-        b.classList.toggle('bg-white/15', !ativo);
-        b.classList.toggle('text-white', !ativo);
-      });
+      periodoAtivo = botao.dataset.periodo || 'todos';
+      document.querySelectorAll<HTMLButtonElement>('#filtros-calendario [data-periodo]')
+        .forEach((b) => pintarBotao(b, b === botao));
       atualizar();
     });
   });
-  // Visualização em calendário: grade do mês com os dias que têm
-  // evento marcados; tocar num dia filtra a lista para aquele dia.
-  const secaoCalendario = document.getElementById('visao-calendario');
-  const listaEventos = document.getElementById('lista-eventos');
-  function montarCalendario() {
-    if (!secaoCalendario) return;
-    const porDia = new Map<string, number>();
-    cards.forEach((card) => {
-      const data = card.dataset.data || '';
-      if (data >= hojeIso) porDia.set(data, (porDia.get(data) || 0) + 1);
+  document.querySelectorAll<HTMLButtonElement>('#filtros-calendario [data-atributo]').forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const atributo = botao.dataset.atributo || '';
+      if (atributosAtivos.has(atributo)) atributosAtivos.delete(atributo);
+      else atributosAtivos.add(atributo);
+      pintarBotao(botao, atributosAtivos.has(atributo));
+      atualizar();
     });
-    const meses = [...new Set([...porDia.keys()].map((d) => d.slice(0, 7)))].sort();
-    const nomesMes = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
-    secaoCalendario.innerHTML = meses.map((mes) => {
-      const [ano, m] = mes.split('-').map(Number);
-      const primeiro = new Date(ano, m - 1, 1);
-      const diasNoMes = new Date(ano, m, 0).getDate();
-      // Esconde as semanas que já passaram inteiras: a grade começa
-      // na semana de hoje (ou na primeira do mês, se for mês futuro).
-      const ehMesAtual = mes === hojeIso.slice(0, 7);
-      const diaInicial = ehMesAtual ? hoje.getDate() - hoje.getDay() : 1;
-      let celulas = '';
-      const espacos = ehMesAtual ? 0 : primeiro.getDay();
-      for (let i = 0; i < espacos; i++) celulas += '<span></span>';
-      for (let dia = Math.max(1, diaInicial); dia <= diasNoMes; dia++) {
-        const iso = mes + '-' + String(dia).padStart(2, '0');
-        const qtd = porDia.get(iso) || 0;
-        const ehHoje = iso === hojeIso;
-        const hojeClasse = ehHoje ? ' ring-2 ring-blue-950 ring-offset-1' : '';
-        const rotuloHoje = ehHoje ? '<span class="absolute left-1 top-1 rounded-full bg-blue-950 px-1.5 text-[9px] font-extrabold uppercase leading-4 text-amber-300">hoje</span>' : '';
-        celulas += qtd
-          ? `<button type="button" data-dia="${iso}" class="relative flex min-h-24 flex-col items-center justify-start rounded-2xl border ${ehHoje ? 'border-blue-950 bg-amber-100' : 'border-amber-300 bg-amber-50'} px-1 pb-1.5 pt-2 shadow-sm transition hover:border-amber-400 hover:bg-amber-100${hojeClasse}">${rotuloHoje}<span class="text-lg font-extrabold leading-none text-blue-950">${dia}</span><span class="mt-1 flex gap-0.5">${'<span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span>'.repeat(Math.min(qtd, 3))}</span><span class="mt-1 text-center text-[10px] font-bold leading-tight text-slate-600">${qtd} ${qtd === 1 ? 'evento' : 'eventos'} nesse dia</span><span class="text-center text-[9px] font-semibold leading-tight text-sky-700">Clique para ver quais</span></button>`
-          : `<span class="relative flex min-h-24 flex-col items-center justify-start rounded-2xl px-1 pt-2 text-sm font-semibold ${iso < hojeIso ? 'text-slate-200' : 'text-slate-400'}${hojeClasse}">${rotuloHoje}<span class="text-base font-bold leading-none">${dia}</span></span>`;
-      }
-      return `<h2 class="mb-2 mt-4 text-base font-extrabold text-blue-950 first:mt-0">${nomesMes[m - 1].charAt(0).toUpperCase() + nomesMes[m - 1].slice(1)} de ${ano}</h2>
-        <div class="mb-1 grid grid-cols-7 gap-1 text-center text-[11px] font-extrabold uppercase text-slate-400"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
-        <div class="grid grid-cols-7 gap-1">${celulas}</div>`;
-    }).join('');
-    secaoCalendario.querySelectorAll<HTMLButtonElement>('[data-dia]').forEach((botao) => {
-      botao.addEventListener('click', () => {
-        diaEscolhido = botao.dataset.dia || '';
-        trocarVisao('lista');
-        atualizar();
-        listaEventos?.scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-  }
-  function trocarVisao(visao: string) {
-    const ehCalendario = visao === 'calendario';
-    secaoCalendario?.classList.toggle('hidden', !ehCalendario);
-    listaEventos?.classList.toggle('hidden', ehCalendario);
-    document.querySelectorAll<HTMLButtonElement>('[data-visao]').forEach((b) => {
-      const ativo = b.dataset.visao === visao;
-      b.classList.toggle('bg-amber-400', ativo);
-      b.classList.toggle('text-blue-950', ativo);
-      b.classList.toggle('text-white', !ativo);
-    });
-    if (ehCalendario) montarCalendario();
-  }
-  document.querySelectorAll<HTMLButtonElement>('[data-visao]').forEach((botao) => {
-    botao.addEventListener('click', () => trocarVisao(botao.dataset.visao || 'lista'));
+  });
+  document.getElementById('filtro-bairro')?.addEventListener('input', (evento) => {
+    bairroDigitado = normalizar((evento.target as HTMLInputElement).value);
+    atualizar();
   });
   // Popup "Saiba mais" com o detalhamento do evento.
   const popup = document.getElementById('popup-evento');
@@ -526,5 +576,29 @@ const schema = {
   document.getElementById('popup-fechar')?.addEventListener('click', fecharPopup);
   popup?.addEventListener('click', (evento) => { if (evento.target === popup) fecharPopup(); });
   document.addEventListener('keydown', (evento) => { if (evento.key === 'Escape') fecharPopup(); });
+  // Botão no final da página (celular): baixa um .ics com os eventos
+  // dos próximos 14 dias para importar na agenda do aparelho.
+  document.getElementById('adicionar-minha-agenda')?.addEventListener('click', () => {
+    const dadosAgenda = JSON.parse(document.getElementById('eventos-agenda')?.textContent || '[]');
+    const esc = (v: string) => v.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    const fmt = (dt: Date) => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dicas Rio//Calendario//PT'];
+    dadosAgenda.forEach((e: any, i: number) => {
+      const horaMatch = (e.hora || '').match(/(\d{1,2})h(\d{2})?/);
+      const inicio = new Date(`${e.data}T${horaMatch ? String(horaMatch[1]).padStart(2, '0') + ':' + (horaMatch[2] || '00') : '19:00'}:00-03:00`);
+      const fim = new Date(inicio.getTime() + 2 * 60 * 60 * 1000);
+      const detalhes = [e.descricao || '', e.link || ''].filter(Boolean).join('\n');
+      linhas.push('BEGIN:VEVENT',
+        'UID:' + e.data + '-' + i + '@dicasrio.com.br',
+        'DTSTAMP:' + fmt(new Date()), 'DTSTART:' + fmt(inicio), 'DTEND:' + fmt(fim),
+        'SUMMARY:' + esc(e.nome || ''), 'LOCATION:' + esc(e.local || 'Rio de Janeiro'),
+        'DESCRIPTION:' + esc(detalhes), 'END:VEVENT');
+    });
+    linhas.push('END:VCALENDAR');
+    const url = URL.createObjectURL(new Blob([linhas.join('\r\n')], { type: 'text/calendar' }));
+    const a = document.createElement('a');
+    a.href = url; a.download = 'dicas-rio-eventos.ics'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  });
   atualizar();
 </script>
