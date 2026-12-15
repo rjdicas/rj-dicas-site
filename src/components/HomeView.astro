@@ -5,6 +5,7 @@ import CardDica from './CardDica.astro';
 import { Image } from 'astro:assets';
 import { UI, DEFAULT_LANG, getLocalizedPath, type Lang } from '../i18n/ui';
 import dadosDestaques from '../data/destaques.json';
+import dadosEventos from '../data/eventos.json';
 
 interface Props {
   lang?: Lang;
@@ -141,6 +142,87 @@ const rotAcess = rotulosAcessibilidadeFiltro[lang] || rotulosAcessibilidadeFiltr
 const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras', 'meia-pcd'].map(
   (id) => ({ id, label: rotAcess.itens[id] })
 );
+
+// JSON-LD da home: site + organização (redes oficiais no sameAs).
+const schemaHome = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://dicasrio.com.br/#website',
+      name: 'Dicas Rio',
+      url: 'https://dicasrio.com.br',
+      inLanguage: lang === 'pt' ? 'pt-BR' : lang === 'zh' ? 'zh-CN' : lang,
+      publisher: { '@id': 'https://dicasrio.com.br/#organization' },
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://dicasrio.com.br/#organization',
+      name: 'Dicas Rio',
+      url: 'https://dicasrio.com.br',
+      logo: 'https://dicasrio.com.br/logo.png',
+      sameAs: [
+        'https://instagram.com/rj.dicas',
+        'https://threads.net/@rj.dicas',
+        'https://youtube.com/@RJDicas',
+        'https://tiktok.com/@rj.dicas',
+        'https://x.com/RJDicasOficial',
+        'https://www.facebook.com/profile.php?id=61561505334687',
+        'https://whatsapp.com/channel/0029Vb6DkcRChq6SuMH5tu2y',
+      ],
+    },
+  ],
+};
+
+// Módulo "Hoje no Rio": 3 eventos de hoje (data do build, fuso de
+// São Paulo) vindos de src/data/eventos.json; se hoje tiver menos
+// de 3, completa com os próximos dias. Sem evento futuro, a seção
+// não aparece. Nome e preço usam as traduções do calendário.
+interface EventoHome {
+  nome: string;
+  data: string;
+  hora?: string;
+  local?: string;
+  preco?: string;
+  traducoes?: Record<string, { nome?: string; preco?: string }>;
+}
+const partesHoje = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/Sao_Paulo',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+}).formatToParts(new Date());
+const parteHoje = (tipo: string) =>
+  partesHoje.find((parte) => parte.type === tipo)?.value ?? '';
+const hojeIso = `${parteHoje('year')}-${parteHoje('month')}-${parteHoje('day')}`;
+const eventosHoje = (dadosEventos.eventos as EventoHome[])
+  .filter((evento) => evento.data >= hojeIso)
+  .sort((a, b) => (a.data + (a.hora || '')).localeCompare(b.data + (b.hora || '')))
+  .slice(0, 3);
+const nomeEventoHome = (evento: EventoHome) =>
+  evento.traducoes?.[lang]?.nome || evento.nome;
+const precoEventoHome = (evento: EventoHome) =>
+  evento.traducoes?.[lang]?.preco || evento.preco;
+const rotulosHoje: Record<Lang, { titulo: string; verCalendario: string; hoje: string }> = {
+  pt: { titulo: 'Hoje no Rio', verCalendario: 'Ver calendário completo', hoje: 'Hoje' },
+  en: { titulo: 'Today in Rio', verCalendario: 'See the full calendar', hoje: 'Today' },
+  es: { titulo: 'Hoy en Río', verCalendario: 'Ver el calendario completo', hoje: 'Hoy' },
+  fr: { titulo: 'Aujourd’hui à Rio', verCalendario: 'Voir le calendrier complet', hoje: 'Aujourd’hui' },
+  ja: { titulo: '今日のリオ', verCalendario: 'イベントカレンダーをすべて見る', hoje: '今日' },
+  zh: { titulo: '今日里约', verCalendario: '查看完整活动日历', hoje: '今天' },
+};
+const rh = rotulosHoje[lang];
+const localesEvento: Record<Lang, string> = {
+  pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr', ja: 'ja', zh: 'zh-CN',
+};
+const rotuloDataEvento = (data: string) =>
+  data === hojeIso
+    ? rh.hoje
+    : new Intl.DateTimeFormat(localesEvento[lang], {
+        day: 'numeric',
+        month: 'short',
+        timeZone: 'UTC',
+      }).format(new Date(`${data}T12:00:00Z`));
 ---
 
 <BaseLayout
@@ -148,6 +230,8 @@ const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras'
   title={`Dicas Rio — ${t.siteTagline}`}
   description={t.siteDescription}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(schemaHome)} />
+
   <section class="mb-6 rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-5 text-white shadow-sm sm:p-8">
     <span class="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold tracking-wide text-amber-300">
       {t.heroBadge}
@@ -168,6 +252,49 @@ const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras'
       />
     </div>
   </section>
+
+  {eventosHoje.length > 0 && (
+    <section class="mb-6" aria-label={rh.titulo}>
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-blue-950 sm:text-xl">
+          <span aria-hidden="true">📅</span> {rh.titulo}
+        </h2>
+        <a
+          href={getLocalizedPath('/calendario-de-eventos', lang)}
+          class="text-sm font-bold text-blue-900 underline decoration-amber-400 decoration-2 underline-offset-4 transition hover:text-blue-700"
+        >
+          {rh.verCalendario} →
+        </a>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-3">
+        {eventosHoje.map((evento) => (
+          <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <span class="inline-block rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-blue-950">
+              {rotuloDataEvento(evento.data)}
+            </span>
+            <h3 class="mt-2 font-extrabold leading-snug text-blue-950">
+              {nomeEventoHome(evento)}
+            </h3>
+            {evento.hora && (
+              <p class="mt-1.5 text-sm text-slate-600">
+                <span aria-hidden="true">🕐</span> {evento.hora}
+              </p>
+            )}
+            {evento.local && (
+              <p class="mt-0.5 text-sm text-slate-600">
+                <span aria-hidden="true">📍</span> {evento.local}
+              </p>
+            )}
+            {precoEventoHome(evento) && (
+              <p class="mt-0.5 text-sm font-semibold text-slate-700">
+                <span aria-hidden="true">🎟️</span> {precoEventoHome(evento)}
+              </p>
+            )}
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
 
   {guiasEmDestaque.length > 0 && (
     <section class="mb-6">
