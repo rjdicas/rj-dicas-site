@@ -221,6 +221,15 @@ const rotulosMinhaAgenda: Record<string, string> = {
   zh: '添加到我的日历（.ics）',
 };
 const rotuloMinhaAgenda = rotulosMinhaAgenda[lang] ?? rotulosMinhaAgenda.pt;
+const rotulosBairro: Record<string, { titulo: string; placeholder: string }> = {
+  pt: { titulo: 'Bairro', placeholder: 'Digite o bairro (ex.: Copacabana)' },
+  en: { titulo: 'Neighborhood', placeholder: 'Type a neighborhood (e.g. Copacabana)' },
+  es: { titulo: 'Barrio', placeholder: 'Escribe el barrio (ej.: Copacabana)' },
+  fr: { titulo: 'Quartier', placeholder: 'Tapez un quartier (ex. : Copacabana)' },
+  ja: { titulo: 'エリア', placeholder: 'エリア名を入力（例：Copacabana）' },
+  zh: { titulo: '街区', placeholder: '输入街区（例如 Copacabana）' },
+};
+const rb = rotulosBairro[lang] ?? rotulosBairro.pt;
 
 interface Evento {
   nome: string; data: string; hora?: string; local?: string; preco?: string; descricao?: string;
@@ -263,6 +272,13 @@ const tituloDia = (iso: string) => {
   return `${rotulo ? rotulo + ' · ' : ''}${semana}, ${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 };
 const diasComEventos = [...new Set(eventos.filter((e) => !e.destaque).map((e) => e.data))].sort();
+// Bairros para o autocomplete do filtro: trecho depois da última vírgula
+// do campo local (ex.: "Praia de Copacabana, Copacabana" -> "Copacabana").
+const bairros = [...new Set(eventos.map((e) => {
+  const local = (e.local || '').trim();
+  const trecho = local.includes(',') ? local.slice(local.lastIndexOf(',') + 1) : local.split('(')[0];
+  return trecho.trim();
+}).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
 // Eventos dos próximos 14 dias para o botão "Adicionar à minha agenda (.ics)"
 // no final da página (celular).
 const eventosAgenda = eventos
@@ -314,12 +330,19 @@ const schema = {
             <button type="button" data-atributo="criancas" class="filtro-btn shrink-0 rounded-full border border-slate-300 bg-white px-4 py-2 text-left text-xs font-extrabold text-blue-950 lg:w-full">{t.criancas}</button>
           </div>
         </div>
+        <div class="hidden lg:mt-4 lg:block lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-4 lg:shadow-sm">
+          <h2 class="mb-2 text-sm font-extrabold text-blue-950">{rb.titulo}</h2>
+          <input id="filtro-bairro" type="search" list="bairros-calendario" placeholder={rb.placeholder} autocomplete="off" class="w-full rounded-full border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-blue-950 placeholder:font-semibold placeholder:text-slate-400 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-200" />
+          <datalist id="bairros-calendario">
+            {bairros.map((b) => <option value={b} />)}
+          </datalist>
+        </div>
       </div>
     </aside>
 
     <div class="min-w-0">
   {destaque && (
-    <section data-evento data-data={destaque.data} data-gratis={String(Boolean(destaque.gratis))} data-acessivel={String(Boolean(destaque.acessivel))} data-criancas={String(Boolean(destaque.criancas))} class="mb-6 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
+    <section data-evento data-local={destaque.local || ''} data-data={destaque.data} data-gratis={String(Boolean(destaque.gratis))} data-acessivel={String(Boolean(destaque.acessivel))} data-criancas={String(Boolean(destaque.criancas))} class="mb-6 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
       <p class="text-[11px] font-extrabold uppercase tracking-wide text-amber-700">{t.destaque}</p>
       <h2 class="mt-1 text-lg font-extrabold text-blue-950">{nomeEvento(destaque)}</h2>
       <p class="text-sm text-slate-600">{destaque.data.split('-').reverse().join('/')} · {destaque.hora} · {destaque.local} · {precoEvento(destaque)}</p>
@@ -335,7 +358,7 @@ const schema = {
         <h2 class="mb-3 text-xl font-extrabold capitalize text-blue-950">{tituloDia(dia)}</h2>
         <div class="grid gap-3 md:grid-cols-2">
         {eventos.filter((e) => !e.destaque && e.data === dia).map((e) => (
-          <article data-evento data-data={e.data} data-gratis={String(Boolean(e.gratis))} data-acessivel={String(Boolean(e.acessivel))} data-criancas={String(Boolean(e.criancas))} class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <article data-evento data-local={e.local || ''} data-data={e.data} data-gratis={String(Boolean(e.gratis))} data-acessivel={String(Boolean(e.acessivel))} data-criancas={String(Boolean(e.criancas))} class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <h3 class="font-extrabold leading-snug text-blue-950 [overflow-wrap:anywhere]">{e.hora ? `${e.hora} · ` : ''}{nomeEvento(e)}</h3>
             <p class="mt-1 text-sm leading-snug text-slate-600 [overflow-wrap:anywhere]">{[e.local, precoEvento(e)].filter(Boolean).join(' · ')}</p>
             {(e.gratis || e.acessivel || e.criancas) && (
@@ -435,6 +458,8 @@ const schema = {
   const cards = document.querySelectorAll<HTMLElement>('[data-evento]');
   const vazio = document.getElementById('sem-eventos');
   let periodoAtivo = 'todos';
+  let bairroDigitado = '';
+  const normalizar = (texto: string) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const atributosAtivos = new Set<string>();
   const isoDe = (d: Date) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   const daquiA = (dias: number) => { const d = new Date(hoje); d.setDate(d.getDate() + dias); return isoDe(d); };
@@ -461,7 +486,10 @@ const schema = {
         || (periodoAtivo === '7dias' && data >= hojeIso && data <= daquiA(7))
         || (periodoAtivo === '14dias' && data >= hojeIso && data <= daquiA(14));
       const bateAtributos = [...atributosAtivos].every((a) => card.dataset[a] === 'true');
-      if (!passou && batePeriodo && bateAtributos) { card.classList.remove('hidden'); visiveis++; }
+      const localNormalizado = normalizar(card.dataset.local || '');
+      const bateBairro = !bairroDigitado
+        || bairroDigitado.split(/\s+/).every((palavra) => localNormalizado.includes(palavra));
+      if (!passou && batePeriodo && bateAtributos && bateBairro) { card.classList.remove('hidden'); visiveis++; }
       else card.classList.add('hidden');
     });
     // Esconde o título do dia quando nenhum evento dele está visível.
@@ -488,6 +516,10 @@ const schema = {
       pintarBotao(botao, atributosAtivos.has(atributo));
       atualizar();
     });
+  });
+  document.getElementById('filtro-bairro')?.addEventListener('input', (evento) => {
+    bairroDigitado = normalizar((evento.target as HTMLInputElement).value);
+    atualizar();
   });
   // Popup "Saiba mais" com o detalhamento do evento.
   const popup = document.getElementById('popup-evento');
