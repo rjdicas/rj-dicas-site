@@ -323,7 +323,7 @@ const schema = {
       <p class="mt-1 text-sm text-slate-600">{t.sub}</p>
     </div>
     <aside id="tempo-rio" data-lang={lang} data-rotulos={JSON.stringify(rt)} aria-label={rt.titulo}
-      class="w-full shrink-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm lg:w-[360px]">
+      class="hidden w-full shrink-0 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm md:block lg:w-[360px]">
       <div class="flex items-baseline justify-between gap-2">
         <h2 class="text-xs font-extrabold uppercase tracking-wide text-blue-950">{rt.titulo}</h2>
         <a href="https://open-meteo.com/" target="_blank" rel="noopener" class="text-[10px] font-semibold text-slate-400 underline decoration-amber-400 decoration-2 underline-offset-2 transition hover:text-amber-700">{rt.fonte}</a>
