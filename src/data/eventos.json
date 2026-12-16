@@ -1,423 +1,45 @@
 {
-  "atualizadoEm": "2026-12-15",
+  "atualizadoEm": "2026-12-16",
   "eventos": [
     {
-      "nome": "Hip Hop e Cultura de Rua — debate e documentário Providência",
-      "data": "2026-12-15",
-      "hora": "14h às 16h",
-      "local": "Centro Coreográfico da Cidade do Rio de Janeiro, Tijuca",
+      "nome": "Concerto de Natal — Coral do Sisejufe no CCBB",
+      "data": "2026-12-16",
+      "hora": "12h30",
+      "local": "CCBB, Rua Primeiro de Março, Centro",
       "preco": "Grátis",
-      "descricao": "Encontro gratuito sobre hip hop, danças urbanas e território, com exibição do documentário Providência, no Centro Coreográfico, na Tijuca. Classificação livre.",
-      "link": "https://muvuca.org/evento/hip-hop-e-cultura-de-rua-arte-territorio-e-movimento-a7773d5c-9997-4c6a-b5b0-b97b2f1ce581",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Hip Hop and Street Culture — debate and documentary Providência",
-          "preco": "Free",
-          "descricao": "Free meeting on hip hop, urban dance and territory, with a screening of the documentary Providência, at Centro Coreográfico in Tijuca. All ages."
-        },
-        "es": {
-          "nome": "Hip Hop y Cultura de Calle — debate y documental Providência",
-          "preco": "Gratis",
-          "descricao": "Encuentro gratuito sobre hip hop, danzas urbanas y territorio, con exhibición del documental Providência, en el Centro Coreográfico, en Tijuca. Para todas las edades."
-        },
-        "fr": {
-          "nome": "Hip Hop et Culture de Rue — débat et documentaire Providência",
-          "preco": "Gratuit",
-          "descricao": "Rencontre gratuite sur le hip hop, les danses urbaines et le territoire, avec projection du documentaire Providência, au Centro Coreográfico, à Tijuca. Tout public."
-        },
-        "ja": {
-          "nome": "ヒップホップとストリート文化 ― 討論とドキュメンタリー『Providência』",
-          "preco": "無料",
-          "descricao": "TijucaのCentro Coreográficoで、ヒップホップ、ストリートダンスと地域をめぐる無料イベント。ドキュメンタリー『Providência』を上映。全年齢対象。"
-        },
-        "zh": {
-          "nome": "嘻哈与街头文化——讨论与纪录片《Providência》",
-          "preco": "免费",
-          "descricao": "在Tijuca的Centro Coreográfico举行的免费活动，讨论嘻哈、街舞与社区，并放映纪录片《Providência》。全年龄。"
-        }
-      }
-    },
-    {
-      "nome": "Ensaio do Bloco Hits no Jardim do MAM",
-      "data": "2026-12-15",
-      "hora": "15h",
-      "local": "Jardim do MAM, Parque do Flamengo",
-      "preco": "Grátis",
-      "descricao": "Ensaio gratuito do Bloco Hits no Jardim do MAM, no Parque do Flamengo, às 15h. Uma chance de sentir ao ar livre a energia de um bloco de Carnaval.",
-      "link": "https://www.lacumbuca.com/?m",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Bloco Hits rehearsal at Jardim do MAM",
-          "preco": "Free",
-          "descricao": "Free rehearsal by Bloco Hits in the Jardim do MAM, Parque do Flamengo, at 3pm. A chance to feel the Carnival-block energy outdoors."
-        },
-        "es": {
-          "nome": "Ensayo del Bloco Hits en el Jardim do MAM",
-          "preco": "Gratis",
-          "descricao": "Ensayo gratuito del Bloco Hits en el Jardim do MAM, Parque do Flamengo, a las 15h. Una oportunidad de sentir al aire libre la energía de un bloco de Carnaval."
-        },
-        "fr": {
-          "nome": "Répétition du Bloco Hits au Jardim do MAM",
-          "preco": "Gratuit",
-          "descricao": "Répétition gratuite du Bloco Hits au Jardim do MAM, Parque do Flamengo, à 15h. L'occasion de ressentir en plein air l'énergie d'un bloco de Carnaval."
-        },
-        "ja": {
-          "nome": "Jardim do MAMのBloco Hitsリハーサル",
-          "preco": "無料",
-          "descricao": "Parque do FlamengoのJardim do MAMで15時から、Bloco Hitsの無料リハーサル。屋外でカーニバル・ブロコの熱気を感じられます。"
-        },
-        "zh": {
-          "nome": "Jardim do MAM的Bloco Hits排练",
-          "preco": "免费",
-          "descricao": "Bloco Hits免费排练，15时在Parque do Flamengo的Jardim do MAM举行。可在户外感受狂欢节街头乐队的气氛。"
-        }
-      }
-    },
-    {
-      "nome": "Homenagem a Beto Sem Braço — Bateria da Império Serrano",
-      "data": "2026-12-15",
-      "hora": "16h",
-      "local": "Rua do Couto, 29, Penha",
-      "preco": "Grátis",
-      "descricao": "Homenagem gratuita ao compositor Beto Sem Braço com a bateria da Império Serrano, na Penha. Programa de rua, com cara de Rio de verdade, para quem quer fugir do eixo Zona Sul.",
-      "link": "https://www.lacumbuca.com/?m",
+      "descricao": "Concerto gratuito de música clássica no CCBB, com o Coral do Sisejufe sob regência de Edu Feijó, às 12h30. Boa pausa cultural no Centro na hora do almoço.",
+      "link": "https://zeit.rio/",
       "gratis": true,
       "acessivel": false,
       "criancas": true,
-      "guia": "",
+      "guia": "ccbb-rio",
       "destaque": false,
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Tribute to Beto Sem Braço — Império Serrano drum section",
+          "nome": "Christmas concert — Sisejufe Choir at CCBB",
           "preco": "Free",
-          "descricao": "A free tribute to composer Beto Sem Braço with the Império Serrano drum section in Penha. A street event with real Rio flavour, away from the South Zone circuit."
+          "descricao": "Free classical concert at CCBB with the Sisejufe Choir conducted by Edu Feijó at 12:30pm. A nice lunchtime cultural break downtown."
         },
         "es": {
-          "nome": "Homenaje a Beto Sem Braço — Batería de Império Serrano",
+          "nome": "Concierto de Navidad — Coro del Sisejufe en el CCBB",
           "preco": "Gratis",
-          "descricao": "Homenaje gratuito al compositor Beto Sem Braço con la batería de Império Serrano, en Penha. Evento callejero con sabor a Río auténtico, lejos del circuito de la Zona Sur."
+          "descricao": "Concierto clásico gratuito en el CCBB con el Coro del Sisejufe dirigido por Edu Feijó a las 12h30. Una buena pausa cultural en el Centro a la hora del almuerzo."
         },
         "fr": {
-          "nome": "Hommage à Beto Sem Braço — Batterie d’Império Serrano",
+          "nome": "Concert de Noël — Chœur du Sisejufe au CCBB",
           "preco": "Gratuit",
-          "descricao": "Hommage gratuit au compositeur Beto Sem Braço avec la batterie d’Império Serrano, à Penha. Un événement de rue au vrai goût de Rio, loin du circuit de la Zone Sud."
+          "descricao": "Concert classique gratuit au CCBB avec le Chœur du Sisejufe dirigé par Edu Feijó à 12h30. Une belle pause culturelle dans le Centro à l’heure du déjeuner."
         },
         "ja": {
-          "nome": "Beto Sem Braçoへのオマージュ — Império Serranoのバテリア",
+          "nome": "CCBB クリスマスコンサート — Sisejufe合唱団",
           "preco": "無料",
-          "descricao": "ペーニャで、作曲家Beto Sem Braçoへの無料オマージュをImpério Serranoのバテリアとともに。南ゾーンの定番から離れた、リオらしい路上イベントです。"
+          "descricao": "CCBBで12時30分から、Edu Feijó指揮のSisejufe合唱団による無料クラシックコンサート。Centroでのランチタイムの文化休憩におすすめです。"
         },
         "zh": {
-          "nome": "致敬Beto Sem Braço——Império Serrano鼓队",
+          "nome": "CCBB圣诞音乐会 — Sisejufe合唱团",
           "preco": "免费",
-          "descricao": "在Penha由Império Serrano鼓队免费致敬作曲家Beto Sem Braço。充满里约真实气息的街头活动，远离南区线路。"
-        }
-      }
-    },
-    {
-      "nome": "Pastoril de Natal do Céu na Terra",
-      "data": "2026-12-15",
-      "hora": "17h",
-      "local": "Fundição Progresso, Lapa",
-      "preco": "Grátis",
-      "descricao": "Pastoril de Natal gratuito do Céu na Terra na Fundição Progresso, na Lapa, às 17h. Apresentação folclórica tradicional de Natal, indicada para crianças.",
-      "link": "https://www.lacumbuca.com/?m",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Pastoril de Natal by Céu na Terra",
-          "preco": "Free",
-          "descricao": "Free Pastoril de Natal by Céu na Terra at Fundição Progresso, Lapa, at 5pm. A traditional Christmas folk performance, suitable for children."
-        },
-        "es": {
-          "nome": "Pastoril de Natal de Céu na Terra",
-          "preco": "Gratis",
-          "descricao": "Pastoril de Navidad gratuito de Céu na Terra en la Fundição Progresso, Lapa, a las 17h. Una presentación folclórica navideña tradicional, apta para niños."
-        },
-        "fr": {
-          "nome": "Pastoril de Natal de Céu na Terra",
-          "preco": "Gratuit",
-          "descricao": "Pastoril de Noël gratuit de Céu na Terra à la Fundição Progresso, Lapa, à 17h. Un spectacle folklorique traditionnel de Noël, adapté aux enfants."
-        },
-        "ja": {
-          "nome": "Céu na TerraのPastoril de Natal",
-          "preco": "無料",
-          "descricao": "LapaのFundição Progressoで17時から、Céu na Terraによる無料のクリスマス民俗劇「Pastoril de Natal」。子どもにもおすすめです。"
-        },
-        "zh": {
-          "nome": "Céu na Terra的Pastoril de Natal",
-          "preco": "免费",
-          "descricao": "Céu na Terra免费圣诞民俗表演Pastoril de Natal，17时在Lapa的Fundição Progresso举行。适合儿童观看。"
-        }
-      }
-    },
-    {
-      "nome": "Mafalda Minnozzi no Instituto Italiano de Cultura",
-      "data": "2026-12-15",
-      "hora": "19h",
-      "local": "Instituto Italiano de Cultura, Centro",
-      "preco": "Grátis",
-      "descricao": "A cantora italiana Mafalda Minnozzi se apresenta de graça no Instituto Italiano de Cultura, na Avenida Presidente Antônio Carlos. Repertório que mistura música italiana e brasileira, em sala pequena.",
-      "link": "https://www.lacumbuca.com/?m",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Mafalda Minnozzi at the Italian Cultural Institute",
-          "preco": "Free",
-          "descricao": "Italian singer Mafalda Minnozzi performs for free at the Italian Cultural Institute on Avenida Presidente Antônio Carlos. A repertoire mixing Italian and Brazilian music in a small hall."
-        },
-        "es": {
-          "nome": "Mafalda Minnozzi en el Instituto Italiano de Cultura",
-          "preco": "Gratis",
-          "descricao": "La cantante italiana Mafalda Minnozzi actúa gratis en el Instituto Italiano de Cultura, en la Avenida Presidente Antônio Carlos. Repertorio que mezcla música italiana y brasileña en una sala pequeña."
-        },
-        "fr": {
-          "nome": "Mafalda Minnozzi à l’Institut culturel italien",
-          "preco": "Gratuit",
-          "descricao": "La chanteuse italienne Mafalda Minnozzi se produit gratuitement à l’Institut culturel italien, Avenida Presidente Antônio Carlos. Un répertoire mêlant musique italienne et brésilienne, en petite salle."
-        },
-        "ja": {
-          "nome": "イタリア文化会館でMafalda Minnozzi",
-          "preco": "無料",
-          "descricao": "イタリア人歌手Mafalda Minnozziが、Presidente Antônio Carlos大通りのイタリア文化会館で無料公演。イタリアとブラジルの音楽を混ぜた、小さなホールでの演奏です。"
-        },
-        "zh": {
-          "nome": "Mafalda Minnozzi在意大利文化协会",
-          "preco": "免费",
-          "descricao": "意大利歌手Mafalda Minnozzi在Presidente Antônio Carlos大道上的意大利文化协会免费演出。在小厅里融合意大利与巴西音乐。"
-        }
-      }
-    },
-    {
-      "nome": "90 anos do Grupo Bandeirantes no MIS Copacabana",
-      "data": "2026-12-15",
-      "hora": "19h (documentário às 20h)",
-      "local": "MIS Copacabana, Copacabana",
-      "preco": "Preço não confirmado",
-      "descricao": "Celebração dos 90 anos do Grupo Bandeirantes no MIS Copacabana, a partir das 19h, com documentário às 20h. Preço não confirmado.",
-      "link": "https://www.portalsplishsplash.com/2026/12/mis-copacabana-programacao-dezembro-2026.html",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "90 years of Grupo Bandeirantes at MIS Copacabana",
-          "preco": "Price not confirmed",
-          "descricao": "Celebration of 90 years of Grupo Bandeirantes at MIS Copacabana, from 7pm, with a documentary at 8pm. Price not confirmed."
-        },
-        "es": {
-          "nome": "90 años del Grupo Bandeirantes en el MIS Copacabana",
-          "preco": "Precio no confirmado",
-          "descricao": "Celebración de los 90 años del Grupo Bandeirantes en el MIS Copacabana, desde las 19h, con documental a las 20h. Precio no confirmado."
-        },
-        "fr": {
-          "nome": "90 ans du Grupo Bandeirantes au MIS Copacabana",
-          "preco": "Prix non confirmé",
-          "descricao": "Célébration des 90 ans du Grupo Bandeirantes au MIS Copacabana, dès 19h, avec un documentaire à 20h. Prix non confirmé."
-        },
-        "ja": {
-          "nome": "MISコパカバーナのGrupo Bandeirantes 90周年",
-          "preco": "料金未確認",
-          "descricao": "MIS Copacabanaで19時からGrupo Bandeirantes創立90周年イベント、20時からドキュメンタリー上映。料金は未確認です。"
-        },
-        "zh": {
-          "nome": "MIS Copacabana的Grupo Bandeirantes 90周年",
-          "preco": "价格未确认",
-          "descricao": "Grupo Bandeirantes成立90周年庆祝活动，19时起在MIS Copacabana举行，20时放映纪录片。价格未确认。"
-        }
-      }
-    },
-    {
-      "nome": "O Samba que Elas Fazem — Favela Orquestra e Coro Juvenil",
-      "data": "2026-12-15",
-      "hora": "19h (ingressos a partir das 16h)",
-      "local": "Casa de Cultura Laura Alvim, Ipanema",
-      "preco": "Grátis",
-      "descricao": "Show gratuito O Samba que Elas Fazem, com a Favela Orquestra e o Coro Juvenil, na Casa de Cultura Laura Alvim, em Ipanema, às 19h. Ingressos disponíveis a partir das 16h.",
-      "link": "https://auroracultural.com/noticias/cultura/concerto-gratuito-em-ipanema-reune-favela-orquestra-e-coro/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "O Samba que Elas Fazem — Favela Orquestra and Youth Choir",
-          "preco": "Free",
-          "descricao": "Free show O Samba que Elas Fazem, with Favela Orquestra and Coro Juvenil, at Casa de Cultura Laura Alvim, Ipanema, at 7pm. Tickets available from 4pm."
-        },
-        "es": {
-          "nome": "O Samba que Elas Fazem — Favela Orquestra y Coro Juvenil",
-          "preco": "Gratis",
-          "descricao": "Espectáculo gratuito O Samba que Elas Fazem, con Favela Orquestra y Coro Juvenil, en la Casa de Cultura Laura Alvim, Ipanema, a las 19h. Entradas desde las 16h."
-        },
-        "fr": {
-          "nome": "O Samba que Elas Fazem — Favela Orquestra et Chœur de jeunes",
-          "preco": "Gratuit",
-          "descricao": "Spectacle gratuit O Samba que Elas Fazem, avec Favela Orquestra et Coro Juvenil, à la Casa de Cultura Laura Alvim, Ipanema, à 19h. Billets dès 16h."
-        },
-        "ja": {
-          "nome": "O Samba que Elas Fazem — Favela Orquestra と青少年合唱団",
-          "preco": "無料",
-          "descricao": "IpanemaのCasa de Cultura Laura Alvimで19時から、Favela OrquestraとCoro Juvenilによる無料公演「O Samba que Elas Fazem」。チケット配布は16時からです。"
-        },
-        "zh": {
-          "nome": "O Samba que Elas Fazem — Favela Orquestra 与青年合唱团",
-          "preco": "免费",
-          "descricao": "免费演出O Samba que Elas Fazem，由Favela Orquestra与Coro Juvenil演出，19时在Ipanema的Casa de Cultura Laura Alvim举行。16时起领票。"
-        }
-      }
-    },
-    {
-      "nome": "Baile da Renata Santiago no Teatro Rival",
-      "data": "2026-12-15",
-      "hora": "19h30",
-      "local": "Teatro Rival Petrobras, Cinelândia, Centro",
-      "preco": "A partir de R$ 50",
-      "descricao": "Baile da Renata Santiago no Teatro Rival Petrobras, na Cinelândia, às 19h30. Ingressos a partir de R$ 50.",
-      "link": "https://auroracultural.com/noticias/eventos/programacao-teatro-rival-petrobras-reune-samba-humor-e-danca/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Baile da Renata Santiago at Teatro Rival",
-          "preco": "From R$ 50",
-          "descricao": "Baile da Renata Santiago at Teatro Rival Petrobras, Cinelândia, at 7:30pm. Tickets from R$ 50."
-        },
-        "es": {
-          "nome": "Baile da Renata Santiago en el Teatro Rival",
-          "preco": "Desde R$ 50",
-          "descricao": "Baile da Renata Santiago en el Teatro Rival Petrobras, Cinelândia, a las 19h30. Entradas desde R$ 50."
-        },
-        "fr": {
-          "nome": "Baile da Renata Santiago au Teatro Rival",
-          "preco": "À partir de R$ 50",
-          "descricao": "Baile da Renata Santiago au Teatro Rival Petrobras, Cinelândia, à 19h30. Billets dès 50 R$."
-        },
-        "ja": {
-          "nome": "Teatro RivalのBaile da Renata Santiago",
-          "preco": "R$ 50から",
-          "descricao": "CinelândiaのTeatro Rival Petrobrasで19時30分から「Baile da Renata Santiago」。チケットは50レアルからです。"
-        },
-        "zh": {
-          "nome": "Teatro Rival的Baile da Renata Santiago",
-          "preco": "R$ 50起",
-          "descricao": "Baile da Renata Santiago，19时30分在Cinelândia的Teatro Rival Petrobras举行。门票50雷亚尔起。"
-        }
-      }
-    },
-    {
-      "nome": "Miss Universo Rio de Janeiro 2027 — etapa estadual",
-      "data": "2026-12-15",
-      "hora": "20h",
-      "local": "Cidade das Artes (Teatro de Câmara), Barra da Tijuca",
-      "preco": "A partir de R$ 100",
-      "descricao": "Final estadual que elege a representante do Rio no Miss Universo, no Teatro de Câmara da Cidade das Artes, às 20h. Classificação livre e duração de cerca de 2 horas.",
-      "link": "https://muvuca.org/evento/miss-universo-rio-de-janeiro-2027-etapa-estadual-1e322244-fd28-44aa-a59f-f9b675cbb65b",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Miss Universe Rio de Janeiro 2027 — state final",
-          "preco": "From R$ 100",
-          "descricao": "State final electing Rio's representative for Miss Universe, at Cidade das Artes' Teatro de Câmara, at 8pm. All ages, about 2 hours."
-        },
-        "es": {
-          "nome": "Miss Universo Río de Janeiro 2027 — final estatal",
-          "preco": "Desde R$ 100",
-          "descricao": "Final estatal que elige a la representante de Río en Miss Universo, en el Teatro de Câmara de la Cidade das Artes, a las 20h. Para todas las edades, unas 2 horas."
-        },
-        "fr": {
-          "nome": "Miss Univers Rio de Janeiro 2027 — finale de l'État",
-          "preco": "À partir de 100 R$",
-          "descricao": "Finale qui élit la représentante de Rio à Miss Univers, au Teatro de Câmara de la Cidade das Artes, à 20h. Tout public, environ 2 heures."
-        },
-        "ja": {
-          "nome": "ミス・ユニバース リオデジャネイロ2027 州大会決勝",
-          "preco": "100レアルから",
-          "descricao": "Cidade das ArtesのTeatro de Câmaraで20時から、ミス・ユニバースのリオ代表を決める州大会決勝。全年齢対象、約2時間。"
-        },
-        "zh": {
-          "nome": "2027里约热内卢环球小姐州决赛",
-          "preco": "100雷亚尔起",
-          "descricao": "在Cidade das Artes的Teatro de Câmara于20时举行，选出里约参加环球小姐的代表。全年龄，约2小时。"
-        }
-      }
-    },
-    {
-      "nome": "Cultura que Transforma: Mulheres que Transformam",
-      "data": "2026-12-15",
-      "hora": "a partir das 17h",
-      "local": "Casa Brasil, Centro",
-      "preco": "Grátis",
-      "descricao": "Evento gratuito Cultura que Transforma: Mulheres que Transformam na Casa Brasil, no Centro. A programação começa a partir das 17h.",
-      "link": "https://sopacultural.com/instituto-burburinho-cultural-celebra-20-anos-com-lancamento-de-projeto-com-foco-em-empreendedorismo-feminino-no-rio/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Cultura que Transforma: Mulheres que Transformam",
-          "preco": "Free",
-          "descricao": "Free Cultura que Transforma: Mulheres que Transformam event at Casa Brasil, Centro, from 5pm."
-        },
-        "es": {
-          "nome": "Cultura que Transforma: Mulheres que Transformam",
-          "preco": "Gratis",
-          "descricao": "Evento gratuito Cultura que Transforma: Mulheres que Transformam en la Casa Brasil, Centro, desde las 17h."
-        },
-        "fr": {
-          "nome": "Cultura que Transforma: Mulheres que Transformam",
-          "preco": "Gratuit",
-          "descricao": "Événement gratuit Cultura que Transforma: Mulheres que Transformam à la Casa Brasil, Centro, dès 17h."
-        },
-        "ja": {
-          "nome": "Cultura que Transforma: Mulheres que Transformam",
-          "preco": "無料",
-          "descricao": "CentroのCasa Brasilで17時から開かれる無料イベント「Cultura que Transforma: Mulheres que Transformam」。"
-        },
-        "zh": {
-          "nome": "Cultura que Transforma: Mulheres que Transformam",
-          "preco": "免费",
-          "descricao": "免费活动Cultura que Transforma: Mulheres que Transformam，17时起在Centro的Casa Brasil举行。"
+          "descricao": "CCBB免费古典音乐会，由Edu Feijó指挥Sisejufe合唱团，12时30分开始。是Centro午餐时段的好去处。"
         }
       }
     },
@@ -632,6 +254,48 @@
       }
     },
     {
+      "nome": "Mario da Silva — violão e dança no CCJF",
+      "data": "2026-12-16",
+      "hora": "19h",
+      "local": "Centro Cultural Justiça Federal, Av. Rio Branco, Cinelândia",
+      "preco": "R$ 60 (meia R$ 30)",
+      "descricao": "Mario da Silva apresenta música para violão em diálogo com a dança da Rocio Infante Cia de Dança, com participação especial da bailarina e coreógrafa Maxine Steinman, às 19h no CCJF, na Cinelândia.",
+      "link": "https://zeit.rio/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Mario da Silva — guitar and dance at CCJF",
+          "preco": "BRL 60 (half-price BRL 30)",
+          "descricao": "Mario da Silva performs guitar music in dialogue with dance by Rocio Infante Cia de Dança, featuring dancer and choreographer Maxine Steinman, at 7pm at CCJF in Cinelândia."
+        },
+        "es": {
+          "nome": "Mario da Silva — guitarra y danza en el CCJF",
+          "preco": "R$ 60 (media R$ 30)",
+          "descricao": "Mario da Silva presenta música de guitarra en diálogo con la danza de Rocio Infante Cia de Dança, con la participación de Maxine Steinman, a las 19h en el CCJF, Cinelândia."
+        },
+        "fr": {
+          "nome": "Mario da Silva — guitare et danse au CCJF",
+          "preco": "60 R$ (demi-tarif 30 R$)",
+          "descricao": "Mario da Silva présente une musique pour guitare en dialogue avec la danse de la Rocio Infante Cia de Dança, avec Maxine Steinman, à 19h au CCJF, Cinelândia."
+        },
+        "ja": {
+          "nome": "Mario da Silva — CCJFでギターとダンス",
+          "preco": "60レアル（半額30レアル）",
+          "descricao": "CinelândiaのCCJFで19時から、Mario da SilvaのギターとRocio Infante Cia de Dançaのダンスが対話する公演。Maxine Steinmanが特別出演します。"
+        },
+        "zh": {
+          "nome": "Mario da Silva — CCJF吉他与舞蹈",
+          "preco": "60雷亚尔（半价30雷亚尔）",
+          "descricao": "Mario da Silva的吉他音乐与Rocio Infante Cia de Dança的舞蹈对话演出，Maxine Steinman特别出演，19时在Cinelândia的CCJF举行。"
+        }
+      }
+    },
+    {
       "nome": "90 anos do Grupo Bandeirantes no MIS Copacabana",
       "data": "2026-12-16",
       "hora": "19h (documentário às 20h)",
@@ -716,6 +380,48 @@
       }
     },
     {
+      "nome": "Isto dando Samba — Ajítẹnà Marco Scarassatti no Audio Rebel",
+      "data": "2026-12-16",
+      "hora": "20h",
+      "local": "Audio Rebel, Rua Visconde de Silva, 55, Botafogo",
+      "preco": "R$ 25 antecipado / R$ 35 na hora",
+      "descricao": "Ajítẹnà Marco Scarassatti apresenta o projeto Isto dando Samba com Flavia Goa, Marcos Campello, Marcos Alves e Felipe José, às 20h no Audio Rebel, em Botafogo. A apresentação integra o programa Funarte Ações Continuadas.",
+      "link": "https://zeit.rio/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Isto dando Samba — Ajítẹnà Marco Scarassatti at Audio Rebel",
+          "preco": "BRL 25 in advance / BRL 35 at the door",
+          "descricao": "Ajítẹnà Marco Scarassatti presents Isto dando Samba with Flavia Goa, Marcos Campello, Marcos Alves and Felipe José at 8pm at Audio Rebel in Botafogo, part of the Funarte Ações Continuadas programme."
+        },
+        "es": {
+          "nome": "Isto dando Samba — Ajítẹnà Marco Scarassatti en Audio Rebel",
+          "preco": "R$ 25 anticipado / R$ 35 en puerta",
+          "descricao": "Ajítẹnà Marco Scarassatti presenta Isto dando Samba con Flavia Goa, Marcos Campello, Marcos Alves y Felipe José a las 20h en Audio Rebel, Botafogo, dentro del programa Funarte Ações Continuadas."
+        },
+        "fr": {
+          "nome": "Isto dando Samba — Ajítẹnà Marco Scarassatti à Audio Rebel",
+          "preco": "25 R$ en prévente / 35 R$ sur place",
+          "descricao": "Ajítẹnà Marco Scarassatti présente Isto dando Samba avec Flavia Goa, Marcos Campello, Marcos Alves et Felipe José à 20h à Audio Rebel, Botafogo, dans le programme Funarte Ações Continuadas."
+        },
+        "ja": {
+          "nome": "Isto dando Samba — Audio RebelでAjítẹnà Marco Scarassatti",
+          "preco": "前売25レアル／当日35レアル",
+          "descricao": "BotafogoのAudio Rebelで20時から、Ajítẹnà Marco ScarassattiがFlavia Goa、Marcos Campello、Marcos Alves、Felipe Joséと「Isto dando Samba」を披露します。"
+        },
+        "zh": {
+          "nome": "Isto dando Samba — Ajítẹnà Marco Scarassatti在Audio Rebel",
+          "preco": "预售25雷亚尔／现场35雷亚尔",
+          "descricao": "Ajítẹnà Marco Scarassatti与Flavia Goa、Marcos Campello、Marcos Alves和Felipe José演出Isto dando Samba，20时在Botafogo的Audio Rebel举行。"
+        }
+      }
+    },
+    {
       "nome": "Lançamento de livros sobre Parque Lage e patrimônio fluminense",
       "data": "2026-12-17",
       "hora": "10h",
@@ -760,11 +466,11 @@
     {
       "nome": "Junta Local de Natal no CCBB",
       "data": "2026-12-17",
-      "hora": "12h às 20h",
+      "hora": "12h às 19h (música até 20h)",
       "local": "CCBB, Centro",
       "preco": "Grátis",
-      "descricao": "Feira gratuita Junta Local de Natal no CCBB, no Centro, das 12h às 20h. Edição de Natal da feira de produtores locais, indicada para crianças.",
-      "link": "https://auroracultural.com/noticias/cultura/eventos-gratuitos-no-ccbb-rio-movimentam-o-centro-em-dezembro/",
+      "descricao": "Edição especial de Natal da feira Junta Local na área externa do CCBB, no Centro, das 12h às 19h, com gastronomia, presentes autorais e DJs das 17h às 20h. Entrada franca, sem retirar ingresso; programação infantil à tarde, com bolhas de sabão às 15h e oficina às 16h.",
+      "link": "https://abihrj.com.br/noticias/junta-local-edicao-especial-de-natal-ccbb-rio-17-dezembro-2026-entrada-franca",
       "gratis": true,
       "acessivel": true,
       "criancas": true,
@@ -1057,10 +763,10 @@
       "hora": "durante o dia (Fogueira de História 14h às 17h30)",
       "local": "Museu do Amanhã, Praça Mauá",
       "preco": "Grátis",
-      "descricao": "O Museu do Amanhã comemora 11 anos com entrada gratuita e a estreia de País Brasa, Planeta Fogo, na Praça Mauá. A Fogueira de História acontece das 14h às 17h30; indicado para crianças.",
+      "descricao": "O Museu do Amanhã faz 11 anos com entrada grátis (retirar ingresso no site/Sympla) e estreia da exposição País Brasa, Planeta Fogo, com obras de Portinari, Cildo Meireles e Claudia Andujar, com Libras e audiodescrição. Funciona das 10h às 18h (última entrada às 17h); para crianças, Fogueira de História das 14h às 17h30.",
       "link": "https://museudoamanha.org.br/projetos/2963/december-program",
       "gratis": true,
-      "acessivel": false,
+      "acessivel": true,
       "criancas": true,
       "guia": "",
       "destaque": false,
@@ -1132,6 +838,48 @@
           "nome": "Paquetá 471周年 — Natal Luz 与圣诞树点灯",
           "preco": "免费 (só paga a barca)",
           "descricao": "Paquetá庆祝471周年，10时至22时在Ilha de Paquetá（从Praça XV乘渡轮）举行Natal Luz，19时点亮圣诞树。免费，只需支付渡轮费。"
+        }
+      }
+    },
+    {
+      "nome": "Concerto de Natal gratuito no Museu da Justiça de Niterói",
+      "data": "2026-12-18",
+      "hora": "13h",
+      "local": "Museu da Justiça de Niterói, Praça da República, Centro, Niterói",
+      "preco": "Grátis",
+      "descricao": "Concerto especial de Natal com o Coral Brasil Tikva, às 13h no Salão do Tribunal Pleno do Museu da Justiça de Niterói, na Praça da República. Entrada franca, sem retirar ingresso; classificação livre.",
+      "link": "https://abihrj.com.br/noticias/niteroi-concerto-natal-museu-da-justica-18-dezembro-2026",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Free Christmas concert at Museu da Justiça de Niterói",
+          "preco": "Free",
+          "descricao": "Special Christmas concert with Coral Brasil Tikva at 1pm in the Museu da Justiça de Niterói, Praça da República. Free entry, no ticket needed; suitable for all ages."
+        },
+        "es": {
+          "nome": "Concierto de Navidad gratuito en el Museu da Justiça de Niterói",
+          "preco": "Gratis",
+          "descricao": "Concierto especial de Navidad con el Coral Brasil Tikva a las 13h en el Museu da Justiça de Niterói, Praça da República. Entrada gratuita sin retirar ingreso; apto para todos."
+        },
+        "fr": {
+          "nome": "Concert de Noël gratuit au Museu da Justiça de Niterói",
+          "preco": "Gratuit",
+          "descricao": "Concert de Noël spécial avec le Coral Brasil Tikva à 13h au Museu da Justiça de Niterói, Praça da República. Entrée gratuite sans billet ; tout public."
+        },
+        "ja": {
+          "nome": "Museu da Justiça de Niterói 無料クリスマスコンサート",
+          "preco": "無料",
+          "descricao": "Praça da RepúblicaのMuseu da Justiça de Niteróiで13時から、Coral Brasil Tikvaによるクリスマスコンサート。入場無料、チケット不要です。"
+        },
+        "zh": {
+          "nome": "Museu da Justiça de Niterói免费圣诞音乐会",
+          "preco": "免费",
+          "descricao": "Coral Brasil Tikva圣诞音乐会，13时在Praça da República的Museu da Justiça de Niterói举行。免费入场，无需取票，适合所有年龄。"
         }
       }
     },
@@ -1430,6 +1178,48 @@
       }
     },
     {
+      "nome": "Coral Vozes do Recreio no Recreio Shopping",
+      "data": "2026-12-18",
+      "hora": "20h",
+      "local": "Recreio Shopping, Av. das Américas, 19.019, Recreio dos Bandeirantes",
+      "preco": "Grátis",
+      "descricao": "Apresentação gratuita do Coral Vozes do Recreio com canções de Natal, às 20h na escadaria do primeiro piso do Recreio Shopping. Aberta ao público.",
+      "link": "https://www.barrazine.com.br/recreio-shopping-corais-natal-2026/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Coral Vozes do Recreio at Recreio Shopping",
+          "preco": "Free",
+          "descricao": "Free Christmas choir performance by Coral Vozes do Recreio at 8pm on the first-floor staircase of Recreio Shopping, open to the public."
+        },
+        "es": {
+          "nome": "Coral Vozes do Recreio en el Recreio Shopping",
+          "preco": "Gratis",
+          "descricao": "Presentación gratuita del Coral Vozes do Recreio con canciones de Navidad a las 20h en la escalinata del primer piso del Recreio Shopping."
+        },
+        "fr": {
+          "nome": "Coral Vozes do Recreio au Recreio Shopping",
+          "preco": "Gratuit",
+          "descricao": "Prestation gratuite du Coral Vozes do Recreio avec des chants de Noël à 20h sur l’escalier du premier étage du Recreio Shopping."
+        },
+        "ja": {
+          "nome": "Recreio ShoppingでCoral Vozes do Recreio",
+          "preco": "無料",
+          "descricao": "Recreio Shopping1階階段で20時から、Coral Vozes do Recreioによる無料クリスマス合唱。どなたでも鑑賞できます。"
+        },
+        "zh": {
+          "nome": "Coral Vozes do Recreio在Recreio Shopping",
+          "preco": "免费",
+          "descricao": "Coral Vozes do Recreio免费圣诞合唱，20时在Recreio Shopping一楼楼梯处举行，向公众开放。"
+        }
+      }
+    },
+    {
       "nome": "Oficina de Fotografia com Diego Insfran no MIS Copacabana",
       "data": "2026-12-19",
       "hora": "10h",
@@ -1514,44 +1304,44 @@
       }
     },
     {
-      "nome": "Feira das Yabás no CCBB",
+      "nome": "Gastro Samba grátis na Praça do Lido, Copacabana",
       "data": "2026-12-19",
-      "hora": "13h às 20h",
-      "local": "CCBB, Centro",
-      "preco": "Grátis (retirar ingresso)",
-      "descricao": "Feira das Yabás gratuita no CCBB, no Centro, das 13h às 20h; é preciso retirar ingresso para entrar. Indicada para crianças.",
-      "link": "https://auroracultural.com/noticias/cultura/eventos-gratuitos-no-ccbb-rio-movimentam-o-centro-em-dezembro/",
+      "hora": "12h às 22h",
+      "local": "Praça do Lido, Praia de Copacabana",
+      "preco": "Grátis",
+      "descricao": "Evento gratuito na Praça do Lido, em Copacabana, das 12h às 22h, com gastronomia, cervejas, feira de artesanato, área kids e samba ao vivo: Nosso Jeito às 15h e Papo de Quintal às 19h, além de DJs. Bom programa para a família inteira.",
+      "link": "https://riooba.com.br/noticias/eventos/gastro-samba-chega-a-copacabana-com-shows-de-pagode-gastronomia-e-entrada-gratuita/",
       "gratis": true,
-      "acessivel": true,
+      "acessivel": false,
       "criancas": true,
-      "guia": "ccbb-rio",
+      "guia": "",
       "destaque": false,
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Feira das Yabás at CCBB",
-          "preco": "Free (ticket required)",
-          "descricao": "Free Feira das Yabás at CCBB, Centro, from 1pm to 8pm; pick up a ticket to enter. Suitable for children."
+          "nome": "Free Gastro Samba at Praça do Lido, Copacabana",
+          "preco": "Free",
+          "descricao": "Free event at Praça do Lido in Copacabana, noon to 10pm, with food, craft beers, a craft fair, a kids area and live samba, plus DJs. A great family outing."
         },
         "es": {
-          "nome": "Feira das Yabás en el CCBB",
-          "preco": "Gratis (retirar entrada)",
-          "descricao": "Feira das Yabás gratuita en el CCBB, Centro, de 13h a 20h; hay que retirar entrada. Apta para niños."
+          "nome": "Gastro Samba gratuito en la Praça do Lido, Copacabana",
+          "preco": "Gratis",
+          "descricao": "Evento gratuito en la Praça do Lido, Copacabana, de 12h a 22h, con gastronomía, cervezas, feria de artesanía, área infantil y samba en vivo, además de DJs. Ideal para la familia."
         },
         "fr": {
-          "nome": "Feira das Yabás au CCBB",
-          "preco": "Gratuit (billet requis)",
-          "descricao": "Feira das Yabás gratuite au CCBB, Centro, de 13h à 20h ; billet à retirer pour entrer. Adaptée aux enfants."
+          "nome": "Gastro Samba gratuit à la Praça do Lido, Copacabana",
+          "preco": "Gratuit",
+          "descricao": "Événement gratuit à la Praça do Lido, Copacabana, de 12h à 22h, avec gastronomie, bières, foire artisanale, espace enfants et samba en direct, plus des DJs. Idéal en famille."
         },
         "ja": {
-          "nome": "CCBBのFeira das Yabás",
-          "preco": "無料（チケット取得が必要）",
-          "descricao": "CentroのCCBBで13時から20時まで、無料の「Feira das Yabás」。入場チケットの受け取りが必要で、子ども連れにもおすすめです。"
+          "nome": "Copacabana Praça do Lidoで無料Gastro Samba",
+          "preco": "無料",
+          "descricao": "CopacabanaのPraça do Lidoで12時から22時まで、グルメ、ビール、工芸市、キッズエリア、ライブサンバとDJが楽しめる無料イベント。家族連れにおすすめです。"
         },
         "zh": {
-          "nome": "CCBB的Feira das Yabás",
-          "preco": "免费（需领取门票）",
-          "descricao": "免费Feira das Yabás，13时至20时在Centro的CCBB举行，需领取门票入场。适合儿童。"
+          "nome": "Copacabana Praça do Lido免费Gastro Samba",
+          "preco": "免费",
+          "descricao": "Copacabana的Praça do Lido免费活动，12时至22时，有美食、啤酒、手工艺市集、儿童区、现场桑巴和DJ，适合全家。"
         }
       }
     },
@@ -2224,6 +2014,48 @@
           "nome": "降临节音乐会——Intercantus合唱团",
           "preco": "免费",
           "descricao": "Intercantus合唱团在市中心Martin Luther教堂的免费降临节音乐会，由Bruno Marques指挥。靠近Passeio Público的宁静周日上午节目。"
+        }
+      }
+    },
+    {
+      "nome": "Gastro Samba grátis na Praça do Lido, Copacabana",
+      "data": "2026-12-20",
+      "hora": "12h às 22h",
+      "local": "Praça do Lido, Praia de Copacabana",
+      "preco": "Grátis",
+      "descricao": "Evento gratuito na Praça do Lido, em Copacabana, das 12h às 22h, com gastronomia, cervejas, feira de artesanato, área kids e samba ao vivo: Pagode do Danilo às 15h e Grupo Nascente às 18h, além de DJs. Bom programa para a família inteira.",
+      "link": "https://riooba.com.br/noticias/eventos/gastro-samba-chega-a-copacabana-com-shows-de-pagode-gastronomia-e-entrada-gratuita/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Free Gastro Samba at Praça do Lido, Copacabana",
+          "preco": "Free",
+          "descricao": "Free event at Praça do Lido in Copacabana, noon to 10pm, with food, craft beers, a craft fair, a kids area and live samba, plus DJs. A great family outing."
+        },
+        "es": {
+          "nome": "Gastro Samba gratuito en la Praça do Lido, Copacabana",
+          "preco": "Gratis",
+          "descricao": "Evento gratuito en la Praça do Lido, Copacabana, de 12h a 22h, con gastronomía, cervezas, feria de artesanía, área infantil y samba en vivo, además de DJs. Ideal para la familia."
+        },
+        "fr": {
+          "nome": "Gastro Samba gratuit à la Praça do Lido, Copacabana",
+          "preco": "Gratuit",
+          "descricao": "Événement gratuit à la Praça do Lido, Copacabana, de 12h à 22h, avec gastronomie, bières, foire artisanale, espace enfants et samba en direct, plus des DJs. Idéal en famille."
+        },
+        "ja": {
+          "nome": "Copacabana Praça do Lidoで無料Gastro Samba",
+          "preco": "無料",
+          "descricao": "CopacabanaのPraça do Lidoで12時から22時まで、グルメ、ビール、工芸市、キッズエリア、ライブサンバとDJが楽しめる無料イベント。家族連れにおすすめです。"
+        },
+        "zh": {
+          "nome": "Copacabana Praça do Lido免费Gastro Samba",
+          "preco": "免费",
+          "descricao": "Copacabana的Praça do Lido免费活动，12时至22时，有美食、啤酒、手工艺市集、儿童区、现场桑巴和DJ，适合全家。"
         }
       }
     },
@@ -3610,6 +3442,174 @@
           "nome": "BRESH Réveillon Latina在Villa Gávea",
           "preco": "价格未确认",
           "descricao": "BRESH跨年前夜版派对在Planetário da Gávea的Villa Gávea举行，有拉丁和流行金曲。仅限18岁以上，价格未确认。"
+        }
+      }
+    },
+    {
+      "nome": "Pré-Réveillon 2027 no Rio Scenarium",
+      "data": "2026-12-30",
+      "hora": "20h às 3h",
+      "local": "Rio Scenarium, Rua do Lavradio, 20, Centro",
+      "preco": "R$ 70 (antecipado R$ 55 / meia R$ 35) + taxa",
+      "descricao": "Última noite do Pré-Réveillon 2027 do Rio Scenarium, das 20h às 3h, com Stephanie Serrat, Luana Vaz e, depois da meia-noite, a Bateria da Beija-Flor (0h30 à 1h30). No Espaço Dolores, DJ Alvaro e Back to Rock by Betta.",
+      "link": "https://bileto.sympla.com.br/event/129363",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Pre-New Year's Eve 2027 at Rio Scenarium",
+          "preco": "R$ 70 (advance R$ 55 / half R$ 35) + fee",
+          "descricao": "A pre-New Year's Eve night at Rio Scenarium, the historic house on Rua do Lavradio: Yago Costa and Enzo Belmonte and, after midnight, the Mangueira samba-school drum section (12:30–1:30am). Tickets per night; line-up subject to change."
+        },
+        "es": {
+          "nome": "Pre-Réveillon 2027 en el Rio Scenarium",
+          "preco": "R$ 70 (anticipada R$ 55 / media R$ 35) + tasa",
+          "descricao": "Noche de pre-Réveillon en el Rio Scenarium, casona de la Rua do Lavradio, con dos escenarios de samba, MPB y rock. Entradas por noche; programación sujeta a cambios."
+        },
+        "fr": {
+          "nome": "Pré-Réveillon 2027 au Rio Scenarium",
+          "preco": "70 R$ (prévente 55 R$ / tarif réduit 35 R$) + frais",
+          "descricao": "Soirée de pré-Réveillon au Rio Scenarium, demeure historique de la Rua do Lavradio, avec deux scènes de samba, MPB et rock. Billets par soirée ; programmation susceptible de changer."
+        },
+        "ja": {
+          "nome": "Rio Scenariumのプレ・レヴェイヨン2027",
+          "preco": "70レアル（前売り55／半額35）＋手数料",
+          "descricao": "Rua do Lavradioの歴史的邸宅Rio Scenariumでのプレ・レヴェイヨンの夜。サンバ、MPB、ロックの2ステージ。チケットは夜ごと、プログラムは変更の場合があります。"
+        },
+        "zh": {
+          "nome": "Rio Scenarium 2027跨年前夜派对",
+          "preco": "70雷亚尔（预售55／半价35）+手续费",
+          "descricao": "在Rua do Lavradio历史建筑Rio Scenarium举行的跨年前夜派对，两个舞台有桑巴、MPB和摇滚。按晚售票，节目可能变更。"
+        }
+      }
+    },
+    {
+      "nome": "Treta — Pré-Réveillon com Grag Queen no Pink Flamingo",
+      "data": "2026-12-30",
+      "hora": "21h às 6h",
+      "local": "Pink Flamingo, Rua Raul Pompéia, 102, Copacabana",
+      "preco": "Preço não confirmado",
+      "descricao": "Festa Treta de pré-Réveillon no Pink Flamingo, em Copacabana, apresentada por Thi Araujo com show de Grag Queen, das 21h às 6h. Entradas à venda no Sympla; preço não confirmado.",
+      "link": "https://abihrj.com.br/eventos/pink-flamingo-em-copacabana-tera-reveillon-com-open-bar-e-saida-para-os-fogos",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Treta — Pre-New Year’s Eve with Grag Queen at Pink Flamingo",
+          "preco": "Price not confirmed",
+          "descricao": "Treta pre-New Year’s Eve party at Pink Flamingo in Copacabana, hosted by Thi Araujo with a show by Grag Queen, 9pm to 6am. Tickets on Sympla; price not confirmed."
+        },
+        "es": {
+          "nome": "Treta — Pre-Año Nuevo con Grag Queen en Pink Flamingo",
+          "preco": "Precio no confirmado",
+          "descricao": "Fiesta Treta de pre-Año Nuevo en Pink Flamingo, Copacabana, presentada por Thi Araujo con show de Grag Queen, de 21h a 6h. Entradas en Sympla; precio no confirmado."
+        },
+        "fr": {
+          "nome": "Treta — Pré-Réveillon avec Grag Queen au Pink Flamingo",
+          "preco": "Prix non confirmé",
+          "descricao": "Fête Treta de pré-Réveillon au Pink Flamingo, Copacabana, présentée par Thi Araujo avec un show de Grag Queen, de 21h à 6h. Billets sur Sympla ; prix non confirmé."
+        },
+        "ja": {
+          "nome": "Treta — Pink FlamingoでGrag Queenとプレ年越し",
+          "preco": "価格未確認",
+          "descricao": "CopacabanaのPink Flamingoで21時から6時まで、Thi Araujo司会、Grag Queen出演のプレ年越しパーティーTreta。チケットはSympla、価格未確認。"
+        },
+        "zh": {
+          "nome": "Treta — Pink Flamingo与Grag Queen的跨年前夜派对",
+          "preco": "价格未确认",
+          "descricao": "Copacabana的Pink Flamingo举行Treta跨年前夜派对，Thi Araujo主持，Grag Queen演出，21时至6时。门票在Sympla，价格未确认。"
+        }
+      }
+    },
+    {
+      "nome": "Alok — Rave The World no Museu do Amanhã",
+      "data": "2026-12-30",
+      "hora": "a partir das 21h",
+      "local": "Museu do Amanhã (área externa), Praça Mauá, 1, Centro",
+      "preco": "A partir de R$ 420 (meia pista) + taxas — confirmar na Q2 Ingressos",
+      "descricao": "Alok abre o Festival de Verão do Rio com o espetáculo Rave The World na área externa do Museu do Amanhã, a partir das 21h, com dez horas de música eletrônica e outros DJs a anunciar. Ingressos pela Q2 Ingressos; classificação 18 anos.",
+      "link": "https://melevaproshow.com.br/blog/alok-rave-the-world-rio-museu-do-amanha-2026",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Alok — Rave The World at Museu do Amanhã",
+          "preco": "From BRL 420 (half-price floor) + fees — check Q2 Ingressos",
+          "descricao": "Alok opens Festival de Verão do Rio with Rave The World in the outdoor area of Museu do Amanhã from 9pm, with ten hours of electronic music and more DJs to be announced. Tickets via Q2 Ingressos; 18+."
+        },
+        "es": {
+          "nome": "Alok — Rave The World en el Museu do Amanhã",
+          "preco": "Desde R$ 420 (media pista) + tasas — confirmar en Q2 Ingressos",
+          "descricao": "Alok abre el Festival de Verão do Rio con Rave The World en el área externa del Museu do Amanhã desde las 21h, con diez horas de música electrónica y otros DJs por anunciar. Entradas por Q2 Ingressos; mayores de 18."
+        },
+        "fr": {
+          "nome": "Alok — Rave The World au Museu do Amanhã",
+          "preco": "À partir de 420 R$ (demi-tarif fosse) + frais — vérifier sur Q2 Ingressos",
+          "descricao": "Alok ouvre le Festival de Verão do Rio avec Rave The World dans l’espace extérieur du Museu do Amanhã dès 21h, dix heures de musique électronique et d’autres DJs à annoncer. Billets via Q2 Ingressos ; 18+."
+        },
+        "ja": {
+          "nome": "Alok — Museu do AmanhãでRave The World",
+          "preco": "420レアル〜（フロア半額）＋手数料 — Q2 Ingressosで確認",
+          "descricao": "AlokがMuseu do Amanhã屋外エリアで21時からFestival de Verão do Rioを開幕。10時間のエレクトロニックミュージックで、他のDJは後日発表。チケットはQ2 Ingressos、18歳以上。"
+        },
+        "zh": {
+          "nome": "Alok — Museu do Amanhã的Rave The World",
+          "preco": "420雷亚尔起（舞池半价）+费用 — 请在Q2 Ingressos确认",
+          "descricao": "Alok在Museu do Amanhã户外区域21时起以Rave The World开启Festival de Verão do Rio，十小时电子音乐，其他DJ待公布。门票经Q2 Ingressos，限18岁以上。"
+        }
+      }
+    },
+    {
+      "nome": "Body & Soul Transcend — último nascer do sol no Morro da Urca",
+      "data": "2026-12-30",
+      "hora": "a partir das 21h",
+      "local": "SkyPark Morro da Urca, Av. Pasteur, 520, Urca",
+      "preco": "Preço não confirmado",
+      "descricao": "Quarta edição do Transcend Sky Festival no alto do Morro da Urca, a partir das 21h, celebrando o último nascer do sol do ano na véspera do Réveillon. Festa de música eletrônica com público internacional; preço não confirmado.",
+      "link": "https://tasendo.com.br/rio-de-janeiro/festas/body-soul-transcend-rio-de-janeiro-30-12-2026",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Body & Soul Transcend — last sunrise at Morro da Urca",
+          "preco": "Price not confirmed",
+          "descricao": "Fourth edition of Transcend Sky Festival atop Morro da Urca from 9pm, celebrating the last sunrise of the year on New Year’s Eve eve. Electronic music party with an international crowd; price not confirmed."
+        },
+        "es": {
+          "nome": "Body & Soul Transcend — último amanecer en el Morro da Urca",
+          "preco": "Precio no confirmado",
+          "descricao": "Cuarta edición del Transcend Sky Festival en lo alto del Morro da Urca desde las 21h, celebrando el último amanecer del año en la víspera de Año Nuevo. Fiesta electrónica con público internacional; precio no confirmado."
+        },
+        "fr": {
+          "nome": "Body & Soul Transcend — dernier lever de soleil au Morro da Urca",
+          "preco": "Prix non confirmé",
+          "descricao": "Quatrième édition du Transcend Sky Festival au sommet du Morro da Urca dès 21h, pour le dernier lever de soleil de l’année, la veille du Réveillon. Fête électro au public international ; prix non confirmé."
+        },
+        "ja": {
+          "nome": "Body & Soul Transcend — Morro da Urcaで最後の日の出",
+          "preco": "価格未確認",
+          "descricao": "Morro da Urca山頂で21時から、年内最後の日の出を祝うTranscend Sky Festival第4回。国際的な観客が集まるエレクトロニックパーティーで、価格は未確認です。"
+        },
+        "zh": {
+          "nome": "Body & Soul Transcend — Morro da Urca最后的日出",
+          "preco": "价格未确认",
+          "descricao": "Transcend Sky Festival第四届，21时起在Morro da Urca山顶庆祝今年最后的日出。国际观众的电子音乐派对；价格未确认。"
         }
       }
     }
