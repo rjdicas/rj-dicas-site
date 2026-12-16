@@ -323,16 +323,15 @@ const schema = {
       <p class="mt-1 text-sm text-slate-600">{t.sub}</p>
     </div>
     <aside id="tempo-rio" data-lang={lang} data-rotulos={JSON.stringify(rt)} aria-label={rt.titulo}
-      class="relative hidden w-full shrink-0 flex-col justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-blue-950 via-blue-900 to-blue-800 px-3.5 py-2.5 text-white shadow-md shadow-blue-950/20 md:flex lg:w-[452px]">
-      <div class="pointer-events-none absolute -right-8 -top-10 h-24 w-24 rounded-full bg-amber-400/20 blur-2xl" aria-hidden="true"></div>
+      class="relative hidden w-full shrink-0 flex-col justify-center bg-transparent px-1 py-1 text-blue-950 md:flex lg:w-[452px]">
       <div class="relative flex items-center justify-between gap-2 leading-none">
-        <h2 class="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-300">
+        <h2 class="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-600">
           <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
           {rt.titulo}
         </h2>
-        <a href="https://open-meteo.com/" target="_blank" rel="noopener" class="text-[9px] font-semibold text-blue-200/70 transition hover:text-amber-300">{rt.fonte}</a>
+        <a href="https://open-meteo.com/" target="_blank" rel="noopener" class="text-[9px] font-semibold text-slate-400 transition hover:text-amber-600">{rt.fonte}</a>
       </div>
-      <p id="tempo-carregando" class="relative mt-2 text-xs font-semibold text-blue-200">{rt.carregando}</p>
+      <p id="tempo-carregando" class="relative mt-2 text-xs font-semibold text-slate-500">{rt.carregando}</p>
       <div class="relative mt-1.5 flex items-center gap-3">
         <div id="tempo-hoje" class="hidden shrink-0 items-center gap-2"></div>
         <div id="tempo-dias" class="hidden min-w-0 flex-1 grid-cols-6 text-center"></div>
@@ -653,24 +652,24 @@ const schema = {
     const lua = (classe: string) => svg(
       '<path fill="#fde68a" stroke="#f59e0b" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>', classe);
     const nuvem = (classe: string, extra = '') => svg(
-      '<path fill="#e0f2fe" stroke="#bae6fd" d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.5 1.4A4 4 0 0 0 7 19h10.5Z"/>' + extra, classe);
+      '<path fill="#dbeafe" stroke="#93c5fd" d="M17.5 19a4.5 4.5 0 0 0 .4-8.98 6 6 0 0 0-11.5 1.4A4 4 0 0 0 7 19h10.5Z"/>' + extra, classe);
     const icone = (codigo: number, dia = true, grande = false) => {
       const c = grande ? 'h-11 w-11 shrink-0 drop-shadow' : 'mx-auto h-5 w-5';
       if (codigo === 0) return dia ? sol(c) : lua(c);
       if (codigo === 1) return dia
-        ? svg('<circle cx="8" cy="8" r="3.2" fill="#fbbf24" stroke="#f59e0b"/><path stroke="#fbbf24" d="M8 1.5v1.6M1.5 8h1.6M3.4 3.4l1.1 1.1M12.6 3.4l-1.1 1.1"/><path fill="#e0f2fe" stroke="#bae6fd" d="M18.5 20a3.8 3.8 0 0 0 .3-7.58 5 5 0 0 0-9.6 1.17A3.4 3.4 0 0 0 10 20h8.5Z"/>', c)
+        ? svg('<circle cx="8" cy="8" r="3.2" fill="#fbbf24" stroke="#f59e0b"/><path stroke="#fbbf24" d="M8 1.5v1.6M1.5 8h1.6M3.4 3.4l1.1 1.1M12.6 3.4l-1.1 1.1"/><path fill="#dbeafe" stroke="#93c5fd" d="M18.5 20a3.8 3.8 0 0 0 .3-7.58 5 5 0 0 0-9.6 1.17A3.4 3.4 0 0 0 10 20h8.5Z"/>', c)
         : lua(c);
       if (codigo === 2) return svg(
-        '<circle cx="8" cy="8" r="3.2" fill="#fbbf24" stroke="#f59e0b"/><path stroke="#fbbf24" d="M8 1.5v1.6M1.5 8h1.6M3.4 3.4l1.1 1.1M12.6 3.4l-1.1 1.1"/><path fill="#f1f5f9" stroke="#cbd5e1" d="M18.5 20a3.8 3.8 0 0 0 .3-7.58 5 5 0 0 0-9.6 1.17A3.4 3.4 0 0 0 10 20h8.5Z"/>', c);
+        '<circle cx="8" cy="8" r="3.2" fill="#fbbf24" stroke="#f59e0b"/><path stroke="#fbbf24" d="M8 1.5v1.6M1.5 8h1.6M3.4 3.4l1.1 1.1M12.6 3.4l-1.1 1.1"/><path fill="#e2e8f0" stroke="#94a3b8" d="M18.5 20a3.8 3.8 0 0 0 .3-7.58 5 5 0 0 0-9.6 1.17A3.4 3.4 0 0 0 10 20h8.5Z"/>', c);
       if (codigo === 3) return nuvem(c);
       if (codigo === 45 || codigo === 48) return nuvem(c,
-        '<path stroke="#bae6fd" d="M6 21.5h12M8 23h8"/>');
+        '<path stroke="#94a3b8" d="M6 21.5h12M8 23h8"/>');
       if (codigo >= 51 && codigo <= 57) return nuvem(c,
         '<path stroke="#7dd3fc" d="M8 20.5h.01M12 21.5h.01M16 20.5h.01"/>');
       if (codigo >= 61 && codigo <= 67) return nuvem(c,
         '<path stroke="#38bdf8" d="M8 20l-1 2.5M12.5 20l-1 2.5M17 20l-1 2.5"/>');
       if (codigo >= 80 && codigo <= 82) return svg(
-        '<circle cx="8" cy="7" r="3" fill="#fbbf24" stroke="#f59e0b"/><path fill="#e0f2fe" stroke="#bae6fd" d="M18.5 18a3.8 3.8 0 0 0 .3-7.58 5 5 0 0 0-9.6 1.17A3.4 3.4 0 0 0 10 18h8.5Z"/><path stroke="#38bdf8" d="M10 19.5l-1 2.5M15 19.5l-1 2.5"/>', c);
+        '<circle cx="8" cy="7" r="3" fill="#fbbf24" stroke="#f59e0b"/><path fill="#dbeafe" stroke="#93c5fd" d="M18.5 18a3.8 3.8 0 0 0 .3-7.58 5 5 0 0 0-9.6 1.17A3.4 3.4 0 0 0 10 18h8.5Z"/><path stroke="#38bdf8" d="M10 19.5l-1 2.5M15 19.5l-1 2.5"/>', c);
       if (codigo >= 95) return nuvem(c,
         '<path fill="#fbbf24" stroke="#f59e0b" d="M12.5 18 9 22h3l-1.5 2L15 20h-3l1.5-2h-1Z"/>');
       return sol(c);
@@ -708,10 +707,10 @@ const schema = {
         hojeEl.innerHTML =
           icone(d.current.weather_code, d.current.is_day === 1, true)
           + '<span class="text-[34px] font-extrabold leading-none tracking-tight">' + graus(d.current.temperature_2m) + '</span>'
-          + '<span class="min-w-0 text-[11px] leading-tight text-blue-100">'
-          + '<span class="block max-w-[92px] truncate text-[11px] font-extrabold text-white" title="' + textoCondicao(d.current.weather_code) + '">' + (hojeRotulo[lang] || hojeRotulo.pt) + ' · ' + textoCondicao(d.current.weather_code) + '</span>'
+          + '<span class="min-w-0 text-[11px] leading-tight text-slate-600">'
+          + '<span class="block max-w-[92px] truncate text-[11px] font-extrabold text-blue-950" title="' + textoCondicao(d.current.weather_code) + '">' + (hojeRotulo[lang] || hojeRotulo.pt) + ' · ' + textoCondicao(d.current.weather_code) + '</span>'
           + '<span class="block font-semibold">' + graus(diario.temperature_2m_min[0]) + ' – ' + graus(diario.temperature_2m_max[0]) + '</span>'
-          + (chuvaHoje != null ? '<span class="inline-flex items-center gap-0.5 text-[11px] font-bold text-sky-200">' + gota + chuvaHoje + '% ' + (rotulos.chuva || '') + '</span>' : '')
+          + (chuvaHoje != null ? '<span class="inline-flex items-center gap-0.5 text-[11px] font-bold text-sky-600">' + gota + chuvaHoje + '% ' + (rotulos.chuva || '') + '</span>' : '')
           + '</span>';
         hojeEl.classList.remove('hidden');
         hojeEl.classList.add('flex');
@@ -719,11 +718,11 @@ const schema = {
         diasEl.innerHTML = diario.time.slice(1, 7).map((iso: string, i: number) => {
           const idx = i + 1;
           const chuva = diario.precipitation_probability_max?.[idx];
-          return '<div class="min-w-0 border-l border-white/10 px-0.5 py-0.5">'
-            + '<p class="truncate text-[10px] font-extrabold uppercase tracking-wide text-blue-200">' + fmtDia.format(new Date(iso + 'T12:00:00Z')).replace('.', '') + '</p>'
+          return '<div class="min-w-0 border-l border-slate-200 px-0.5 py-0.5">'
+            + '<p class="truncate text-[10px] font-extrabold uppercase tracking-wide text-slate-500">' + fmtDia.format(new Date(iso + 'T12:00:00Z')).replace('.', '') + '</p>'
             + '<p class="my-0.5">' + icone(diario.weather_code[idx]) + '</p>'
-            + '<p class="whitespace-nowrap text-[11px] font-extrabold leading-tight">' + graus(diario.temperature_2m_max[idx]) + '<span class="font-semibold text-blue-300"> ' + graus(diario.temperature_2m_min[idx]) + '</span></p>'
-            + (chuva != null ? '<p class="text-[10px] font-bold leading-tight text-sky-300">' + gota + ' ' + chuva + '%</p>' : '')
+            + '<p class="whitespace-nowrap text-[11px] font-extrabold leading-tight">' + graus(diario.temperature_2m_max[idx]) + '<span class="font-semibold text-slate-400"> ' + graus(diario.temperature_2m_min[idx]) + '</span></p>'
+            + (chuva != null ? '<p class="text-[10px] font-bold leading-tight text-sky-600">' + gota + ' ' + chuva + '%</p>' : '')
             + '</div>';
         }).join('');
         diasEl.classList.remove('hidden');
