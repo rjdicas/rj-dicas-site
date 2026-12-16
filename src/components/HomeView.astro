@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import { UI, DEFAULT_LANG, getLocalizedPath, type Lang } from '../i18n/ui';
 import blocosHome from '../data/home-blocos.json';
 import dadosEventos from '../data/eventos.json';
+import BotaoCurtir from './BotaoCurtir.astro';
 import faixaDeslizante from '../data/faixa-deslizante.json';
 
 interface Props {
@@ -51,6 +52,7 @@ const montarBlocos = (lista: BlocoHome[]) =>
     .map((item) => ({ item, guia: guiaPorSlug(item.slug) }))
     .filter((bloco) => bloco.guia)
     .map(({ item, guia }) => ({
+      slug: item.slug,
       guia: guia!,
       href: getLocalizedPath(item.href ?? `/${item.slug}`, lang),
       titulo: item.titulos?.[lang] ?? item.titulos?.pt ?? guia!.data.title,
@@ -338,8 +340,9 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
         <span aria-hidden="true">🔥</span> {rd.emAlta}
       </h2>
       <div class="grid gap-4 sm:grid-cols-2">
-        {emAlta.map(({ guia, href, titulo, linha }) => (
-          <a href={href} class="group relative block overflow-hidden rounded-2xl shadow-sm">
+        {emAlta.map(({ slug, guia, href, titulo, linha }) => (
+          <div class="group relative overflow-hidden rounded-2xl shadow-sm">
+          <a href={href} class="relative block">
             {guia.data.cover && (
               <Image
                 src={guia.data.cover}
@@ -350,13 +353,15 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
               />
             )}
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 sm:p-5">
+            <div class="absolute inset-x-0 bottom-0 p-4 pr-24 sm:p-5 sm:pr-24">
               <h3 class="text-lg font-extrabold leading-snug text-white sm:text-xl">
                 {titulo}
               </h3>
               <p class="mt-1 text-sm font-bold text-amber-300">{linha}</p>
             </div>
           </a>
+          <BotaoCurtir slug={slug} lang={lang} variante="sobre-foto" />
+          </div>
         ))}
       </div>
     </section>
@@ -367,8 +372,9 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
   </h2>
 
   <section class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-    {classicos.map(({ guia, href, linha }) => (
-      <a href={href} class="group block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
+    {classicos.map(({ slug, guia, href, linha }) => (
+      <div class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
+      <a href={href} class="block h-full">
         {guia.data.cover && (
           <Image
             src={guia.data.cover}
@@ -378,11 +384,13 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
             class="aspect-[16/9] w-full object-cover transition duration-300 group-hover:scale-105"
           />
         )}
-        <div class="p-3 sm:p-4">
+        <div class="p-3 pb-14 sm:p-4 sm:pb-14">
           <h3 class="font-extrabold leading-snug text-blue-950">{guia.data.title}</h3>
           <p class="mt-1 text-sm font-bold text-amber-600">{linha}</p>
         </div>
       </a>
+      <BotaoCurtir slug={slug} lang={lang} />
+      </div>
     ))}
   </section>
 
