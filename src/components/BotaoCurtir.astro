@@ -1,0 +1,200 @@
+---
+import sementes from '../data/curtidas-semente.json';
+import { DEFAULT_LANG, type Lang } from '../i18n/ui';
+
+interface Props {
+  slug: string;
+  lang?: Lang;
+  /** 'sobre-foto' usa fundo escuro translúcido (cards da home). */
+  variante?: 'claro' | 'sobre-foto';
+}
+
+const { slug, lang = DEFAULT_LANG, variante = 'claro' } = Astro.props;
+
+// Contagem inicial de cada guia (semente variada, nunca zero).
+// Guia novo, fora do mapa, ganha um valor estável derivado do slug.
+// O mesmo cálculo existe em functions/api/curtidas.js — manter igual.
+const sementeDe = (s: string): number => {
+  const mapa = sementes as Record<string, number>;
+  if (mapa[s]) return mapa[s];
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return 23 + (h % 97);
+};
+const semente = sementeDe(slug);
+
+const rotulos: Record<Lang, { curtir: string; descurtir: string }> = {
+  pt: { curtir: 'Curtir este guia', descurtir: 'Descurtir este guia' },
+  en: { curtir: 'Like this guide', descurtir: 'Unlike this guide' },
+  es: { curtir: 'Me gusta esta guía', descurtir: 'Quitar me gusta' },
+  fr: { curtir: 'Aimer ce guide', descurtir: 'Ne plus aimer ce guide' },
+  ja: { curtir: 'このガイドにいいね', descurtir: 'いいねを取り消す' },
+  zh: { curtir: '喜欢这篇指南', descurtir: '取消喜欢' },
+};
+const r = rotulos[lang];
+const locale = { pt: 'pt-BR', en: 'en-US', es: 'es-ES', fr: 'fr-FR', ja: 'ja-JP', zh: 'zh-CN' }[lang];
+---
+
+<button
+  type="button"
+  data-curtir
+  data-slug={slug}
+  data-semente={semente}
+  data-curtido="false"
+  data-rotulo-curtir={r.curtir}
+  data-rotulo-descurtir={r.descurtir}
+  aria-pressed="false"
+  aria-label={r.curtir}
+  title={r.curtir}
+  class:list={[
+    'absolute bottom-3 right-3 z-20 inline-flex min-h-8 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-extrabold shadow-sm backdrop-blur transition focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-1',
+    variante === 'sobre-foto'
+      ? 'border-white/40 bg-black/55 text-white hover:bg-black/75'
+      : 'border-slate-200 bg-white/95 text-slate-600 hover:border-rose-300 hover:text-rose-600',
+  ]}
+>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    class="h-4 w-4 shrink-0"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+  </svg>
+  <span data-contagem>{semente.toLocaleString(locale)}</span>
+</button>
+
+<style>
+  [data-curtir][data-curtido='true'] {
+    border-color: rgb(225 29 72);
+    background: rgb(225 29 72);
+    color: #fff;
+  }
+  [data-curtir][data-curtido='true'] svg {
+    fill: currentColor;
+  }
+  [data-curtir]:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+</style>
+
+<script>
+  // Curtidas anônimas: um voto por visitante por guia, guardado no
+  // navegador (localStorage). A contagem exibida é a semente inicial
+  // mais os votos reais guardados no servidor (/api/curtidas).
+  const CHAVE = 'dicasrio-curtidas-v1';
+  const botoes = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-curtir]'));
+
+  if (botoes.length && !(window as any).__curtidasIniciado) {
+    (window as any).__curtidasIniciado = true;
+    const formato = new Intl.NumberFormat(document.documentElement.lang || 'pt-BR');
+
+    const lerCurtidos = (): Set<string> => {
+      try {
+        const bruto = JSON.parse(localStorage.getItem(CHAVE) || '[]');
+        return new Set(Array.isArray(bruto) ? bruto.filter((x) => typeof x === 'string') : []);
+      } catch {
+        return new Set();
+      }
+    };
+    const curtidos = lerCurtidos();
+    const salvar = () => {
+      try {
+        localStorage.setItem(CHAVE, JSON.stringify(Array.from(curtidos)));
+      } catch {
+        /* navegador sem localStorage: a curtida vale só nesta visita */
+      }
+    };
+
+    const botoesDoSlug = (slug: string) => botoes.filter((b) => b.dataset.slug === slug);
+    const pintar = (slug: string, total: number) => {
+      for (const b of botoesDoSlug(slug)) {
+        const curtido = curtidos.has(slug);
+        b.dataset.curtido = String(curtido);
+        b.setAttribute('aria-pressed', String(curtido));
+        const rotulo = curtido ? b.dataset.rotuloDescurtir : b.dataset.rotuloCurtir;
+        if (rotulo) {
+          b.setAttribute('aria-label', rotulo);
+          b.title = rotulo;
+        }
+        const span = b.querySelector('[data-contagem]');
+        if (span) span.textContent = formato.format(Math.max(0, total));
+        b.dataset.total = String(Math.max(0, total));
+      }
+    };
+
+    // Estado inicial: semente (+1 se este visitante já tinha curtido).
+    const slugs = Array.from(new Set(botoes.map((b) => b.dataset.slug || '').filter(Boolean)));
+    for (const slug of slugs) {
+      const semente = Number(botoesDoSlug(slug)[0]?.dataset.semente || 0);
+      pintar(slug, semente + (curtidos.has(slug) ? 1 : 0));
+    }
+
+    // Contagem real do servidor (semente + votos persistidos).
+    fetch(`/api/curtidas?slugs=${encodeURIComponent(slugs.join(','))}`, {
+      headers: { accept: 'application/json' },
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((dados) => {
+        if (!dados?.contagens) return;
+        for (const slug of slugs) {
+          if (typeof dados.contagens[slug] !== 'number') continue;
+          // Sem persistência no servidor, o voto local entra por cima
+          // da semente para o visitante ver a própria curtida.
+          const extraLocal = !dados.persistente && curtidos.has(slug) ? 1 : 0;
+          pintar(slug, dados.contagens[slug] + extraLocal);
+        }
+      })
+      .catch(() => {
+        /* sem rede: fica a semente exibida */
+      });
+
+    for (const botao of botoes) {
+      botao.addEventListener('click', async (evento) => {
+        evento.preventDefault();
+        evento.stopPropagation();
+        const slug = botao.dataset.slug || '';
+        if (!slug || botao.disabled) return;
+        const vaiCurtir = !curtidos.has(slug);
+        const totalAntes = Number(botao.dataset.total || botao.dataset.semente || 0);
+
+        // Otimista: pinta já, confirma com o servidor depois.
+        if (vaiCurtir) curtidos.add(slug);
+        else curtidos.delete(slug);
+        salvar();
+        pintar(slug, totalAntes + (vaiCurtir ? 1 : -1));
+        for (const b of botoesDoSlug(slug)) b.disabled = true;
+
+        try {
+          const resposta = await fetch('/api/curtidas', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json', accept: 'application/json' },
+            body: JSON.stringify({ slug, acao: vaiCurtir ? 'curtir' : 'descurtir' }),
+          });
+          const dados = await resposta.json().catch(() => null);
+          if (resposta.ok && typeof dados?.total === 'number') {
+            pintar(slug, dados.total);
+          } else if (resposta.status === 503) {
+            // Servidor ainda sem armazenamento ligado: mantém a
+            // curtida local (vale neste navegador).
+          } else {
+            throw new Error('falha ao registrar curtida');
+          }
+        } catch {
+          // Desfaz o otimismo se o servidor recusou de verdade.
+          if (vaiCurtir) curtidos.delete(slug);
+          else curtidos.add(slug);
+          salvar();
+          pintar(slug, totalAntes);
+        } finally {
+          for (const b of botoesDoSlug(slug)) b.disabled = false;
+        }
+      });
+    }
+  }
+</script>
