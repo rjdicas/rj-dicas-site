@@ -477,6 +477,16 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
             {t.badges.metro}
           </span>
         )}
+        {dica.data.diaDeChuva && (
+          <span class="rounded-full bg-sky-100 px-2.5 py-0.5 text-sky-900">
+            {t.badges.rain}
+          </span>
+        )}
+        {dica.data.comCriancas && (
+          <span class="rounded-full bg-violet-100 px-2.5 py-0.5 text-violet-900">
+            {t.badges.kids}
+          </span>
+        )}
         {dica.data.porDoSol && (
           <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-amber-900">
             {t.badges.sunset}
