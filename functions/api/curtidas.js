@@ -18,33 +18,33 @@
 // Sementes: mesmo mapa de src/data/curtidas-semente.json.
 // Ao adicionar guia novo com semente própria, atualizar os dois.
 const SEMENTES = {
-  'arraial-do-cabo': 23,
-  'arvore-de-natal-enseada-de-botafogo-2026': 8,
-  'arvore-de-natal-lagoa-rodrigo-de-freitas-2026': 20,
-  'ccbb-rio': 14,
-  copacabana: 32,
-  'cristo-redentor': 38,
-  'escadaria-selaron': 25,
-  'ilha-da-gigoia': 9,
-  'ilha-de-paqueta': 11,
-  'ilha-grande': 28,
-  ipanema: 30,
-  'lugares-gratis-aniversariante-rio-de-janeiro': 5,
-  'mac-niteroi': 13,
-  maracana: 21,
-  'mureta-da-urca': 17,
-  'natal-nas-cidades-do-rio': 10,
-  'onde-ficar-no-rio-de-janeiro': 19,
-  'pao-de-acucar': 36,
-  paraty: 24,
-  'parque-das-ruinas': 16,
-  'parque-natural-nova-iguacu': 3,
-  petropolis: 15,
-  'quebra-mar-barra-da-tijuca': 7,
-  'quinta-da-boa-vista': 12,
-  'reveillon-alem-de-copacabana': 18,
-  'reveillon-de-copacabana': 34,
-  'santa-teresa': 27,
+  'arraial-do-cabo': 82,
+  'arvore-de-natal-enseada-de-botafogo-2026': 50,
+  'arvore-de-natal-lagoa-rodrigo-de-freitas-2026': 76,
+  'ccbb-rio': 64,
+  copacabana: 95,
+  'cristo-redentor': 99,
+  'escadaria-selaron': 84,
+  'ilha-da-gigoia': 53,
+  'ilha-de-paqueta': 58,
+  'ilha-grande': 88,
+  ipanema: 91,
+  'lugares-gratis-aniversariante-rio-de-janeiro': 44,
+  'mac-niteroi': 62,
+  maracana: 78,
+  'mureta-da-urca': 70,
+  'natal-nas-cidades-do-rio': 56,
+  'onde-ficar-no-rio-de-janeiro': 74,
+  'pao-de-acucar': 97,
+  paraty: 80,
+  'parque-das-ruinas': 68,
+  'parque-natural-nova-iguacu': 40,
+  petropolis: 66,
+  'quebra-mar-barra-da-tijuca': 47,
+  'quinta-da-boa-vista': 60,
+  'reveillon-alem-de-copacabana': 72,
+  'reveillon-de-copacabana': 93,
+  'santa-teresa': 86,
 };
 
 // Mesmo cálculo de src/components/BotaoCurtir.astro — manter igual.
@@ -52,7 +52,7 @@ function sementeDe(slug) {
   if (SEMENTES[slug]) return SEMENTES[slug];
   let h = 0;
   for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
-  return 2 + (h % 11);
+  return 40 + (h % 30); // guia novo: 40–69, abaixo dos mais buscados
 }
 
 const SLUG_VALIDO = /^[a-z0-9][a-z0-9-]{0,119}$/;
