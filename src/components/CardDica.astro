@@ -77,6 +77,16 @@ const href = getLocalizedPath(`/${slug}`, lang);
             {t.metro}
           </span>
         )}
+        {diaDeChuva && (
+          <span class="rounded-full bg-sky-100 px-2.5 py-0.5 text-sky-900">
+            {t.rain}
+          </span>
+        )}
+        {comCriancas && (
+          <span class="rounded-full bg-violet-100 px-2.5 py-0.5 text-violet-900">
+            {t.kids}
+          </span>
+        )}
         {porDoSol && (
           <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-amber-900">
             {t.sunset}
