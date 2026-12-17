@@ -12,7 +12,7 @@ const { lang = DEFAULT_LANG } = Astro.props;
 // DADOS REAIS DO DICAS RIO (edite aqui sempre que quiser atualizar)
 // =========================================================================
 const dadosComerciais = {
-  email: 'contato.rj.dicas@gmail.com',
+  email: 'contato@dicasrio.com.br',
   whatsapp: '5521966002633',
   metricas: {
     seguidores: '+72 mil',
@@ -22,12 +22,22 @@ const dadosComerciais = {
   },
 };
 
+const canalWhatsApp = {
+  pt: 'Canal Dicas Rio',
+  en: 'Dicas Rio Channel',
+  es: 'Canal Dicas Rio',
+  fr: 'Chaîne Dicas Rio',
+  ja: 'Dicas Rioチャンネル',
+  zh: 'Dicas Rio 频道',
+}[lang];
+
 const canais = [
   { rede: 'Instagram', arroba: '@rj.dicas', url: 'https://instagram.com/rj.dicas' },
   { rede: 'Threads', arroba: '@rj.dicas', url: 'https://threads.net/@rj.dicas' },
   { rede: 'YouTube', arroba: '@RJDicas', url: 'https://youtube.com/@RJDicas' },
   { rede: 'TikTok', arroba: '@rj.dicas', url: 'https://tiktok.com/@rj.dicas' },
   { rede: 'X (Twitter)', arroba: '@RJDicasOficial', url: 'https://x.com/RJDicasOficial' },
+  { rede: 'WhatsApp', arroba: canalWhatsApp, url: 'https://whatsapp.com/channel/0029Vb6DkcRChq6SuMH5tu2y' },
 ];
 
 const conteudo = {
@@ -37,15 +47,15 @@ const conteudo = {
     badge: 'Mídia Kit Oficial • Parcerias & Publis',
     heading: 'Conecte sua marca a quem está decidindo o que fazer no Rio',
     intro:
-      'O Dicas Rio (@rj.dicas) reúne 72 mil seguidores somados nas redes sociais — 61,5 mil no Instagram e 11 mil no Threads — e um guia prático pesquisável no Google em 6 idiomas (Português, Inglês, Espanhol, Francês, Japonês e Chinês). Um público majoritariamente feminino (67,5%), com 84% entre 25 e 54 anos e 95% no Brasil e 35% na cidade do Rio, em crescimento (+571 seguidores líquidos nos últimos 30 dias), mais ativo nas noites de segunda, quarta e domingo.',
+      'O Dicas Rio (@rj.dicas) reúne mais de 72 mil seguidores somados nas redes sociais — 61,5 mil no Instagram e 10,6 mil no Threads — e um guia prático pesquisável no Google em 6 idiomas (Português, Inglês, Espanhol, Francês, Japonês e Chinês). Um público majoritariamente feminino (67,5%), com 84% entre 25 e 54 anos e 95% no Brasil e 35% na cidade do Rio, em crescimento, mais ativo nas noites de segunda, quarta e domingo.',
     metricsTitle: 'Audiência & Diferenciais',
     metrics: [
-      { valor: '+72 mil', legenda: 'Seguidores somados: Instagram 61,5 mil + Threads 11 mil' },
+      { valor: '+72 mil', legenda: 'Seguidores somados: Instagram 61,5 mil + Threads 10,6 mil' },
       { valor: '84%', legenda: 'do público tem entre 25 e 54 anos, com poder de decisão' },
       { valor: '95% no Brasil', legenda: 'Audiência no Brasil, Argentina, EUA, Portugal e Chile' },
       { valor: '6 Idiomas', legenda: 'Guia indexado no Google (PT, EN, ES, FR, JA e ZH)' },
     ],
-    metricsDate: 'Dados coletados em 15 de dezembro de 2026 (Instagram e Threads Insights).',
+    metricsDate: 'Dados coletados em 16 de dezembro de 2026 (Instagram e Threads Insights).',
     formatsTitle: 'Formatos de Parceria',
     formats: [
       {
@@ -89,15 +99,15 @@ const conteudo = {
     badge: 'Official Media Kit • Partnerships',
     heading: 'Connect your brand with travelers and locals exploring Rio',
     intro:
-      'Dicas Rio (@rj.dicas) brings together 72K combined social media followers — 61.5K on Instagram and 11K on Threads — and a searchable travel guide in 6 languages (Portuguese, English, Spanish, French, Japanese, and Chinese), reaching a mostly female audience (67.5%), with 84% aged 25–54 and 95% based in Brazil and 35% in the city of Rio, growing (+571 net followers in the last 30 days), most active on Monday, Wednesday and Sunday evenings.',
+      'Dicas Rio (@rj.dicas) brings together more than 72K combined social media followers — 61.5K on Instagram and 10.6K on Threads — and a searchable travel guide in 6 languages (Portuguese, English, Spanish, French, Japanese, and Chinese), reaching a mostly female audience (67.5%), with 84% aged 25–54 and 95% based in Brazil and 35% in the city of Rio, growing, most active on Monday, Wednesday and Sunday evenings.',
     metricsTitle: 'Audience & Highlights',
     metrics: [
-      { valor: '72K+', legenda: 'Combined followers: Instagram 61.5K + Threads 11K' },
+      { valor: '72K+', legenda: 'Combined followers: Instagram 61.5K + Threads 10.6K' },
       { valor: '84%', legenda: 'of the audience is aged 25–54, with strong purchasing power' },
       { valor: '95% in Brazil', legenda: 'Audience in Brazil, Argentina, USA, Portugal and Chile' },
       { valor: '6 Languages', legenda: 'Google-indexed guide (PT, EN, ES, FR, JA & ZH)' },
     ],
-    metricsDate: 'Data collected on December 15, 2026 (Instagram and Threads Insights).',
+    metricsDate: 'Data collected on December 16, 2026 (Instagram and Threads Insights).',
     formatsTitle: 'Partnership Formats',
     formats: [
       {
@@ -141,15 +151,15 @@ const conteudo = {
     badge: 'Media Kit Oficial • Alianzas',
     heading: 'Conecta tu marca con quienes buscan qué hacer en Río',
     intro:
-      'Dicas Rio (@rj.dicas) reúne 72 mil seguidores sumados en redes sociales — 61,5 mil en Instagram y 11 mil en Threads — y una guía práctica posicionada en Google en 6 idiomas (Portugués, Inglés, Español, Francés, Japonés y Chino), con un público mayoritariamente femenino (67,5%), 84% entre 25 y 54 años y 95% en Brasil y 35% en la ciudad de Río, en crecimiento (+571 seguidores netos en los últimos 30 días), más activo las noches de lunes, miércoles y domingo.',
+      'Dicas Rio (@rj.dicas) reúne más de 72 mil seguidores sumados en redes sociales — 61,5 mil en Instagram y 10,6 mil en Threads — y una guía práctica posicionada en Google en 6 idiomas (Portugués, Inglés, Español, Francés, Japonés y Chino), con un público mayoritariamente femenino (67,5%), 84% entre 25 y 54 años y 95% en Brasil y 35% en la ciudad de Río, en crecimiento, más activo las noches de lunes, miércoles y domingo.',
     metricsTitle: 'Audiencia y Diferenciales',
     metrics: [
-      { valor: '+72 mil', legenda: 'Seguidores sumados: Instagram 61,5 mil + Threads 11 mil' },
+      { valor: '+72 mil', legenda: 'Seguidores sumados: Instagram 61,5 mil + Threads 10,6 mil' },
       { valor: '84%', legenda: 'del público tiene entre 25 y 54 años, con alto poder de decisión' },
       { valor: '95% en Brasil', legenda: 'Audiencia en Brasil, Argentina, EE. UU., Portugal y Chile' },
       { valor: '6 Idiomas', legenda: 'Guía indexada en Google (PT, EN, ES, FR, JA y ZH)' },
     ],
-    metricsDate: 'Datos recogidos el 15 de diciembre de 2026 (Instagram y Threads Insights).',
+    metricsDate: 'Datos recogidos el 16 de diciembre de 2026 (Instagram y Threads Insights).',
     formatsTitle: 'Formatos de Colaboración',
     formats: [
       {
@@ -193,15 +203,15 @@ const conteudo = {
     badge: 'Kit Média Officiel • Partenariats',
     heading: 'Connectez votre marque aux voyageurs et habitants de Rio',
     intro:
-      'Dicas Rio (@rj.dicas) rassemble 72 mille abonnés cumulés sur les réseaux sociaux — 61,5 mille sur Instagram et 11 mille sur Threads — et un guide pratique référencé sur Google en 6 langues (Portugais, Anglais, Espagnol, Français, Japonais et Chinois), avec un public majoritairement féminin (67,5 %), 84 % âgé de 25 à 54 ans et 95 % basé au Brésil, plus actif les soirs de lundi, mercredi et dimanche.',
+      'Dicas Rio (@rj.dicas) rassemble plus de 72 mille abonnés cumulés sur les réseaux sociaux — 61,5 mille sur Instagram et 10,6 mille sur Threads — et un guide pratique référencé sur Google en 6 langues (Portugais, Anglais, Espagnol, Français, Japonais et Chinois), avec un public majoritairement féminin (67,5 %), 84 % âgé de 25 à 54 ans et 95 % basé au Brésil, en croissance, plus actif les soirs de lundi, mercredi et dimanche.',
     metricsTitle: 'Audience & Atouts',
     metrics: [
-      { valor: '+72 K', legenda: 'Abonnés cumulés : Instagram 61,5 K + Threads 11 K' },
+      { valor: '+72 K', legenda: 'Abonnés cumulés : Instagram 61,5 K + Threads 10,6 K' },
       { valor: '84 %', legenda: 'du public a entre 25 et 54 ans, à fort pouvoir de décision' },
       { valor: '95 % au Brésil', legenda: 'Audience au Brésil, Argentine, États-Unis, Portugal et Chili' },
       { valor: '6 Langues', legenda: 'Guide référencé sur Google (PT, EN, ES, FR, JA et ZH)' },
     ],
-    metricsDate: 'Données collectées le 15 décembre 2026 (Instagram et Threads Insights).',
+    metricsDate: 'Données collectées le 16 décembre 2026 (Instagram et Threads Insights).',
     formatsTitle: 'Formats de Partenariat',
     formats: [
       {
@@ -245,15 +255,15 @@ const conteudo = {
     badge: '公式メディアキット • パートナーシップ',
     heading: 'リオデジャネイロでの体験を探している旅行者や地元ファンに届けます',
     intro:
-      'Dicas Rio (@rj.dicas) はSNS総フォロワー数7.2万人（Instagram 6.15万人、Threads 1.10万人）のコミュニティと、Google検索に強い6言語（ポルトガル語・英語・スペイン語・フランス語・日本語・中国語）の観光ガイドを運営しています。フォロワーの67.5%は女性、84%が25〜54歳、95%がブラジル在住で、月・水・日曜の夜に最もアクティブです。',
+      'Dicas Rio (@rj.dicas) はSNS総フォロワー数7.2万人以上（Instagram 6.15万人、Threads 1.06万人）のコミュニティと、Google検索に強い6言語（ポルトガル語・英語・スペイン語・フランス語・日本語・中国語）の観光ガイドを運営しています。フォロワーの67.5%は女性、84%が25〜54歳、95%がブラジル在住で成長を続けており、月・水・日曜の夜に最もアクティブです。',
     metricsTitle: 'オーディエンスと強み',
     metrics: [
-      { valor: '7.2万人+', legenda: 'SNS総フォロワー数（Instagram 6.15万人 + Threads 1.10万人）' },
+      { valor: '7.2万人+', legenda: 'SNS総フォロワー数（Instagram 6.15万人 + Threads 1.06万人）' },
       { valor: '84%', legenda: '25〜54歳のフォロワー — 購買力と意思決定力のある主要ターゲット層' },
       { valor: '95%がブラジル', legenda: 'ブラジル、アルゼンチン、米国、ポルトガル、チリほか' },
       { valor: '6言語対応', legenda: 'Google検索インデックス (PT / EN / ES / FR / JA / ZH)' },
     ],
-    metricsDate: 'データ収集日：2026年12月15日（Instagram・Threadsインサイト）。',
+    metricsDate: 'データ収集日：2026年12月16日（Instagram・Threadsインサイト）。',
     formatsTitle: 'タイアップ・掲載プラン',
     formats: [
       {
@@ -284,7 +294,7 @@ const conteudo = {
       { num: '3', titulo: '公開・リンク共有', desc: 'SNSおよびWebサイトの公開リンクをお渡しし、反響をご確認いただけます。' },
     ],
     channelsTitle: 'Dicas Rio 公式エコシステム',
-    channelsSub: '多言語Webポータルと5つの公式SNSチャンネルが連携：',
+    channelsSub: '多言語Webポータルと6つの公式SNSチャンネルが連携：',
     ctaTitle: 'リオデジャネイロでの集客・PRをご検討中ですか？',
     ctaDesc: '最新の料金表、詳細なメディアキット、貴社に合わせた企画案をお送りします。',
     ctaWhats: 'WhatsAppで問い合わせる',
@@ -297,15 +307,15 @@ const conteudo = {
     badge: '官方媒体资料 • 商务合作',
     heading: '将您的品牌精准连接至正在规划里约行程的游客',
     intro:
-      'Dicas Rio (@rj.dicas) 拥有 7.2 万社交媒体累计粉丝（Instagram 6.15 万、Threads 1.10 万），并运营支持 6 种语言（葡萄牙语、英语、西班牙语、法语、日语、中文）的 Google 收录旅游指南。粉丝中 67.5% 为女性，84% 年龄在 25 至 54 岁之间，95% 位于巴西，在周一、周三和周日晚间最为活跃。',
+      'Dicas Rio (@rj.dicas) 拥有超过 7.2 万社交媒体累计粉丝（Instagram 6.15 万、Threads 1.06 万），并运营支持 6 种语言（葡萄牙语、英语、西班牙语、法语、日语、中文）的 Google 收录旅游指南。粉丝中 67.5% 为女性，84% 年龄在 25 至 54 岁之间，95% 位于巴西，粉丝持续增长，在周一、周三和周日晚间最为活跃。',
     metricsTitle: '受众数据与核心优势',
     metrics: [
-      { valor: '7.2万+', legenda: '全网累计粉丝（Instagram 6.15 万 + Threads 1.10 万）' },
+      { valor: '7.2万+', legenda: '全网累计粉丝（Instagram 6.15 万 + Threads 1.06 万）' },
       { valor: '84%', legenda: '粉丝年龄在 25–54 岁之间，具备高消费力与决策力' },
       { valor: '95% 在巴西', legenda: '覆盖巴西、阿根廷、美国、葡萄牙、智利等国家' },
       { valor: '6种语言', legenda: 'Google 搜索引擎收录 (PT / EN / ES / FR / JA / ZH)' },
     ],
-    metricsDate: '数据收集于 2026 年 12 月 10 日（Instagram 与 Threads Insights）。',
+    metricsDate: '数据收集于 2026 年 12 月 16 日（Instagram 与 Threads Insights）。',
     formatsTitle: '合作模式',
     formats: [
       {
@@ -336,7 +346,7 @@ const conteudo = {
       { num: '3', titulo: '上线交付', desc: '提供社交媒体及网站文章链接，方便您随时追踪传播效果。' },
     ],
     channelsTitle: 'Dicas Rio 媒体矩阵',
-    channelsSub: '多语言旅游门户与五大官方社交平台深度联动：',
+    channelsSub: '多语言旅游门户与六大官方社交平台深度联动：',
     ctaTitle: '希望在里约热内卢推广您的品牌或体验吗？',
     ctaDesc: '欢迎联系我们获取最新报价单、详细媒体资料及定制推广方案。',
     ctaWhats: 'WhatsApp 商务咨询',
@@ -417,7 +427,7 @@ const whatsappUrl = `https://wa.me/${dadosComerciais.whatsapp}?text=${encodeURIC
     <h2 class="text-lg font-extrabold text-blue-950">{conteudo.channelsTitle}</h2>
     <p class="mt-1 text-sm text-slate-600">{conteudo.channelsSub}</p>
 
-    <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+    <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
       {canais.map((canal) => (
         <a
           href={canal.url}

@@ -78,6 +78,8 @@ export const UI: Record<Lang, any> = {
     badges: {
       free: 'Gratuito',
       metro: 'Perto do Metrô',
+      rain: 'Dia de Chuva',
+      kids: 'Com Crianças',
       sunset: 'Pôr do Sol',
     },
     service: {
@@ -144,6 +146,8 @@ export const UI: Record<Lang, any> = {
     badges: {
       free: 'Free',
       metro: 'Near Subway',
+      rain: 'Rainy Day',
+      kids: 'With Kids',
       sunset: 'Sunset',
     },
     service: {
@@ -210,6 +214,8 @@ export const UI: Record<Lang, any> = {
     badges: {
       free: 'Gratis',
       metro: 'Cerca del Metro',
+      rain: 'Día de Lluvia',
+      kids: 'Con Niños',
       sunset: 'Atardecer',
     },
     service: {
@@ -276,6 +282,8 @@ export const UI: Record<Lang, any> = {
     badges: {
       free: 'Gratuit',
       metro: 'Proche Métro',
+      rain: 'Jour de Pluie',
+      kids: 'En Famille',
       sunset: 'Coucher de Soleil',
     },
     service: {
@@ -342,6 +350,8 @@ export const UI: Record<Lang, any> = {
     badges: {
       free: '無料',
       metro: '駅近',
+      rain: '雨の日OK',
+      kids: '子連れ向け',
       sunset: '夕日',
     },
     service: {
@@ -408,6 +418,8 @@ export const UI: Record<Lang, any> = {
     badges: {
       free: '免费',
       metro: '近地铁',
+      rain: '雨天推荐',
+      kids: '亲子游',
       sunset: '日落',
     },
     service: {
