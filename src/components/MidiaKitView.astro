@@ -537,6 +537,11 @@ const conteudo = {
   }
 }[lang];
 const proposta = {pt:'Faça sua proposta',en:'Make your proposal',es:'Haz tu propuesta',fr:'Faites votre proposition',ja:'ご提案をお送りください',zh:'欢迎提出您的方案'}[lang];
+const preco = {pt:'Valor sob consulta',en:'Price on request',es:'Precio a consultar',fr:'Tarif sur demande',ja:'料金はお問い合わせください',zh:'价格面议'}[lang];
+const solicitarItem = {pt:'Solicitar este item',en:'Request this item',es:'Solicitar este ítem',fr:'Demander cet élément',ja:'この項目を依頼',zh:'咨询此项目'}[lang];
+const prazoResposta = {pt:'Respondemos em até 2 dias úteis.',en:'We reply within 2 business days.',es:'Respondemos en hasta 2 días laborables.',fr:'Réponse sous 2 jours ouvrés.',ja:'2営業日以内に返信します。',zh:'我们将在2个工作日内回复。'}[lang];
+const itemPrefixo = {pt:'Olá! Vi o Mídia Kit do Dicas Rio e quero solicitar este item: ',en:'Hi! I saw the Dicas Rio Media Kit and would like to request this item: ',es:'¡Hola! Vi el Media Kit de Dicas Rio y quiero solicitar este ítem: ',fr:'Bonjour ! J’ai vu le Kit Média Dicas Rio et je souhaite demander cet élément : ',ja:'こんにちは！Dicas Rioのメディアキットを見て、この項目を依頼したいです：',zh:'您好！我查看了 Dicas Rio 媒体资料，想咨询此项目：'}[lang];
+const itemUrl = (item) => `https://wa.me/${whatsapp}?text=${encodeURIComponent(itemPrefixo + item)}`;
 const whatsappUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(conteudo.msg)}`;
 const mailUrl = `mailto:${email}?subject=${encodeURIComponent(conteudo.badge + ' — Dicas Rio')}`;
 ---
@@ -569,10 +574,11 @@ const mailUrl = `mailto:${email}?subject=${encodeURIComponent(conteudo.badge + '
     <h2 class="text-lg font-extrabold text-blue-950 sm:text-xl">{conteudo.packTitle}</h2>
     <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-800">{conteudo.packIntro}</p>
     <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-base font-bold text-blue-950 hover:underline">{proposta}</a>
+    <p class="mt-1 text-sm font-semibold text-slate-800">{prazoResposta}</p>
     <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
-      <div class="rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.site}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.siteItems.map((i) => <li>{i}</li>)}</ul></div>
-      <div class="rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.social}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.socialItems.map((i) => <li>{i}</li>)}</ul><p class="mt-4 text-sm font-semibold text-blue-900">{conteudo.production}</p></div>
-      <div class="rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.combo}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.comboItems.map((i) => <li>{i}</li>)}</ul></div>
+      <div class="flex flex-col rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.site}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.siteItems.map((i) => <li>{i}</li>)}</ul><div class="mt-auto pt-5"><p class="text-sm font-extrabold text-blue-950">{preco}</p><a href={itemUrl(conteudo.site)} target="_blank" rel="noopener noreferrer" class="mt-2 block rounded-xl bg-amber-400 px-4 py-2.5 text-center text-sm font-extrabold text-blue-950 hover:bg-amber-300">{solicitarItem}</a></div></div>
+      <div class="flex flex-col rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.social}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.socialItems.map((i) => <li>{i}</li>)}</ul><p class="mt-4 text-sm font-semibold text-blue-900">{conteudo.production}</p><div class="mt-auto pt-5"><p class="text-sm font-extrabold text-blue-950">{preco}</p><a href={itemUrl(conteudo.social)} target="_blank" rel="noopener noreferrer" class="mt-2 block rounded-xl bg-amber-400 px-4 py-2.5 text-center text-sm font-extrabold text-blue-950 hover:bg-amber-300">{solicitarItem}</a></div></div>
+      <div class="flex flex-col rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.combo}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.comboItems.map((i) => <li>{i}</li>)}</ul><div class="mt-auto pt-5"><p class="text-sm font-extrabold text-blue-950">{preco}</p><a href={itemUrl(conteudo.combo)} target="_blank" rel="noopener noreferrer" class="mt-2 block rounded-xl bg-amber-400 px-4 py-2.5 text-center text-sm font-extrabold text-blue-950 hover:bg-amber-300">{solicitarItem}</a></div></div>
     </div>
   </section>
   <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -591,7 +597,7 @@ const mailUrl = `mailto:${email}?subject=${encodeURIComponent(conteudo.badge + '
   </section>
   <section class="mt-10 rounded-2xl border-2 border-amber-400 bg-blue-950 p-6 text-center text-white shadow-sm sm:p-8">
     <h2 class="text-xl font-extrabold sm:text-2xl">{conteudo.ctaTitle}</h2>
-    <p class="mx-auto mt-2 max-w-xl text-sm font-medium text-blue-50">{conteudo.ctaDesc}</p>
+    <p class="mx-auto mt-2 max-w-xl text-sm font-medium text-blue-50">{conteudo.ctaDesc} {prazoResposta}</p>
     <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="w-full rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-blue-950 hover:bg-amber-300 sm:w-auto">{conteudo.whats}</a>
       <a href={mailUrl} class="w-full rounded-xl border border-blue-700 bg-blue-900 px-6 py-3.5 text-sm font-bold text-white hover:bg-blue-800 sm:w-auto">{conteudo.email} ({email})</a>
