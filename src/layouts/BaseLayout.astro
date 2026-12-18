@@ -232,9 +232,17 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
             </a>
             <a href={`${prefixoLang}/todos-os-guias/`} class="whitespace-nowrap transition hover:text-amber-400">{menu.guias}</a>
             <a href={`${prefixoLang}/calendario-de-eventos/`} class="whitespace-nowrap transition hover:text-amber-400">{menu.calendario}</a>
-            <a href={getLocalizedPath('/midia-kit', lang)} class="whitespace-nowrap transition hover:text-amber-400">
-              {t.navMediaKit}
-            </a>
+            <div class="group relative">
+              <button type="button" aria-haspopup="true" class="flex items-center gap-1 whitespace-nowrap transition hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
+                {t.navPartnerships}
+                <svg class="h-3 w-3 transition group-hover:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <div class="invisible absolute left-0 top-full z-30 w-52 pt-3 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white py-1.5 shadow-xl">
+                  <a href={getLocalizedPath('/midia-kit', lang)} class="block px-4 py-2.5 text-sm font-bold text-blue-950 transition hover:bg-amber-50 hover:text-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400">{t.navMediaKit}</a>
+                </div>
+              </div>
+            </div>
           </nav>
 
           <!-- Seletor de Idiomas (Desktop) -->
@@ -357,7 +365,8 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
           <a href={`${prefixoLang}/natal-no-rio/`} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.natal}</a>
           <a href={`${prefixoLang}/reveillon-de-copacabana/`} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.reveillon}</a>
           <a href={`${prefixoLang}/onde-ficar-no-rio-de-janeiro/`} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.ondeFicar}</a>
-          <a href={getLocalizedPath('/midia-kit', lang)} class="py-3 text-base font-bold text-white transition hover:text-amber-400">{t.navMediaKit}</a>
+          <p class="pt-3 text-base font-bold text-white">{t.navPartnerships}</p>
+          <a href={getLocalizedPath('/midia-kit', lang)} class="pt-2 pb-3 pl-4 text-base font-semibold text-blue-100 transition hover:text-amber-400">{t.navMediaKit}</a>
         </nav>
 
         <p class="mb-2 mt-3 text-xs font-extrabold uppercase tracking-wide text-blue-300">{menu.idioma}</p>
@@ -397,10 +406,10 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
       <slot />
     </main>
 
-    <footer class="mt-12 border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-600">
+    <footer class="mt-12 border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-800">
       <div class="w-full px-4 sm:px-8 lg:px-12">
         <p class="text-base font-extrabold text-blue-950">Dicas Rio — {t.siteTagline}</p>
-        <p class="mt-1 text-xs text-slate-500">
+        <p class="mt-1 text-xs font-medium text-slate-700">
           {t.footerSubtitle} • <a href={getLocalizedPath('/midia-kit', lang)} class="font-semibold text-blue-900 underline hover:text-blue-700">{t.footerMediaKit}</a>
         </p>
 
@@ -427,7 +436,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
           <a href={`${prefixoLang}/rio-com-criancas/`} class="transition hover:text-amber-500 hover:underline">{menu.criancas}</a>
         </nav>
 
-        <p class="mt-6 text-xs text-slate-400">© {new Date().getFullYear()} Dicas Rio — {r.direitos}</p>
+        <p class="mt-6 text-xs font-medium text-slate-600">© {new Date().getFullYear()} Dicas Rio — {r.direitos}</p>
       </div>
     </footer>
 
