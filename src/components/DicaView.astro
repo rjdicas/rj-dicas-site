@@ -822,19 +822,7 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
   <div class="h-16 lg:hidden" aria-hidden="true"></div>
 
   <script is:inline>
-    // Mede cliques nos cartões de afiliados no GA4 (só registra se o
-    // visitante aceitou os cookies; sem aceite, o gtag descarta).
-    document.querySelectorAll('[data-afiliado]').forEach(function (link) {
-      link.addEventListener('click', function () {
-        if (typeof gtag === 'function') {
-          gtag('event', 'clique_afiliado', {
-            parceiro: link.getAttribute('data-parceiro') || '',
-            item: link.getAttribute('data-item') || '',
-            guia: window.location.pathname,
-          });
-        }
-      });
-    });
+    // Cliques de afiliados são medidos no BaseLayout (affiliate_click).
     // Botão Compartilhar da barra fixa do celular: usa a folha de
     // compartilhamento do aparelho; sem ela, copia o link.
     var btnCompartilhar = document.getElementById('barra-compartilhar');
