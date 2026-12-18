@@ -555,7 +555,7 @@ const mailUrl = `mailto:${email}?subject=${encodeURIComponent(conteudo.badge + '
   <section class="rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-6 text-white shadow-sm sm:p-10">
     <span class="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold tracking-wide text-amber-300">{conteudo.badge}</span>
     <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">{conteudo.heading}</h1>
-    <p class="mt-3 max-w-4xl text-sm leading-relaxed text-blue-100 sm:text-base">{conteudo.intro}</p>
+    <p class="mt-3 max-w-4xl text-sm font-medium leading-relaxed text-blue-50 sm:text-base">{conteudo.intro}</p>
     <p class="mt-3 text-sm font-bold text-amber-300">{conteudo.sig}</p>
     <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="rounded-xl bg-amber-400 px-5 py-3 text-center text-sm font-extrabold text-blue-950 hover:bg-amber-300">{conteudo.request}</a>
@@ -568,9 +568,9 @@ const mailUrl = `mailto:${email}?subject=${encodeURIComponent(conteudo.badge + '
   <section class="mt-8">
     <h2 class="text-lg font-extrabold text-blue-950 sm:text-xl">{conteudo.metricsTitle}</h2>
     <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {conteudo.metrics.map((m) => <div class="rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-5 shadow-sm"><p class="text-2xl font-extrabold text-blue-950">{m[0]}</p><p class="mt-1 text-sm text-slate-600">{m[1]}</p></div>)}
+      {conteudo.metrics.map((m) => <div class="rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-5 shadow-sm"><p class="text-2xl font-extrabold text-blue-950">{m[0]}</p><p class="mt-1 text-sm font-medium text-slate-800">{m[1]}</p></div>)}
     </div>
-    <p class="mt-3 text-xs text-slate-500">{conteudo.metricsDate}</p>
+    <p class="mt-3 text-xs font-medium text-slate-700">{conteudo.metricsDate}</p>
   </section>
   <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <h2 class="text-lg font-extrabold text-blue-950">{conteudo.whyTitle}</h2>
@@ -578,16 +578,16 @@ const mailUrl = `mailto:${email}?subject=${encodeURIComponent(conteudo.badge + '
   </section>
   <section class="mt-10">
     <h2 class="text-lg font-extrabold text-blue-950 sm:text-xl">{conteudo.packTitle}</h2>
-    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{conteudo.packIntro}</p>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-800">{conteudo.packIntro}</p>
     <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.site}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">{conteudo.siteItems.map((i) => <li>{i}</li>)}</ul></div>
-      <div class="rounded-2xl border-2 border-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.social}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">{conteudo.socialItems.map((i) => <li>{i}</li>)}</ul><p class="mt-4 text-sm font-semibold text-blue-900">{conteudo.production}</p></div>
-      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.combo}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">{conteudo.comboItems.map((i) => <li>{i}</li>)}</ul></div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.site}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.siteItems.map((i) => <li>{i}</li>)}</ul></div>
+      <div class="rounded-2xl border-2 border-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.social}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.socialItems.map((i) => <li>{i}</li>)}</ul><p class="mt-4 text-sm font-semibold text-blue-900">{conteudo.production}</p></div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.combo}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.comboItems.map((i) => <li>{i}</li>)}</ul></div>
     </div>
   </section>
   <section id="cases" class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <h2 class="text-lg font-extrabold text-blue-950">{conteudo.casesTitle}</h2>
-    <p class="mt-2 text-sm leading-relaxed text-slate-600">{conteudo.casesDesc}</p>
+    <p class="mt-2 text-sm leading-relaxed text-slate-800">{conteudo.casesDesc}</p>
   </section>
   <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <h2 class="text-lg font-extrabold text-blue-950">{conteudo.transTitle}</h2>
@@ -595,17 +595,17 @@ const mailUrl = `mailto:${email}?subject=${encodeURIComponent(conteudo.badge + '
   </section>
   <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <h2 class="text-lg font-extrabold text-blue-950">{conteudo.stepsTitle}</h2>
-    <ol class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-5">{conteudo.steps.map((s, idx) => <li class="flex items-start gap-3"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-950 text-sm font-extrabold text-amber-400">{idx + 1}</span><span class="text-sm font-semibold text-slate-700">{s}</span></li>)}</ol>
+    <ol class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-5">{conteudo.steps.map((s, idx) => <li class="flex items-start gap-3"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-950 text-sm font-extrabold text-amber-400">{idx + 1}</span><span class="text-sm font-semibold text-slate-900">{s}</span></li>)}</ol>
   </section>
   <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <h2 class="text-lg font-extrabold text-blue-950">{conteudo.channelsTitle}</h2>
     <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-      {canais.map((c) => <a href={c[2]} target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center hover:border-amber-400 hover:bg-amber-50"><p class="text-xs font-bold uppercase tracking-wide text-blue-900">{c[0]}</p><p class="mt-0.5 text-sm font-semibold text-slate-700">{c[1]}</p></a>)}
+      {canais.map((c) => <a href={c[2]} target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center hover:border-amber-400 hover:bg-amber-50"><p class="text-xs font-bold uppercase tracking-wide text-blue-900">{c[0]}</p><p class="mt-0.5 text-sm font-semibold text-slate-900">{c[1]}</p></a>)}
     </div>
   </section>
   <section class="mt-10 rounded-2xl border-2 border-amber-400 bg-blue-950 p-6 text-center text-white shadow-sm sm:p-8">
     <h2 class="text-xl font-extrabold sm:text-2xl">{conteudo.ctaTitle}</h2>
-    <p class="mx-auto mt-2 max-w-xl text-sm text-blue-100">{conteudo.ctaDesc}</p>
+    <p class="mx-auto mt-2 max-w-xl text-sm font-medium text-blue-50">{conteudo.ctaDesc}</p>
     <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
       <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="w-full rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-blue-950 hover:bg-amber-300 sm:w-auto">{conteudo.whats}</a>
       <a href={mailUrl} class="w-full rounded-xl border border-blue-700 bg-blue-900 px-6 py-3.5 text-sm font-bold text-white hover:bg-blue-800 sm:w-auto">{conteudo.email} ({email})</a>
