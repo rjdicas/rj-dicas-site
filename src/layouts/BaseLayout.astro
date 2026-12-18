@@ -408,10 +408,10 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
       <slot />
     </main>
 
-    <footer class="mt-12 border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-600">
+    <footer class="mt-12 border-t border-slate-200 bg-white py-8 text-center text-sm text-slate-800">
       <div class="w-full px-4 sm:px-8 lg:px-12">
         <p class="text-base font-extrabold text-blue-950">Dicas Rio — {t.siteTagline}</p>
-        <p class="mt-1 text-xs text-slate-500">
+        <p class="mt-1 text-xs font-medium text-slate-700">
           {t.footerSubtitle} • <a href={getLocalizedPath('/midia-kit', lang)} class="font-semibold text-blue-900 underline hover:text-blue-700">{t.footerMediaKit}</a>
         </p>
 
@@ -438,7 +438,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
           <a href={`${prefixoLang}/rio-com-criancas/`} class="transition hover:text-amber-500 hover:underline">{menu.criancas}</a>
         </nav>
 
-        <p class="mt-6 text-xs text-slate-400">© {new Date().getFullYear()} Dicas Rio — {r.direitos}</p>
+        <p class="mt-6 text-xs font-medium text-slate-600">© {new Date().getFullYear()} Dicas Rio — {r.direitos}</p>
       </div>
     </footer>
 
