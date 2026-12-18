@@ -80,6 +80,14 @@ const conteudo = {
       "Collab",
       "#publi nas redes"
     ],
+    "labelDesc": [
+      "Conteúdo pago pelo anunciante, sempre identificado.",
+      "Troca de divulgação por produto, serviço ou experiência, sem pagamento em dinheiro.",
+      "Convite ou ingresso gratuito recebido para conhecer e relatar a experiência.",
+      "Prêmio oferecido por um parceiro para os seguidores, com regras claras.",
+      "Publicação feita em conjunto com outra conta ou marca.",
+      "Marca usada nas redes sociais para identificar conteúdo de parceria."
+    ],
     "stepsTitle": "Como funciona",
     "steps": [
       "Briefing e objetivo",
@@ -167,6 +175,14 @@ const conteudo = {
       "Partner giveaway",
       "Collab",
       "#publi on social"
+    ],
+    "labelDesc": [
+      "Paid content from the advertiser, always labeled.",
+      "Promotion exchanged for a product, service or experience, with no cash payment.",
+      "Free invitation or ticket received to experience and report on it.",
+      "Prize offered by a partner to followers, with clear rules.",
+      "Post published jointly with another account or brand.",
+      "Tag used on social media to label partnership content."
     ],
     "stepsTitle": "How it works",
     "steps": [
@@ -256,6 +272,14 @@ const conteudo = {
       "Collab",
       "#publi en redes"
     ],
+    "labelDesc": [
+      "Contenido pagado por el anunciante, siempre identificado.",
+      "Intercambio de difusión por producto, servicio o experiencia, sin pago en dinero.",
+      "Invitación o entrada gratuita recibida para conocer y contar la experiencia.",
+      "Premio ofrecido por un aliado para los seguidores, con reglas claras.",
+      "Publicación realizada junto con otra cuenta o marca.",
+      "Etiqueta usada en redes sociales para identificar contenido de alianza."
+    ],
     "stepsTitle": "Cómo funciona",
     "steps": [
       "Briefing y objetivo",
@@ -343,6 +367,14 @@ const conteudo = {
       "Jeu partenaire",
       "Collab",
       "#publi sur les réseaux"
+    ],
+    "labelDesc": [
+      "Contenu payé par l’annonceur, toujours identifié.",
+      "Promotion échangée contre un produit, un service ou une expérience, sans paiement en argent.",
+      "Invitation ou billet gratuit reçu pour découvrir et raconter l’expérience.",
+      "Lot offert par un partenaire aux abonnés, avec des règles claires.",
+      "Publication réalisée conjointement avec un autre compte ou une marque.",
+      "Mention utilisée sur les réseaux sociaux pour identifier un contenu de partenariat."
     ],
     "stepsTitle": "Fonctionnement",
     "steps": [
@@ -432,6 +464,14 @@ const conteudo = {
       "コラボ",
       "SNSで#publi"
     ],
+    "labelDesc": [
+      "広告主が費用を負担するコンテンツで、常に表記します。",
+      "金銭の支払いではなく、商品・サービス・体験と引き換えのPRです。",
+      "体験してレポートするために受けた無料招待・チケットです。",
+      "パートナーがフォロワーに提供する賞品で、ルールを明示します。",
+      "他のアカウントやブランドと共同で公開する投稿です。",
+      "SNSで提携コンテンツを示す表記です。"
+    ],
     "stepsTitle": "流れ",
     "steps": [
       "ヒアリングと目的",
@@ -520,6 +560,14 @@ const conteudo = {
       "Collab",
       "社交媒体 #publi"
     ],
+    "labelDesc": [
+      "由广告主付费的内容，始终明确标识。",
+      "以产品、服务或体验置换推广，不涉及现金支付。",
+      "受邀免费体验或获赠门票，并分享真实感受。",
+      "合作伙伴为粉丝提供的奖品，规则清晰明示。",
+      "与另一账号或品牌联合发布的内容。",
+      "社交媒体上标识合作内容的标签。"
+    ],
     "stepsTitle": "合作流程",
     "steps": [
       "沟通目标",
@@ -539,9 +587,14 @@ const conteudo = {
 const proposta = {pt:'Faça sua proposta',en:'Make your proposal',es:'Haz tu propuesta',fr:'Faites votre proposition',ja:'ご提案をお送りください',zh:'欢迎提出您的方案'}[lang];
 const preco = {pt:'Valor sob consulta',en:'Price on request',es:'Precio a consultar',fr:'Tarif sur demande',ja:'料金はお問い合わせください',zh:'价格面议'}[lang];
 const solicitarItem = {pt:'Solicitar este item',en:'Request this item',es:'Solicitar este ítem',fr:'Demander cet élément',ja:'この項目を依頼',zh:'咨询此项目'}[lang];
+const montarPacote = {pt:'Montar meu pacote',en:'Build my package',es:'Armar mi paquete',fr:'Composer mon pack',ja:'パッケージを組み立てる',zh:'定制我的套餐'}[lang];
 const prazoResposta = {pt:'Respondemos em até 2 dias úteis.',en:'We reply within 2 business days.',es:'Respondemos en hasta 2 días laborables.',fr:'Réponse sous 2 jours ouvrés.',ja:'2営業日以内に返信します。',zh:'我们将在2个工作日内回复。'}[lang];
-const itemPrefixo = {pt:'Olá! Vi o Mídia Kit do Dicas Rio e quero solicitar este item: ',en:'Hi! I saw the Dicas Rio Media Kit and would like to request this item: ',es:'¡Hola! Vi el Media Kit de Dicas Rio y quiero solicitar este ítem: ',fr:'Bonjour ! J’ai vu le Kit Média Dicas Rio et je souhaite demander cet élément : ',ja:'こんにちは！Dicas Rioのメディアキットを見て、この項目を依頼したいです：',zh:'您好！我查看了 Dicas Rio 媒体资料，想咨询此项目：'}[lang];
-const itemUrl = (item) => `https://wa.me/${whatsapp}?text=${encodeURIComponent(itemPrefixo + item)}`;
+const msgSite = {pt:'Olá! Vi o Mídia Kit do Dicas Rio e quero anunciar no site (dicasrio.com.br). Pode me passar mais informações?',en:'Hi! I saw the Dicas Rio Media Kit and would like to advertise on the website (dicasrio.com.br). Could you send me more information?',es:'¡Hola! Vi el Media Kit de Dicas Rio y quiero anunciar en el sitio (dicasrio.com.br). ¿Puedes enviarme más información?',fr:'Bonjour ! J’ai vu le Kit Média Dicas Rio et je souhaite annoncer sur le site (dicasrio.com.br). Pouvez-vous m’envoyer plus d’informations ?',ja:'こんにちは！Dicas Rioのメディアキットを見て、ウェブサイト（dicasrio.com.br）への掲載を希望します。詳しい情報を教えてください。',zh:'您好！我查看了 Dicas Rio 媒体资料，想在网站（dicasrio.com.br）投放广告。可以发我更多信息吗？'}[lang];
+const msgSocial = {pt:'Olá! Vi o Mídia Kit do Dicas Rio e quero divulgar nas redes sociais (@rj.dicas). Pode me passar mais informações?',en:'Hi! I saw the Dicas Rio Media Kit and would like to promote on social media (@rj.dicas). Could you send me more information?',es:'¡Hola! Vi el Media Kit de Dicas Rio y quiero promocionar en redes sociales (@rj.dicas). ¿Puedes enviarme más información?',fr:'Bonjour ! J’ai vu le Kit Média Dicas Rio et je souhaite promouvoir sur les réseaux sociaux (@rj.dicas). Pouvez-vous m’envoyer plus d’informations ?',ja:'こんにちは！Dicas Rioのメディアキットを見て、SNS（@rj.dicas）でのPRを希望します。詳しい情報を教えてください。',zh:'您好！我查看了 Dicas Rio 媒体资料，想在社交媒体（@rj.dicas）推广。可以发我更多信息吗？'}[lang];
+const msgPacote = {pt:'Olá! Vi o Mídia Kit do Dicas Rio e quero montar meu pacote combinando site e redes sociais. Pode me passar mais informações?',en:'Hi! I saw the Dicas Rio Media Kit and would like to build my package combining the website and social media. Could you send me more information?',es:'¡Hola! Vi el Media Kit de Dicas Rio y quiero armar mi paquete combinando sitio y redes sociales. ¿Puedes enviarme más información?',fr:'Bonjour ! J’ai vu le Kit Média Dicas Rio et je souhaite composer mon pack en combinant site et réseaux sociaux. Pouvez-vous m’envoyer plus d’informations ?',ja:'こんにちは！Dicas Rioのメディアキットを見て、ウェブサイトとSNSを組み合わせたパッケージを組み立てたいです。詳しい情報を教えてください。',zh:'您好！我查看了 Dicas Rio 媒体资料，想定制结合网站和社交媒体的套餐。可以发我更多信息吗？'}[lang];
+const siteUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(msgSite)}`;
+const socialUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(msgSocial)}`;
+const pacoteUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(msgPacote)}`;
 const whatsappUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(conteudo.msg)}`;
 const mailUrl = `mailto:${email}?subject=${encodeURIComponent(conteudo.badge + ' — Dicas Rio')}`;
 ---
@@ -576,14 +629,14 @@ const mailUrl = `mailto:${email}?subject=${encodeURIComponent(conteudo.badge + '
     <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-base font-bold text-blue-950 hover:underline">{proposta}</a>
     <p class="mt-1 text-sm font-semibold text-slate-800">{prazoResposta}</p>
     <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
-      <div class="flex flex-col rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.site}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.siteItems.map((i) => <li>{i}</li>)}</ul><div class="mt-auto pt-5"><p class="text-sm font-extrabold text-blue-950">{preco}</p><a href={itemUrl(conteudo.site)} target="_blank" rel="noopener noreferrer" class="mt-2 block rounded-xl bg-amber-400 px-4 py-2.5 text-center text-sm font-extrabold text-blue-950 hover:bg-amber-300">{solicitarItem}</a></div></div>
-      <div class="flex flex-col rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.social}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.socialItems.map((i) => <li>{i}</li>)}</ul><p class="mt-4 text-sm font-semibold text-blue-900">{conteudo.production}</p><div class="mt-auto pt-5"><p class="text-sm font-extrabold text-blue-950">{preco}</p><a href={itemUrl(conteudo.social)} target="_blank" rel="noopener noreferrer" class="mt-2 block rounded-xl bg-amber-400 px-4 py-2.5 text-center text-sm font-extrabold text-blue-950 hover:bg-amber-300">{solicitarItem}</a></div></div>
-      <div class="flex flex-col rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.combo}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.comboItems.map((i) => <li>{i}</li>)}</ul><div class="mt-auto pt-5"><p class="text-sm font-extrabold text-blue-950">{preco}</p><a href={itemUrl(conteudo.combo)} target="_blank" rel="noopener noreferrer" class="mt-2 block rounded-xl bg-amber-400 px-4 py-2.5 text-center text-sm font-extrabold text-blue-950 hover:bg-amber-300">{solicitarItem}</a></div></div>
+      <div class="flex flex-col rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.site}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.siteItems.map((i) => <li>{i}</li>)}</ul><div class="mt-auto pt-5"><p class="text-sm font-extrabold text-blue-950">{preco}</p><a href={siteUrl} target="_blank" rel="noopener noreferrer" class="mt-2 block rounded-xl bg-amber-400 px-4 py-2.5 text-center text-sm font-extrabold text-blue-950 hover:bg-amber-300">{solicitarItem}</a></div></div>
+      <div class="flex flex-col rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.social}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.socialItems.map((i) => <li>{i}</li>)}</ul><p class="mt-4 text-sm font-semibold text-blue-900">{conteudo.production}</p><div class="mt-auto pt-5"><p class="text-sm font-extrabold text-blue-950">{preco}</p><a href={socialUrl} target="_blank" rel="noopener noreferrer" class="mt-2 block rounded-xl bg-amber-400 px-4 py-2.5 text-center text-sm font-extrabold text-blue-950 hover:bg-amber-300">{solicitarItem}</a></div></div>
+      <div class="flex flex-col rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.combo}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-800">{conteudo.comboItems.map((i) => <li>{i}</li>)}</ul><div class="mt-auto pt-5"><p class="text-sm font-extrabold text-blue-950">{preco}</p><a href={pacoteUrl} target="_blank" rel="noopener noreferrer" class="mt-2 block rounded-xl bg-amber-400 px-4 py-2.5 text-center text-sm font-extrabold text-blue-950 hover:bg-amber-300">{montarPacote}</a></div></div>
     </div>
   </section>
   <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <h2 class="text-lg font-extrabold text-blue-950">{conteudo.transTitle}</h2>
-    <div class="mt-3 flex flex-wrap gap-2">{conteudo.labels.map((l) => <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-900">{l}</span>)}</div>
+    <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">{conteudo.labels.map((l, idx) => <div class="rounded-xl border border-slate-200 bg-slate-50 p-4"><p class="text-sm font-extrabold text-blue-950">{l}</p><p class="mt-1 text-sm leading-relaxed text-slate-800">{conteudo.labelDesc[idx]}</p></div>)}</div>
   </section>
   <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <h2 class="text-lg font-extrabold text-blue-950">{conteudo.stepsTitle}</h2>
