@@ -1,467 +1,621 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { DEFAULT_LANG, type Lang } from '../i18n/ui';
-
-interface Props {
-  lang?: Lang;
-}
-
+interface Props { lang?: Lang; }
 const { lang = DEFAULT_LANG } = Astro.props;
-
-// =========================================================================
-// DADOS REAIS DO DICAS RIO (edite aqui sempre que quiser atualizar)
-// =========================================================================
-const dadosComerciais = {
-  email: 'contato@dicasrio.com.br',
-  whatsapp: '5521966002633',
-  metricas: {
-    seguidores: '+72 mil',
-    publicoIdade: '25–54 anos (84%)',
-    alcancePaises: 'Brasil 95,1%',
-    idiomas: '6 Idiomas',
-  },
-};
-
-const canalWhatsApp = {
-  pt: 'Canal Dicas Rio',
-  en: 'Dicas Rio Channel',
-  es: 'Canal Dicas Rio',
-  fr: 'Chaîne Dicas Rio',
-  ja: 'Dicas Rioチャンネル',
-  zh: 'Dicas Rio 频道',
-}[lang];
-
-const canais = [
-  { rede: 'Instagram', arroba: '@rj.dicas', url: 'https://instagram.com/rj.dicas' },
-  { rede: 'Threads', arroba: '@rj.dicas', url: 'https://threads.net/@rj.dicas' },
-  { rede: 'YouTube', arroba: '@RJDicas', url: 'https://youtube.com/@RJDicas' },
-  { rede: 'TikTok', arroba: '@rj.dicas', url: 'https://tiktok.com/@rj.dicas' },
-  { rede: 'X (Twitter)', arroba: '@RJDicasOficial', url: 'https://x.com/RJDicasOficial' },
-  { rede: 'WhatsApp', arroba: canalWhatsApp, url: 'https://whatsapp.com/channel/0029Vb6DkcRChq6SuMH5tu2y' },
-];
-
+const email = 'contato@dicasrio.com.br';
+const whatsapp = '5521966002633';
+const canais = [["Instagram", "@rj.dicas", "https://instagram.com/rj.dicas"], ["Threads", "@rj.dicas", "https://threads.net/@rj.dicas"], ["YouTube", "@RJDicas", "https://youtube.com/@RJDicas"], ["TikTok", "@rj.dicas", "https://tiktok.com/@rj.dicas"], ["X (Twitter)", "@RJDicasOficial", "https://x.com/RJDicasOficial"], ["WhatsApp", "Canal Dicas Rio", "https://whatsapp.com/channel/0029Vb6DkcRChq6SuMH5tu2y"]];
 const conteudo = {
-  pt: {
-    pageTitle: 'Mídia Kit & Parcerias — Dicas Rio (@rj.dicas)',
-    pageDesc: 'Divulgue seu restaurante, hotel, passeio ou marca no Dicas Rio e nas redes @rj.dicas em 6 idiomas.',
-    badge: 'Mídia Kit Oficial • Parcerias & Publis',
-    heading: 'Conecte sua marca a quem está decidindo o que fazer no Rio',
-    intro:
-      'O Dicas Rio (@rj.dicas) reúne mais de 72 mil seguidores somados nas redes sociais — 61,5 mil no Instagram e 10,6 mil no Threads — e um guia prático pesquisável no Google em 6 idiomas (Português, Inglês, Espanhol, Francês, Japonês e Chinês). Um público majoritariamente feminino (67,5%), com 84% entre 25 e 54 anos e 95% no Brasil e 35% na cidade do Rio, em crescimento, mais ativo nas noites de segunda, quarta e domingo.',
-    metricsTitle: 'Audiência & Diferenciais',
-    metrics: [
-      { valor: '+72 mil', legenda: 'Seguidores somados: Instagram 61,5 mil + Threads 10,6 mil' },
-      { valor: '84%', legenda: 'do público tem entre 25 e 54 anos, com poder de decisão' },
-      { valor: '95% no Brasil', legenda: 'Audiência no Brasil, Argentina, EUA, Portugal e Chile' },
-      { valor: '6 Idiomas', legenda: 'Guia indexado no Google (PT, EN, ES, FR, JA e ZH)' },
+  "pt": {
+    "title": "Parcerias / Mídia Kit — Dicas Rio (@rj.dicas)",
+    "desc": "Anuncie no Dicas Rio: site em 6 idiomas, calendário, faixa, Stories, carrossel, Reel e presença no local. Avulso ou em pacote, valores sob consulta.",
+    "badge": "Parcerias / Mídia Kit",
+    "heading": "Divulgue seu negócio no guia prático do Rio",
+    "intro": "Guia prático do Rio para moradores e turistas decidirem o que fazer, onde ficar e quanto custa. Mais de 72 mil seguidores somados — 61,5 mil no Instagram e 11,0 mil no Threads — e site pesquisável no Google em 6 idiomas.",
+    "sig": "Equipe Dicas Rio • Guias assinados por Leko Castro",
+    "request": "Solicitar proposta",
+    "pdf": "Baixar Mídia Kit (PDF)",
+    "casesBtn": "Ver Cases",
+    "seals": [
+      "Conteúdo autoral assinado",
+      "Parcerias reais e identificadas",
+      "Público concentrado no Rio"
     ],
-    metricsDate: 'Dados coletados em 16 de dezembro de 2026 (Instagram e Threads Insights).',
-    formatsTitle: 'Formatos de Parceria',
-    formats: [
-      {
-        tag: 'O mais completo',
-        titulo: 'Combo Vídeo Vertical + Guia Permanente (6 Idiomas)',
-        desc: 'Produção de vídeo mostrando a experiência real nas redes sociais (@rj.dicas), somada a um artigo permanente no dicasrio.com.br em 6 idiomas com endereço, horários e link direto para reserva ou Google Maps.',
-      },
-      {
-        tag: 'Conversão imediata',
-        titulo: 'Sequência de Stories & Cobertura no Local',
-        desc: 'Cobertura espontânea de inaugurações, cardápios, eventos ou hospedagens com bastidores, informações práticas e link direto para ingressos, WhatsApp ou reservas.',
-      },
-      {
-        tag: 'Para eventos',
-        titulo: 'Destaque Patrocinado no Calendário de Eventos',
-        desc: 'Seu show, feira ou festa no topo da agenda do Dicas Rio, página atualizada todos os dias com os eventos da semana no Rio, com botão direto para compra de ingressos.',
-      },
-      {
-        tag: 'Tráfego contínuo',
-        titulo: 'Presença em Roteiros & Guias por Bairro',
-        desc: 'Inclusão estratégica do seu negócio nos nossos roteiros temáticos e páginas de bairro, gerando descoberta qualificada de turistas e cariocas o ano inteiro.',
-      },
+    "metricsTitle": "Números e público",
+    "metrics": [
+      [
+        "Mais de 72 mil",
+        "Instagram 61,5 mil + Threads 11,0 mil"
+      ],
+      [
+        "35%",
+        "do público na cidade do Rio"
+      ],
+      [
+        "67,5% feminino",
+        "84% entre 25 e 54 anos"
+      ],
+      [
+        "6 idiomas",
+        "PT, EN, ES, FR, JA e ZH no Google"
+      ]
     ],
-    stepsTitle: 'Como funciona na prática',
-    steps: [
-      { num: '1', titulo: 'Alinhamento rápido', desc: 'Definimos objetivo, público (local ou turista) e melhor formato para o seu negócio.' },
-      { num: '2', titulo: 'Produção e SEO', desc: 'Gravamos o conteúdo vertical e publicamos o guia otimizado em 6 idiomas no site.' },
-      { num: '3', titulo: 'Entrega e alcance', desc: 'Você recebe os links publicados nas redes e no portal para acompanhar os resultados.' },
+    "metricsDate": "Dados coletados em 17 de dezembro de 2026 (Instagram e Threads Insights). Público 95% no Brasil, em crescimento.",
+    "whyTitle": "Por que o Dicas Rio",
+    "why": [
+      "Alcance imediato nas redes @rj.dicas.",
+      "Presença permanente e pesquisável no site em 6 idiomas.",
+      "Calendário de eventos atualizado todos os dias."
     ],
-    channelsTitle: 'Ecossistema Dicas Rio',
-    channelsSub: 'Presença digital integrada entre portal multilíngue e redes sociais:',
-    ctaTitle: 'Vamos divulgar o seu espaço ou experiência no Rio?',
-    ctaDesc: 'Solicite nossa tabela de valores atualizada, mídia kit detalhado e sugestões de pauta para o seu negócio.',
-    ctaWhats: 'Falar no WhatsApp Comercial',
-    ctaEmail: 'Enviar E-mail',
-    whatsMsg: 'Olá! Vi o Mídia Kit do Dicas Rio e gostaria de receber informações sobre parcerias.',
+    "packTitle": "Monte do seu jeito: avulso ou em pacote",
+    "packIntro": "Não precisa fechar um pacote fechado. Escolha um único espaço, combine itens ou monte uma campanha completa. Valores sob consulta.",
+    "site": "Site — dicasrio.com.br",
+    "siteItems": [
+      "Faixa/publicidade no site por 1 dia, 1 semana ou período combinado",
+      "Destaque no Calendário de Eventos por dia, semana ou período, identificado como publicidade",
+      "Recomendação em guia ou roteiro do seu bairro/tema",
+      "Matéria no local: guia completo da visita nos 6 idiomas"
+    ],
+    "social": "Redes Sociais — @rj.dicas",
+    "socialItems": [
+      "Só Story, com link direto",
+      "Só post carrossel de várias telas",
+      "Só Reel vertical",
+      "Presença no local com relato de experiência identificado"
+    ],
+    "production": "Produção do seu jeito: material enviado pelo contratante, conteúdo desenvolvido por nós ou presença no local.",
+    "combo": "Pacotes e combinações",
+    "comboItems": [
+      "Site + Redes: lançamento nas redes e presença permanente no Google",
+      "Evento com data: Stories/Reel + Destaque no Calendário",
+      "Pacote personalizado: combinação sob medida de site, redes, calendário e cobertura",
+      "Contrato fixo por tempo determinado: presença recorrente com entregas combinadas"
+    ],
+    "casesTitle": "Cases de Sucesso",
+    "casesDesc": "Parcerias já realizadas incluem Transeuntis Mundi, Casa da Glória, Villa Rio Restaurante, Cabana Burger, Zui Sushi e Tick, Tick... Boom!. Esta área está preparada para receber os cases detalhados.",
+    "transTitle": "Transparência",
+    "labels": [
+      "Publicidade",
+      "Permuta",
+      "Cortesia",
+      "Sorteio com parceiro",
+      "Collab",
+      "#publi nas redes"
+    ],
+    "stepsTitle": "Como funciona",
+    "steps": [
+      "Briefing e objetivo",
+      "Escolha avulsa ou pacote",
+      "Produção ou visita no local",
+      "Aprovação e publicação identificada",
+      "Links e relatório simples do que foi entregue"
+    ],
+    "channelsTitle": "Ecossistema Dicas Rio",
+    "ctaTitle": "Quer anunciar só um item ou montar um pacote?",
+    "ctaDesc": "Conte o que você quer divulgar e por quanto tempo. Montamos a proposta sob medida, com valores sob consulta.",
+    "whats": "Falar no WhatsApp",
+    "email": "Enviar e-mail",
+    "msg": "Olá! Vi o Mídia Kit do Dicas Rio e quero uma proposta. Pode ser avulso ou pacote."
   },
-  en: {
-    pageTitle: 'Media Kit & Partnerships — Dicas Rio (@rj.dicas)',
-    pageDesc: 'Promote your restaurant, hotel, tour, or brand in Rio de Janeiro across social media and our 6-language travel guide.',
-    badge: 'Official Media Kit • Partnerships',
-    heading: 'Connect your brand with travelers and locals exploring Rio',
-    intro:
-      'Dicas Rio (@rj.dicas) brings together more than 72K combined social media followers — 61.5K on Instagram and 10.6K on Threads — and a searchable travel guide in 6 languages (Portuguese, English, Spanish, French, Japanese, and Chinese), reaching a mostly female audience (67.5%), with 84% aged 25–54 and 95% based in Brazil and 35% in the city of Rio, growing, most active on Monday, Wednesday and Sunday evenings.',
-    metricsTitle: 'Audience & Highlights',
-    metrics: [
-      { valor: '72K+', legenda: 'Combined followers: Instagram 61.5K + Threads 10.6K' },
-      { valor: '84%', legenda: 'of the audience is aged 25–54, with strong purchasing power' },
-      { valor: '95% in Brazil', legenda: 'Audience in Brazil, Argentina, USA, Portugal and Chile' },
-      { valor: '6 Languages', legenda: 'Google-indexed guide (PT, EN, ES, FR, JA & ZH)' },
+  "en": {
+    "title": "Partnerships / Media Kit — Dicas Rio (@rj.dicas)",
+    "desc": "Advertise with Dicas Rio: 6-language website, calendar, banner, Stories, carousel, Reel and on-site presence. Single items or packages, prices on request.",
+    "badge": "Partnerships / Media Kit",
+    "heading": "Promote your business in Rio’s practical guide",
+    "intro": "A practical Rio guide helping locals and visitors decide what to do, where to stay and what it costs. More than 72K combined followers — 61.5K on Instagram and 11.0K on Threads — plus a Google-searchable website in 6 languages.",
+    "sig": "Dicas Rio Team • Guides by Leko Castro",
+    "request": "Request a proposal",
+    "pdf": "Download Media Kit (PDF)",
+    "casesBtn": "See Cases",
+    "seals": [
+      "Signed original content",
+      "Real, clearly labeled partnerships",
+      "Audience concentrated in Rio"
     ],
-    metricsDate: 'Data collected on December 16, 2026 (Instagram and Threads Insights).',
-    formatsTitle: 'Partnership Formats',
-    formats: [
-      {
-        tag: 'Most complete',
-        titulo: 'Vertical Video + Permanent Multilingual Guide',
-        desc: 'Dedicated vertical video showcasing the experience on @rj.dicas, paired with a permanent SEO article on dicasrio.com.br in 6 languages with direct booking/Maps links.',
-      },
-      {
-        tag: 'Fast conversion',
-        titulo: 'Stories Series & On-Site Coverage',
-        desc: 'Real-time coverage of openings, dining, tours, and hotels with practical tips and direct links to tickets, WhatsApp, or reservations.',
-      },
-      {
-        tag: 'For events',
-        titulo: 'Sponsored Spotlight in the Events Calendar',
-        desc: 'Your show, fair or party at the top of the Dicas Rio calendar, a page updated every day with the week\'s events in Rio, with a direct ticket button.',
-      },
-      {
-        tag: 'Evergreen traffic',
-        titulo: 'Featured Placement in Neighborhood Guides',
-        desc: 'Strategic inclusion inside our curated itineraries and neighborhood hubs, driving year-round discovery.',
-      },
+    "metricsTitle": "Numbers and audience",
+    "metrics": [
+      [
+        "72K+",
+        "Instagram 61.5K + Threads 11.0K"
+      ],
+      [
+        "35%",
+        "of the audience in the city of Rio"
+      ],
+      [
+        "67.5% female",
+        "84% aged 25–54"
+      ],
+      [
+        "6 languages",
+        "PT, EN, ES, FR, JA and ZH on Google"
+      ]
     ],
-    stepsTitle: 'How it works',
-    steps: [
-      { num: '1', titulo: 'Quick briefing', desc: 'We align on your target audience (international travelers or locals) and campaign goals.' },
-      { num: '2', titulo: 'Production & SEO', desc: 'We film vertical videos and publish the 6-language guide article on dicasrio.com.br.' },
-      { num: '3', titulo: 'Launch & links', desc: 'You receive all live social and web links to track reach and traffic.' },
+    "metricsDate": "Data collected on December 17, 2026 (Instagram and Threads Insights). Audience 95% in Brazil and growing.",
+    "whyTitle": "Why Dicas Rio",
+    "why": [
+      "Immediate reach on @rj.dicas social channels.",
+      "Permanent, searchable website presence in 6 languages.",
+      "Events calendar updated every day."
     ],
-    channelsTitle: 'Dicas Rio Ecosystem',
-    channelsSub: 'Integrated presence across our multilingual portal and social channels:',
-    ctaTitle: 'Ready to feature your business in Rio de Janeiro?',
-    ctaDesc: 'Get in touch to receive our current rate card and tailored campaign proposals.',
-    ctaWhats: 'Chat on WhatsApp',
-    ctaEmail: 'Send Email',
-    whatsMsg: 'Hi! I saw the Dicas Rio Media Kit and would like to discuss a partnership.',
+    "packTitle": "Build it your way: single item or package",
+    "packIntro": "You do not need a fixed package. Choose one placement, combine items or build a full campaign. Prices on request.",
+    "site": "Website — dicasrio.com.br",
+    "siteItems": [
+      "Website banner/ad for 1 day, 1 week or an agreed period",
+      "Events Calendar spotlight by day, week or period, labeled as advertising",
+      "Recommendation in a guide or itinerary for your area/theme",
+      "On-site feature: a complete visit guide in 6 languages"
+    ],
+    "social": "Social Media — @rj.dicas",
+    "socialItems": [
+      "Story only, with a direct link",
+      "Carousel post only",
+      "Vertical Reel only",
+      "On-site presence with a labeled experience report"
+    ],
+    "production": "Production your way: client-supplied material, content developed by us, or on-site presence.",
+    "combo": "Packages and combinations",
+    "comboItems": [
+      "Website + Social: social launch plus permanent Google presence",
+      "Dated event: Stories/Reel + Calendar spotlight",
+      "Custom package: tailored mix of website, social, calendar and coverage",
+      "Fixed-term contract: recurring presence with agreed deliverables"
+    ],
+    "casesTitle": "Success Cases",
+    "casesDesc": "Past partnerships include Transeuntis Mundi, Casa da Glória, Villa Rio Restaurante, Cabana Burger, Zui Sushi and Tick, Tick... Boom!. This area is ready for detailed cases.",
+    "transTitle": "Transparency",
+    "labels": [
+      "Advertising",
+      "Barter",
+      "Complimentary",
+      "Partner giveaway",
+      "Collab",
+      "#publi on social"
+    ],
+    "stepsTitle": "How it works",
+    "steps": [
+      "Briefing and goal",
+      "Single item or package",
+      "Production or on-site visit",
+      "Approval and labeled publication",
+      "Links and a simple delivery report"
+    ],
+    "channelsTitle": "Dicas Rio Ecosystem",
+    "ctaTitle": "One placement or a full package?",
+    "ctaDesc": "Tell us what you want to promote and for how long. We will build a tailored proposal, prices on request.",
+    "whats": "Chat on WhatsApp",
+    "email": "Send email",
+    "msg": "Hi! I saw the Dicas Rio Media Kit and would like a proposal, single item or package."
   },
-  es: {
-    pageTitle: 'Media Kit y Alianzas — Dicas Rio (@rj.dicas)',
-    pageDesc: 'Promociona tu restaurante, hotel, tour o marca en Río de Janeiro en redes sociales y en nuestra guía en 6 idiomas.',
-    badge: 'Media Kit Oficial • Alianzas',
-    heading: 'Conecta tu marca con quienes buscan qué hacer en Río',
-    intro:
-      'Dicas Rio (@rj.dicas) reúne más de 72 mil seguidores sumados en redes sociales — 61,5 mil en Instagram y 10,6 mil en Threads — y una guía práctica posicionada en Google en 6 idiomas (Portugués, Inglés, Español, Francés, Japonés y Chino), con un público mayoritariamente femenino (67,5%), 84% entre 25 y 54 años y 95% en Brasil y 35% en la ciudad de Río, en crecimiento, más activo las noches de lunes, miércoles y domingo.',
-    metricsTitle: 'Audiencia y Diferenciales',
-    metrics: [
-      { valor: '+72 mil', legenda: 'Seguidores sumados: Instagram 61,5 mil + Threads 10,6 mil' },
-      { valor: '84%', legenda: 'del público tiene entre 25 y 54 años, con alto poder de decisión' },
-      { valor: '95% en Brasil', legenda: 'Audiencia en Brasil, Argentina, EE. UU., Portugal y Chile' },
-      { valor: '6 Idiomas', legenda: 'Guía indexada en Google (PT, EN, ES, FR, JA y ZH)' },
+  "es": {
+    "title": "Alianzas / Media Kit — Dicas Rio (@rj.dicas)",
+    "desc": "Anuncia en Dicas Rio: sitio en 6 idiomas, calendario, banner, Stories, carrusel, Reel y presencia en el lugar. Suelto o en paquete, precios a consultar.",
+    "badge": "Alianzas / Media Kit",
+    "heading": "Promociona tu negocio en la guía práctica de Río",
+    "intro": "Guía práctica de Río para decidir qué hacer, dónde alojarse y cuánto cuesta. Más de 72 mil seguidores sumados — 61,5 mil en Instagram y 11,0 mil en Threads — y sitio posicionado en Google en 6 idiomas.",
+    "sig": "Equipo Dicas Rio • Guías firmadas por Leko Castro",
+    "request": "Solicitar propuesta",
+    "pdf": "Descargar Media Kit (PDF)",
+    "casesBtn": "Ver Cases",
+    "seals": [
+      "Contenido autoral firmado",
+      "Alianzas reales e identificadas",
+      "Público concentrado en Río"
     ],
-    metricsDate: 'Datos recogidos el 16 de diciembre de 2026 (Instagram y Threads Insights).',
-    formatsTitle: 'Formatos de Colaboración',
-    formats: [
-      {
-        tag: 'El más completo',
-        titulo: 'Video Vertical + Artículo Permanente (6 Idiomas)',
-        desc: 'Video vertical mostrando la experiencia real en @rj.dicas, más un artículo permanente en dicasrio.com.br en 6 idiomas con dirección, horarios y enlace directo.',
-      },
-      {
-        tag: 'Conversión rápida',
-        titulo: 'Secuencia de Stories y Cobertura en Vivo',
-        desc: 'Cobertura en el lugar de aperturas, gastronomía, paseos y hoteles con enlace directo a reservas o entradas.',
-      },
-      {
-        tag: 'Para eventos',
-        titulo: 'Destacado Patrocinado en el Calendario de Eventos',
-        desc: 'Tu show, feria o fiesta en lo alto de la agenda de Dicas Rio, página actualizada todos los días con los eventos de la semana en Río, con botón directo para comprar entradas.',
-      },
-      {
-        tag: 'Tráfico continuo',
-        titulo: 'Mención Destacada en Guías por Barrio',
-        desc: 'Inclusión estratégica en nuestros itinerarios temáticos y guías por zona durante todo el año.',
-      },
+    "metricsTitle": "Números y público",
+    "metrics": [
+      [
+        "Más de 72 mil",
+        "Instagram 61,5 mil + Threads 11,0 mil"
+      ],
+      [
+        "35%",
+        "del público en la ciudad de Río"
+      ],
+      [
+        "67,5% femenino",
+        "84% entre 25 y 54 años"
+      ],
+      [
+        "6 idiomas",
+        "PT, EN, ES, FR, JA y ZH en Google"
+      ]
     ],
-    stepsTitle: 'Cómo trabajamos',
-    steps: [
-      { num: '1', titulo: 'Definición rápida', desc: 'Alineamos objetivos, público (turistas o locales) y formato ideal.' },
-      { num: '2', titulo: 'Producción y SEO', desc: 'Grabamos los videos y publicamos la guía completa en 6 idiomas.' },
-      { num: '3', titulo: 'Publicación', desc: 'Recibes todos los enlaces publicados en redes y en el portal.' },
+    "metricsDate": "Datos recogidos el 17 de diciembre de 2026 (Instagram y Threads Insights). Público 95% en Brasil, en crecimiento.",
+    "whyTitle": "Por qué Dicas Rio",
+    "why": [
+      "Alcance inmediato en las redes @rj.dicas.",
+      "Presencia permanente en el sitio en 6 idiomas.",
+      "Calendario de eventos actualizado todos los días."
     ],
-    channelsTitle: 'Ecosistema Dicas Rio',
-    channelsSub: 'Presencia digital integrada en nuestro portal y redes oficiales:',
-    ctaTitle: '¿Destacamos tu negocio o experiencia en Río?',
-    ctaDesc: 'Contáctanos para recibir nuestras tarifas actualizadas y propuestas a medida.',
-    ctaWhats: 'Escribir por WhatsApp',
-    ctaEmail: 'Enviar Correo',
-    whatsMsg: '¡Hola! Vi el Media Kit de Dicas Rio y me gustaría recibir información sobre colaboraciones.',
+    "packTitle": "A tu manera: suelto o en paquete",
+    "packIntro": "No hace falta un paquete cerrado. Elige un espacio, combina ítems o arma una campaña completa. Precios a consultar.",
+    "site": "Sitio — dicasrio.com.br",
+    "siteItems": [
+      "Banner/publicidad por 1 día, 1 semana o período acordado",
+      "Destacado en el Calendario por día, semana o período, identificado como publicidad",
+      "Recomendación en guía o ruta de tu zona/tema",
+      "Artículo en el lugar: guía completa en 6 idiomas"
+    ],
+    "social": "Redes Sociales — @rj.dicas",
+    "socialItems": [
+      "Solo Story, con enlace directo",
+      "Solo post carrusel",
+      "Solo Reel vertical",
+      "Presencia en el lugar con relato identificado"
+    ],
+    "production": "Producción a tu manera: material del contratante, contenido desarrollado por nosotros o presencia en el lugar.",
+    "combo": "Paquetes y combinaciones",
+    "comboItems": [
+      "Sitio + Redes: lanzamiento social y presencia permanente en Google",
+      "Evento con fecha: Stories/Reel + Destacado en el Calendario",
+      "Paquete personalizado a medida",
+      "Contrato fijo por tiempo determinado"
+    ],
+    "casesTitle": "Casos de Éxito",
+    "casesDesc": "Alianzas ya realizadas: Transeuntis Mundi, Casa da Glória, Villa Rio Restaurante, Cabana Burger, Zui Sushi y Tick, Tick... Boom!. Área preparada para los casos detallados.",
+    "transTitle": "Transparencia",
+    "labels": [
+      "Publicidad",
+      "Permuta",
+      "Cortesía",
+      "Sorteo con aliado",
+      "Collab",
+      "#publi en redes"
+    ],
+    "stepsTitle": "Cómo funciona",
+    "steps": [
+      "Briefing y objetivo",
+      "Ítem suelto o paquete",
+      "Producción o visita",
+      "Aprobación y publicación identificada",
+      "Enlaces e informe simple"
+    ],
+    "channelsTitle": "Ecosistema Dicas Rio",
+    "ctaTitle": "¿Un espacio o un paquete completo?",
+    "ctaDesc": "Cuéntanos qué quieres promocionar y por cuánto tiempo. Propuesta a medida, precios a consultar.",
+    "whats": "Hablar por WhatsApp",
+    "email": "Enviar correo",
+    "msg": "¡Hola! Vi el Media Kit de Dicas Rio y quiero una propuesta, suelta o en paquete."
   },
-  fr: {
-    pageTitle: 'Kit Média & Partenariats — Dicas Rio (@rj.dicas)',
-    pageDesc: 'Faites connaître votre restaurant, hôtel ou activité à Rio de Janeiro sur nos réseaux et notre guide en 6 langues.',
-    badge: 'Kit Média Officiel • Partenariats',
-    heading: 'Connectez votre marque aux voyageurs et habitants de Rio',
-    intro:
-      'Dicas Rio (@rj.dicas) rassemble plus de 72 mille abonnés cumulés sur les réseaux sociaux — 61,5 mille sur Instagram et 10,6 mille sur Threads — et un guide pratique référencé sur Google en 6 langues (Portugais, Anglais, Espagnol, Français, Japonais et Chinois), avec un public majoritairement féminin (67,5 %), 84 % âgé de 25 à 54 ans et 95 % basé au Brésil, en croissance, plus actif les soirs de lundi, mercredi et dimanche.',
-    metricsTitle: 'Audience & Atouts',
-    metrics: [
-      { valor: '+72 K', legenda: 'Abonnés cumulés : Instagram 61,5 K + Threads 10,6 K' },
-      { valor: '84 %', legenda: 'du public a entre 25 et 54 ans, à fort pouvoir de décision' },
-      { valor: '95 % au Brésil', legenda: 'Audience au Brésil, Argentine, États-Unis, Portugal et Chili' },
-      { valor: '6 Langues', legenda: 'Guide référencé sur Google (PT, EN, ES, FR, JA et ZH)' },
+  "fr": {
+    "title": "Partenariats / Kit Média — Dicas Rio (@rj.dicas)",
+    "desc": "Annoncez sur Dicas Rio : site en 6 langues, calendrier, bannière, Stories, carrousel, Reel et présence sur place. À l’unité ou en pack, tarifs sur demande.",
+    "badge": "Partenariats / Kit Média",
+    "heading": "Promouvez votre activité dans le guide pratique de Rio",
+    "intro": "Guide pratique de Rio pour décider quoi faire, où dormir et combien ça coûte. Plus de 72 mille abonnés cumulés — 61,5 mille sur Instagram et 11,0 mille sur Threads — et site référencé sur Google en 6 langues.",
+    "sig": "Équipe Dicas Rio • Guides signés Leko Castro",
+    "request": "Demander une proposition",
+    "pdf": "Télécharger le Kit Média (PDF)",
+    "casesBtn": "Voir les Cases",
+    "seals": [
+      "Contenu original signé",
+      "Partenariats réels et identifiés",
+      "Public concentré à Rio"
     ],
-    metricsDate: 'Données collectées le 16 décembre 2026 (Instagram et Threads Insights).',
-    formatsTitle: 'Formats de Partenariat',
-    formats: [
-      {
-        tag: 'Le plus complet',
-        titulo: 'Vidéo Verticale + Article Permanent (6 Langues)',
-        desc: 'Vidéo verticale présentant l’expérience réelle sur @rj.dicas, accompagnée d’un article SEO permanent sur dicasrio.com.br en 6 langues avec liens directs.',
-      },
-      {
-        tag: 'Conversion rapide',
-        titulo: 'Série de Stories & Reportage sur Place',
-        desc: 'Couverture en direct d’événements, restaurants, visites et hôtels avec lien direct de réservation.',
-      },
-      {
-        tag: 'Pour les événements',
-        titulo: 'Mise en Avant Sponsorisée dans le Calendrier des Événements',
-        desc: 'Votre concert, foire ou soirée en tête de l\'agenda Dicas Rio, une page mise à jour chaque jour avec les événements de la semaine à Rio, avec bouton direct vers la billetterie.',
-      },
-      {
-        tag: 'Trafic durable',
-        titulo: 'Mise en Avant dans les Guides de Quartier',
-        desc: 'Intégration stratégique dans nos itinéraires thématiques et guides par quartier toute l’année.',
-      },
+    "metricsTitle": "Chiffres et public",
+    "metrics": [
+      [
+        "Plus de 72 K",
+        "Instagram 61,5 K + Threads 11,0 K"
+      ],
+      [
+        "35 %",
+        "du public dans la ville de Rio"
+      ],
+      [
+        "67,5 % féminin",
+        "84 % entre 25 et 54 ans"
+      ],
+      [
+        "6 langues",
+        "PT, EN, ES, FR, JA et ZH sur Google"
+      ]
     ],
-    stepsTitle: 'Fonctionnement',
-    steps: [
-      { num: '1', titulo: 'Cadrage rapide', desc: 'Définition de la cible (voyageurs internationaux ou locaux) et du format.' },
-      { num: '2', titulo: 'Production & SEO', desc: 'Tournage des vidéos verticales et publication du guide en 6 langues.' },
-      { num: '3', titulo: 'Diffusion', desc: 'Réception de tous les liens publiés sur nos réseaux et sur le site.' },
+    "metricsDate": "Données collectées le 17 décembre 2026 (Instagram et Threads Insights). Public à 95 % au Brésil, en croissance.",
+    "whyTitle": "Pourquoi Dicas Rio",
+    "why": [
+      "Portée immédiate sur les réseaux @rj.dicas.",
+      "Présence permanente sur le site en 6 langues.",
+      "Calendrier d’événements mis à jour chaque jour."
     ],
-    channelsTitle: 'Écosystème Dicas Rio',
-    channelsSub: 'Présence digitale intégrée entre le guide multilingue et nos réseaux :',
-    ctaTitle: 'Mettons en avant votre établissement à Rio',
-    ctaDesc: 'Contactez-nous pour recevoir nos tarifs et une proposition personnalisée.',
-    ctaWhats: 'Contacter sur WhatsApp',
-    ctaEmail: 'Envoyer un E-mail',
-    whatsMsg: 'Bonjour ! J’ai consulté le Kit Média de Dicas Rio et je souhaite en savoir plus sur vos partenariats.',
+    "packTitle": "À votre façon : à l’unité ou en pack",
+    "packIntro": "Pas besoin d’un pack fermé. Choisissez un emplacement, combinez des éléments ou créez une campagne complète. Tarifs sur demande.",
+    "site": "Site — dicasrio.com.br",
+    "siteItems": [
+      "Bannière/publicité pour 1 jour, 1 semaine ou période convenue",
+      "Mise en avant au Calendrier par jour, semaine ou période, identifiée comme publicité",
+      "Recommandation dans un guide de votre quartier/thème",
+      "Reportage sur place : guide complet en 6 langues"
+    ],
+    "social": "Réseaux Sociaux — @rj.dicas",
+    "socialItems": [
+      "Story seul, avec lien direct",
+      "Post carrousel seul",
+      "Reel vertical seul",
+      "Présence sur place avec récit identifié"
+    ],
+    "production": "Production à votre façon : matériel du client, contenu développé par nous ou présence sur place.",
+    "combo": "Packs et combinaisons",
+    "comboItems": [
+      "Site + Réseaux : lancement social et présence permanente sur Google",
+      "Événement daté : Stories/Reel + Calendrier",
+      "Pack personnalisé sur mesure",
+      "Contrat fixe pour une période déterminée"
+    ],
+    "casesTitle": "Cases de Réussite",
+    "casesDesc": "Partenariats déjà réalisés : Transeuntis Mundi, Casa da Glória, Villa Rio Restaurante, Cabana Burger, Zui Sushi et Tick, Tick... Boom!. Espace prêt pour les cases détaillés.",
+    "transTitle": "Transparence",
+    "labels": [
+      "Publicité",
+      "Échange",
+      "Invitation",
+      "Jeu partenaire",
+      "Collab",
+      "#publi sur les réseaux"
+    ],
+    "stepsTitle": "Fonctionnement",
+    "steps": [
+      "Briefing et objectif",
+      "À l’unité ou en pack",
+      "Production ou visite",
+      "Validation et publication identifiée",
+      "Liens et rapport simple"
+    ],
+    "channelsTitle": "Écosystème Dicas Rio",
+    "ctaTitle": "Un emplacement ou un pack complet ?",
+    "ctaDesc": "Dites-nous quoi promouvoir et pour combien de temps. Proposition sur mesure, tarifs sur demande.",
+    "whats": "WhatsApp",
+    "email": "Envoyer un e-mail",
+    "msg": "Bonjour ! J’ai vu le Kit Média Dicas Rio et je souhaite une proposition, à l’unité ou en pack."
   },
-  ja: {
-    pageTitle: 'メディアキット・広告掲載 — Dicas Rio (@rj.dicas)',
-    pageDesc: 'リオデジャネイロのレストラン、ホテル、ツアーを6言語対応の観光ガイドとSNS (@rj.dicas) でPRしませんか。',
-    badge: '公式メディアキット • パートナーシップ',
-    heading: 'リオデジャネイロでの体験を探している旅行者や地元ファンに届けます',
-    intro:
-      'Dicas Rio (@rj.dicas) はSNS総フォロワー数7.2万人以上（Instagram 6.15万人、Threads 1.06万人）のコミュニティと、Google検索に強い6言語（ポルトガル語・英語・スペイン語・フランス語・日本語・中国語）の観光ガイドを運営しています。フォロワーの67.5%は女性、84%が25〜54歳、95%がブラジル在住で成長を続けており、月・水・日曜の夜に最もアクティブです。',
-    metricsTitle: 'オーディエンスと強み',
-    metrics: [
-      { valor: '7.2万人+', legenda: 'SNS総フォロワー数（Instagram 6.15万人 + Threads 1.06万人）' },
-      { valor: '84%', legenda: '25〜54歳のフォロワー — 購買力と意思決定力のある主要ターゲット層' },
-      { valor: '95%がブラジル', legenda: 'ブラジル、アルゼンチン、米国、ポルトガル、チリほか' },
-      { valor: '6言語対応', legenda: 'Google検索インデックス (PT / EN / ES / FR / JA / ZH)' },
+  "ja": {
+    "title": "パートナーシップ／メディアキット — Dicas Rio (@rj.dicas)",
+    "desc": "Dicas Rioで広告掲載：6言語サイト、カレンダー、バナー、ストーリーズ、カルーセル、リール、現地取材。単品でもパッケージでも、料金は要相談。",
+    "badge": "パートナーシップ／メディアキット",
+    "heading": "リオの実用ガイドで貴社をPR",
+    "intro": "何をするか、どこに泊まるか、いくらかかるかを決めるためのリオ実用ガイド。SNS総フォロワー7.2万人以上（Instagram 6.15万人、Threads 1.10万人）と、Google検索に強い6言語サイト。",
+    "sig": "Dicas Rioチーム • ガイド執筆：Leko Castro",
+    "request": "提案を依頼",
+    "pdf": "メディアキットPDF",
+    "casesBtn": "事例を見る",
+    "seals": [
+      "署名入りのオリジナルコンテンツ",
+      "実績ある明示された提携",
+      "リオ市内に集中した読者"
     ],
-    metricsDate: 'データ収集日：2026年12月16日（Instagram・Threadsインサイト）。',
-    formatsTitle: 'タイアップ・掲載プラン',
-    formats: [
-      {
-        tag: '一番充実',
-        titulo: '縦型ショート動画 ＋ 6言語永久ガイド記事',
-        desc: 'SNS (@rj.dicas) での縦型動画による体験紹介に加え、dicasrio.com.br に住所・営業時間・予約/Googleマップ直通リンク付きのSEO記事を6言語で永久掲載します。',
-      },
-      {
-        tag: '即時集客',
-        titulo: 'ストーリーズ連載＆現地レポート',
-        desc: '新規オープン、メニュー紹介、イベントやホテルの現地取材を行い、チケット購入やWhatsApp・予約ページへの直接リンク付きで発信します。',
-      },
-      {
-        tag: 'イベント向け',
-        titulo: 'イベントカレンダーのスポンサー掲載',
-        desc: 'あなたのライブ、フェア、パーティーをDicas Rioのカレンダーのトップに掲載。リオの今週のイベントを毎日更新するページで、チケット購入ボタンへ直接リンクします。',
-      },
-      {
-        tag: '継続流入',
-        titulo: 'モデルコース＆エリア別ガイド掲載',
-        desc: 'テーマ別ルートやエリア紹介ページに貴社スポットを組み込み、年間を通じて質の高い観光客と地元ユーザーへ継続的にリーチします。',
-      },
+    "metricsTitle": "数字と読者層",
+    "metrics": [
+      [
+        "7.2万人+",
+        "Instagram 6.15万人 + Threads 1.10万人"
+      ],
+      [
+        "35%",
+        "リオ市内の読者"
+      ],
+      [
+        "女性67.5%",
+        "25〜54歳が84%"
+      ],
+      [
+        "6言語",
+        "PT・EN・ES・FR・JA・ZH"
+      ]
     ],
-    stepsTitle: '掲載までの流れ',
-    steps: [
-      { num: '1', titulo: 'ヒアリング', desc: 'ターゲット層（訪日・海外旅行者または地元客）と目的に合わせて最適なプランをご提案します。' },
-      { num: '2', titulo: '撮影・6言語SEO制作', desc: '縦型動画の撮影・編集と、6言語に最適化されたガイド記事の公開を行います。' },
-      { num: '3', titulo: '公開・リンク共有', desc: 'SNSおよびWebサイトの公開リンクをお渡しし、反響をご確認いただけます。' },
+    "metricsDate": "2026年12月17日収集（Instagram・Threadsインサイト）。読者の95%がブラジル在住、成長中。",
+    "whyTitle": "Dicas Rioの強み",
+    "why": [
+      "@rj.dicas SNSで即時リーチ。",
+      "6言語サイトに永久掲載・検索流入。",
+      "毎日更新のイベントカレンダー。"
     ],
-    channelsTitle: 'Dicas Rio 公式エコシステム',
-    channelsSub: '多言語Webポータルと6つの公式SNSチャンネルが連携：',
-    ctaTitle: 'リオデジャネイロでの集客・PRをご検討中ですか？',
-    ctaDesc: '最新の料金表、詳細なメディアキット、貴社に合わせた企画案をお送りします。',
-    ctaWhats: 'WhatsAppで問い合わせる',
-    ctaEmail: 'メールを送る',
-    whatsMsg: 'こんにちは！Dicas Rioのメディアキットを見て、広告掲載・タイアップについて問い合わせました。',
+    "packTitle": "単品でもパッケージでも自由に",
+    "packIntro": "固定パッケージは不要です。1枠だけ、組み合わせ、キャンペーン全体まで自由に設計できます。料金は要相談。",
+    "site": "サイト — dicasrio.com.br",
+    "siteItems": [
+      "サイトバナー広告：1日・1週間・期間指定",
+      "イベントカレンダー掲載：日・週・期間単位、広告表記あり",
+      "エリア／テーマ別ガイドでの推薦",
+      "現地取材記事：6言語の完全ガイド"
+    ],
+    "social": "SNS — @rj.dicas",
+    "socialItems": [
+      "ストーリーズのみ（直リンク付き）",
+      "カルーセル投稿のみ",
+      "縦型リールのみ",
+      "現地訪問＋体験レポート（表記あり）"
+    ],
+    "production": "制作方法も自由：素材提供、こちらで制作、または現地訪問。",
+    "combo": "パッケージと組み合わせ",
+    "comboItems": [
+      "サイト＋SNS：SNS発信とGoogle永久掲載",
+      "日程のあるイベント：ストーリーズ／リール＋カレンダー",
+      "完全カスタムパッケージ",
+      "期間固定契約：定期掲載"
+    ],
+    "casesTitle": "成功事例",
+    "casesDesc": "過去の提携：Transeuntis Mundi、Casa da Glória、Villa Rio Restaurante、Cabana Burger、Zui Sushi、Tick, Tick... Boom!。詳細事例の掲載エリアを準備しています。",
+    "transTitle": "透明性",
+    "labels": [
+      "広告",
+      "物々交換",
+      "招待",
+      "提携プレゼント",
+      "コラボ",
+      "SNSで#publi"
+    ],
+    "stepsTitle": "流れ",
+    "steps": [
+      "ヒアリングと目的",
+      "単品かパッケージか選択",
+      "制作または現地訪問",
+      "確認と表記付き公開",
+      "リンクと簡易レポート"
+    ],
+    "channelsTitle": "Dicas Rio公式チャンネル",
+    "ctaTitle": "1枠だけでも、パッケージでも",
+    "ctaDesc": "PRしたい内容と期間をお知らせください。オーダーメイドで提案します。料金は要相談。",
+    "whats": "WhatsAppで相談",
+    "email": "メールを送る",
+    "msg": "こんにちは！Dicas Rioのメディアキットを見て、単品またはパッケージの提案を希望します。"
   },
-  zh: {
-    pageTitle: '媒体资料与商务合作 — Dicas Rio (@rj.dicas)',
-    pageDesc: '通过我们的6语言旅游指南和 @rj.dicas 社交媒体矩阵，向游客与本地用户推广您在里约的餐厅、酒店或体验项目。',
-    badge: '官方媒体资料 • 商务合作',
-    heading: '将您的品牌精准连接至正在规划里约行程的游客',
-    intro:
-      'Dicas Rio (@rj.dicas) 拥有超过 7.2 万社交媒体累计粉丝（Instagram 6.15 万、Threads 1.06 万），并运营支持 6 种语言（葡萄牙语、英语、西班牙语、法语、日语、中文）的 Google 收录旅游指南。粉丝中 67.5% 为女性，84% 年龄在 25 至 54 岁之间，95% 位于巴西，粉丝持续增长，在周一、周三和周日晚间最为活跃。',
-    metricsTitle: '受众数据与核心优势',
-    metrics: [
-      { valor: '7.2万+', legenda: '全网累计粉丝（Instagram 6.15 万 + Threads 1.06 万）' },
-      { valor: '84%', legenda: '粉丝年龄在 25–54 岁之间，具备高消费力与决策力' },
-      { valor: '95% 在巴西', legenda: '覆盖巴西、阿根廷、美国、葡萄牙、智利等国家' },
-      { valor: '6种语言', legenda: 'Google 搜索引擎收录 (PT / EN / ES / FR / JA / ZH)' },
+  "zh": {
+    "title": "商务合作／媒体资料 — Dicas Rio (@rj.dicas)",
+    "desc": "在 Dicas Rio 投放：6语言网站、活动日历、横幅广告、快拍、轮播、Reel 与现场探店。可单项购买或打包，价格面议。",
+    "badge": "商务合作／媒体资料",
+    "heading": "在里约实用指南中推广您的品牌",
+    "intro": "帮助本地居民和游客决定玩什么、住哪里、花多少钱的里约实用指南。社交媒体累计粉丝超过7.2万（Instagram 6.15万、Threads 1.10万），网站支持6种语言并被Google收录。",
+    "sig": "Dicas Rio 团队 • 指南作者 Leko Castro",
+    "request": "索取方案",
+    "pdf": "下载媒体资料 PDF",
+    "casesBtn": "查看案例",
+    "seals": [
+      "署名原创内容",
+      "真实且明确标识的合作",
+      "受众集中在里约"
     ],
-    metricsDate: '数据收集于 2026 年 12 月 16 日（Instagram 与 Threads Insights）。',
-    formatsTitle: '合作模式',
-    formats: [
-      {
-        tag: '最完整',
-        titulo: '竖屏短视频 + 6语言永久攻略文章',
-        desc: '在 @rj.dicas 发布实地体验竖屏短视频，并在 dicasrio.com.br 永久发布 6 种语言 SEO 攻略文章，附带地址、营业时间及预订/Google 地图直达链接。',
-      },
-      {
-        tag: '快速转化',
-        titulo: '快拍 (Stories) 专题与现场探店',
-        desc: '针对新店开业、特色餐饮、活动或酒店进行实地报道，附带门票购买、WhatsApp 或预订页面直达链接。',
-      },
-      {
-        tag: '活动专属',
-        titulo: '活动日历赞助置顶推荐',
-        desc: '将您的演出、展会或派对置于 Dicas Rio 活动日历顶部——该页面每天更新里约本周活动，并附直达购票按钮。',
-      },
-      {
-        tag: '长尾流量',
-        titulo: '主题路线与街区指南推荐位',
-        desc: '将您的品牌植入精选旅游路线与街区攻略页面，全年持续获取高意向游客与本地客流。',
-      },
+    "metricsTitle": "数据与受众",
+    "metrics": [
+      [
+        "7.2万+",
+        "Instagram 6.15万 + Threads 1.10万"
+      ],
+      [
+        "35%",
+        "受众位于里约市"
+      ],
+      [
+        "女性67.5%",
+        "84%为25–54岁"
+      ],
+      [
+        "6种语言",
+        "PT、EN、ES、FR、JA、ZH"
+      ]
     ],
-    stepsTitle: '合作流程',
-    steps: [
-      { num: '1', titulo: '快速沟通', desc: '明确推广目标、目标受众（国际游客或本地居民）及最佳合作形式。' },
-      { num: '2', titulo: '拍摄与多语言SEO', desc: '完成竖屏视频拍摄并在网站发布 6 种语言优化指南。' },
-      { num: '3', titulo: '上线交付', desc: '提供社交媒体及网站文章链接，方便您随时追踪传播效果。' },
+    "metricsDate": "数据收集于2026年12月17日（Instagram 与 Threads Insights）。95%受众在巴西，持续增长。",
+    "whyTitle": "为什么选择 Dicas Rio",
+    "why": [
+      "@rj.dicas 社交媒体即时触达。",
+      "6语言网站永久收录与搜索流量。",
+      "每日更新的活动日历。"
     ],
-    channelsTitle: 'Dicas Rio 媒体矩阵',
-    channelsSub: '多语言旅游门户与六大官方社交平台深度联动：',
-    ctaTitle: '希望在里约热内卢推广您的品牌或体验吗？',
-    ctaDesc: '欢迎联系我们获取最新报价单、详细媒体资料及定制推广方案。',
-    ctaWhats: 'WhatsApp 商务咨询',
-    ctaEmail: '发送电子邮件',
-    whatsMsg: '您好！我查看了 Dicas Rio 的媒体资料，希望了解商务合作详情。',
-  },
+    "packTitle": "自由组合：单项或打包",
+    "packIntro": "无需固定套餐。可只买一个位置、自由组合，或打造完整活动。价格面议。",
+    "site": "网站 — dicasrio.com.br",
+    "siteItems": [
+      "网站横幅广告：1天、1周或约定周期",
+      "活动日历推荐：按天、周或周期，标识为广告",
+      "街区／主题指南推荐位",
+      "现场探店文章：6语言完整指南"
+    ],
+    "social": "社交媒体 — @rj.dicas",
+    "socialItems": [
+      "仅快拍，附直达链接",
+      "仅轮播帖子",
+      "仅竖屏 Reel",
+      "现场探店与体验报道（明确标识）"
+    ],
+    "production": "制作方式自由：客户提供素材、我们制作，或现场探店。",
+    "combo": "套餐与组合",
+    "comboItems": [
+      "网站＋社交：社交发布＋Google永久收录",
+      "有日期活动：快拍／Reel＋日历推荐",
+      "完全定制套餐",
+      "固定期限合同：周期性曝光"
+    ],
+    "casesTitle": "成功案例",
+    "casesDesc": "已合作品牌包括 Transeuntis Mundi、Casa da Glória、Villa Rio Restaurante、Cabana Burger、Zui Sushi 和 Tick, Tick... Boom!。本区已为详细案例做好准备。",
+    "transTitle": "透明标识",
+    "labels": [
+      "广告",
+      "置换",
+      "受邀体验",
+      "合作抽奖",
+      "Collab",
+      "社交媒体 #publi"
+    ],
+    "stepsTitle": "合作流程",
+    "steps": [
+      "沟通目标",
+      "选择单项或套餐",
+      "制作或现场探店",
+      "确认并标识发布",
+      "链接与简要报告"
+    ],
+    "channelsTitle": "Dicas Rio 媒体矩阵",
+    "ctaTitle": "只买一项，还是打包？",
+    "ctaDesc": "告诉我们推广内容和时长，我们定制方案，价格面议。",
+    "whats": "WhatsApp咨询",
+    "email": "发送邮件",
+    "msg": "您好！我查看了 Dicas Rio 媒体资料，希望获取单项或套餐方案。"
+  }
 }[lang];
-
-const whatsappUrl = `https://wa.me/${dadosComerciais.whatsapp}?text=${encodeURIComponent(conteudo.whatsMsg)}`;
+const whatsappUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(conteudo.msg)}`;
+const mailUrl = `mailto:${email}?subject=${encodeURIComponent(conteudo.badge + ' — Dicas Rio')}`;
 ---
-
-<BaseLayout lang={lang} title={conteudo.pageTitle} description={conteudo.pageDesc}>
-  <!-- Hero Comercial em largura total -->
+<BaseLayout lang={lang} title={conteudo.title} description={conteudo.desc}>
   <section class="rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-6 text-white shadow-sm sm:p-10">
-    <span class="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold tracking-wide text-amber-300">
-      {conteudo.badge}
-    </span>
-    <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">
-      {conteudo.heading}
-    </h1>
-    <p class="mt-3 max-w-4xl text-sm leading-relaxed text-blue-100 sm:text-base">
-      {conteudo.intro}
-    </p>
+    <span class="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold tracking-wide text-amber-300">{conteudo.badge}</span>
+    <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">{conteudo.heading}</h1>
+    <p class="mt-3 max-w-4xl text-sm leading-relaxed text-blue-100 sm:text-base">{conteudo.intro}</p>
+    <p class="mt-3 text-sm font-bold text-amber-300">{conteudo.sig}</p>
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="rounded-xl bg-amber-400 px-5 py-3 text-center text-sm font-extrabold text-blue-950 hover:bg-amber-300">{conteudo.request}</a>
+      <a href="/midia-kit-dicas-rio.pdf" class="rounded-xl border border-blue-700 bg-blue-900 px-5 py-3 text-center text-sm font-bold text-white hover:bg-blue-800">{conteudo.pdf}</a>
+      <a href="#cases" class="rounded-xl border border-amber-400/70 px-5 py-3 text-center text-sm font-bold text-amber-300 hover:bg-blue-900">{conteudo.casesBtn}</a>
+    </div>
   </section>
-
-  <!-- Audiência & Diferenciais -->
+  <section class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+    {conteudo.seals.map((s) => <div class="rounded-2xl border border-slate-200 bg-white p-4 text-center text-sm font-extrabold text-blue-950 shadow-sm">✓ {s}</div>)}
+  </section>
   <section class="mt-8">
     <h2 class="text-lg font-extrabold text-blue-950 sm:text-xl">{conteudo.metricsTitle}</h2>
     <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {conteudo.metrics.map((item) => (
-        <div class="rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-5 shadow-sm">
-          <p class="text-2xl font-extrabold text-blue-950">{item.valor}</p>
-          <p class="mt-1 text-sm text-slate-600">{item.legenda}</p>
-        </div>
-      ))}
+      {conteudo.metrics.map((m) => <div class="rounded-2xl border border-slate-200 border-t-4 border-t-amber-400 bg-white p-5 shadow-sm"><p class="text-2xl font-extrabold text-blue-950">{m[0]}</p><p class="mt-1 text-sm text-slate-600">{m[1]}</p></div>)}
     </div>
     <p class="mt-3 text-xs text-slate-500">{conteudo.metricsDate}</p>
   </section>
-
-  <!-- Formatos de Parceria -->
+  <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-lg font-extrabold text-blue-950">{conteudo.whyTitle}</h2>
+    <ul class="mt-3 grid gap-3 text-sm text-slate-700 sm:grid-cols-3">{conteudo.why.map((w) => <li class="rounded-xl bg-slate-50 p-4">{w}</li>)}</ul>
+  </section>
   <section class="mt-10">
-    <h2 class="text-lg font-extrabold text-blue-950 sm:text-xl">{conteudo.formatsTitle}</h2>
+    <h2 class="text-lg font-extrabold text-blue-950 sm:text-xl">{conteudo.packTitle}</h2>
+    <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">{conteudo.packIntro}</p>
     <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
-      {conteudo.formats.map((formato) => (
-        <div class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-amber-400">
-          <div>
-            <span class="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-900">
-              {formato.tag}
-            </span>
-            <h3 class="mt-3 text-lg font-extrabold text-slate-900">{formato.titulo}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-600">{formato.desc}</p>
-          </div>
-        </div>
-      ))}
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.site}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">{conteudo.siteItems.map((i) => <li>{i}</li>)}</ul></div>
+      <div class="rounded-2xl border-2 border-amber-400 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.social}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">{conteudo.socialItems.map((i) => <li>{i}</li>)}</ul><p class="mt-4 text-sm font-semibold text-blue-900">{conteudo.production}</p></div>
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"><h3 class="text-lg font-extrabold text-slate-900">{conteudo.combo}</h3><ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-600">{conteudo.comboItems.map((i) => <li>{i}</li>)}</ul></div>
     </div>
   </section>
-
-  <!-- Passo a passo -->
+  <section id="cases" class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-lg font-extrabold text-blue-950">{conteudo.casesTitle}</h2>
+    <p class="mt-2 text-sm leading-relaxed text-slate-600">{conteudo.casesDesc}</p>
+  </section>
+  <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <h2 class="text-lg font-extrabold text-blue-950">{conteudo.transTitle}</h2>
+    <div class="mt-3 flex flex-wrap gap-2">{conteudo.labels.map((l) => <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-900">{l}</span>)}</div>
+  </section>
   <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <h2 class="text-lg font-extrabold text-blue-950">{conteudo.stepsTitle}</h2>
-    <div class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-      {conteudo.steps.map((step) => (
-        <div class="flex items-start gap-3">
-          <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-950 text-sm font-extrabold text-amber-400">
-            {step.num}
-          </span>
-          <div>
-            <h3 class="text-sm font-extrabold text-slate-900">{step.titulo}</h3>
-            <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">{step.desc}</p>
-          </div>
-        </div>
-      ))}
-    </div>
+    <ol class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-5">{conteudo.steps.map((s, idx) => <li class="flex items-start gap-3"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-950 text-sm font-extrabold text-amber-400">{idx + 1}</span><span class="text-sm font-semibold text-slate-700">{s}</span></li>)}</ol>
   </section>
-
-  <!-- Canais Oficiais -->
   <section class="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
     <h2 class="text-lg font-extrabold text-blue-950">{conteudo.channelsTitle}</h2>
-    <p class="mt-1 text-sm text-slate-600">{conteudo.channelsSub}</p>
-
     <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-      {canais.map((canal) => (
-        <a
-          href={canal.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center transition hover:border-amber-400 hover:bg-amber-50"
-        >
-          <p class="text-xs font-bold uppercase tracking-wide text-blue-900">{canal.rede}</p>
-          <p class="mt-0.5 text-sm font-semibold text-slate-700">{canal.arroba}</p>
-        </a>
-      ))}
+      {canais.map((c) => <a href={c[2]} target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-200 bg-slate-50 p-3 text-center hover:border-amber-400 hover:bg-amber-50"><p class="text-xs font-bold uppercase tracking-wide text-blue-900">{c[0]}</p><p class="mt-0.5 text-sm font-semibold text-slate-700">{c[1]}</p></a>)}
     </div>
   </section>
-
-  <!-- Chamada Final para Contato -->
   <section class="mt-10 rounded-2xl border-2 border-amber-400 bg-blue-950 p-6 text-center text-white shadow-sm sm:p-8">
     <h2 class="text-xl font-extrabold sm:text-2xl">{conteudo.ctaTitle}</h2>
     <p class="mx-auto mt-2 max-w-xl text-sm text-blue-100">{conteudo.ctaDesc}</p>
-
     <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="w-full rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-blue-950 shadow-sm transition hover:bg-amber-300 sm:w-auto"
-      >
-        {conteudo.ctaWhats}
-      </a>
-      <a
-        href={`mailto:${dadosComerciais.email}?subject=${encodeURIComponent('Parceria Comercial — Dicas Rio')}`}
-        class="w-full rounded-xl border border-blue-700 bg-blue-900 px-6 py-3.5 text-sm font-bold text-white transition hover:bg-blue-800 sm:w-auto"
-      >
-        {conteudo.ctaEmail} ({dadosComerciais.email})
-      </a>
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="w-full rounded-xl bg-amber-400 px-6 py-3.5 text-sm font-extrabold text-blue-950 hover:bg-amber-300 sm:w-auto">{conteudo.whats}</a>
+      <a href={mailUrl} class="w-full rounded-xl border border-blue-700 bg-blue-900 px-6 py-3.5 text-sm font-bold text-white hover:bg-blue-800 sm:w-auto">{conteudo.email} ({email})</a>
     </div>
   </section>
 </BaseLayout>
