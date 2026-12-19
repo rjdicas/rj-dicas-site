@@ -339,9 +339,9 @@ const schema = {
     </aside>
   </section>
 
-  <div class="grid items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
-    <aside class="min-w-0 lg:sticky lg:top-24">
-      <div id="filtros-calendario" class="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
+  <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
+    <aside class="min-w-0 max-w-full lg:sticky lg:top-24">
+      <div id="filtros-calendario" class="flex max-w-full gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
         <div class="contents lg:block lg:rounded-2xl lg:border lg:border-slate-200 lg:bg-white lg:p-4 lg:shadow-sm">
           <h2 class="mb-2 hidden text-sm font-extrabold text-blue-950 lg:block">{rn.quando}</h2>
           <div class="contents lg:flex lg:flex-col lg:gap-2">
@@ -370,7 +370,7 @@ const schema = {
       </div>
     </aside>
 
-    <div class="min-w-0">
+    <div class="min-w-0 max-w-full">
   {destaque && (
     <section data-evento data-local={destaque.local || ''} data-data={destaque.data} data-gratis={String(Boolean(destaque.gratis))} data-acessivel={String(Boolean(destaque.acessivel))} data-criancas={String(Boolean(destaque.criancas))} class="mb-6 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
       <p class="text-[11px] font-extrabold uppercase tracking-wide text-amber-700">{t.destaque}</p>
@@ -386,9 +386,9 @@ const schema = {
     {diasComEventos.map((dia) => (
       <section data-dia-secao={dia} class="mb-8">
         <h2 class="mb-3 text-xl font-extrabold capitalize text-blue-950">{tituloDia(dia)}</h2>
-        <div class="grid gap-3 md:grid-cols-2">
+        <div class="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
         {eventos.filter((e) => !e.destaque && e.data === dia).map((e) => (
-          <article data-evento data-local={e.local || ''} data-data={e.data} data-gratis={String(Boolean(e.gratis))} data-acessivel={String(Boolean(e.acessivel))} data-criancas={String(Boolean(e.criancas))} class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <article data-evento data-local={e.local || ''} data-data={e.data} data-gratis={String(Boolean(e.gratis))} data-acessivel={String(Boolean(e.acessivel))} data-criancas={String(Boolean(e.criancas))} class="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <h3 class="font-extrabold leading-snug text-blue-950 [overflow-wrap:anywhere]">{e.hora ? `${e.hora} · ` : ''}{nomeEvento(e)}</h3>
             <p class="mt-1 text-sm leading-snug text-slate-600 [overflow-wrap:anywhere]">{[e.local, precoEvento(e)].filter(Boolean).join(' · ')}</p>
             {(e.gratis || e.acessivel || e.criancas) && (
