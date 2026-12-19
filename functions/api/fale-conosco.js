@@ -163,7 +163,8 @@ export async function onRequestPost({ request, env }) {
 
   const resultado = await resposta.json().catch(() => ({}));
   if (!resposta.ok || resultado.success === false) {
-    return json({ ok: false, erro: 'envio' }, 502);
+    const detalhe = Array.isArray(resultado.errors) && resultado.errors[0] ? resultado.errors[0] : null;
+    return json({ ok: false, erro: 'envio', codigo: detalhe?.code || resposta.status, detalhe: detalhe?.message || null }, 502);
   }
   return json({ ok: true });
 }
