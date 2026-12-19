@@ -188,11 +188,12 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
     <!-- Google Analytics 4 (GA4) — medição de visitas -->
     <!-- O Analytics só passa a registrar depois que o visitante aceita os cookies no aviso. -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KPHC8NK1FX"></script>
-    <script>
+    <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
+      window.gtag = gtag;
       gtag('js', new Date());
       gtag('consent', 'default', { analytics_storage: 'denied' });
       gtag('config', 'G-KPHC8NK1FX');
@@ -543,6 +544,58 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
           fecharIdioma();
           fechar();
           if (idiomaAberto && botaoIdioma) botaoIdioma.focus();
+        });
+      })();
+    </script>
+    <script is:inline>
+      // Medição de cliques importantes no GA4: afiliados, WhatsApp e
+      // Mídia Kit. Só dispara se o visitante aceitou os cookies
+      // (consent mode); sem aceite, nada é enviado.
+      (function () {
+        function podeMedir() {
+          return typeof window.gtag === 'function' &&
+            localStorage.getItem('dicasrio-cookies') === 'aceito';
+        }
+        function slugDoGuia() {
+          var partes = window.location.pathname.split('/').filter(Boolean);
+          var idiomas = ['en', 'es', 'fr', 'ja', 'zh'];
+          if (partes.length && idiomas.indexOf(partes[0]) !== -1) partes.shift();
+          return partes.length ? partes[partes.length - 1] : '';
+        }
+        document.addEventListener('click', function (evento) {
+          if (!podeMedir()) return;
+          var link = evento.target.closest ? evento.target.closest('a[href]') : null;
+          if (!link) return;
+          var destino = link.href || '';
+          var comum = {
+            guide_slug: slugDoGuia(),
+            page_path: window.location.pathname,
+            destination_url: destino.slice(0, 100),
+            link_text: (link.textContent || '').trim().slice(0, 100),
+          };
+          var ehAfiliado = link.hasAttribute('data-afiliado') ||
+            (link.rel || '').indexOf('sponsored') !== -1;
+          if (ehAfiliado) {
+            var parceiro = link.getAttribute('data-parceiro') || '';
+            if (!parceiro) {
+              try { parceiro = new URL(destino).hostname; } catch (e) { parceiro = ''; }
+            }
+            window.gtag('event', 'affiliate_click', Object.assign({}, comum, {
+              partner: parceiro,
+              item_name: (link.getAttribute('data-item') || '').slice(0, 100),
+            }));
+            return;
+          }
+          if (destino.indexOf('wa.me/') !== -1 ||
+              destino.indexOf('whatsapp.com/channel/') !== -1) {
+            window.gtag('event', 'whatsapp_click', Object.assign({}, comum, {
+              link_type: destino.indexOf('/channel/') !== -1 ? 'canal' : 'contato',
+            }));
+            return;
+          }
+          if (destino.indexOf('/midia-kit') !== -1) {
+            window.gtag('event', 'midia_kit_click', comum);
+          }
         });
       })();
     </script>
