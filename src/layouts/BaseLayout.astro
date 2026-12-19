@@ -188,11 +188,12 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
     <!-- Google Analytics 4 (GA4) — medição de visitas -->
     <!-- O Analytics só passa a registrar depois que o visitante aceita os cookies no aviso. -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KPHC8NK1FX"></script>
-    <script>
+    <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         dataLayer.push(arguments);
       }
+      window.gtag = gtag;
       gtag('js', new Date());
       gtag('consent', 'default', { analytics_storage: 'denied' });
       gtag('config', 'G-KPHC8NK1FX');
@@ -552,7 +553,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
       // (consent mode); sem aceite, nada é enviado.
       (function () {
         function podeMedir() {
-          return typeof gtag === 'function' &&
+          return typeof window.gtag === 'function' &&
             localStorage.getItem('dicasrio-cookies') === 'aceito';
         }
         function slugDoGuia() {
@@ -579,7 +580,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
             if (!parceiro) {
               try { parceiro = new URL(destino).hostname; } catch (e) { parceiro = ''; }
             }
-            gtag('event', 'affiliate_click', Object.assign({}, comum, {
+            window.gtag('event', 'affiliate_click', Object.assign({}, comum, {
               partner: parceiro,
               item_name: (link.getAttribute('data-item') || '').slice(0, 100),
             }));
@@ -587,13 +588,13 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
           }
           if (destino.indexOf('wa.me/') !== -1 ||
               destino.indexOf('whatsapp.com/channel/') !== -1) {
-            gtag('event', 'whatsapp_click', Object.assign({}, comum, {
+            window.gtag('event', 'whatsapp_click', Object.assign({}, comum, {
               link_type: destino.indexOf('/channel/') !== -1 ? 'canal' : 'contato',
             }));
             return;
           }
           if (destino.indexOf('/midia-kit') !== -1) {
-            gtag('event', 'midia_kit_click', comum);
+            window.gtag('event', 'midia_kit_click', comum);
           }
         });
       })();
