@@ -1,6 +1,7 @@
 ---
 // Páginas institucionais (Sobre/Contato/Privacidade/Termos) nos 6 idiomas.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import FormularioContato from './FormularioContato.astro';
 
 interface Props { lang?: string; pagina: 'sobre' | 'contato' | 'privacidade' | 'termos' }
 const { lang = 'pt', pagina } = Astro.props;
@@ -1291,6 +1292,8 @@ const c = (CONTEUDO[lang] ?? CONTEUDO.pt)[pagina];
         )}
       </div>
     ))}
+
+    {pagina === 'contato' && <FormularioContato lang={lang} />}
 
     <div class="mt-8 rounded-2xl bg-slate-50 p-4">
       <h2 class="text-sm font-extrabold text-blue-950">{canais.titulo}</h2>
