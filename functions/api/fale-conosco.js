@@ -1,5 +1,6 @@
 // Fale Conosco: recebe o formulário da página de Contato e manda e-mail para
-// o destino verificado (CONTACT_TO_EMAIL) via Cloudflare Email Sending (REST).
+// o destino verificado (CONTACT_TO_EMAIL=contato@dicasrio.com.br) via
+// Cloudflare Email Sending (REST).
 //
 // Por que REST e não binding: o site é Cloudflare Pages, e Pages
 // Functions não têm o binding send_email (só Workers têm). A REST
