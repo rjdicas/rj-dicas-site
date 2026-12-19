@@ -4,18 +4,18 @@
 // com o link Contato). Envio para /api/fale-conosco (Pages
 // Function), que manda e-mail para contato@dicasrio.com.br via
 // Cloudflare Email Sending, com reply-to da pessoa. Sem os secrets
-// na Cloudflare, a function responde 503 e o formulário mostra o
-// e-mail direto como alternativa.
+// na Cloudflare, a function responde 503 e o formulário pede
+// para tentar de novo.
 interface Props { lang?: string }
 const { lang = 'pt' } = Astro.props;
 
 const TEXTOS: Record<string, Record<string, string>> = {
-  pt: { botao: 'Fale Conosco', titulo: 'Fale Conosco', intro: 'Sugestão, parceria ou outra coisa? Escreva aqui que a gente responde pelo seu e-mail.', nome: 'Nome', email: 'E-mail', assunto: 'Assunto', sugestao: 'Sugestão', parceria: 'Parceria', outros: 'Outros', mensagem: 'Mensagem', enviar: 'Enviar mensagem', enviando: 'Enviando…', sucesso: 'Mensagem enviada! Obrigado pelo contato, respondemos pelo seu e-mail.', erro: 'Não consegui enviar agora. Tente de novo ou escreva direto para', fechar: 'Fechar', direto: 'Ou escreva direto para' },
-  en: { botao: 'Contact us', titulo: 'Contact us', intro: 'A suggestion, a partnership or something else? Write here and we will reply to your email.', nome: 'Name', email: 'Email', assunto: 'Subject', sugestao: 'Suggestion', parceria: 'Partnership', outros: 'Other', mensagem: 'Message', enviar: 'Send message', enviando: 'Sending…', sucesso: 'Message sent! Thanks for getting in touch, we will reply by email.', erro: 'I could not send it right now. Try again or write directly to', fechar: 'Close', direto: 'Or write directly to' },
-  es: { botao: 'Contáctanos', titulo: 'Contáctanos', intro: '¿Una sugerencia, una alianza u otra cosa? Escribe aquí y te respondemos por correo.', nome: 'Nombre', email: 'Correo', assunto: 'Asunto', sugestao: 'Sugerencia', parceria: 'Alianza', outros: 'Otros', mensagem: 'Mensaje', enviar: 'Enviar mensaje', enviando: 'Enviando…', sucesso: '¡Mensaje enviado! Gracias por escribirnos, te respondemos por correo.', erro: 'No pude enviarlo ahora. Inténtalo de nuevo o escribe directo a', fechar: 'Cerrar', direto: 'O escribe directo a' },
-  fr: { botao: 'Contactez-nous', titulo: 'Contactez-nous', intro: "Une suggestion, un partenariat ou autre chose ? Écrivez ici, nous répondrons par e-mail.", nome: 'Nom', email: 'E-mail', assunto: 'Sujet', sugestao: 'Suggestion', parceria: 'Partenariat', outros: 'Autre', mensagem: 'Message', enviar: 'Envoyer le message', enviando: 'Envoi…', sucesso: 'Message envoyé ! Merci, nous répondrons par e-mail.', erro: "L'envoi a échoué. Réessayez ou écrivez directement à", fechar: 'Fermer', direto: 'Ou écrivez directement à' },
-  ja: { botao: 'お問い合わせ', titulo: 'お問い合わせ', intro: '提案、提携、その他のご連絡はこちらからどうぞ。メールで返信します。', nome: 'お名前', email: 'メールアドレス', assunto: '件名', sugestao: '提案', parceria: '提携', outros: 'その他', mensagem: 'メッセージ', enviar: '送信する', enviando: '送信中…', sucesso: '送信しました。ありがとうございます。メールで返信します。', erro: '送信できませんでした。もう一度試すか、直接メールしてください：', fechar: '閉じる', direto: '直接メール：' },
-  zh: { botao: '联系我们', titulo: '联系我们', intro: '建议、合作或其他事项？请在此留言，我们会通过邮件回复。', nome: '姓名', email: '邮箱', assunto: '主题', sugestao: '建议', parceria: '合作', outros: '其他', mensagem: '留言', enviar: '发送留言', enviando: '发送中…', sucesso: '留言已发送！谢谢联系，我们会通过邮件回复。', erro: '暂时无法发送。请重试，或直接写信至', fechar: '关闭', direto: '或直接写信至' },
+  pt: { botao: 'Fale Conosco', titulo: 'Fale Conosco', intro: 'Sugestão, parceria ou outra coisa? Escreva aqui que a gente responde pelo seu e-mail.', nome: 'Nome', email: 'E-mail', assunto: 'Assunto', sugestao: 'Sugestão', parceria: 'Parceria', imprensa: 'Imprensa', outros: 'Outros', mensagem: 'Mensagem', enviar: 'Enviar mensagem', enviando: 'Enviando…', sucesso: 'Mensagem enviada! Obrigado pelo contato, respondemos pelo seu e-mail.', erro: 'Não consegui enviar agora. Tente de novo em alguns instantes.', fechar: 'Fechar' },
+  en: { botao: 'Contact us', titulo: 'Contact us', intro: 'A suggestion, a partnership or something else? Write here and we will reply to your email.', nome: 'Name', email: 'Email', assunto: 'Subject', sugestao: 'Suggestion', parceria: 'Partnership', imprensa: 'Press', outros: 'Other', mensagem: 'Message', enviar: 'Send message', enviando: 'Sending…', sucesso: 'Message sent! Thanks for getting in touch, we will reply by email.', erro: 'I could not send it right now. Please try again in a few moments.', fechar: 'Close' },
+  es: { botao: 'Contáctanos', titulo: 'Contáctanos', intro: '¿Una sugerencia, una alianza u otra cosa? Escribe aquí y te respondemos por correo.', nome: 'Nombre', email: 'Correo', assunto: 'Asunto', sugestao: 'Sugerencia', parceria: 'Alianza', imprensa: 'Prensa', outros: 'Otros', mensagem: 'Mensaje', enviar: 'Enviar mensaje', enviando: 'Enviando…', sucesso: '¡Mensaje enviado! Gracias por escribirnos, te respondemos por correo.', erro: 'No pude enviarlo ahora. Inténtalo de nuevo en unos instantes.', fechar: 'Cerrar' },
+  fr: { botao: 'Contactez-nous', titulo: 'Contactez-nous', intro: "Une suggestion, un partenariat ou autre chose ? Écrivez ici, nous répondrons par e-mail.", nome: 'Nom', email: 'E-mail', assunto: 'Sujet', sugestao: 'Suggestion', parceria: 'Partenariat', imprensa: 'Presse', outros: 'Autre', mensagem: 'Message', enviar: 'Envoyer le message', enviando: 'Envoi…', sucesso: 'Message envoyé ! Merci, nous répondrons par e-mail.', erro: "L'envoi a échoué. Réessayez dans quelques instants.", fechar: 'Fermer' },
+  ja: { botao: 'お問い合わせ', titulo: 'お問い合わせ', intro: '提案、提携、その他のご連絡はこちらからどうぞ。メールで返信します。', nome: 'お名前', email: 'メールアドレス', assunto: '件名', sugestao: '提案', parceria: '提携', imprensa: '取材', outros: 'その他', mensagem: 'メッセージ', enviar: '送信する', enviando: '送信中…', sucesso: '送信しました。ありがとうございます。メールで返信します。', erro: '送信できませんでした。少し時間をおいてもう一度お試しください。', fechar: '閉じる' },
+  zh: { botao: '联系我们', titulo: '联系我们', intro: '建议、合作或其他事项？请在此留言，我们会通过邮件回复。', nome: '姓名', email: '邮箱', assunto: '主题', sugestao: '建议', parceria: '合作', imprensa: '媒体', outros: '其他', mensagem: '留言', enviar: '发送留言', enviando: '发送中…', sucesso: '留言已发送！谢谢联系，我们会通过邮件回复。', erro: '暂时无法发送。请稍后再试。', fechar: '关闭' },
 };
 const t = TEXTOS[lang] ?? TEXTOS.pt;
 ---
@@ -43,6 +43,7 @@ const t = TEXTOS[lang] ?? TEXTOS.pt;
         class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base font-normal text-slate-900 outline-none transition focus:border-amber-500 focus:ring-2 focus:ring-amber-200">
         <option value="sugestao">{t.sugestao}</option>
         <option value="parceria">{t.parceria}</option>
+        <option value="imprensa">{t.imprensa}</option>
         <option value="outros">{t.outros}</option>
       </select>
     </label>
@@ -68,10 +69,6 @@ const t = TEXTOS[lang] ?? TEXTOS.pt;
       {t.enviar}
     </button>
 
-    <p class="mt-4 text-xs text-slate-500">
-      {t.direto}
-      <a href="mailto:contato@dicasrio.com.br" class="font-bold text-blue-900 underline hover:text-amber-600">contato@dicasrio.com.br</a>
-    </p>
   </form>
 </section>
 
@@ -119,7 +116,7 @@ const t = TEXTOS[lang] ?? TEXTOS.pt;
           });
         })
         .catch(function () {
-          mostrarStatus(erro + ' contato@dicasrio.com.br', false);
+          mostrarStatus(erro, false);
         })
         .finally(function () {
           botaoEnviar.disabled = false;
