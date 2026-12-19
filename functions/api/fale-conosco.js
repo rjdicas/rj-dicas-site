@@ -151,7 +151,7 @@ export async function onRequestPost({ request, env }) {
         body: JSON.stringify({
           from: { address: remetente, name: 'Dicas Rio — Fale Conosco' },
           to: destino,
-          reply_to: { address: email, name: nome },
+          reply_to: email,
           subject: `[Fale Conosco] ${ASSUNTOS[assunto]} — ${nome}`,
           text: textoEmail,
         }),
