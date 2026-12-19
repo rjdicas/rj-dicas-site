@@ -34,6 +34,7 @@
 const ASSUNTOS = {
   sugestao: 'Sugestão',
   parceria: 'Parceria',
+  imprensa: 'Imprensa',
   outros: 'Outros',
 };
 const EMAIL_VALIDO = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
