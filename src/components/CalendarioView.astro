@@ -291,13 +291,13 @@ const eventosAgenda = eventos
 
 // Previsão do tempo (Open-Meteo, grátis e sem chave), só Rio de Janeiro:
 // hoje em destaque + próximos 6 dias compactos, para planejar o evento.
-const rotulosTempo: Record<string, { titulo: string; carregando: string; chuva: string; fonte: string; condicoes: Record<string, string> }> = {
-  pt: { titulo: 'Tempo no Rio', carregando: 'Carregando previsão…', chuva: 'chuva', fonte: 'Fonte: Open-Meteo', condicoes: { limpo: 'Céu limpo', quaseLimpo: 'Quase limpo', parcial: 'Parcialmente nublado', nublado: 'Nublado', nevoa: 'Névoa', garoa: 'Garoa', chuvaLeve: 'Chuva leve', chuva: 'Chuva', chuvaForte: 'Chuva forte', pancadas: 'Pancadas de chuva', trovoada: 'Trovoada' } },
-  en: { titulo: 'Rio weather', carregando: 'Loading forecast…', chuva: 'rain', fonte: 'Source: Open-Meteo', condicoes: { limpo: 'Clear sky', quaseLimpo: 'Mostly clear', parcial: 'Partly cloudy', nublado: 'Overcast', nevoa: 'Fog', garoa: 'Drizzle', chuvaLeve: 'Light rain', chuva: 'Rain', chuvaForte: 'Heavy rain', pancadas: 'Rain showers', trovoada: 'Thunderstorm' } },
-  es: { titulo: 'Tiempo en Río', carregando: 'Cargando pronóstico…', chuva: 'lluvia', fonte: 'Fuente: Open-Meteo', condicoes: { limpo: 'Cielo despejado', quaseLimpo: 'Casi despejado', parcial: 'Parcialmente nublado', nublado: 'Nublado', nevoa: 'Niebla', garoa: 'Llovizna', chuvaLeve: 'Lluvia leve', chuva: 'Lluvia', chuvaForte: 'Lluvia fuerte', pancadas: 'Chubascos', trovoada: 'Tormenta' } },
-  fr: { titulo: 'Météo à Rio', carregando: 'Chargement des prévisions…', chuva: 'pluie', fonte: 'Source : Open-Meteo', condicoes: { limpo: 'Ciel dégagé', quaseLimpo: 'Plutôt dégagé', parcial: 'Partiellement nuageux', nublado: 'Couvert', nevoa: 'Brouillard', garoa: 'Bruine', chuvaLeve: 'Pluie légère', chuva: 'Pluie', chuvaForte: 'Forte pluie', pancadas: 'Averses', trovoada: 'Orage' } },
-  ja: { titulo: 'リオの天気', carregando: '天気予報を読み込み中…', chuva: '降水', fonte: '出典：Open-Meteo', condicoes: { limpo: '快晴', quaseLimpo: 'ほぼ晴れ', parcial: '晴れ時々曇り', nublado: '曇り', nevoa: '霧', garoa: '霧雨', chuvaLeve: '弱い雨', chuva: '雨', chuvaForte: '強い雨', pancadas: 'にわか雨', trovoada: '雷雨' } },
-  zh: { titulo: '里约天气', carregando: '正在加载天气预报…', chuva: '降雨', fonte: '来源：Open-Meteo', condicoes: { limpo: '晴空', quaseLimpo: '基本晴朗', parcial: '局部多云', nublado: '阴天', nevoa: '雾', garoa: '毛毛雨', chuvaLeve: '小雨', chuva: '雨', chuvaForte: '大雨', pancadas: '阵雨', trovoada: '雷暴' } },
+const rotulosTempo: Record<string, { titulo: string; carregando: string; chuva: string; fonte: string; ampliar: string; fechar: string; vento: string; uv: string; nascer: string; porDoSol: string; condicoes: Record<string, string> }> = {
+  pt: { titulo: 'Tempo no Rio', ampliar: 'Ver previsão ampliada de 7 dias', fechar: 'Fechar', vento: 'vento até', uv: 'UV máx.', nascer: 'nascer do sol', porDoSol: 'pôr do sol', carregando: 'Carregando previsão…', chuva: 'chuva', fonte: 'Fonte: Open-Meteo', condicoes: { limpo: 'Céu limpo', quaseLimpo: 'Quase limpo', parcial: 'Parcialmente nublado', nublado: 'Nublado', nevoa: 'Névoa', garoa: 'Garoa', chuvaLeve: 'Chuva leve', chuva: 'Chuva', chuvaForte: 'Chuva forte', pancadas: 'Pancadas de chuva', trovoada: 'Trovoada' } },
+  en: { titulo: 'Rio weather', ampliar: 'View enlarged 7-day forecast', fechar: 'Close', vento: 'wind up to', uv: 'max UV', nascer: 'sunrise', porDoSol: 'sunset', carregando: 'Loading forecast…', chuva: 'rain', fonte: 'Source: Open-Meteo', condicoes: { limpo: 'Clear sky', quaseLimpo: 'Mostly clear', parcial: 'Partly cloudy', nublado: 'Overcast', nevoa: 'Fog', garoa: 'Drizzle', chuvaLeve: 'Light rain', chuva: 'Rain', chuvaForte: 'Heavy rain', pancadas: 'Rain showers', trovoada: 'Thunderstorm' } },
+  es: { titulo: 'Tiempo en Río', ampliar: 'Ver pronóstico ampliado de 7 días', fechar: 'Cerrar', vento: 'viento hasta', uv: 'UV máx.', nascer: 'amanecer', porDoSol: 'atardecer', carregando: 'Cargando pronóstico…', chuva: 'lluvia', fonte: 'Fuente: Open-Meteo', condicoes: { limpo: 'Cielo despejado', quaseLimpo: 'Casi despejado', parcial: 'Parcialmente nublado', nublado: 'Nublado', nevoa: 'Niebla', garoa: 'Llovizna', chuvaLeve: 'Lluvia leve', chuva: 'Lluvia', chuvaForte: 'Lluvia fuerte', pancadas: 'Chubascos', trovoada: 'Tormenta' } },
+  fr: { titulo: 'Météo à Rio', ampliar: 'Voir les prévisions détaillées sur 7 jours', fechar: 'Fermer', vento: 'vent jusqu’à', uv: 'UV max', nascer: 'lever du soleil', porDoSol: 'coucher du soleil', carregando: 'Chargement des prévisions…', chuva: 'pluie', fonte: 'Source : Open-Meteo', condicoes: { limpo: 'Ciel dégagé', quaseLimpo: 'Plutôt dégagé', parcial: 'Partiellement nuageux', nublado: 'Couvert', nevoa: 'Brouillard', garoa: 'Bruine', chuvaLeve: 'Pluie légère', chuva: 'Pluie', chuvaForte: 'Forte pluie', pancadas: 'Averses', trovoada: 'Orage' } },
+  ja: { titulo: 'リオの天気', ampliar: '7日間の天気予報を拡大表示', fechar: '閉じる', vento: '最大風速', uv: '最大UV', nascer: '日の出', porDoSol: '日の入り', carregando: '天気予報を読み込み中…', chuva: '降水', fonte: '出典：Open-Meteo', condicoes: { limpo: '快晴', quaseLimpo: 'ほぼ晴れ', parcial: '晴れ時々曇り', nublado: '曇り', nevoa: '霧', garoa: '霧雨', chuvaLeve: '弱い雨', chuva: '雨', chuvaForte: '強い雨', pancadas: 'にわか雨', trovoada: '雷雨' } },
+  zh: { titulo: '里约天气', ampliar: '查看放大的7天天气预报', fechar: '关闭', vento: '最大风速', uv: '最高紫外线', nascer: '日出', porDoSol: '日落', carregando: '正在加载天气预报…', chuva: '降雨', fonte: '来源：Open-Meteo', condicoes: { limpo: '晴空', quaseLimpo: '基本晴朗', parcial: '局部多云', nublado: '阴天', nevoa: '雾', garoa: '毛毛雨', chuvaLeve: '小雨', chuva: '雨', chuvaForte: '大雨', pancadas: '阵雨', trovoada: '雷暴' } },
 };
 const rt = rotulosTempo[lang] ?? rotulosTempo.pt;
 
@@ -323,7 +323,7 @@ const schema = {
       <p class="mt-1 text-sm text-slate-600">{t.sub}</p>
     </div>
     <aside id="tempo-rio" data-lang={lang} data-rotulos={JSON.stringify(rt)} aria-label={rt.titulo}
-      class="relative hidden shrink-0 flex-col justify-center bg-transparent px-0 py-1 text-blue-950 md:flex md:w-[calc((100%_-_12px)/2)] md:self-end lg:w-[calc((100%_-_286px)/2)]">
+      class="relative flex w-full shrink-0 flex-col justify-center bg-transparent px-0 py-1 text-blue-950 md:w-[calc((100%_-_12px)/2)] md:self-end lg:w-[calc((100%_-_286px)/2)]">
       <div class="relative flex items-center justify-between gap-2 leading-none">
         <h2 class="flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-amber-600">
           <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -332,12 +332,22 @@ const schema = {
         <a href="https://open-meteo.com/" target="_blank" rel="noopener" class="text-[9px] font-semibold text-slate-400 transition hover:text-amber-600">{rt.fonte}</a>
       </div>
       <p id="tempo-carregando" class="relative mt-2 text-xs font-semibold text-slate-500">{rt.carregando}</p>
-      <div class="relative mt-1.5 flex items-center gap-2 xl:gap-3">
-        <div id="tempo-hoje" class="hidden shrink-0 items-center gap-2"></div>
-        <div id="tempo-dias" class="hidden min-w-0 flex-1 grid-cols-6 text-center"></div>
-      </div>
+      <button id="tempo-abrir" type="button" disabled aria-haspopup="dialog" aria-controls="tempo-popup" aria-label={rt.ampliar} title={rt.ampliar}
+        class="relative mt-1.5 hidden w-full min-w-0 cursor-pointer items-center gap-2 rounded-xl text-left transition hover:bg-amber-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 disabled:cursor-default xl:gap-3">
+        <span id="tempo-hoje" class="hidden shrink-0 items-center gap-2"></span>
+        <span id="tempo-dias" class="hidden min-w-0 flex-1 grid-cols-6 text-center"></span>
+      </button>
     </aside>
   </section>
+
+  <dialog id="tempo-popup" aria-labelledby="tempo-popup-titulo" class="m-auto max-h-[92dvh] w-[min(94vw,720px)] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-0 text-blue-950 shadow-2xl backdrop:bg-blue-950/60">
+    <div class="sticky top-0 flex items-center justify-between gap-4 border-b border-slate-100 bg-white/95 px-5 py-4 backdrop-blur sm:px-7">
+      <h2 id="tempo-popup-titulo" class="text-xl font-extrabold sm:text-2xl">{rt.titulo}</h2>
+      <button id="tempo-popup-fechar" type="button" aria-label={rt.fechar} title={rt.fechar} class="grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-full bg-slate-100 text-2xl leading-none transition hover:bg-amber-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">×</button>
+    </div>
+    <div id="tempo-popup-conteudo" class="px-5 py-4 sm:px-7 sm:py-5"></div>
+    <p class="px-5 pb-5 text-right text-[11px] font-semibold text-slate-400 sm:px-7"><a href="https://open-meteo.com/" target="_blank" rel="noopener" class="transition hover:text-amber-600">{rt.fonte}</a></p>
+  </dialog>
 
   <div class="grid min-w-0 grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
     <aside class="min-w-0 max-w-full lg:sticky lg:top-24">
@@ -690,15 +700,71 @@ const schema = {
       return '';
     };
     const graus = (v: number) => Math.round(v) + '°';
+    // Consenso de 3 modelos (ECMWF + GFS + UKMO): o modelo padrão sozinho
+    // não viu a tempestade de 19/12/2026 (previu garoa). Números por mediana;
+    // condição pela severidade mediana, rebaixada se a chuva mediana for pouca
+    // (ex.: UKMO marca trovoada até com 0,2 mm — sozinho não vira trovoada).
+    const modelos = ['ecmwf_ifs025', 'gfs_seamless', 'ukmo_seamless'];
+    const mediana = (valores: (number | null | undefined)[]) => {
+      const validos = valores.filter((v): v is number => v != null && Number.isFinite(v)).sort((a, b) => a - b);
+      if (!validos.length) return null;
+      const meio = Math.floor(validos.length / 2);
+      return validos.length % 2 ? validos[meio] : (validos[meio - 1] + validos[meio]) / 2;
+    };
+    const severidade = (codigo: number) => {
+      if (codigo >= 96) return 15;
+      if (codigo >= 95) return 14;
+      if (codigo === 82) return 13;
+      if (codigo === 65) return 12;
+      if (codigo === 81) return 11;
+      if (codigo === 63 || codigo === 66 || codigo === 67) return 10;
+      if (codigo === 80) return 9;
+      if (codigo === 61) return 8;
+      if (codigo === 55 || codigo === 57) return 7;
+      if (codigo === 53) return 6;
+      if (codigo >= 51) return 5;
+      if (codigo === 45 || codigo === 48) return 4;
+      if (codigo === 3) return 3;
+      if (codigo === 2) return 2;
+      if (codigo === 1) return 1;
+      return 0;
+    };
+    const codigoDaSeveridade = [0, 1, 2, 3, 45, 51, 53, 55, 61, 80, 63, 81, 65, 82, 95, 95];
+    const consensoDiario = (bruto: any) => {
+      const campo = (nome: string, idx: number) => modelos.map((m) => bruto[nome + '_' + m]?.[idx]);
+      const numerico = (nome: string) => bruto.time.map((_: string, idx: number) => mediana(campo(nome, idx)));
+      const chuvaMm = numerico('precipitation_sum').map((v: number | null) => v == null ? null : Math.max(0, v));
+      return {
+        time: bruto.time,
+        weather_code: bruto.time.map((_: string, idx: number) => {
+          let sev = mediana(campo('weather_code', idx).map((c: number | null) => c == null ? null : severidade(c))) ?? 3;
+          const mm = chuvaMm[idx] ?? 0;
+          if (mm < 0.2) sev = Math.min(sev, 5);
+          else if (mm < 0.5) sev = Math.min(sev, 7);
+          else if (mm < 1) sev = Math.min(sev, 9);
+          else if (mm < 2.5 && sev >= 12 && sev <= 13) sev = 11;
+          return codigoDaSeveridade[Math.round(sev)];
+        }),
+        temperature_2m_max: numerico('temperature_2m_max'),
+        temperature_2m_min: numerico('temperature_2m_min'),
+        precipitation_probability_max: numerico('precipitation_probability_max'),
+        precipitation_sum: chuvaMm,
+        wind_speed_10m_max: numerico('wind_speed_10m_max'),
+        uv_index_max: numerico('uv_index_max'),
+        sunrise: bruto.time.map((_: string, idx: number) => campo('sunrise', idx).find(Boolean)),
+        sunset: bruto.time.map((_: string, idx: number) => campo('sunset', idx).find(Boolean)),
+      };
+    };
     const url = 'https://api.open-meteo.com/v1/forecast?latitude=-22.9068&longitude=-43.1729'
       + '&current=temperature_2m,weather_code,is_day'
-      + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
+      + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max,sunrise,sunset'
+      + '&models=' + modelos.join(',')
       + '&timezone=America%2FSao_Paulo&forecast_days=7';
     fetch(url)
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then((d) => {
-        const diario = d.daily;
-        if (!diario?.time?.length) throw new Error('sem dados');
+        if (!d.daily?.time?.length) throw new Error('sem dados');
+        const diario = consensoDiario(d.daily);
         const hojeEl = document.getElementById('tempo-hoje');
         const diasEl = document.getElementById('tempo-dias');
         const carregando = document.getElementById('tempo-carregando');
@@ -727,6 +793,45 @@ const schema = {
         }).join('');
         diasEl.classList.remove('hidden');
         diasEl.classList.add('grid');
+        const abrir = document.getElementById('tempo-abrir') as HTMLButtonElement | null;
+        const popupTempo = document.getElementById('tempo-popup') as HTMLDialogElement | null;
+        const conteudoPopup = document.getElementById('tempo-popup-conteudo');
+        const fmtLongo = new Intl.DateTimeFormat(localesTempo[lang] || 'pt-BR', { weekday: 'long', day: 'numeric', month: 'short', timeZone: 'UTC' });
+        const hora = (iso?: string) => iso ? iso.slice(11, 16) : '';
+        if (conteudoPopup) {
+          conteudoPopup.innerHTML = diario.time.slice(0, 7).map((iso: string, idx: number) => {
+            const chuva = diario.precipitation_probability_max?.[idx];
+            const mm = diario.precipitation_sum?.[idx];
+            const vento = diario.wind_speed_10m_max?.[idx];
+            const uv = diario.uv_index_max?.[idx];
+            const detalhes = [
+              chuva != null ? gota + ' ' + chuva + '% ' + (rotulos.chuva || '') + (mm != null && mm > 0 ? ' · ' + mm.toFixed(1).replace('.', ',') + ' mm' : '') : '',
+              vento != null ? (rotulos.vento || '') + ' ' + Math.round(vento) + ' km/h' : '',
+              uv != null ? (rotulos.uv || '') + ' ' + Math.round(uv) : '',
+              diario.sunrise?.[idx] ? (rotulos.nascer || '') + ' ' + hora(diario.sunrise[idx]) : '',
+              diario.sunset?.[idx] ? (rotulos.porDoSol || '') + ' ' + hora(diario.sunset[idx]) : '',
+            ].filter(Boolean).join(' · ');
+            return '<article class="flex items-center gap-3 border-b border-slate-100 py-3 last:border-0 sm:gap-5">'
+              + '<span class="shrink-0">' + icone(diario.weather_code[idx], true, true) + '</span>'
+              + '<span class="min-w-0 flex-1"><span class="block truncate font-extrabold">' + (idx === 0 ? (hojeRotulo[lang] || hojeRotulo.pt) + ' · ' : '') + fmtLongo.format(new Date(iso + 'T12:00:00Z')).replace(/^./, (c: string) => c.toUpperCase()) + '</span>'
+              + '<span class="block text-sm font-semibold text-slate-600">' + textoCondicao(diario.weather_code[idx]) + (idx === 0 ? ' · ' + graus(d.current.temperature_2m) : '') + '</span>'
+              + (detalhes ? '<span class="mt-0.5 block text-xs font-semibold leading-relaxed text-slate-500">' + detalhes + '</span>' : '')
+              + '</span><span class="shrink-0 text-right"><span class="block text-2xl font-extrabold">' + graus(diario.temperature_2m_max[idx]) + '</span>'
+              + '<span class="block text-sm font-bold text-slate-400">' + graus(diario.temperature_2m_min[idx]) + '</span></span></article>';
+          }).join('');
+        }
+        if (abrir && popupTempo) {
+          abrir.disabled = false;
+          abrir.classList.remove('hidden');
+          abrir.classList.add('flex');
+          abrir.addEventListener('click', () => {
+            popupTempo.showModal();
+            document.getElementById('tempo-popup-fechar')?.focus();
+          });
+          document.getElementById('tempo-popup-fechar')?.addEventListener('click', () => popupTempo.close());
+          popupTempo.addEventListener('click', (evento) => { if (evento.target === popupTempo) popupTempo.close(); });
+          popupTempo.addEventListener('close', () => abrir.focus());
+        }
         carregando?.remove();
       })
       .catch(() => caixa.remove());
