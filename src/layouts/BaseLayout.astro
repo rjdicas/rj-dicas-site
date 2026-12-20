@@ -195,12 +195,14 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
       }
       window.gtag = gtag;
       gtag('js', new Date());
-      gtag('consent', 'default', { analytics_storage: 'denied' });
+      gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       gtag('config', 'G-KPHC8NK1FX');
       if (localStorage.getItem('dicasrio-cookies') === 'aceito') {
-        gtag('consent', 'update', { analytics_storage: 'granted' });
+        gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
       }
     </script>
+    <!-- Google AdSense — verificação de propriedade; sem blocos/Auto Ads por enquanto -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7860947965620382" crossorigin="anonymous"></script>
   </head>
   <body class="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased">
     {faixaSazonal.ativa && (
@@ -479,7 +481,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
         document.getElementById('cookies-aceitar').addEventListener('click', function () {
           localStorage.setItem('dicasrio-cookies', 'aceito');
           if (typeof gtag === 'function') {
-            gtag('consent', 'update', { analytics_storage: 'granted' });
+            gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
           }
           aviso.classList.add('hidden');
         });
