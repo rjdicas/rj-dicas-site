@@ -700,15 +700,71 @@ const schema = {
       return '';
     };
     const graus = (v: number) => Math.round(v) + '°';
+    // Consenso de 3 modelos (ECMWF + GFS + UKMO): o modelo padrão sozinho
+    // não viu a tempestade de 19/12/2026 (previu garoa). Números por mediana;
+    // condição pela severidade mediana, rebaixada se a chuva mediana for pouca
+    // (ex.: UKMO marca trovoada até com 0,2 mm — sozinho não vira trovoada).
+    const modelos = ['ecmwf_ifs025', 'gfs_seamless', 'ukmo_seamless'];
+    const mediana = (valores: (number | null | undefined)[]) => {
+      const validos = valores.filter((v): v is number => v != null && Number.isFinite(v)).sort((a, b) => a - b);
+      if (!validos.length) return null;
+      const meio = Math.floor(validos.length / 2);
+      return validos.length % 2 ? validos[meio] : (validos[meio - 1] + validos[meio]) / 2;
+    };
+    const severidade = (codigo: number) => {
+      if (codigo >= 96) return 15;
+      if (codigo >= 95) return 14;
+      if (codigo === 82) return 13;
+      if (codigo === 65) return 12;
+      if (codigo === 81) return 11;
+      if (codigo === 63 || codigo === 66 || codigo === 67) return 10;
+      if (codigo === 80) return 9;
+      if (codigo === 61) return 8;
+      if (codigo === 55 || codigo === 57) return 7;
+      if (codigo === 53) return 6;
+      if (codigo >= 51) return 5;
+      if (codigo === 45 || codigo === 48) return 4;
+      if (codigo === 3) return 3;
+      if (codigo === 2) return 2;
+      if (codigo === 1) return 1;
+      return 0;
+    };
+    const codigoDaSeveridade = [0, 1, 2, 3, 45, 51, 53, 55, 61, 80, 63, 81, 65, 82, 95, 95];
+    const consensoDiario = (bruto: any) => {
+      const campo = (nome: string, idx: number) => modelos.map((m) => bruto[nome + '_' + m]?.[idx]);
+      const numerico = (nome: string) => bruto.time.map((_: string, idx: number) => mediana(campo(nome, idx)));
+      const chuvaMm = numerico('precipitation_sum').map((v: number | null) => v == null ? null : Math.max(0, v));
+      return {
+        time: bruto.time,
+        weather_code: bruto.time.map((_: string, idx: number) => {
+          let sev = mediana(campo('weather_code', idx).map((c: number | null) => c == null ? null : severidade(c))) ?? 3;
+          const mm = chuvaMm[idx] ?? 0;
+          if (mm < 0.2) sev = Math.min(sev, 5);
+          else if (mm < 0.5) sev = Math.min(sev, 7);
+          else if (mm < 1) sev = Math.min(sev, 9);
+          else if (mm < 2.5 && sev >= 12 && sev <= 13) sev = 11;
+          return codigoDaSeveridade[Math.round(sev)];
+        }),
+        temperature_2m_max: numerico('temperature_2m_max'),
+        temperature_2m_min: numerico('temperature_2m_min'),
+        precipitation_probability_max: numerico('precipitation_probability_max'),
+        precipitation_sum: chuvaMm,
+        wind_speed_10m_max: numerico('wind_speed_10m_max'),
+        uv_index_max: numerico('uv_index_max'),
+        sunrise: bruto.time.map((_: string, idx: number) => campo('sunrise', idx).find(Boolean)),
+        sunset: bruto.time.map((_: string, idx: number) => campo('sunset', idx).find(Boolean)),
+      };
+    };
     const url = 'https://api.open-meteo.com/v1/forecast?latitude=-22.9068&longitude=-43.1729'
       + '&current=temperature_2m,weather_code,is_day'
       + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max,sunrise,sunset'
+      + '&models=' + modelos.join(',')
       + '&timezone=America%2FSao_Paulo&forecast_days=7';
     fetch(url)
       .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
       .then((d) => {
-        const diario = d.daily;
-        if (!diario?.time?.length) throw new Error('sem dados');
+        if (!d.daily?.time?.length) throw new Error('sem dados');
+        const diario = consensoDiario(d.daily);
         const hojeEl = document.getElementById('tempo-hoje');
         const diasEl = document.getElementById('tempo-dias');
         const carregando = document.getElementById('tempo-carregando');
