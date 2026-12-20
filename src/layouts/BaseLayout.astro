@@ -444,25 +444,25 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
     <!-- Aviso de cookies -->
     <div
       id="aviso-cookies"
-      class="fixed inset-x-0 bottom-0 z-50 hidden border-t border-slate-200 bg-white px-4 py-4 shadow-lg"
+      class="fixed inset-x-0 bottom-0 z-50 hidden border-t border-slate-200 bg-white px-4 py-4 shadow-lg lg:border-t-4 lg:border-amber-400 lg:bg-blue-950 lg:px-6 lg:py-5 lg:shadow-2xl"
     >
-      <div class="mx-auto flex max-w-4xl flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-sm leading-relaxed text-slate-700">
+      <div class="mx-auto flex max-w-4xl flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between lg:max-w-6xl lg:gap-6">
+        <p class="text-sm leading-relaxed text-slate-700 lg:text-base lg:text-slate-100">
           {cookies.texto}{' '}
-          <a href={`${prefixoLang}/politica-de-privacidade/`} class="font-semibold text-blue-900 underline">{cookies.saibaMais}</a>
+          <a href={`${prefixoLang}/politica-de-privacidade/`} class="font-semibold text-blue-900 underline lg:text-amber-400">{cookies.saibaMais}</a>
         </p>
         <div class="flex shrink-0 gap-2">
           <button
             id="cookies-recusar"
             type="button"
-            class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-100"
+            class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 hover:bg-slate-100 lg:border-slate-400 lg:bg-transparent lg:px-6 lg:py-2.5 lg:text-base lg:text-white lg:hover:bg-blue-900"
           >
             {cookies.recusar}
           </button>
           <button
             id="cookies-aceitar"
             type="button"
-            class="rounded-xl bg-blue-950 px-4 py-2 text-sm font-extrabold text-amber-400 hover:bg-blue-900"
+            class="rounded-xl bg-blue-950 px-4 py-2 text-sm font-extrabold text-amber-400 hover:bg-blue-900 lg:bg-amber-400 lg:px-6 lg:py-2.5 lg:text-base lg:text-blue-950 lg:hover:bg-amber-300"
           >
             {cookies.aceitar}
           </button>
