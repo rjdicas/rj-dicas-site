@@ -757,7 +757,7 @@ const schema = {
             ].filter(Boolean).join(' · ');
             return '<article class="flex items-center gap-3 border-b border-slate-100 py-3 last:border-0 sm:gap-5">'
               + '<span class="shrink-0">' + icone(diario.weather_code[idx], true, true) + '</span>'
-              + '<span class="min-w-0 flex-1"><span class="block truncate font-extrabold capitalize">' + (idx === 0 ? (hojeRotulo[lang] || hojeRotulo.pt) + ' · ' : '') + fmtLongo.format(new Date(iso + 'T12:00:00Z')) + '</span>'
+              + '<span class="min-w-0 flex-1"><span class="block truncate font-extrabold">' + (idx === 0 ? (hojeRotulo[lang] || hojeRotulo.pt) + ' · ' : '') + fmtLongo.format(new Date(iso + 'T12:00:00Z')).replace(/^./, (c: string) => c.toUpperCase()) + '</span>'
               + '<span class="block text-sm font-semibold text-slate-600">' + textoCondicao(diario.weather_code[idx]) + (idx === 0 ? ' · ' + graus(d.current.temperature_2m) : '') + '</span>'
               + (detalhes ? '<span class="mt-0.5 block text-xs font-semibold leading-relaxed text-slate-500">' + detalhes + '</span>' : '')
               + '</span><span class="shrink-0 text-right"><span class="block text-2xl font-extrabold">' + graus(diario.temperature_2m_max[idx]) + '</span>'
