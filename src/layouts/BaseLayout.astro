@@ -102,12 +102,12 @@ const rotuloWhatsapp = rotulosWhatsapp[lang];
 const prefixoLang = lang === 'pt' ? '' : `/${lang}`;
 
 const rotulosCookies: Record<Lang, { texto: string; saibaMais: string; recusar: string; aceitar: string }> = {
-  pt: { texto: 'Usamos cookies do Google Analytics para saber quais guias são mais lidos e melhorar o site. São dados agregados, que não identificam você. Você pode recusar — o site funciona do mesmo jeito.', saibaMais: 'Saiba mais', recusar: 'Recusar', aceitar: 'Aceitar' },
-  en: { texto: 'We use Google Analytics cookies to see which guides are read most and improve the site. The data is aggregated and does not identify you. You can decline — the site works just the same.', saibaMais: 'Learn more', recusar: 'Decline', aceitar: 'Accept' },
-  es: { texto: 'Usamos cookies de Google Analytics para saber qué guías se leen más y mejorar el sitio. Son datos agregados que no te identifican. Puedes rechazarlos: el sitio funciona igual.', saibaMais: 'Más información', recusar: 'Rechazar', aceitar: 'Aceptar' },
-  fr: { texto: "Nous utilisons les cookies de Google Analytics pour savoir quels guides sont les plus lus et améliorer le site. Ce sont des données agrégées qui ne vous identifient pas. Vous pouvez refuser : le site fonctionne de la même façon.", saibaMais: 'En savoir plus', recusar: 'Refuser', aceitar: 'Accepter' },
-  ja: { texto: '当サイトでは、よく読まれているガイドを把握して改善するためにGoogle AnalyticsのCookieを使用しています。データは集計されたもので、個人を特定するものではありません。拒否してもサイトは同じように利用できます。', saibaMais: '詳しく見る', recusar: '拒否する', aceitar: '同意する' },
-  zh: { texto: '我们使用 Google Analytics Cookie 来了解哪些指南最受欢迎并改进网站。数据为汇总数据，不会识别您的身份。您可以拒绝，网站照常使用。', saibaMais: '了解更多', recusar: '拒绝', aceitar: '接受' },
+  pt: { texto: 'Usamos cookies do Google Analytics para saber quais guias são mais lidos e melhorar o site. São dados agregados, que não identificam você.', saibaMais: 'Saiba mais', recusar: 'Recusar', aceitar: 'Aceitar' },
+  en: { texto: 'We use Google Analytics cookies to see which guides are read most and improve the site. The data is aggregated and does not identify you.', saibaMais: 'Learn more', recusar: 'Decline', aceitar: 'Accept' },
+  es: { texto: 'Usamos cookies de Google Analytics para saber qué guías se leen más y mejorar el sitio. Son datos agregados que no te identifican.', saibaMais: 'Más información', recusar: 'Rechazar', aceitar: 'Aceptar' },
+  fr: { texto: "Nous utilisons les cookies de Google Analytics pour savoir quels guides sont les plus lus et améliorer le site. Ce sont des données agrégées qui ne vous identifient pas.", saibaMais: 'En savoir plus', recusar: 'Refuser', aceitar: 'Accepter' },
+  ja: { texto: '当サイトでは、よく読まれているガイドを把握して改善するためにGoogle AnalyticsのCookieを使用しています。データは集計されたもので、個人を特定するものではありません。', saibaMais: '詳しく見る', recusar: '拒否する', aceitar: '同意する' },
+  zh: { texto: '我们使用 Google Analytics Cookie 来了解哪些指南最受欢迎并改进网站。数据为汇总数据，不会识别您的身份。', saibaMais: '了解更多', recusar: '拒绝', aceitar: '接受' },
 };
 const cookies = rotulosCookies[lang];
 
