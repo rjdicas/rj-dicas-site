@@ -117,7 +117,7 @@ const rotulosProdutos: Record<
   }
 > = {
   pt: {
-    titulo: 'Para aproveitar o passeio',
+    titulo: 'Para aproveitar melhor o passeio',
     tituloProdutos: 'Produtos indispensáveis pra esse programa',
     tituloPasseios: 'Melhore seu passeio com essas opções!',
     tituloHoteis: 'Reserve sua hospedagem',
@@ -195,7 +195,7 @@ const rotulosPrecos: Record<Lang, (data: string) => string> = {
 // só passeios (GetYourGuide) -> "Melhore seu passeio...";
 // só hotéis (Trivago via Awin) -> "Reserve sua hospedagem";
 // só produtos (Mercado Livre, Amazon...) -> "Produtos indispensáveis...";
-// misturado -> título genérico "Para aproveitar o passeio".
+// misturado -> título genérico "Para aproveitar melhor o passeio".
 const soPasseios = (dica.data.afiliados ?? []).every(
   (item) => item.parceiro === 'getyourguide',
 );
