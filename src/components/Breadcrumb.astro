@@ -1,0 +1,52 @@
+---
+// Breadcrumb compartilhado: Início › página atual (visual + JSON-LD),
+// no mesmo padrão visual dos guias (DicaView).
+interface Props {
+  lang?: string;
+  atual: string;
+  classe?: string;
+}
+const { lang = 'pt', atual, classe = '' } = Astro.props;
+const rotulosInicio: Record<string, string> = {
+  pt: 'Início',
+  en: 'Home',
+  es: 'Inicio',
+  fr: 'Accueil',
+  ja: 'ホーム',
+  zh: '首页',
+};
+const inicio = rotulosInicio[lang] ?? rotulosInicio.pt;
+const prefixo = lang === 'pt' ? '' : `/${lang}`;
+const caminhoAtual = Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const schemaBreadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: inicio,
+      item: `https://dicasrio.com.br${prefixo}/`,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name: atual,
+      item: `https://dicasrio.com.br${caminhoAtual}`,
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schemaBreadcrumb)} />
+<nav aria-label="breadcrumb" class={`mb-3 text-xs font-semibold text-slate-500 ${classe}`}>
+  <ol class="flex flex-wrap items-center gap-1.5">
+    <li>
+      <a href={`${prefixo}/`} class="transition hover:text-sky-800 hover:underline">{inicio}</a>
+    </li>
+    <li aria-hidden="true">›</li>
+    <li aria-current="page" class="text-slate-700">{atual}</li>
+  </ol>
+</nav>

@@ -3,6 +3,7 @@
 // src/data/eventos.json; nome/local/preço ficam como cadastrados.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import dados from '../data/eventos.json';
+import Breadcrumb from './Breadcrumb.astro';
 
 interface Props { lang?: string }
 const { lang = 'pt' } = Astro.props;
@@ -313,6 +314,7 @@ const schema = {
 
 <BaseLayout lang={lang as any} title={t.seoTitle} description={t.seoDesc} image="/og-calendario.jpg">
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Breadcrumb lang={lang} atual={t.h1} />
 
   <section class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-stretch lg:justify-between">
     <div class="min-w-0">
