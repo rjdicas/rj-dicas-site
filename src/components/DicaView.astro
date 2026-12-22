@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CartaoServico from './CartaoServico.astro';
 import EmbedReel from './EmbedReel.astro';
 import InstagramCarrossel from './InstagramCarrossel.astro';
-import CardDica from './CardDica.astro';
+import CombineBloco from './CombineBloco.astro';
 import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
 
 interface Props {
@@ -682,6 +682,11 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
             <InstagramCarrossel lang={lang} />
           )}
         </div>
+        {/* Combine no celular: logo abaixo do Instagram, um embaixo
+          do outro e na mesma largura do bloco do Instagram. */}
+        <div class="lg:hidden">
+          <CombineBloco relacionadas={relacionadas} lang={lang} />
+        </div>
       </div>
 
       <div class="order-1 lg:order-2 lg:col-span-4">
@@ -712,6 +717,11 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
             ) : (
               <InstagramCarrossel lang={lang} />
             )}
+          </div>
+          {/* Combine no computador: logo abaixo do Instagram, na
+            lateral, um embaixo do outro e na mesma largura. */}
+          <div class="hidden lg:block">
+            <CombineBloco relacionadas={relacionadas} lang={lang} />
           </div>
         </div>
         <script is:inline>
@@ -757,42 +767,6 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
       {ctaRedes[lang].depois}
     </p>
   </article>
-
-  {relacionadas.length > 0 && (
-    <section class="mt-12 border-t border-slate-200 pt-8">
-      <div class="mb-5">
-        <span class="text-xs font-bold uppercase tracking-wider text-sky-700">
-          {t.related.eyebrow}
-        </span>
-        <h2 class="mt-1 text-xl font-extrabold text-blue-950 sm:text-2xl">
-          {t.related.heading}
-        </h2>
-      </div>
-
-      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {relacionadas.map((rel) => {
-          const slugLimpo = rel.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
-          return (
-            <CardDica
-              slug={slugLimpo}
-              lang={lang}
-              title={rel.data.title}
-              description={rel.data.description}
-              bairro={rel.data.bairro ?? ''}
-              regiao={(rel.data.regiao ?? []).join(',')}
-              gratuito={rel.data.gratuito}
-              pertoMetro={rel.data.pertoMetro}
-              diaDeChuva={rel.data.diaDeChuva}
-              comCriancas={rel.data.comCriancas}
-              porDoSol={rel.data.porDoSol}
-              cover={rel.data.cover}
-              coverAlt={rel.data.coverAlt}
-            />
-          );
-        })}
-      </div>
-    </section>
-  )}
 
   {/* Barra fixa do celular: Compartilhar + Como chegar sempre à mão. */}
   <div class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 pt-2 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] backdrop-blur lg:hidden" style="padding-bottom: calc(0.5rem + env(safe-area-inset-bottom))">
