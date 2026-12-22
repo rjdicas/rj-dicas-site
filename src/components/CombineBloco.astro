@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CardDica from './CardDica.astro';
+import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
+
+interface Props {
+  relacionadas?: CollectionEntry<'dicas'>[];
+  lang?: Lang;
+}
+
+const { relacionadas = [], lang = DEFAULT_LANG } = Astro.props;
+const t = UI[lang];
+---
+
+{relacionadas.length > 0 && (
+  <section class="mx-auto my-6 w-full max-w-[340px] lg:my-4">
+    <div class="mb-3 text-center">
+      <span class="text-xs font-bold uppercase tracking-wider text-sky-700">
+        {t.related.eyebrow}
+      </span>
+      <h2 class="mt-1 text-lg font-extrabold text-blue-950 lg:text-base">
+        {t.related.heading}
+      </h2>
+    </div>
+    <div class="grid grid-cols-1 gap-4">
+      {relacionadas.map((rel) => {
+        const slugLimpo = rel.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
+        return (
+          <CardDica
+            slug={slugLimpo}
+            lang={lang}
+            title={rel.data.title}
+            description={rel.data.description}
+            bairro={rel.data.bairro ?? ''}
+            regiao={(rel.data.regiao ?? []).join(',')}
+            gratuito={rel.data.gratuito}
+            pertoMetro={rel.data.pertoMetro}
+            diaDeChuva={rel.data.diaDeChuva}
+            comCriancas={rel.data.comCriancas}
+            porDoSol={rel.data.porDoSol}
+            cover={rel.data.cover}
+            coverAlt={rel.data.coverAlt}
+          />
+        );
+      })}
+    </div>
+  </section>
+)}
