@@ -1159,6 +1159,185 @@ async function verificarSlugDisponivel(
   return Boolean(capaExistente);
 }
 
+// Lê um arquivo de texto do repositório (null se não existir).
+async function githubGetArquivoTexto(owner, repo, branch, path, token) {
+  const response = await fetch(
+    `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'User-Agent': 'DicasRio-Admin',
+      },
+    }
+  );
+
+  if (response.status === 404) return null;
+
+  if (!response.ok) {
+    throw new HttpError(
+      `Não foi possível ler ${path} no GitHub (${response.status}).`,
+      400
+    );
+  }
+
+  const dados = await response.json();
+  return fromBase64Url(String(dados.content || '').replace(/\s/g, ''));
+}
+
+// Combine recíproco: acrescenta slugAtual à lista "relacionadas:" do
+// cabeçalho de um guia alvo, sem tocar em mais nada do arquivo (a data
+// de "Atualizado em" do guia alvo não muda). Devolve o status:
+// 'adicionado', 'ja-tinha', 'cheio' (já tem 3 e o atual não está entre
+// eles: não força nem apaga nada) ou 'sem-frontmatter'.
+function adicionarRelacionadaReciproca(texto, slugAtual) {
+  const eol = texto.includes('\r\n') ? '\r\n' : '\n';
+  const linhas = texto.split(/\r?\n/);
+
+  if (!linhas.length || linhas[0].trim() !== '---') {
+    return { status: 'sem-frontmatter', texto };
+  }
+
+  let fim = -1;
+  for (let i = 1; i < linhas.length; i++) {
+    if (linhas[i].trim() === '---') {
+      fim = i;
+      break;
+    }
+  }
+  if (fim < 0) return { status: 'sem-frontmatter', texto };
+
+  let inicio = -1;
+  let ultimoItem = -1;
+  const itens = [];
+
+  for (let i = 1; i < fim; i++) {
+    const emLinha = linhas[i].match(/^relacionadas:\s*\[(.*)\]\s*$/);
+    if (emLinha) {
+      inicio = i;
+      ultimoItem = i;
+      for (const parte of emLinha[1].split(',')) {
+        const slug = parte.trim().replace(/^"|"$/g, '');
+        if (slug) itens.push(slug);
+      }
+      break;
+    }
+    if (/^relacionadas:\s*$/.test(linhas[i])) {
+      inicio = i;
+      ultimoItem = i;
+      for (let j = i + 1; j < fim; j++) {
+        const item = linhas[j].match(/^\s+-\s*"?([a-z0-9-]+)"?\s*$/);
+        if (!item) break;
+        itens.push(item[1]);
+        ultimoItem = j;
+      }
+      break;
+    }
+  }
+
+  if (itens.includes(slugAtual)) return { status: 'ja-tinha', texto };
+  if (itens.length >= 3) return { status: 'cheio', texto };
+
+  if (inicio >= 0 && ultimoItem > inicio) {
+    // Lista em bloco já existente: entra como último item.
+    linhas.splice(ultimoItem + 1, 0, `  - "${slugAtual}"`);
+  } else if (inicio >= 0) {
+    // "relacionadas:" vazio ou em linha única: regrava como bloco.
+    linhas.splice(
+      inicio,
+      1,
+      'relacionadas:',
+      ...itens.map((slug) => `  - "${slug}"`),
+      `  - "${slugAtual}"`
+    );
+  } else {
+    // Sem a lista ainda: cria no fim do cabeçalho.
+    linhas.splice(fim, 0, 'relacionadas:', `  - "${slugAtual}"`);
+  }
+
+  return { status: 'adicionado', texto: linhas.join(eol) };
+}
+
+// Para cada guia marcado no "Combine", prepara a entrada recíproca nos
+// 6 idiomas (as relacionadas são slugs, iguais nos idiomas). Se o guia
+// alvo já estiver cheio (3) ou não existir em algum idioma, pula o guia
+// inteiro (para os idiomas não divergirem) e devolve um aviso para
+// mostrar no retorno do salvamento. Desmarcar não remove o recíproco.
+async function prepararCombineReciproco({
+  owner,
+  repo,
+  branch,
+  token,
+  slugAtual,
+  relacionadas,
+}) {
+  const files = [];
+  const adicionados = [];
+  const avisos = [];
+  const codigos = ['pt', ...Object.keys(IDIOMAS)];
+
+  for (const alvo of relacionadas) {
+    if (!alvo || alvo === slugAtual) continue;
+
+    const textos = {};
+    let faltou = false;
+
+    for (const codigo of codigos) {
+      const texto = await githubGetArquivoTexto(
+        owner,
+        repo,
+        branch,
+        `src/content/dicas/${codigo}/${alvo}.mdx`,
+        token
+      );
+      if (texto === null) {
+        faltou = true;
+        break;
+      }
+      textos[codigo] = texto;
+    }
+
+    if (faltou) {
+      avisos.push(
+        `Combine recíproco: o guia "${alvo}" não foi encontrado em todos os idiomas, então nada foi alterado nele.`
+      );
+      continue;
+    }
+
+    const resultados = codigos.map((codigo) => ({
+      codigo,
+      ...adicionarRelacionadaReciproca(textos[codigo], slugAtual),
+    }));
+
+    if (resultados.some((r) => r.status === 'cheio')) {
+      avisos.push(
+        `Combine recíproco: "${alvo}" já tem 3 guias no Combine e "${slugAtual}" não está entre eles, então nada foi alterado nele.`
+      );
+      continue;
+    }
+
+    if (resultados.some((r) => r.status === 'sem-frontmatter')) {
+      avisos.push(
+        `Combine recíproco: não deu para ler o cabeçalho de "${alvo}", então nada foi alterado nele.`
+      );
+      continue;
+    }
+
+    const mudados = resultados.filter((r) => r.status === 'adicionado');
+    if (!mudados.length) continue;
+
+    for (const r of mudados) {
+      files.push({
+        path: `src/content/dicas/${r.codigo}/${alvo}.mdx`,
+        contentBase64: toBase64Utf8(r.texto),
+      });
+    }
+    adicionados.push(alvo);
+  }
+
+  return { files, adicionados, avisos };
+}
+
 async function criarCommitAtomico({
   owner,
   repo,
@@ -2433,6 +2612,12 @@ ${roteiroBruto}`;
       body.relacionadas || []
     );
 
+    if (relacionadas.includes(slug)) {
+      throw new HttpError(
+        'Um guia não pode entrar no próprio "Combine com esse passeio".'
+      );
+    }
+
     const imagemBase64 = validarImagemBase64(
       body.coverBase64
     );
@@ -2597,6 +2782,19 @@ ${roteiroBruto}`;
       }
     });
 
+    // Combine recíproco: os guias marcados também ganham este guia no
+    // Combine deles, no mesmo commit. Alvo cheio/inexistente só gera
+    // aviso no retorno, sem bloquear a publicação.
+    const reciproco = await prepararCombineReciproco({
+      owner,
+      repo,
+      branch,
+      token,
+      slugAtual: slug,
+      relacionadas,
+    });
+    files.push(...reciproco.files);
+
     await criarCommitAtomico({
       owner,
       repo,
@@ -2611,6 +2809,10 @@ ${roteiroBruto}`;
     return jsonResponse({
       ok: true,
       slug,
+      combineReciproco: {
+        adicionados: reciproco.adicionados,
+        avisos: reciproco.avisos,
+      },
       idiomas: [
         'PT',
         'EN',

@@ -375,9 +375,24 @@ import '../styles/global.css';
           </h2>
           <p class="mt-1 text-xs text-slate-500">
             Marque os guias que aparecem no fim deste guia, na seção "Combine com esse passeio".
-            Se não marcar nenhum, a seção não aparece.
+            Se não marcar nenhum, a seção não aparece. Ao publicar, este guia também entra
+            automaticamente no "Combine" dos guias marcados (se eles ainda tiverem vaga).
           </p>
-          <div id="relacionadas-list" class="mt-3 space-y-2">
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <input
+              type="search"
+              id="relacionadas-busca"
+              placeholder="Buscar guia pelo nome ou slug..."
+              class="min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-blue-900 focus:outline-none"
+            />
+            <p id="relacionadas-contador" class="text-xs font-bold text-slate-600">
+              0 de 3 selecionados
+            </p>
+          </div>
+          <div
+            id="relacionadas-list"
+            class="mt-3 max-h-72 space-y-2 overflow-y-auto pr-1"
+          >
             <p class="text-xs text-slate-500">Carregando a lista de guias...</p>
           </div>
         </section>
@@ -911,6 +926,15 @@ import '../styles/global.css';
 
       carregarListaGuias();
 
+      getEl('relacionadas-busca').addEventListener(
+        'input',
+        filtrarRelacionadas
+      );
+      // Enter na busca nao pode enviar o formulario (publicaria o guia).
+      getEl('relacionadas-busca').addEventListener('keydown', (ev) => {
+        if ((ev as KeyboardEvent).key === 'Enter') ev.preventDefault();
+      });
+
       function valorYaml(linha: string): string {
         let v = linha.trim();
         if (v.startsWith('"') && v.endsWith('"')) {
@@ -1112,18 +1136,67 @@ import '../styles/global.css';
           box.addEventListener('change', limitarRelacionadas);
           const texto = document.createElement('span');
           texto.textContent = titulos[i] + ' (' + slug + ')';
+          label.dataset.busca = normalizarBuscaRelacionadas(
+            titulos[i] + ' ' + slug
+          );
           label.append(box, texto);
           lista.appendChild(label);
         });
+        filtrarRelacionadas();
+      }
+
+      // Busca da lista do "Combine": filtra pelo nome/slug sem desmarcar
+      // nada. Item marcado fora da busca continua marcado (e conta no
+      // contador acima da lista).
+      function normalizarBuscaRelacionadas(texto: string): string {
+        return texto
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase();
+      }
+
+      function filtrarRelacionadas() {
+        const campo = document.getElementById(
+          'relacionadas-busca'
+        ) as HTMLInputElement | null;
+        const termo = normalizarBuscaRelacionadas(
+          (campo?.value || '').trim()
+        );
+        document
+          .querySelectorAll('#relacionadas-list label')
+          .forEach((label) => {
+            const item = label as HTMLElement;
+            const combina =
+              !termo || (item.dataset.busca || '').includes(termo);
+            item.style.display = combina ? '' : 'none';
+          });
+        limitarRelacionadas();
       }
 
       // No máximo 3 marcados: quando chega a 3, trava os outros.
       // O próprio guia também fica travado (não combina com ele mesmo).
       function limitarRelacionadas() {
         const slugAtual = fSlug.value.trim();
-        const marcadas = document.querySelectorAll(
+        const caixasMarcadas = document.querySelectorAll(
           '#relacionadas-list input.rel-check:checked'
-        ).length;
+        );
+        const marcadas = caixasMarcadas.length;
+        const contador = document.getElementById('relacionadas-contador');
+        if (contador) {
+          const foraDaBusca = Array.from(caixasMarcadas).filter(
+            (box) =>
+              (box.closest('label') as HTMLElement | null)?.style
+                .display === 'none'
+          ).length;
+          contador.textContent =
+            marcadas +
+            ' de 3 selecionados' +
+            (foraDaBusca
+              ? ' (' +
+                foraDaBusca +
+                ' fora da busca, continua marcado)'
+              : '');
+        }
         document
           .querySelectorAll('#relacionadas-list input.rel-check')
           .forEach((box) => {
@@ -1608,6 +1681,12 @@ import '../styles/global.css';
             input.checked = false;
             input.disabled = false;
           });
+
+        const buscaRel = document.getElementById(
+          'relacionadas-busca'
+        ) as HTMLInputElement | null;
+        if (buscaRel) buscaRel.value = '';
+        filtrarRelacionadas();
 
         document
           .querySelectorAll('#regioes-list input.reg-check')
@@ -2280,8 +2359,21 @@ import '../styles/global.css';
             }
 
             atualizarLinksUtm();
+            const reciproco = data.combineReciproco || {};
+            const extras: string[] = [];
+            if (reciproco.adicionados?.length) {
+              extras.push(
+                'Combine recíproco: este guia também entrou no Combine de ' +
+                  reciproco.adicionados.join(', ') +
+                  '.'
+              );
+            }
+            if (reciproco.avisos?.length) {
+              extras.push(...reciproco.avisos);
+            }
             mostrarStatus(
-              `Publicado (${data.idiomas.join(', ')})! Em ~1 minuto estará no ar em: ${data.url}`,
+              `Publicado (${data.idiomas.join(', ')})! Em ~1 minuto estará no ar em: ${data.url}` +
+                (extras.length ? ' ' + extras.join(' ') : ''),
               'ok'
             );
 
