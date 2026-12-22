@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { DEFAULT_LANG, type Lang } from '../i18n/ui';
+import Breadcrumb from './Breadcrumb.astro';
 interface Props { lang?: Lang; }
 const { lang = DEFAULT_LANG } = Astro.props;
 const email = 'contato@dicasrio.com.br';
@@ -608,6 +609,7 @@ const whatsappUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(conteud
 const mailUrl = `mailto:${email}?subject=${encodeURIComponent(conteudo.badge + ' — Dicas Rio')}`;
 ---
 <BaseLayout lang={lang} title={conteudo.title} description={conteudo.desc}>
+  <Breadcrumb lang={lang} atual={conteudo.badge} />
   <section class="rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-6 text-white shadow-sm sm:p-10">
     <span class="inline-block rounded-full bg-amber-400/20 px-3 py-1 text-xs font-bold tracking-wide text-amber-300">{conteudo.badge}</span>
     <h1 class="mt-3 text-2xl font-extrabold tracking-tight sm:text-4xl">{conteudo.heading}</h1>
