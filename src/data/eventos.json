@@ -1,510 +1,6 @@
 {
-  "atualizadoEm": "2026-12-22",
+  "atualizadoEm": "2026-12-23",
   "eventos": [
-    {
-      "nome": "Bar Amstel na Praça do Lido — Roda de Samba da Pedra do Sal grátis",
-      "data": "2026-12-22",
-      "hora": "14h às 22h",
-      "local": "Praça do Lido, Copacabana",
-      "preco": "Grátis (sujeito à lotação)",
-      "descricao": "Programação gratuita do Bar Amstel na Praça do Lido, em Copacabana, com Roda de Samba da Pedra do Sal às 18h e às 19h30 e DJ nos intervalos (sets a partir das 16h30). O bar funciona das 14h às 22h e a entrada é gratuita, sujeita à lotação.",
-      "link": "https://www.portalg.com.br/2026/12/amstel-shows-gratuitos-samba-pagode-copacabana.html",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Bar Amstel at Praça do Lido — Roda de Samba da Pedra do Sal free",
-          "preco": "Free (subject to capacity)",
-          "descricao": "Free programme at Bar Amstel, Praça do Lido in Copacabana, with Roda de Samba da Pedra do Sal at 6pm and 7:30pm and DJ sets in between (from 4:30pm). The bar runs from 2pm to 10pm; entry is free, subject to capacity."
-        },
-        "es": {
-          "nome": "Bar Amstel en la Praça do Lido — Roda de Samba da Pedra do Sal gratis",
-          "preco": "Gratis (sujeto a capacidad)",
-          "descricao": "Programación gratuita del Bar Amstel en la Praça do Lido, en Copacabana, con Roda de Samba da Pedra do Sal a las 18h y 19h30 y DJ en los intervalos (desde las 16h30). El bar funciona de 14h a 22h; entrada gratuita, sujeta a capacidad."
-        },
-        "fr": {
-          "nome": "Bar Amstel à la Praça do Lido — Roda de Samba da Pedra do Sal gratuit",
-          "preco": "Gratuit (dans la limite des places)",
-          "descricao": "Programme gratuit du Bar Amstel à la Praça do Lido, à Copacabana, avec Roda de Samba da Pedra do Sal à 18h et 19h30 et des DJ entre les sets (dès 16h30). Le bar est ouvert de 14h à 22h ; entrée gratuite, dans la limite des places."
-        },
-        "ja": {
-          "nome": "Praça do LidoのBar Amstel — Roda de Samba da Pedra do Sal無料ライブ",
-          "preco": "無料（定員制）",
-          "descricao": "コパカバーナPraça do LidoのBar Amstel無料プログラム。Roda de Samba da Pedra do Salが18時と19時30分に出演し、合間にDJセット（16時30分から）。営業は14時から22時、入場無料（定員制）。"
-        },
-        "zh": {
-          "nome": "Praça do Lido的Bar Amstel — Roda de Samba da Pedra do Sal免费演出",
-          "preco": "免费（视容量而定）",
-          "descricao": "Copacabana Praça do Lido的Bar Amstel免费节目，Roda de Samba da Pedra do Sal于18时和19:30演出，间歇有DJ（16:30起）。酒吧14时至22时营业，免费入场，视容量而定。"
-        }
-      }
-    },
-    {
-      "nome": "Casa da Mônica — último dia grátis na Biblioteca Parque Estadual",
-      "data": "2026-12-22",
-      "hora": "10h às 17h",
-      "local": "Biblioteca Parque Estadual, Centro",
-      "preco": "Grátis (reservar horário no Sympla)",
-      "descricao": "Último dia da exposição interativa da Turma da Mônica, com cenários para atravessar e cenas digitais. Grátis, com reserva de horário no Sympla; menores de 5 anos não precisam de ingresso. Visita de cerca de 30 minutos.",
-      "link": "https://cultura.rj.gov.br/casa-da-monica-chega-a-biblioteca-parque-estadual-no-mes-das-criancas/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Casa da Mônica — last free day at Biblioteca Parque Estadual",
-          "preco": "Free (book a slot on Sympla)",
-          "descricao": "Last day of the interactive Turma da Mônica exhibition, with walk-through sets and digital scenes. Free, with a timed slot booked on Sympla; under-fives need no ticket. Visits last about 30 minutes."
-        },
-        "es": {
-          "nome": "Casa da Mônica — último día gratis en la Biblioteca Parque Estadual",
-          "preco": "Gratis (reservar horario en Sympla)",
-          "descricao": "Último día de la exposición interactiva de la Turma da Mônica, con escenarios para recorrer y escenas digitales. Gratis, con reserva de horario en Sympla; menores de 5 años no necesitan entrada. Visita de unos 30 minutos."
-        },
-        "fr": {
-          "nome": "Casa da Mônica — dernier jour gratuit à la Biblioteca Parque Estadual",
-          "preco": "Gratuit (réserver un créneau sur Sympla)",
-          "descricao": "Dernier jour de l’exposition interactive Turma da Mônica, avec décors à traverser et scènes numériques. Gratuit, avec créneau réservé sur Sympla ; les moins de 5 ans n’ont pas besoin de billet. Visite d’environ 30 minutes."
-        },
-        "ja": {
-          "nome": "カーザ・ダ・モニカ — 州立パルケ図書館で無料最終日",
-          "preco": "無料（Symplaで時間予約）",
-          "descricao": "歩いて巡れるセットとデジタルシーンのある、トゥルマ・ダ・モニカの体験型展示の最終日です。無料で、Symplaで時間枠を予約します。5歳未満はチケット不要。見学は約30分です。"
-        },
-        "zh": {
-          "nome": "Casa da Mônica — 州立公园图书馆免费最后一天",
-          "preco": "免费（在 Sympla 预约时段）",
-          "descricao": "莫妮卡帮互动展的最后一天，有可步入的场景和数字画面。免费，需在 Sympla 预约时段；5岁以下无需门票。参观约30分钟。"
-        }
-      }
-    },
-    {
-      "nome": "Doce Natal no Parque Bondinho",
-      "data": "2026-12-22",
-      "hora": "10h às 17h",
-      "local": "Morro da Urca, Parque Bondinho Pão de Açúcar, Av. Pasteur, 520, Urca",
-      "preco": "Incluído no ingresso do parque",
-      "descricao": "Programação natalina no Morro da Urca com Papai Noel, oficinas, Mercado de Natal e decoração, incluída no ingresso do Parque Bondinho. Bilhete divulgado de R$ 210 inteira e R$ 105 meia, com tarifa especial para moradores do estado — confirme no site oficial.",
-      "link": "https://blog.bondinho.com.br/natal-no-rio-de-janeiro-doce-natal-no-parque-bondinho/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Sweet Christmas at Parque Bondinho",
-          "preco": "Included in the ticket park",
-          "descricao": "Christmas programme on Morro da Urca with Santa, workshops and a Christmas market, included in the Parque Bondinho ticket."
-        },
-        "es": {
-          "nome": "Dulce Navidad en el Parque Bondinho",
-          "preco": "Incluido en la entrada del parque",
-          "descricao": "Programación navideña en el Morro da Urca con Papá Noel, talleres y mercado de Navidad, incluida en la entrada del Parque Bondinho."
-        },
-        "fr": {
-          "nome": "Noël sucré au Parque Bondinho",
-          "preco": "Inclus dans le billet du parc",
-          "descricao": "Programme de Noël au Morro da Urca avec Père Noël, ateliers et marché de Noël, inclus dans le billet du Parque Bondinho."
-        },
-        "ja": {
-          "nome": "Parque Bondinhoのクリスマス",
-          "preco": "パーク入場券に含む",
-          "descricao": "Morro da Urcaでサンタ、ワークショップ、クリスマスマーケット。Parque Bondinho入場券に含まれます。"
-        },
-        "zh": {
-          "nome": "Parque Bondinho甜蜜圣诞",
-          "preco": "含在公园门票内",
-          "descricao": "Morro da Urca圣诞活动：圣诞老人、工作坊与圣诞市集，含在Parque Bondinho门票内。"
-        }
-      }
-    },
-    {
-      "nome": "Feiras da Economia Solidária — presentes de Natal",
-      "data": "2026-12-22",
-      "hora": "9h às 17h",
-      "local": "CASS/Prefeitura, Cidade Nova, e Largo do Machado",
-      "preco": "Grátis",
-      "descricao": "Feiras de economia solidária com artesanato, moda, decoração e gastronomia, boas para presentes de Natal de produtores locais. Nesta terça acontecem no CASS/Prefeitura (Feira Raízes Resistência) e no Largo do Machado (Circuito Sustenta).",
-      "link": "https://ses.prefeitura.rio/noticias/feiras-da-economia-solidaria-movimentam-o-rio-em-dezembro-e-oferecem-opcoes-de-presentes-para-o-natal/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Solidarity Economy fairs — Christmas gifts",
-          "preco": "Free",
-          "descricao": "Free fairs with crafts, fashion, décor and food from local producers, at CASS/Prefeitura and Largo do Machado."
-        },
-        "es": {
-          "nome": "Ferias de Economía Solidaria — regalos de Navidad",
-          "preco": "Gratis",
-          "descricao": "Ferias gratuitas de artesanía, moda, decoración y gastronomía de productores locales, en CASS/Prefeitura y Largo do Machado."
-        },
-        "fr": {
-          "nome": "Foires de l’économie solidaire — cadeaux de Noël",
-          "preco": "Gratuit",
-          "descricao": "Foires gratuites d’artisanat, mode, décoration et gastronomie locale, au CASS/Prefeitura et au Largo do Machado."
-        },
-        "ja": {
-          "nome": "連帯経済フェア — クリスマスギフト",
-          "preco": "無料",
-          "descricao": "地元生産者の工芸、ファッション、食品の無料フェア。CASS/PrefeituraとLargo do Machadoで開催。"
-        },
-        "zh": {
-          "nome": "团结经济市集——圣诞礼物",
-          "preco": "免费",
-          "descricao": "免费市集，汇集本地生产者的手工艺、时尚、装饰与美食，位于CASS/Prefeitura与Largo do Machado。"
-        }
-      }
-    },
-    {
-      "nome": "Fernando Jovem e Samba Trombonado no Bar Carioca da Gema",
-      "data": "2026-12-22",
-      "hora": "18h30",
-      "local": "Bar Carioca da Gema, Centro",
-      "preco": "Preço não confirmado",
-      "descricao": "Programação especial de verão do Carioca da Gema, na Lapa: a casa abre às 18h30 com voz e violão gratuitos e depois recebe Fernando Jovem e Samba Trombonado. O horário do show principal diverge nas agendas (21h30 ou 22h) e o preço não foi confirmado — confira com a casa.",
-      "link": "https://zig.tickets/en-US/eventos/rj/rio-de-janeiro",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Fernando Jovem e Samba Trombonado at Bar Carioca da Gema",
-          "preco": "Price not confirmed",
-          "descricao": "Fernando Jovem e Samba Trombonado at Bar Carioca da Gema, downtown, at 6:30pm. Price not confirmed — check the ticket link."
-        },
-        "es": {
-          "nome": "Fernando Jovem e Samba Trombonado en el Bar Carioca da Gema",
-          "preco": "Precio no confirmado",
-          "descricao": "Fernando Jovem e Samba Trombonado en el Bar Carioca da Gema, en el Centro, a las 18h30. Precio no confirmado: consultá el enlace de entradas."
-        },
-        "fr": {
-          "nome": "Fernando Jovem e Samba Trombonado au Bar Carioca da Gema",
-          "preco": "Prix non confirmé",
-          "descricao": "Fernando Jovem e Samba Trombonado au Bar Carioca da Gema, dans le centre, à 18h30. Prix non confirmé — vérifiez le lien de billetterie."
-        },
-        "ja": {
-          "nome": "Bar Carioca da GemaでFernando Jovem e Samba Trombonado",
-          "preco": "料金未確認",
-          "descricao": "中心部のBar Carioca da Gemaで18時30分からFernando Jovem e Samba Trombonado。料金は未確認のため、チケットリンクでご確認ください。"
-        },
-        "zh": {
-          "nome": "Fernando Jovem e Samba Trombonado在Bar Carioca da Gema演出",
-          "preco": "价格未确认",
-          "descricao": "Fernando Jovem e Samba Trombonado于18时30分在市中心Bar Carioca da Gema演出。价格未确认，请查看购票链接。"
-        }
-      }
-    },
-    {
-      "nome": "Mostra HoHoHo — filmes de Natal no Estação",
-      "data": "2026-12-22",
-      "hora": "16h20 e 21h",
-      "local": "Estação Claro Rio, Botafogo (e Estação Claro Gávea)",
-      "preco": "R$ 18 (seg–qua)",
-      "descricao": "Mostra de filmes de Natal e clássicos das festas no Circuito Estação. Nesta data: Tudo o Que o Céu Permite (16h20) e Anastasia (21h) no Estação Claro Rio, em Botafogo; na Gávea, Programa de Curtas Animados Natalinos às 21h. Confira classificação e disponibilidade na bilheteria.",
-      "link": "https://grupoestacao.com.br/experimente/mostra-ho-ho-ho/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "HoHoHo Festival — Christmas films at Estação",
-          "preco": "R$ 18 (Mon–Wed) / R$ 20 (Thu–Sun)",
-          "descricao": "Christmas film festival at Grupo Estação, 17–27 December, with classics and holiday-set films. Check the full schedule and buy on the Grupo Estação website."
-        },
-        "es": {
-          "nome": "Muestra HoHoHo — cine de Navidad en el Estação",
-          "preco": "R$ 18 (lun–mié) / R$ 20 (jue–dom)",
-          "descricao": "Muestra de cine navideño en el Grupo Estação, del 17 al 27 de diciembre, con clásicos y películas de fiestas. Consulte la programación completa en el sitio del Grupo Estação."
-        },
-        "fr": {
-          "nome": "Mostra HoHoHo — films de Noël à l’Estação",
-          "preco": "R$ 18 (lun–mer) / R$ 20 (jeu–dim)",
-          "descricao": "Festival de films de Noël au Grupo Estação, du 17 au 27 décembre, classiques et films des fêtes. Programme complet sur le site du Grupo Estação."
-        },
-        "ja": {
-          "nome": "Mostra HoHoHo — Estaçãoのクリスマス映画祭",
-          "preco": "R$18（月〜水）/ R$20（木〜日）",
-          "descricao": "Grupo Estaçãoで12月17日〜27日のクリスマス映画祭。名作やホリデー映画を上映。詳細はGrupo Estação公式サイトで。"
-        },
-        "zh": {
-          "nome": "Mostra HoHoHo — Estação圣诞电影展",
-          "preco": "R$18（周一至周三）/ R$20（周四至周日）",
-          "descricao": "Grupo Estação圣诞电影展，12月17日至27日，放映经典与节日题材影片。完整排片见Grupo Estação官网。"
-        }
-      }
-    },
-    {
-      "nome": "O Quebra-Nozes — balé no Theatro Municipal",
-      "data": "2026-12-22",
-      "hora": "19h",
-      "local": "Theatro Municipal, Cinelândia, Centro",
-      "preco": "R$ 20 a R$ 90 (por setor)",
-      "descricao": "O balé de Natal de Tchaikovsky com o corpo de baile e a orquestra do Theatro Municipal, na Cinelândia. Temporada até 27 de dezembro, com projeções gratuitas na fachada todas as noites. Ingressos a partir de R$ 20.",
-      "link": "https://theatromunicipal.rj.gov.br/2026/12/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "The Nutcracker — ballet at Theatro Municipal",
-          "preco": "From R$ 20",
-          "descricao": "Tchaikovsky’s Christmas ballet with Theatro Municipal’s own company and orchestra in Cinelândia. Season until 27 December, with free façade projections every evening. Tickets from R$ 20."
-        },
-        "es": {
-          "nome": "El Cascanueces — ballet en el Theatro Municipal",
-          "preco": "Desde R$ 20",
-          "descricao": "El ballet navideño de Tchaikovsky con la compañía y la orquesta del Theatro Municipal, en Cinelândia. Temporada hasta el 27 de diciembre, con proyecciones gratuitas en la fachada cada noche. Entradas desde R$ 20."
-        },
-        "fr": {
-          "nome": "Casse-Noisette — ballet au Theatro Municipal",
-          "preco": "À partir de 20 R$",
-          "descricao": "Le ballet de Noël de Tchaïkovski avec la compagnie et l’orchestre du Theatro Municipal, à Cinelândia. Saison jusqu’au 27 décembre, projections gratuites sur la façade chaque soir. Billets dès 20 R$."
-        },
-        "ja": {
-          "nome": "くるみ割り人形 — Theatro Municipalのバレエ",
-          "preco": "20レアルから",
-          "descricao": "シネランディアのTheatro Municipalで、同劇場のバレエ団とオーケストラによるチャイコフスキーのクリスマス・バレエ。12月27日まで、毎晩ファサードへの無料プロジェクションも。チケットは20レアルから。"
-        },
-        "zh": {
-          "nome": "胡桃夹子——Theatro Municipal芭蕾",
-          "preco": "20雷亚尔起",
-          "descricao": "柴可夫斯基圣诞芭蕾，由Theatro Municipal自己的舞团与乐团在Cinelândia演出。演至12月27日，每晚外墙有免费投影。门票20雷亚尔起。"
-        }
-      }
-    },
-    {
-      "nome": "Papai Noel Sumiu?! — teatro infantil",
-      "data": "2026-12-22",
-      "hora": "17h",
-      "local": "Teatro Miguel Falabella, NorteShopping, Av. Dom Hélder Câmara, 5.474, Cachambi",
-      "preco": "A partir de R$ 40",
-      "descricao": "Peça infantil de Natal no Teatro Miguel Falabella, no NorteShopping, para entrar no clima com as crianças. Também tem sessões nos dias 26 e 27/12.",
-      "link": "https://rionoticias.com.br/pecas-em-cartaz/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Santa Claus Is Missing?! — children’s theatre",
-          "preco": "From R$ 40",
-          "descricao": "Children’s Christmas play at Teatro Miguel Falabella, NorteShopping, also on 26 and 27 Dec."
-        },
-        "es": {
-          "nome": "¿Papá Noel desapareció?! — teatro infantil",
-          "preco": "Desde R$ 40",
-          "descricao": "Obra infantil de Navidad en el Teatro Miguel Falabella, NorteShopping, también el 26 y 27/12."
-        },
-        "fr": {
-          "nome": "Le Père Noël a disparu ?! — théâtre pour enfants",
-          "preco": "À partir de R$ 40",
-          "descricao": "Pièce de Noël pour enfants au Teatro Miguel Falabella, NorteShopping, aussi les 26 et 27/12."
-        },
-        "ja": {
-          "nome": "サンタが消えた？！子ども劇場",
-          "preco": "R$ 40",
-          "descricao": "NorteShoppingのTeatro Miguel Falabellaで上演する子ども向けクリスマス劇。12月26・27日も公演。"
-        },
-        "zh": {
-          "nome": "圣诞老人不见了？！儿童剧",
-          "preco": "起价 R$ 40",
-          "descricao": "NorteShopping的Teatro Miguel Falabella儿童圣诞剧，12月26、27日也有场次。"
-        }
-      }
-    },
-    {
-      "nome": "Papai Noel mergulhador no AquaRio",
-      "data": "2026-12-22",
-      "hora": "14h",
-      "local": "AquaRio, Praça Muhammad Ali, s/nº, Gamboa",
-      "preco": "Ingresso do AquaRio (ver site oficial)",
-      "descricao": "O Papai Noel entra no Grande Tanque Oceânico do AquaRio para participar da alimentação dos animais, levando o clima natalino para debaixo d'água. A atividade está incluída no ingresso do aquário; confira o preço da data e os horários especiais de fim de ano no site oficial.",
-      "link": "https://abihrj.com.br/noticias/rio-natal-aquario-papai-noel-mergulho-18-a-25-dezembro-2026",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "aquario-rio",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Diving Santa Claus at AquaRio",
-          "preco": "AquaRio ticket (see official site)",
-          "descricao": "Santa Claus dives into AquaRio's Great Ocean Tank to join the animal feeding, bringing Christmas underwater. The activity is included in the aquarium ticket; check prices and holiday hours on the official site."
-        },
-        "es": {
-          "nome": "Papá Noel buceador en AquaRio",
-          "preco": "Entrada de AquaRio (ver sitio oficial)",
-          "descricao": "Papá Noel entra en el Gran Tanque Oceánico de AquaRio para participar en la alimentación de los animales, llevando la Navidad bajo el agua. La actividad está incluida en la entrada; consulta precios y horarios de fin de año en el sitio oficial."
-        },
-        "fr": {
-          "nome": "Père Noël plongeur à l'AquaRio",
-          "preco": "Billet AquaRio (voir site officiel)",
-          "descricao": "Le Père Noël plonge dans le Grand Bassin Océanique de l'AquaRio pour participer au nourrissage des animaux, apportant Noël sous l'eau. L'activité est incluse dans le billet ; vérifiez prix et horaires des fêtes sur le site officiel."
-        },
-        "ja": {
-          "nome": "AquaRioでダイビングするサンタクロース",
-          "preco": "AquaRio入場券（公式サイト参照）",
-          "descricao": "サンタクロースがAquaRioの大水槽に潜り、動物の餌やりに参加するクリスマス企画。入場券に含まれます。料金と年末年始の営業時間は公式サイトで確認を。"
-        },
-        "zh": {
-          "nome": "AquaRio潜水圣诞老人",
-          "preco": "AquaRio门票（见官方网站）",
-          "descricao": "圣诞老人潜入AquaRio大洋水槽参与动物喂食，把圣诞气氛带到水下。该活动包含在水族馆门票内；价格和节日时间请查看官方网站。"
-        }
-      }
-    },
-    {
-      "nome": "Picasso – A Construção de um Gênio — estreia no Sesc RJ",
-      "data": "2026-12-22",
-      "hora": "10h às 17h",
-      "local": "Galeria VÃO, Centro de Ciências e Culturas Sesc RJ, Av. Presidente Vargas, 62, Centro",
-      "preco": "Grátis",
-      "descricao": "Estreia da exposição gratuita com 120 obras originais, 80 de Pablo Picasso, além de Robert Capa, Dora Maar e Françoise Gilot. Fica até 14 de fevereiro de 2027, de terça a domingo, das 10h às 17h, com recursos de acessibilidade. Ingressos no Ingresso.com ou na bilheteria. Fechada em 24, 25 e 31/12 e 01/01.",
-      "link": "https://www.sescrio.org.br/programacao/cultura/exposicao-picasso-a-construcao-de-um-genio/",
-      "gratis": true,
-      "acessivel": true,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Picasso – The Making of a Genius — opens at Sesc RJ",
-          "preco": "Free",
-          "descricao": "Opening of the free exhibition with 120 works and documents by Pablo Picasso and figures linked to him, such as Robert Capa and Dora Maar. Until 14 February 2027, Tuesday to Sunday, with accessibility features."
-        },
-        "es": {
-          "nome": "Picasso – La construcción de un genio — estreno en Sesc RJ",
-          "preco": "Gratis",
-          "descricao": "Estreno de la exposición gratuita con 120 obras y documentos de Pablo Picasso y de nombres ligados a él, como Robert Capa y Dora Maar. Hasta el 14 de febrero de 2027, de martes a domingo, con recursos de accesibilidad."
-        },
-        "fr": {
-          "nome": "Picasso – La construction d’un génie — ouverture au Sesc RJ",
-          "preco": "Gratuit",
-          "descricao": "Ouverture de l’exposition gratuite réunissant 120 œuvres et documents de Pablo Picasso et de proches comme Robert Capa et Dora Maar. Jusqu’au 14 février 2027, du mardi au dimanche, avec dispositifs d’accessibilité."
-        },
-        "ja": {
-          "nome": "ピカソ — 天才の構築 Sesc RJで開幕",
-          "preco": "無料",
-          "descricao": "パブロ・ピカソとロバート・キャパやドラ・マールなど関係者の作品・資料120点の無料展が開幕。2027年2月14日まで火曜から日曜、アクセシビリティ対応あり。"
-        },
-        "zh": {
-          "nome": "毕加索——天才的构建在Sesc RJ开幕",
-          "preco": "免费",
-          "descricao": "免费展览开幕，展出巴勃罗·毕加索及罗伯特·卡帕、多拉·玛尔等相关人物的120件作品与文献。展至2027年2月14日，周二至周日，设有无障碍设施。"
-        }
-      }
-    },
-    {
-      "nome": "Projeção mapeada e Vila de Natal do Theatro Municipal",
-      "data": "2026-12-22",
-      "hora": "18h45 às 21h45",
-      "local": "Fachada e boulevard do Theatro Municipal, Praça Floriano, s/nº, Cinelândia",
-      "preco": "Grátis",
-      "descricao": "Projeção mapeada inspirada em O Quebra-Nozes na fachada do Theatro Municipal, com Vila de Natal no boulevard, gratuita e para toda a família. A programação vai até 27/12; nos dias 24 e 25 a Vila pode fechar, mas a projeção segue diária segundo a SECEC-RJ.",
-      "link": "https://cultura.rj.gov.br/projecao-de-o-quebra-nozes-volta-a-iluminar-a-fachada-do-theatro-municipal-do-rio-neste-natal/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Theatro Municipal Christmas projection and village",
-          "preco": "Free",
-          "descricao": "Free projection mapping inspired by The Nutcracker on the Theatro Municipal façade, with a Christmas village on the boulevard, until 27 Dec."
-        },
-        "es": {
-          "nome": "Proyección y Villa de Navidad del Theatro Municipal",
-          "preco": "Gratis",
-          "descricao": "Proyección inspirada en El Cascanueces en la fachada del Theatro Municipal, con Villa de Navidad en el bulevar, gratis hasta el 27/12."
-        },
-        "fr": {
-          "nome": "Projection et village de Noël du Theatro Municipal",
-          "preco": "Gratuit",
-          "descricao": "Projection inspirée de Casse-Noisette sur la façade du Theatro Municipal, avec village de Noël sur le boulevard, gratuit jusqu’au 27/12."
-        },
-        "ja": {
-          "nome": "Theatro Municipalのクリスマス投影と村",
-          "preco": "無料",
-          "descricao": "くるみ割り人形をテーマにしたTheatro Municipal外壁のプロジェクションマッピングとクリスマス村。12月27日まで無料。"
-        },
-        "zh": {
-          "nome": "Theatro Municipal圣诞投影与圣诞村",
-          "preco": "免费",
-          "descricao": "以《胡桃夹子》为灵感的Theatro Municipal外墙投影，步道设有圣诞村，免费至12月27日。"
-        }
-      }
-    },
-    {
-      "nome": "Show de Natal solidário com Ronaldo Correa (Golden Boys)",
-      "data": "2026-12-22",
-      "hora": "19h",
-      "local": "Teatro Vannucci, Shopping da Gávea, Gávea",
-      "preco": "Ingresso solidário (doação de leite em pó)",
-      "descricao": "Show de Natal de Ronaldo Correa, dos Golden Boys, com convidados como Jane Duboc, Sylvinho Blau Blau e Altay Veloso. O ingresso é solidário, mediante doação de uma lata de leite em pó pelo Sympla, com arrecadação para o Retiro dos Artistas.",
-      "link": "https://www.taisparanhos.com.br/2026/12/ronaldo-correa-dos-golden-boys-comanda.html",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Solidarity Christmas show with Ronaldo Correa (Golden Boys)",
-          "preco": "Ingresso solidário (donation de leite em pó)",
-          "descricao": "Christmas show with guests; entry by donating a tin of powdered milk, benefiting Retiro dos Artistas."
-        },
-        "es": {
-          "nome": "Show solidario de Navidad con Ronaldo Correa (Golden Boys)",
-          "preco": "Ingresso solidário (donación de leite em pó)",
-          "descricao": "Show de Navidad con invitados; entrada con donación de una lata de leche en polvo para el Retiro dos Artistas."
-        },
-        "fr": {
-          "nome": "Concert de Noël solidaire avec Ronaldo Correa (Golden Boys)",
-          "preco": "Ingresso solidário (don de leite em pó)",
-          "descricao": "Concert de Noël avec invités ; entrée contre un don de lait en poudre au profit du Retiro dos Artistas."
-        },
-        "ja": {
-          "nome": "Ronaldo Correa（Golden Boys）チャリティークリスマスショー",
-          "preco": "Ingresso solidário (寄付 de leite em pó)",
-          "descricao": "ゲスト出演のクリスマスショー。粉ミルク1缶の寄付で入場でき、Retiro dos Artistasを支援。"
-        },
-        "zh": {
-          "nome": "Ronaldo Correa（Golden Boys）慈善圣诞演出",
-          "preco": "Ingresso solidário (捐赠 de leite em pó)",
-          "descricao": "圣诞演出，捐赠一罐奶粉即可入场，收益支持Retiro dos Artistas。"
-        }
-      }
-    },
     {
       "nome": "Auto da Alegria — comédia musical de Natal grátis no Arpoador",
       "data": "2026-12-23",
@@ -632,13 +128,13 @@
       }
     },
     {
-      "nome": "Grupo Só Damas no Rio Scenarium",
+      "nome": "Lila Canta Marina & Sade na Casa Jovê",
       "data": "2026-12-23",
-      "hora": "19h às 1h",
-      "local": "Rio Scenarium, Rua do Lavradio, 20, Centro",
-      "preco": "R$ 25 antecipado; R$ 40 inteira; R$ 20 meia",
-      "descricao": "Três sets de samba com o Grupo Só Damas no casarão do Rio Scenarium, com DJ Polly Black nos intervalos, na noite da véspera da véspera.",
-      "link": "https://bileto.sympla.com.br/event/130727",
+      "hora": "19h",
+      "local": "Casa Jovê, Rua do Lavradio, 3, Centro",
+      "preco": "Preço não confirmado",
+      "descricao": "Show em homenagem a Marina Lima e Sade na Casa Jovê, na Rua do Lavradio, às 19h. Preço não confirmado na fonte consultada: confirme com a casa antes de ir.",
+      "link": "https://www.lacumbuca.com/2026/12/agenda-de-shows-em-dezembro-de-2026-no.html",
       "gratis": false,
       "acessivel": false,
       "criancas": false,
@@ -647,29 +143,29 @@
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Grupo Só Damas at Rio Scenarium",
-          "preco": "R$ 25 antecipado; R$ 40 inteira; R$ 20 half-price",
-          "descricao": "Three samba sets with DJ Polly Black between them at the Rio Scenarium mansion."
+          "nome": "Lila Canta Marina & Sade at Casa Jovê",
+          "preco": "Price not confirmed",
+          "descricao": "A tribute show to Marina Lima and Sade at Casa Jovê, on Rua do Lavradio, at 7 pm. Price not confirmed in the source checked: confirm with the venue before going."
         },
         "es": {
-          "nome": "Grupo Só Damas en Rio Scenarium",
-          "preco": "R$ 25 antecipado; R$ 40 inteira; R$ 20 media entrada",
-          "descricao": "Tres sets de samba con DJ Polly Black en los intervalos, en el caserón del Rio Scenarium."
+          "nome": "Lila Canta Marina & Sade en Casa Jovê",
+          "preco": "Precio no confirmado",
+          "descricao": "Show en homenaje a Marina Lima y Sade en Casa Jovê, en la Rua do Lavradio, a las 19h. Precio no confirmado en la fuente consultada: confirma con el local antes de ir."
         },
         "fr": {
-          "nome": "Grupo Só Damas au Rio Scenarium",
-          "preco": "R$ 25 antecipado; R$ 40 inteira; R$ 20 tarif réduit",
-          "descricao": "Trois sets de samba avec DJ Polly Black entre les sets, dans la maison du Rio Scenarium."
+          "nome": "Lila Canta Marina & Sade à la Casa Jovê",
+          "preco": "Prix non confirmé",
+          "descricao": "Spectacle en hommage à Marina Lima et Sade à la Casa Jovê, Rua do Lavradio, à 19h. Prix non confirmé dans la source consultée : vérifiez auprès du lieu avant de partir."
         },
         "ja": {
-          "nome": "Rio ScenariumでGrupo Só Damas",
-          "preco": "R$ 25 antecipado; R$ 40 inteira; R$ 20 半額",
-          "descricao": "Rio Scenariumでサンバ3セット、合間にDJ Polly Black。"
+          "nome": "Casa JovêでLila Canta Marina & Sade",
+          "preco": "料金未確認",
+          "descricao": "Rua do LavradioのCasa Jovêで19時から、Marina LimaとSadeへのトリビュート公演。確認した情報源では料金未確認のため、事前に会場へご確認ください。"
         },
         "zh": {
-          "nome": "Grupo Só Damas在Rio Scenarium",
-          "preco": "R$ 25 antecipado; R$ 40 inteira; R$ 20 半价",
-          "descricao": "在Rio Scenarium演出三场桑巴，间隙有DJ Polly Black。"
+          "nome": "Casa Jovê 的 Lila Canta Marina & Sade",
+          "preco": "价格未确认",
+          "descricao": "19点在 Rua do Lavradio 的 Casa Jovê 致敬 Marina Lima 与 Sade 的演出。所查来源未确认价格，出发前请向场馆确认。"
         }
       }
     },
@@ -679,7 +175,7 @@
       "hora": "20h",
       "local": "Brava Arena Jockey, Praça Santos Dumont, 31, Gávea",
       "preco": "Grátis (retirar na bilheteria a partir das 16h)",
-      "descricao": "O Monobloco comanda O Baile da Música Brasileira na Brava Arena Jockey, com Jota.Pê e Manoel Cordeiro, em noite gratuita de quarta-feira com retirada de ingresso na bilheteria no dia, a partir das 16h. A programação divulga Libras, audiodescrição e mapa tátil.",
+      "descricao": "Última quarta do Baile da Música Brasileira do Monobloco na Brava Arena Jockey, com participação de Jota.Pê e Manoel Cordeiro, às 20h. Entrada gratuita, com retirada de ingresso na bilheteria da arena no próprio dia, a partir das 16h. Chegue cedo: a retirada é por ordem de chegada.",
       "link": "https://www.agendacarioca.com.br/brava-arena-jockey-2026-reune-marisa-monte-kid-abelha-lenine-e-joao-gomes-no-rio/",
       "gratis": true,
       "acessivel": true,
@@ -968,9 +464,51 @@
       }
     },
     {
+      "nome": "Samba da Volta no Centro",
+      "data": "2026-12-23",
+      "hora": "20h",
+      "local": "SDV, Rua da Constituição, 54, Centro",
+      "preco": "R$ 15",
+      "descricao": "Roda de samba do Samba da Volta no Centro, às 20h, com ingresso a R$ 15 segundo a agenda consultada. Confirme na porta antes de sair.",
+      "link": "https://www.lacumbuca.com/2026/12/agenda-de-shows-em-dezembro-de-2026-no.html",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Samba da Volta in Centro",
+          "preco": "R$15",
+          "descricao": "Samba da Volta's samba circle in Centro at 8 pm, tickets R$15 according to the agenda checked. Confirm at the door before going."
+        },
+        "es": {
+          "nome": "Samba da Volta en el Centro",
+          "preco": "R$15",
+          "descricao": "Rueda de samba de Samba da Volta en el Centro, a las 20h, con entrada a R$15 según la agenda consultada. Confirma en la puerta antes de salir."
+        },
+        "fr": {
+          "nome": "Samba da Volta dans le Centro",
+          "preco": "15 R$",
+          "descricao": "Cercle de samba du Samba da Volta dans le Centro, à 20h, billet à 15 R$ selon l'agenda consulté. Vérifiez à l'entrée avant de partir."
+        },
+        "ja": {
+          "nome": "セントロでSamba da Volta",
+          "preco": "15レアル",
+          "descricao": "20時からセントロでSamba da Voltaのサンバ・サークル。確認した予定では入場料15レアル。事前に現地でご確認ください。"
+        },
+        "zh": {
+          "nome": "Centro 的 Samba da Volta",
+          "preco": "15雷亚尔",
+          "descricao": "20点在 Centro 的 Samba da Volta 桑巴圈，所查日程显示门票15雷亚尔。出发前请在门口确认。"
+        }
+      }
+    },
+    {
       "nome": "Serial Funkers — Clássicos, Especial de Natal",
       "data": "2026-12-23",
-      "hora": "Horário não confirmado",
+      "hora": "18h30",
       "local": "Teatro Rival Petrobras, Rua Álvaro Alvim, 33, Cinelândia",
       "preco": "A partir de R$ 70",
       "descricao": "Especial de Natal dos Serial Funkers no Teatro Rival Petrobras, revisitando clássicos do funk e da soul music. O horário diverge nas fontes (18h30, 19h30 ou 21h) — confirme na bilheteria antes de ir.",
@@ -1262,12 +800,12 @@
       }
     },
     {
-      "nome": "Projeção mapeada e Vila de Natal do Theatro Municipal",
+      "nome": "Projeção mapeada do Theatro Municipal (Vila de Natal fechada)",
       "data": "2026-12-24",
       "hora": "18h45 às 21h45",
       "local": "Fachada e boulevard do Theatro Municipal, Praça Floriano, s/nº, Cinelândia",
       "preco": "Grátis",
-      "descricao": "Projeção mapeada inspirada em O Quebra-Nozes na fachada do Theatro Municipal, com Vila de Natal no boulevard, gratuita e para toda a família. A programação vai até 27/12; nos dias 24 e 25 a Vila pode fechar, mas a projeção segue diária segundo a SECEC-RJ.",
+      "descricao": "Projeções na fachada do Theatro Municipal inspiradas em O Quebra-Nozes, das 18h45 às 21h45, gratuitas. Atenção: a Vila/Boulevard de Natal ao lado do teatro fica fechada nos dias 24 e 25 de dezembro e reabre no dia 26, até 27 de dezembro. Confirme nos canais oficiais antes de sair.",
       "link": "https://cultura.rj.gov.br/projecao-de-o-quebra-nozes-volta-a-iluminar-a-fachada-do-theatro-municipal-do-rio-neste-natal/",
       "gratis": true,
       "acessivel": false,
@@ -1277,27 +815,27 @@
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Theatro Municipal Christmas projection and village",
+          "nome": "Theatro Municipal façade projections (Christmas Village closed)",
           "preco": "Free",
           "descricao": "Free projection mapping inspired by The Nutcracker on the Theatro Municipal façade, with a Christmas village on the boulevard, until 27 Dec."
         },
         "es": {
-          "nome": "Proyección y Villa de Navidad del Theatro Municipal",
+          "nome": "Proyecciones en la fachada del Theatro Municipal (Villa de Navidad cerrada)",
           "preco": "Gratis",
           "descricao": "Proyección inspirada en El Cascanueces en la fachada del Theatro Municipal, con Villa de Navidad en el bulevar, gratis hasta el 27/12."
         },
         "fr": {
-          "nome": "Projection et village de Noël du Theatro Municipal",
+          "nome": "Projections sur la façade du Theatro Municipal (Village de Noël fermé)",
           "preco": "Gratuit",
           "descricao": "Projection inspirée de Casse-Noisette sur la façade du Theatro Municipal, avec village de Noël sur le boulevard, gratuit jusqu’au 27/12."
         },
         "ja": {
-          "nome": "Theatro Municipalのクリスマス投影と村",
+          "nome": "テアトロ・ムニシパルのプロジェクション（クリスマス村は休業）",
           "preco": "無料",
           "descricao": "くるみ割り人形をテーマにしたTheatro Municipal外壁のプロジェクションマッピングとクリスマス村。12月27日まで無料。"
         },
         "zh": {
-          "nome": "Theatro Municipal圣诞投影与圣诞村",
+          "nome": "市立剧院外墙投影（圣诞村关闭）",
           "preco": "免费",
           "descricao": "以《胡桃夹子》为灵感的Theatro Municipal外墙投影，步道设有圣诞村，免费至12月27日。"
         }
@@ -1640,12 +1178,12 @@
       }
     },
     {
-      "nome": "Projeção mapeada e Vila de Natal do Theatro Municipal",
+      "nome": "Projeção mapeada do Theatro Municipal (Vila de Natal fechada)",
       "data": "2026-12-25",
       "hora": "18h45 às 21h45",
       "local": "Fachada e boulevard do Theatro Municipal, Praça Floriano, s/nº, Cinelândia",
       "preco": "Grátis",
-      "descricao": "Projeção mapeada inspirada em O Quebra-Nozes na fachada do Theatro Municipal, com Vila de Natal no boulevard, gratuita e para toda a família. A programação vai até 27/12; nos dias 24 e 25 a Vila pode fechar, mas a projeção segue diária segundo a SECEC-RJ.",
+      "descricao": "Projeções na fachada do Theatro Municipal inspiradas em O Quebra-Nozes, das 18h45 às 21h45, gratuitas. Atenção: a Vila/Boulevard de Natal ao lado do teatro fica fechada nos dias 24 e 25 de dezembro e reabre no dia 26, até 27 de dezembro. Confirme nos canais oficiais antes de sair.",
       "link": "https://cultura.rj.gov.br/projecao-de-o-quebra-nozes-volta-a-iluminar-a-fachada-do-theatro-municipal-do-rio-neste-natal/",
       "gratis": true,
       "acessivel": false,
@@ -1655,27 +1193,27 @@
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Theatro Municipal Christmas projection and village",
+          "nome": "Theatro Municipal façade projections (Christmas Village closed)",
           "preco": "Free",
           "descricao": "Free projection mapping inspired by The Nutcracker on the Theatro Municipal façade, with a Christmas village on the boulevard, until 27 Dec."
         },
         "es": {
-          "nome": "Proyección y Villa de Navidad del Theatro Municipal",
+          "nome": "Proyecciones en la fachada del Theatro Municipal (Villa de Navidad cerrada)",
           "preco": "Gratis",
           "descricao": "Proyección inspirada en El Cascanueces en la fachada del Theatro Municipal, con Villa de Navidad en el bulevar, gratis hasta el 27/12."
         },
         "fr": {
-          "nome": "Projection et village de Noël du Theatro Municipal",
+          "nome": "Projections sur la façade du Theatro Municipal (Village de Noël fermé)",
           "preco": "Gratuit",
           "descricao": "Projection inspirée de Casse-Noisette sur la façade du Theatro Municipal, avec village de Noël sur le boulevard, gratuit jusqu’au 27/12."
         },
         "ja": {
-          "nome": "Theatro Municipalのクリスマス投影と村",
+          "nome": "テアトロ・ムニシパルのプロジェクション（クリスマス村は休業）",
           "preco": "無料",
           "descricao": "くるみ割り人形をテーマにしたTheatro Municipal外壁のプロジェクションマッピングとクリスマス村。12月27日まで無料。"
         },
         "zh": {
-          "nome": "Theatro Municipal圣诞投影与圣诞村",
+          "nome": "市立剧院外墙投影（圣诞村关闭）",
           "preco": "免费",
           "descricao": "以《胡桃夹子》为灵感的Theatro Municipal外墙投影，步道设有圣诞村，免费至12月27日。"
         }
@@ -1771,7 +1309,7 @@
       "hora": "17h às 23h",
       "local": "Palco Rio, Praia de Copacabana",
       "preco": "Grátis",
-      "descricao": "Show gratuito na areia de Copacabana, abertura oficial do Rio Réveillon 2027. DJ Tamy às 17h, Pretinho da Serrinha às 18h e Zeca Pagodinho, Alcione e Jorge Aragão das 19h30 às 22h, com DJ Júlio Rodrigues até às 23h. Vá de metrô.",
+      "descricao": "Primeira edição do Encontro de Natal, abertura oficial do Rio Réveillon 2027, grátis no Palco Rio (Av. Atlântica, altura do Copacabana Palace). Grade: 17h DJ Tamy, 18h Pretinho da Serrinha, 19h30 Zeca Pagodinho, Alcione e Jorge Aragão em O Maior Encontro do Samba, 22h DJ Júlio Rodrigues, até 23h. A Av. Atlântica fecha totalmente da 0h de sábado às 4h de domingo: vá de metrô.",
       "link": "https://abihrj.com.br/noticias/rio-encontro-de-natal-copacabana-zeca-pagodinho-alcione-jorge-aragao-26-dezembro-2026",
       "gratis": true,
       "acessivel": false,
@@ -1810,10 +1348,10 @@
     {
       "nome": "Ensaio da Bateria do Monobloco na Brava Arena Jockey",
       "data": "2026-12-26",
-      "hora": "Horário a confirmar",
+      "hora": "20h (abertura às 18h)",
       "local": "Brava Arena Jockey, Gávea",
-      "preco": "Pista R$ 140 (meia R$ 70) + taxa",
-      "descricao": "Ensaio da bateria do Monobloco na Brava Arena Jockey, na Gávea, no clima de pré-carnaval. Atenção: o horário diverge nas fontes (show às 19h na página de venda antiga e às 20h, com casa às 18h, na divulgação recente) — confirme na Ticketmaster antes de ir.",
+      "preco": "A partir de R$ 70 (Ticketmaster)",
+      "descricao": "Esquenta de Carnaval do Monobloco na Brava Arena Jockey, com a bateria formada pelos alunos da oficina de percussão e DJ Nado Leal abrindo e fechando a noite. Abertura da casa às 18h e show às 20h; ingressos a partir de R$ 70 na Ticketmaster.",
       "link": "https://www.ticketmaster.com.br/event/ensaio-de-bateria-do-monobloco-brava-arena-jockey",
       "gratis": false,
       "acessivel": false,
@@ -2266,6 +1804,48 @@
           "nome": "在Bangu Shopping与Mundo Bita角色见面",
           "preco": "免费",
           "descricao": "免费合影活动，每场30分钟，无需报名。"
+        }
+      }
+    },
+    {
+      "nome": "Leonardo Bessa no Carioca da Gema — abertura excepcional de domingo",
+      "data": "2026-12-27",
+      "hora": "Horário não confirmado",
+      "local": "Carioca da Gema, Av. Mem de Sá, 79, Lapa",
+      "preco": "Preço não confirmado",
+      "descricao": "O Carioca da Gema, que normalmente fecha aos domingos, abre excepcionalmente no dia 27 de dezembro para receber Leonardo Bessa, dentro da programação especial de verão da casa (21/12 a 02/01; fechada em 24, 25 e 31/12). Horário e preço não confirmados na fonte consultada.",
+      "link": "https://auroracultural.com/noticias/musica/programacao-verao-carioca-da-gema-rj/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Leonardo Bessa at Carioca da Gema — special Sunday opening",
+          "preco": "Price not confirmed",
+          "descricao": "Carioca da Gema, normally closed on Sundays, opens exceptionally on 27 December for Leonardo Bessa, as part of the venue's special summer programme (21 Dec–2 Jan; closed 24, 25 and 31 Dec). Time and price not confirmed in the source checked."
+        },
+        "es": {
+          "nome": "Leonardo Bessa en Carioca da Gema — apertura excepcional de domingo",
+          "preco": "Precio no confirmado",
+          "descricao": "Carioca da Gema, que normalmente cierra los domingos, abre excepcionalmente el 27 de diciembre para recibir a Leonardo Bessa, dentro de la programación especial de verano (21/12 a 02/01; cerrado el 24, 25 y 31/12). Horario y precio no confirmados."
+        },
+        "fr": {
+          "nome": "Leonardo Bessa au Carioca da Gema — ouverture exceptionnelle du dimanche",
+          "preco": "Prix non confirmé",
+          "descricao": "Le Carioca da Gema, normalement fermé le dimanche, ouvre exceptionnellement le 27 décembre pour Leonardo Bessa, dans le cadre de sa programmation d'été (21/12–02/01 ; fermé les 24, 25 et 31/12). Horaire et prix non confirmés."
+        },
+        "ja": {
+          "nome": "Carioca da GemaでLeonardo Bessa — 日曜特別営業",
+          "preco": "料金未確認",
+          "descricao": "通常日曜休業のCarioca da Gemaが、夏の特別プログラム（12/21〜1/2、12/24・25・31休業）の一環で12月27日に特別営業し、Leonardo Bessaが出演します。時間と料金は未確認です。"
+        },
+        "zh": {
+          "nome": "Carioca da Gema 的 Leonardo Bessa — 周日特别开放",
+          "preco": "价格未确认",
+          "descricao": "通常周日关闭的 Carioca da Gema 将于12月27日特别开放迎接 Leonardo Bessa，属于该店夏季特别节目（12月21日至1月2日；12月24、25、31日关闭）。时间和价格未确认。"
         }
       }
     },
@@ -3320,48 +2900,6 @@
       }
     },
     {
-      "nome": "Réveillon Cheers 2027 — Pabllo Vittar e Gloria Groove no Museu do Amanhã",
-      "data": "2026-12-31",
-      "hora": "21h às 7h",
-      "local": "Museu do Amanhã (área externa), Praça Mauá, 1, Centro",
-      "preco": "A partir de R$ 920 (confirmar lote)",
-      "descricao": "Festa de virada do Festival de Verão do Rio com Pabllo Vittar e Gloria Groove, dois palcos e 13 atrações, das 21h às 7h. Ingressos open bar e all inclusive, só para maiores de 18 anos; preços por lote na Q2 Ingressos.",
-      "link": "https://www.riotur.rio/noticias/guia-festas-reveillon-rio-2027",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Réveillon Cheers 2027 — Pabllo Vittar and Gloria Groove at Museu do Amanhã",
-          "preco": "From R$920 (social half-price, open bar)",
-          "descricao": "New Year's Eve party of the Festival de Verão do Rio with Pabllo Vittar and Gloria Groove, two stages and 13 acts, from 9pm to 7am. Open bar and all-inclusive tickets, 18+ only; prices by batch on Q2 Ingressos."
-        },
-        "es": {
-          "nome": "Réveillon Cheers 2027 — Pabllo Vittar y Gloria Groove en el Museu do Amanhã",
-          "preco": "Desde R$ 920 (media social, barra libre)",
-          "descricao": "Fiesta de Año Nuevo del Festival de Verão do Rio con Pabllo Vittar y Gloria Groove, dos escenarios y 13 atracciones, de 21h a 7h. Entradas con barra libre y all inclusive, solo mayores de 18 años; precios por lote en Q2 Ingressos."
-        },
-        "fr": {
-          "nome": "Réveillon Cheers 2027 — Pabllo Vittar et Gloria Groove au Museu do Amanhã",
-          "preco": "À partir de 920 R$ (demi-tarif social, open bar)",
-          "descricao": "Soirée du Nouvel An du Festival de Verão do Rio avec Pabllo Vittar et Gloria Groove, deux scènes et 13 artistes, de 21h à 7h. Billets open bar et tout inclus, réservé aux 18 ans et plus ; prix par lot sur Q2 Ingressos."
-        },
-        "ja": {
-          "nome": "Réveillon Cheers 2027 — パブロ・ヴィッタールとグロリア・グルーヴ（明日博物館）",
-          "preco": "920レアルから（ソーシャル半額・飲み放題）",
-          "descricao": "Festival de Verão do Rioの大晦日パーティー。パブロ・ヴィッタールとグロリア・グルーヴ、2ステージ13組、21時～翌7時。飲み放題／オールインクルーシブ、18歳以上限定。料金はQ2 Ingressosで。"
-        },
-        "zh": {
-          "nome": "Réveillon Cheers 2027 — Pabllo Vittar 与 Gloria Groove（明日博物馆）",
-          "preco": "920雷亚尔起（社交半价，畅饮）",
-          "descricao": "Festival de Verão do Rio 的跨年派对，Pabllo Vittar 与 Gloria Groove 登台，两个舞台共13组艺人，21点至次日7点。畅饮和全包票，仅限18岁以上；价格按批次在 Q2 Ingressos 查询。"
-        }
-      }
-    },
-    {
       "nome": "Réveillon Maravilha 2027 — Belo no MAM",
       "data": "2026-12-31",
       "hora": "portões às 21h",
@@ -3493,7 +3031,7 @@
       "hora": "A partir das 18h (fogos à meia-noite)",
       "local": "Praia de Copacabana (Palco Rio, Palco Amstel Brasilidades e Palco Leme)",
       "preco": "Grátis",
-      "descricao": "O Réveillon gratuito de Copacabana tem três palcos: Palco Rio (DJ JP, Djavan, Simone Mendes, Xande de Pilares e Revelação com Ferrugem, Pedro Sampaio e Unidos do Viradouro), Palco Amstel Brasilidades (Monobloco com Orquestra Petrobras Sinfônica, Gilsons, BK' com Evinha, Yan e Beija-Flor) e Palco Leme, gospel (Maria Marçal, Alex Lúcio, Marcados Pagode Gospel, Samuel Eleoterio e Pastor Claudio Duarte). À meia-noite, 12 minutos de fogos de 19 balsas e show de drones inspirado em Harry Potter. Programação oficial da Riotur, atualizada em 21/12.",
+      "descricao": "Virada gratuita em Copacabana com 3 palcos a partir das 18h. Palco Rio: DJ JP, Djavan, Simone Mendes, Xande de Pilares com Revelação e Ferrugem, Pedro Sampaio e Unidos do Viradouro. Palco Brasilidades: Monobloco com Orquestra Petrobras Sinfônica, Gilsons, BK', Yan e Beija-Flor. Palco Leme (gospel): Maria Marçal, Samuel Eleotério e mais. À meia-noite, 12 minutos de fogos de 19 balsas e show de drones. Bloqueios na orla desde cedo; das 19h o metrô só com passaporte.",
       "link": "https://www.riotur.rio/en/news/reveillon-of-rio-2027-will-have-djavan-simone-mendes-xande-de-pilares-revelation",
       "gratis": true,
       "acessivel": false,
@@ -3533,9 +3071,9 @@
       "nome": "Réveillon do Rio 2027 nos outros bairros — 10 palcos gratuitos",
       "data": "2026-12-31",
       "hora": "À noite (horários por palco a confirmar)",
-      "local": "Flamengo, Ilha do Governador, Paquetá, Penha, Piscinão de Ramos, Parque Madureira, Realengo, Inhoaíba, Pedra de Guaratiba e Sepetiba",
+      "local": "Flamengo, Paquetá, Ilha do Governador, Ramos, Penha, Madureira, Realengo, Inhoaíba, Guaratiba e Sepetiba",
       "preco": "Grátis",
-      "descricao": "Além de Copacabana, o Rio Réveillon 2027 tem palcos gratuitos no Flamengo (Moacyr Luz e Samba do Trabalhador, Vila Isabel), Parque Realengo (Grande Rio), Paquetá, Ilha do Governador (Dudu Nobre, Mangueira), Penha (Imperatriz), Ramos (Arlindinho, Salgueiro), Parque Madureira (Portela, Império Serrano), Parque Oeste/Inhoaíba (Lexa, Mocidade), Pedra de Guaratiba (Lily Nobre, Unidos da Tijuca) e Sepetiba (Gabriel O Pensador, Paraíso do Tuiuti). Fogos também em Flamengo, Penha, Parque Oeste e Realengo. Horários de início por palco ainda não confirmados.",
+      "descricao": "Além de Copacabana, a Prefeitura monta 10 palcos gratuitos: Flamengo (Moacyr Luz e Samba do Trabalhador, Vila Isabel), Paquetá, Ilha do Governador (Dudu Nobre), Ramos/Piscinão (Arlindinho), Penha, Parque Madureira, Parque Realengo (Grande Rio), Parque Oeste em Inhoaíba, Guaratiba e Sepetiba. Há fogos também no Flamengo, na Penha, no Parque Oeste e no Parque Realengo. Horários por palco a confirmar nos canais da Riotur.",
       "link": "https://www.riotur.rio/en/news/reveillon-of-rio-2027-will-have-djavan-simone-mendes-xande-de-pilares-revelation",
       "gratis": true,
       "acessivel": false,
@@ -3568,6 +3106,90 @@
           "nome": "2027里约跨年其他街区 — 10个免费舞台",
           "preco": "免费",
           "descricao": "除Copacabana外还有10个免费舞台：Flamengo的Moacyr Luz e Samba do Trabalhador、Ilha do Governador的Dudu Nobre与Thais Macedo、Paquetá的Gabriel da Muda、Penha的Feyjão、Piscinão de Ramos的Carrossel de Emoções、Parque Madureira的Nego Damoé与Délcio Luz、Realengo的Terreiro de Criolo、Pedra de Guaratiba的Balacobaco、Sepetiba的Lily Nobre。Flamengo、Penha及Oeste（Inhoaíba）和Realengo公园也有烟花。"
+        }
+      }
+    },
+    {
+      "nome": "BioParque do Rio no dia 1º de janeiro — horário especial",
+      "data": "2027-01-01",
+      "hora": "12h às 17h",
+      "local": "BioParque do Rio, Quinta da Boa Vista, São Cristóvão",
+      "preco": "Ingresso pago (ver site oficial)",
+      "descricao": "No dia 1º de janeiro o BioParque abre ao meio-dia, com visitação até as 17h, ainda com decoração natalina nas alamedas (até 3 de janeiro). No dia 31/12 funciona das 8h às 13h e fica fechado em 24 e 25/12. Ingressos no site oficial.",
+      "link": "https://www.mundopositivo.com.br/diversao/cultura/bioparque-do-rio-tem-programacao-especial-de-fim-de-ano/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "BioParque do Rio on 1 January — special hours",
+          "preco": "Paid ticket (see official site)",
+          "descricao": "On 1 January BioParque opens at noon, with visits until 5 pm, still with Christmas decoration along the paths (until 3 January). On 31 Dec it runs 8 am–1 pm and it is closed on 24 and 25 Dec. Tickets on the official site."
+        },
+        "es": {
+          "nome": "BioParque do Rio el 1 de enero — horario especial",
+          "preco": "Entrada paga (ver sitio oficial)",
+          "descricao": "El 1 de enero el BioParque abre al mediodía, con visitas hasta las 17h, aún con decoración navideña en las alamedas (hasta el 3 de enero). El 31/12 funciona de 8h a 13h y cierra el 24 y 25/12. Entradas en el sitio oficial."
+        },
+        "fr": {
+          "nome": "BioParque do Rio le 1er janvier — horaires spéciaux",
+          "preco": "Billet payant (site officiel)",
+          "descricao": "Le 1er janvier, le BioParque ouvre à midi, visites jusqu'à 17h, encore avec la décoration de Noël dans les allées (jusqu'au 3 janvier). Le 31/12, 8h–13h ; fermé les 24 et 25/12. Billets sur le site officiel."
+        },
+        "ja": {
+          "nome": "1月1日のBioParque do Rio — 特別時間",
+          "preco": "有料（公式サイト参照）",
+          "descricao": "1月1日は正午開園、17時まで見学でき、園内のクリスマス装飾は1月3日まで。12月31日は8時〜13時、12月24・25日は休園。チケットは公式サイトで。"
+        },
+        "zh": {
+          "nome": "1月1日的 BioParque do Rio — 特别时间",
+          "preco": "付费门票（见官网）",
+          "descricao": "1月1日中午开园，参观至17点，园内圣诞装饰保留至1月3日。12月31日8点至13点，12月24、25日关闭。门票见官网。"
+        }
+      }
+    },
+    {
+      "nome": "Carioca da Gema no dia 1º de janeiro — samba para abrir 2027",
+      "data": "2027-01-01",
+      "hora": "19h às 23h30",
+      "local": "Carioca da Gema, Av. Mem de Sá, 79, Lapa",
+      "preco": "R$ 50",
+      "descricao": "O casarão do samba na Lapa abre no feriado de 1º de janeiro a partir das 19h, com shows às 19h30 e às 21h30, dentro da programação especial de verão. Ingresso a R$ 50 segundo a divulgação da casa.",
+      "link": "https://auroracultural.com/noticias/musica/programacao-verao-carioca-da-gema-rj/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Carioca da Gema on 1 January — samba to open 2027",
+          "preco": "R$50",
+          "descricao": "The samba house in Lapa opens on the 1 January holiday from 7 pm, with shows at 7:30 pm and 9:30 pm, as part of its special summer programme. Tickets R$50 according to the venue."
+        },
+        "es": {
+          "nome": "Carioca da Gema el 1 de enero — samba para abrir 2027",
+          "preco": "R$50",
+          "descricao": "La casa de samba de Lapa abre el feriado del 1 de enero desde las 19h, con shows a las 19h30 y 21h30, dentro de la programación especial de verano. Entrada a R$50 según la casa."
+        },
+        "fr": {
+          "nome": "Carioca da Gema le 1er janvier — samba pour ouvrir 2027",
+          "preco": "50 R$",
+          "descricao": "La maison de samba de Lapa ouvre le jour férié du 1er janvier dès 19h, avec des concerts à 19h30 et 21h30, dans sa programmation d'été. Billet à 50 R$ selon le lieu."
+        },
+        "ja": {
+          "nome": "1月1日のCarioca da Gema — 2027年開けのサンバ",
+          "preco": "50レアル",
+          "descricao": "ラパのサンバの老舗が1月1日の祝日に19時から営業し、19時30分と21時30分に公演。夏の特別プログラムの一環で、入場料は50レアルです。"
+        },
+        "zh": {
+          "nome": "1月1日的 Carioca da Gema — 以桑巴开启2027",
+          "preco": "50雷亚尔",
+          "descricao": "拉帕的桑巴老店在1月1日假期19点开放，19:30和21:30有演出，属于夏季特别节目。门票50雷亚尔。"
         }
       }
     },
@@ -3694,6 +3316,174 @@
           "nome": "S.O.S RIO — Mochakk与ANNA在明日博物馆的Sound of Sunset",
           "preco": "价格未确认（Q2 Ingressos）",
           "descricao": "里约夏季音乐节在明日博物馆的闭幕派对：周日傍晚，Mochakk特别演出，ANNA、Analu、JORD和Fancy Inc同台，以瓜纳巴拉湾日落为背景。门票在Q2 Ingressos单独出售。"
+        }
+      }
+    },
+    {
+      "nome": "MAM Rio reabre após o recesso de fim de ano",
+      "data": "2027-01-06",
+      "hora": "Horário não confirmado",
+      "local": "MAM Rio, Av. Infante Dom Henrique, 85, Parque do Flamengo",
+      "preco": "Preço não confirmado",
+      "descricao": "O Bloco Expositivo, o Bloco Escola, a Cinemateca e a Biblioteca do MAM ficam fechados de 21 de dezembro a 5 de janeiro e reabrem na quarta-feira, 6 de janeiro. Horário e preço do dia não confirmados na fonte consultada: confira em mam.rio antes de ir.",
+      "link": "https://velabrasil.com/pt/rio-com-chuva/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "MAM Rio reopens after the year-end break",
+          "preco": "Price not confirmed",
+          "descricao": "MAM's Exhibition Block, School Block, Cinemateca and Library are closed from 21 December to 5 January and reopen on Wednesday 6 January. Hours and price for the day not confirmed in the source checked: check mam.rio before going."
+        },
+        "es": {
+          "nome": "MAM Rio reabre tras el receso de fin de año",
+          "preco": "Precio no confirmado",
+          "descricao": "El Bloque Expositivo, el Bloque Escuela, la Cinemateca y la Biblioteca del MAM cierran del 21 de diciembre al 5 de enero y reabren el miércoles 6 de enero. Horario y precio no confirmados: consulta mam.rio antes de ir."
+        },
+        "fr": {
+          "nome": "Le MAM Rio rouvre après la pause de fin d'année",
+          "preco": "Prix non confirmé",
+          "descricao": "Le bloc d'exposition, le bloc école, la Cinémathèque et la bibliothèque du MAM sont fermés du 21 décembre au 5 janvier et rouvrent le mercredi 6 janvier. Horaires et prix non confirmés : vérifiez sur mam.rio."
+        },
+        "ja": {
+          "nome": "年末休館明けのMAM Rio再開",
+          "preco": "料金未確認",
+          "descricao": "MAMの展示棟、学校棟、シネマテカ、図書館は12月21日から1月5日まで休館し、1月6日水曜日に再開します。当日の時間と料金は未確認のため、mam.rioをご確認ください。"
+        },
+        "zh": {
+          "nome": "MAM Rio 年末休馆后重新开放",
+          "preco": "价格未确认",
+          "descricao": "MAM 的展览楼、学校楼、电影资料馆和图书馆于12月21日至1月5日关闭，1月6日周三重新开放。当天时间和价格未确认，请先查看 mam.rio。"
+        }
+      }
+    },
+    {
+      "nome": "Um Sonho de Natal no BarraShopping — último dia",
+      "data": "2027-01-06",
+      "hora": "Horário não confirmado",
+      "local": "BarraShopping, Barra da Tijuca",
+      "preco": "Preço não confirmado",
+      "descricao": "Último dia da árvore de 75 metros e da Vila de Natal de cerca de 1.300 m² do BarraShopping, segundo a Riotur. Horário e condições de acesso não confirmados na fonte consultada: confira nos canais do shopping.",
+      "link": "https://www.riotur.rio/noticias/natal-no-rio-programacoes-imperdiveis-para-toda-a-familia",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Um Sonho de Natal at BarraShopping — last day",
+          "preco": "Price not confirmed",
+          "descricao": "Last day of BarraShopping's 75-metre tree and roughly 1,300 m² Christmas Village, according to Riotur. Hours and access conditions not confirmed in the source checked: check the mall's channels."
+        },
+        "es": {
+          "nome": "Um Sonho de Natal en BarraShopping — último día",
+          "preco": "Precio no confirmado",
+          "descricao": "Último día del árbol de 75 metros y la Villa de Navidad de unos 1.300 m² de BarraShopping, según Riotur. Horario y condiciones de acceso no confirmados: consulta los canales del shopping."
+        },
+        "fr": {
+          "nome": "Um Sonho de Natal au BarraShopping — dernier jour",
+          "preco": "Prix non confirmé",
+          "descricao": "Dernier jour du sapin de 75 mètres et du Village de Noël d'environ 1 300 m² du BarraShopping, selon Riotur. Horaires et conditions d'accès non confirmés : vérifiez auprès du centre commercial."
+        },
+        "ja": {
+          "nome": "BarraShoppingのUm Sonho de Natal — 最終日",
+          "preco": "料金未確認",
+          "descricao": "Rioturによると、BarraShoppingの高さ75メートルのツリーと約1,300㎡のクリスマス村の最終日。時間と入場条件は未確認のため、モールの公式情報をご確認ください。"
+        },
+        "zh": {
+          "nome": "BarraShopping 的 Um Sonho de Natal — 最后一天",
+          "preco": "价格未确认",
+          "descricao": "据 Riotur，这是 BarraShopping 75米圣诞树和约1300平方米圣诞村的最后一天。时间和入场条件未确认，请查看商场官方渠道。"
+        }
+      }
+    },
+    {
+      "nome": "Árvore de Natal da Enseada de Botafogo — último dia",
+      "data": "2027-01-06",
+      "hora": "18h às 23h",
+      "local": "Enseada de Botafogo, Praia de Botafogo",
+      "preco": "Grátis",
+      "descricao": "Último dia da árvore de 80 metros da Enseada de Botafogo, com mais de 2,3 milhões de luzes de LED e palco na base. Programação a partir das 18h e acendimento às 19h, com entrada gratuita, segundo a Riotur.",
+      "link": "https://www.riotur.rio/noticias/natal-no-rio-programacoes-imperdiveis-para-toda-a-familia",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Botafogo Cove Christmas tree — last day",
+          "preco": "Free",
+          "descricao": "Last day of the 80-metre tree at Botafogo Cove, with over 2.3 million LED lights and a stage at its base. Programme from 6 pm and switch-on at 7 pm, free entry, according to Riotur."
+        },
+        "es": {
+          "nome": "Árbol de Navidad de la Enseada de Botafogo — último día",
+          "preco": "Gratis",
+          "descricao": "Último día del árbol de 80 metros de la Enseada de Botafogo, con más de 2,3 millones de luces LED y escenario en la base. Programación desde las 18h y encendido a las 19h, entrada gratuita, según Riotur."
+        },
+        "fr": {
+          "nome": "Sapin de Noël de l'Enseada de Botafogo — dernier jour",
+          "preco": "Gratuit",
+          "descricao": "Dernier jour du sapin de 80 mètres de l'Enseada de Botafogo, avec plus de 2,3 millions de LED et une scène à sa base. Programme dès 18h, allumage à 19h, entrée gratuite, selon Riotur."
+        },
+        "ja": {
+          "nome": "ボタフォゴ湾のクリスマスツリー — 最終日",
+          "preco": "無料",
+          "descricao": "230万個以上のLEDと基部のステージを持つ、ボタフォゴ湾の高さ80メートルのツリーの最終日。18時からプログラム、19時点灯、入場無料（Riotur）。"
+        },
+        "zh": {
+          "nome": "博塔弗戈湾圣诞树 — 最后一天",
+          "preco": "免费",
+          "descricao": "博塔弗戈湾80米高圣诞树的最后一天，拥有230多万盏LED灯，底部设有舞台。18点开始节目，19点亮灯，免费入场（Riotur）。"
+        }
+      }
+    },
+    {
+      "nome": "Árvore do Rio na Lagoa — último dia (Dia de Reis)",
+      "data": "2027-01-06",
+      "hora": "19h à 0h",
+      "local": "Lagoa Rodrigo de Freitas (complexo Lagoon, Av. Borges de Medeiros, 1.424)",
+      "preco": "Grátis",
+      "descricao": "Último dia da Árvore do Rio, a árvore flutuante de 60 metros da Lagoa, que em 2026 celebra 30 anos. Iluminação das 19h à meia-noite, grátis para ver da orla. A programação do complexo Lagoon (feira, gastronomia e shows) vai só até 3 de janeiro, nos fins de semana.",
+      "link": "https://www.riotur.rio/noticias/natal-no-rio-programacoes-imperdiveis-para-toda-a-familia",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Árvore do Rio on the Lagoa — last day (Epiphany)",
+          "preco": "Free",
+          "descricao": "Last day of the Árvore do Rio, the 60-metre floating tree on the Lagoa, celebrating 30 years in 2026. Lit from 7 pm to midnight, free to see from the waterfront. The Lagoon complex programme (fair, food and shows) runs only until 3 January, on weekends."
+        },
+        "es": {
+          "nome": "Árvore do Rio en la Lagoa — último día (Día de Reyes)",
+          "preco": "Gratis",
+          "descricao": "Último día del Árvore do Rio, el árbol flotante de 60 metros de la Lagoa, que en 2026 cumple 30 años. Iluminación de 19h a medianoche, gratis desde la orilla. La programación del complejo Lagoon va solo hasta el 3 de enero, los fines de semana."
+        },
+        "fr": {
+          "nome": "Árvore do Rio sur la Lagoa — dernier jour (Épiphanie)",
+          "preco": "Gratuit",
+          "descricao": "Dernier jour de l'Árvore do Rio, le sapin flottant de 60 mètres de la Lagoa, qui fête ses 30 ans en 2026. Illumination de 19h à minuit, gratuit depuis les berges. Le programme du complexe Lagoon ne va que jusqu'au 3 janvier, les week-ends."
+        },
+        "ja": {
+          "nome": "ラゴアのÁrvore do Rio — 最終日（公現祭）",
+          "preco": "無料",
+          "descricao": "2026年に30周年を迎える、ラゴアに浮かぶ60メートルのツリーÁrvore do Rioの最終日。19時から深夜0時まで点灯し、湖畔から無料で見られます。Lagoon複合施設のプログラムは1月3日までの週末のみ。"
+        },
+        "zh": {
+          "nome": "湖上的 Árvore do Rio — 最后一天（主显节）",
+          "preco": "免费",
+          "descricao": "Árvore do Rio 的最后一天：这棵60米高的漂浮圣诞树2026年迎来30周年。19点至午夜亮灯，可在湖边免费观看。Lagoon 综合体的节目仅至1月3日的周末。"
         }
       }
     }
