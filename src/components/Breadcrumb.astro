@@ -4,9 +4,12 @@
 interface Props {
   lang?: string;
   atual: string;
+  // Nível intermediário opcional (ex.: seção do menu sem página própria,
+  // como "Parcerias"): aparece no visual, sem link, e fora do JSON-LD.
+  meio?: string;
   classe?: string;
 }
-const { lang = 'pt', atual, classe = '' } = Astro.props;
+const { lang = 'pt', atual, meio, classe = '' } = Astro.props;
 const rotulosInicio: Record<string, string> = {
   pt: 'Início',
   en: 'Home',
@@ -47,6 +50,12 @@ const schemaBreadcrumb = {
       <a href={`${prefixo}/`} class="transition hover:text-sky-800 hover:underline">{inicio}</a>
     </li>
     <li aria-hidden="true">›</li>
+    {meio && (
+      <>
+        <li>{meio}</li>
+        <li aria-hidden="true">›</li>
+      </>
+    )}
     <li aria-current="page" class="text-slate-700">{atual}</li>
   </ol>
 </nav>
