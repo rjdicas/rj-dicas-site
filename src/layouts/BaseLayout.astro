@@ -136,9 +136,16 @@ const caminhoIdioma = (code: Lang) =>
 
 // Faixa sazonal fina no topo de todas as páginas. Para trocar o
 // tema (ex.: Carnaval), basta editar src/data/faixa-sazonal.json:
-// "ativa": false esconde a faixa; "href" é o caminho em português
-// (o prefixo do idioma é adicionado aqui); "textos" tem o texto
-// de cada idioma.
+// "ativa": false esconde a faixa; "validoAte" (ISO com fuso,
+// ex.: "2027-01-01T12:00:00-03:00") faz a faixa expirar sozinha
+// depois dessa data/hora — no build ela nem é gerada e, num
+// deploy antigo, o script no fim do body a esconde no navegador;
+// "href" é o caminho em português (o prefixo do idioma é
+// adicionado aqui); "textos" tem o texto de cada idioma.
+const validoAteFaixa = (faixaSazonal as { validoAte?: string }).validoAte;
+const faixaSazonalVisivel =
+  faixaSazonal.ativa &&
+  (!validoAteFaixa || Date.parse(validoAteFaixa) > Date.now());
 const textoFaixa =
   (faixaSazonal.textos as Record<string, string>)[lang] ??
   faixaSazonal.textos.pt;
@@ -217,9 +224,12 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7860947965620382" crossorigin="anonymous"></script>
   </head>
   <body class="flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased">
-    {faixaSazonal.ativa && (
+    {faixaSazonalVisivel && (
       <a
         href={hrefFaixa}
+        hidden={!!validoAteFaixa}
+        style={validoAteFaixa ? 'display:none' : undefined}
+        data-valido-ate={validoAteFaixa}
         class="block bg-amber-400 px-4 py-2 text-center text-sm font-extrabold text-blue-950 transition hover:bg-amber-300"
       >
         {textoFaixa} <span aria-hidden="true">→</span>
@@ -612,6 +622,27 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
             window.gtag('event', 'midia_kit_click', comum);
           }
         });
+      })();
+    </script>
+    <script is:inline>
+      // Faixas sazonais com data de validade (data-valido-ate):
+      // nascem escondidas e só aparecem se ainda estiverem dentro
+      // do prazo no relógio do visitante; vencidas, são removidas.
+      // Assim um aviso de temporada some sozinho mesmo sem um
+      // novo deploy depois do vencimento.
+      (function () {
+        var agora = Date.now();
+        document
+          .querySelectorAll('[data-valido-ate]')
+          .forEach(function (faixa) {
+            var limite = Date.parse(faixa.getAttribute('data-valido-ate'));
+            if (!isNaN(limite) && limite > agora) {
+              faixa.hidden = false;
+              faixa.style.display = '';
+            } else {
+              faixa.remove();
+            }
+          });
       })();
     </script>
   </body>
