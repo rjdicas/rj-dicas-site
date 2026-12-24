@@ -118,6 +118,8 @@ import '../styles/global.css';
           <p class="text-sm font-extrabold text-blue-950">Atalho Rápido (JSON)</p>
           <p class="text-xs text-slate-600">
             Copie o pacote JSON gerado e preencha todos os 6 idiomas de uma vez.
+            No celular, use <strong>Enviar arquivo do pacote</strong>: copiar e colar
+            pelo celular pode quebrar o JSON.
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
@@ -128,6 +130,13 @@ import '../styles/global.css';
           >
             Colar Pacote JSON (1 Clique)
           </button>
+          <label
+            for="pacote-arquivo"
+            class="cursor-pointer rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-sm transition hover:bg-emerald-500"
+          >
+            📂 Enviar arquivo do pacote
+          </label>
+          <input id="pacote-arquivo" type="file" accept=".json,application/json" class="hidden" />
           <button
             type="button"
             id="btn-clear"
@@ -1711,10 +1720,11 @@ import '../styles/global.css';
 
       getEl('btn-clear').addEventListener('click', limparFormulario);
 
-      // Colar Pacote JSON (1 Clique)
-      getEl('btn-paste-json').addEventListener('click', async () => {
-        try {
-          let raw = (await navigator.clipboard.readText()).trim();
+      // Carregar pacote JSON: colando ou enviando o arquivo.
+      // Enviar o arquivo é o caminho no celular, onde copiar e colar
+      // pode transformar as quebras de linha e quebrar o JSON.
+      async function carregarPacoteJson(rawOriginal: string) {
+          let raw = rawOriginal.trim();
 
           if (raw.startsWith('```')) {
             raw = raw.replace(/^```(?:json)?\s*|\s*```$/g, '').trim();
@@ -1832,11 +1842,35 @@ import '../styles/global.css';
             'ok'
           );
 
+      }
+
+      // Colar Pacote JSON (1 Clique)
+      getEl('btn-paste-json').addEventListener('click', async () => {
+        try {
+          await carregarPacoteJson(await navigator.clipboard.readText());
         } catch (err) {
           alert(
             'Não foi possível ler o JSON da área de transferência: ' +
+              (err as Error).message +
+              ' No celular, tente o botão Enviar arquivo do pacote.'
+          );
+        }
+      });
+
+      // Enviar arquivo do pacote JSON (funciona no celular)
+      getEl('pacote-arquivo').addEventListener('change', async () => {
+        const input = getEl('pacote-arquivo') as HTMLInputElement;
+        const arquivo = input.files?.[0];
+        if (!arquivo) return;
+        try {
+          await carregarPacoteJson(await arquivo.text());
+        } catch (err) {
+          alert(
+            'Não foi possível ler o arquivo do pacote: ' +
               (err as Error).message
           );
+        } finally {
+          input.value = '';
         }
       });
 
