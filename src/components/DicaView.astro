@@ -414,6 +414,18 @@ const ROTULOS_ACESSIBILIDADE: Record<string, { titulo: string; aviso: (data: str
 };
 const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILIDADE.en;
 
+// Símbolo internacional ao lado do termo, nunca sozinho: ♿ só para
+// acesso de cadeirantes/banheiro acessível, 🦯 para recurso de
+// pessoa cega e 🧏 para recurso de pessoa surda — sempre itens
+// confirmados na fonte oficial (campo acessibilidade do guia).
+const SIMBOLOS_ACESSIBILIDADE: Record<string, string> = {
+  cadeirantes: '♿',
+  banheiro: '♿',
+  'piso-tatil': '🦯',
+  libras: '🧏',
+  'meia-pcd': '✓',
+};
+
 ---
 
 <BaseLayout
@@ -494,7 +506,9 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
         )}
         {dica.data.acessibilidade && dica.data.acessibilidade.length > 0 && (
           <span class="rounded-full bg-blue-100 px-2.5 py-0.5 text-blue-900">
-            ♿ {rotulosAcessibilidade.titulo}
+            {dica.data.acessibilidade.includes('cadeirantes')
+              ? <><span aria-hidden="true">♿</span> {rotulosAcessibilidade.itens.cadeirantes}</>
+              : rotulosAcessibilidade.titulo}
           </span>
         )}
       </div>
@@ -537,10 +551,10 @@ const rotulosAcessibilidade = ROTULOS_ACESSIBILIDADE[lang] || ROTULOS_ACESSIBILI
 
     {dica.data.acessibilidade && dica.data.acessibilidade.length > 0 && (
       <section class="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3" aria-label={rotulosAcessibilidade.titulo}>
-        <h2 class="text-sm font-extrabold text-blue-950">♿ {rotulosAcessibilidade.titulo}:</h2>
+        <h2 class="text-sm font-extrabold text-blue-950">{rotulosAcessibilidade.titulo}:</h2>
         <ul class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-semibold text-slate-800">
           {dica.data.acessibilidade.map((item) => (
-            <li>✓ {rotulosAcessibilidade.itens[item]}</li>
+            <li><span aria-hidden="true">{SIMBOLOS_ACESSIBILIDADE[item] || '✓'}</span> {rotulosAcessibilidade.itens[item]}</li>
           ))}
         </ul>
         <p class="w-full text-xs text-slate-500">{rotulosAcessibilidade.aviso(dataAtualizacao ?? dataPublicacao)}</p>

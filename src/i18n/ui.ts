@@ -94,6 +94,7 @@ export const UI: Record<Lang, any> = {
     reel: {
       fallbackTitle: 'Vídeo do passeio no Instagram',
       openApp: 'Ver vídeo completo no Instagram ↗',
+      play: 'Assistir ao vídeo no Instagram',
     },
     related: {
       eyebrow: 'Aproveite a região',
@@ -163,6 +164,7 @@ export const UI: Record<Lang, any> = {
     reel: {
       fallbackTitle: 'Tour video on Instagram',
       openApp: 'Watch full video on Instagram ↗',
+      play: 'Play the Instagram video',
     },
     related: {
       eyebrow: 'Explore nearby',
@@ -232,6 +234,7 @@ export const UI: Record<Lang, any> = {
     reel: {
       fallbackTitle: 'Video del paseo en Instagram',
       openApp: 'Ver video completo en Instagram ↗',
+      play: 'Ver el video de Instagram',
     },
     related: {
       eyebrow: 'Aprovecha la zona',
@@ -301,6 +304,7 @@ export const UI: Record<Lang, any> = {
     reel: {
       fallbackTitle: 'Vidéo de la visite sur Instagram',
       openApp: 'Voir la vidéo complète sur Instagram ↗',
+      play: 'Lire la vidéo Instagram',
     },
     related: {
       eyebrow: 'À proximité',
@@ -370,6 +374,7 @@ export const UI: Record<Lang, any> = {
     reel: {
       fallbackTitle: 'Instagramでスポット動画を見る',
       openApp: 'Instagramで全編を見る ↗',
+      play: 'Instagramの動画を再生',
     },
     related: {
       eyebrow: '周辺スポット',
@@ -439,6 +444,7 @@ export const UI: Record<Lang, any> = {
     reel: {
       fallbackTitle: '在 Instagram 上观看视频',
       openApp: '在 Instagram 查看完整视频 ↗',
+      play: '播放 Instagram 视频',
     },
     related: {
       eyebrow: '顺路游玩',
