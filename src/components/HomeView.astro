@@ -173,8 +173,19 @@ const rotuloDataEvento = (data: string) =>
 // Faixa estreita deslizante (ticker) logo abaixo do módulo
 // "Hoje no Rio". Para trocar o aviso, basta editar
 // src/data/faixa-deslizante.json: "ativa": false esconde a faixa;
-// "href" é o caminho em português (o prefixo do idioma é
-// adicionado aqui); "textos" tem o texto de cada idioma.
+// "validoAte" (ISO com fuso, ex.: "2027-01-01T12:00:00-03:00")
+// faz a faixa expirar sozinha depois dessa data/hora — no build
+// ela nem é gerada e, num deploy antigo, o script do BaseLayout
+// a esconde no navegador; "href" é o caminho em português (o
+// prefixo do idioma é adicionado aqui); "textos" tem o texto de
+// cada idioma.
+const validoAteFaixaDeslizante = (
+  faixaDeslizante as { validoAte?: string }
+).validoAte;
+const faixaDeslizanteVisivel =
+  faixaDeslizante.ativa &&
+  (!validoAteFaixaDeslizante ||
+    Date.parse(validoAteFaixaDeslizante) > Date.now());
 const textoFaixaDeslizante =
   (faixaDeslizante.textos as Record<string, string>)[lang] ??
   faixaDeslizante.textos.pt;
@@ -317,10 +328,13 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
     </section>
   )}
 
-  {faixaDeslizante.ativa && (
+  {faixaDeslizanteVisivel && (
     <a
       href={hrefFaixaDeslizante}
       aria-label={textoFaixaDeslizante}
+      hidden={!!validoAteFaixaDeslizante}
+      style={validoAteFaixaDeslizante ? 'display:none' : undefined}
+      data-valido-ate={validoAteFaixaDeslizante}
       class="faixa-deslizante mb-6 block overflow-hidden rounded-full bg-amber-400 py-1.5 text-[13px] font-extrabold text-blue-950 shadow-sm transition hover:bg-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-950 focus-visible:ring-offset-2 sm:text-sm"
     >
       <span class="faixa-deslizante-trilho" aria-hidden="true">
