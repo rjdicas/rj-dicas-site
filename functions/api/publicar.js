@@ -1009,38 +1009,57 @@ function montarMdx(
 // Link de compartilhamento do Instagram (instagram.com/share/...) não
 // funciona no embed do guia. Resolve o redirecionamento e devolve o
 // link direto no formato /p/CODIGO/ ou /reel/CODIGO/.
+// Atenção: com User-Agent completo de Chrome o Instagram responde 200
+// com página de erro (sem Location); com UA simples responde 302 para
+// o post. Por isso tenta UA simples primeiro e segue a cadeia de
+// redirecionamentos manualmente (share -> /p/ ou /reel/).
 async function normalizarReelUrl(url) {
   if (!url) return url;
   const direta = url.match(/instagram\.com\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
   if (direta) {
     return `https://www.instagram.com/${direta[1] === 'p' ? 'p' : 'reel'}/${direta[2]}/`;
   }
-  if (/instagram\.com\/share\//.test(url)) {
+  if (!/instagram\.com\/share\//.test(url)) return url;
+  const agentes = [
+    'Mozilla/5.0',
+    'facebookexternalhit/1.1',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15',
+  ];
+  for (const agente of agentes) {
     try {
-      const cabecalhos = {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
-        'Accept-Language': 'pt-BR,pt;q=0.9',
-      };
-      let resposta = await fetch(url, {
-        redirect: 'manual',
-        headers: cabecalhos,
-      });
-      let destino = resposta.headers.get('location') || '';
-      if (!/\/(reel|reels|p)\//.test(destino)) {
-        // Sem Location aproveitavel: segue o redirecionamento e usa
-        // a URL final da resposta.
-        resposta = await fetch(url, { headers: cabecalhos });
-        destino = resposta.url || destino;
-      }
-      const achou = destino.match(/\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
-      if (achou) {
-        return `https://www.instagram.com/${achou[1] === 'p' ? 'p' : 'reel'}/${achou[2]}/`;
+      let atual = url;
+      for (let salto = 0; salto < 5; salto++) {
+        const resposta = await fetch(atual, {
+          redirect: 'manual',
+          headers: { 'User-Agent': agente },
+        });
+        const destino = resposta.headers.get('location') || '';
+        const achou = destino.match(/\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
+        if (achou) {
+          return `https://www.instagram.com/${achou[1] === 'p' ? 'p' : 'reel'}/${achou[2]}/`;
+        }
+        if (!destino) {
+          // Sem Location: procura o link direto no HTML (canonical/og:url).
+          const html = await resposta.text();
+          const noHtml = html.match(
+            /instagram\.com\/(reel|reels|p)\/([A-Za-z0-9_-]+)/
+          );
+          if (noHtml) {
+            return `https://www.instagram.com/${noHtml[1] === 'p' ? 'p' : 'reel'}/${noHtml[2]}/`;
+          }
+          break;
+        }
+        atual = new URL(destino, atual).toString();
+        const final = atual.match(/instagram\.com\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
+        if (final) {
+          return `https://www.instagram.com/${final[1] === 'p' ? 'p' : 'reel'}/${final[2]}/`;
+        }
       }
     } catch {
-      // Se não resolver, mantém o link original.
+      // Tenta o próximo User-Agent.
     }
   }
+  // Se não resolver, mantém o link original.
   return url;
 }
 
