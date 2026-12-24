@@ -16,6 +16,15 @@ const codigo = match ? match[2] : null;
 const embedUrl = codigo
   ? `https://www.instagram.com/${match[1] === 'p' ? 'p' : 'reel'}/${codigo}/embed/`
   : null;
+// Altura proporcional à largura da caixa (cqw): o embed do Instagram
+// soma cabeçalho + mídia + rodapé. Com altura fixa de 560px o
+// conteúdo passava um pouco e aparecia barra de rolagem interna
+// desnecessária (carrossel 4:5 do Réveillon). Post/carrossel usa
+// mídia 4:5; reel usa 9:16 com teto para não ficar gigante.
+const alturaEmbed =
+  match && match[1] === 'p'
+    ? 'calc(132px + 125cqw)'
+    : 'min(640px, calc(132px + 177.78cqw))';
 ---
 
 {embedUrl ? (
@@ -25,16 +34,18 @@ const embedUrl = codigo
         lateral), não deixa espaço em branco se o Instagram demorar
         e a página fica mais leve. */}
     <div
-      class="w-full max-w-[340px] overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-blue-950 via-blue-900 to-sky-800 shadow-sm"
+      class="w-full max-w-[340px] overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-blue-950 via-blue-900 to-sky-800 shadow-sm [container-type:inline-size]"
       data-embed-reel
       data-embed-url={embedUrl}
       data-embed-title={titulo || t.fallbackTitle}
+      data-embed-height={alturaEmbed}
     >
       <button
         type="button"
         data-embed-play
         aria-label={t.play}
-        class="flex h-[560px] w-full flex-col items-center justify-center gap-4 px-6 text-center text-white transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400"
+        style={`height:${alturaEmbed}`}
+        class="flex w-full flex-col items-center justify-center gap-4 px-6 text-center text-white transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400"
       >
         <span aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-2xl text-blue-950 shadow-lg">▶</span>
         <span class="text-sm font-extrabold leading-snug">{titulo || t.fallbackTitle}</span>
@@ -63,7 +74,9 @@ const embedUrl = codigo
           var iframe = document.createElement('iframe');
           iframe.src = caixa.dataset.embedUrl;
           iframe.title = caixa.dataset.embedTitle || 'Instagram';
-          iframe.className = 'h-[560px] w-full border-0 bg-white';
+          iframe.className = 'block w-full overflow-hidden border-0 bg-white';
+          iframe.style.height = caixa.dataset.embedHeight || '600px';
+          iframe.setAttribute('scrolling', 'no');
           iframe.loading = 'lazy';
           iframe.setAttribute('allowtransparency', 'true');
           iframe.setAttribute('allow', 'encrypted-media');
