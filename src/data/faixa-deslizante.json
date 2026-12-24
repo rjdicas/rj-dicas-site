@@ -1,12 +1,13 @@
 {
   "ativa": true,
+  "validoAte": "2027-01-01T12:00:00-03:00",
   "href": "/reveillon-de-copacabana/",
   "textos": {
-    "pt": "🎟️ Começou a venda do Passaporte do Metrô do Réveillon: R$ 15,80 ida e volta — app/site do MetrôRio e estação Carioca (só até 20/12). Toque para ver o guia completo",
-    "en": "🎟️ New Year’s Eve Metro Pass now on sale: R$15.80 round trip — MetrôRio app/website and Carioca station (until Dec 20). Tap for the full guide",
-    "es": "🎟️ Ya está a la venta el Pase de Metro de Año Nuevo: R$ 15,80 ida y vuelta — app/sitio de MetrôRio y estación Carioca (solo hasta el 20/12). Toca para ver la guía completa",
-    "fr": "🎟️ Le Pass Métro du Nouvel An est en vente : 15,80 R$ aller-retour — appli/site MetrôRio et station Carioca (jusqu’au 20/12). Touchez pour le guide complet",
-    "ja": "🎟️ 年越しメトロパス販売開始：往復R$15.80 — MetrôRioアプリ／サイトとカリオカ駅（12/20まで）。タップして完全ガイドへ",
-    "zh": "🎟️ 跨年地铁通票开始售票：往返 R$15.80 — MetrôRio 应用/网站及 Carioca 站（仅至12月20日）。点按查看完整指南"
+    "pt": "🎟️ Passaporte do Metrô do Réveillon: R$ 15,80 ida e volta, agora só no app/site do MetrôRio — obrigatório em 31/12 a partir das 19h para Copacabana. Toque para ver o guia completo",
+    "en": "🎟️ New Year’s Eve Metro Pass: R$15.80 round trip, now only on the MetrôRio app/website — required on Dec 31 from 7 p.m. for Copacabana. Tap for the full guide",
+    "es": "🎟️ Pase de Metro de Año Nuevo: R$ 15,80 ida y vuelta, ahora solo en la app/sitio de MetrôRio — obligatorio el 31/12 desde las 19 h para Copacabana. Toca para ver la guía completa",
+    "fr": "🎟️ Pass Métro du Nouvel An : 15,80 R$ aller-retour, désormais uniquement sur l’appli/site MetrôRio — obligatoire le 31/12 dès 19 h pour Copacabana. Touchez pour le guide complet",
+    "ja": "🎟️ 年越しメトロパス：往復R$15.80、現在はMetrôRioアプリ／サイトのみ — 12/31 19時以降、コパカバーナ方面は必須。タップして完全ガイドへ",
+    "zh": "🎟️ 跨年地铁通票：往返 R$15.80，现仅在 MetrôRio 应用/网站售票 — 12月31日19时起前往科帕卡巴纳必须使用。点按查看完整指南"
   }
 }

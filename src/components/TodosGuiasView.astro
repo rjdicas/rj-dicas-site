@@ -120,14 +120,23 @@ const filtrosPrograma = [
 const rotulosAcessibilidadeFiltro: Record<string, { grupo: string; itens: Record<string, string> }> = {
   pt: { grupo: 'Acessibilidade', itens: { cadeirantes: 'Acesso para cadeirantes', banheiro: 'Banheiro acessível', 'piso-tatil': 'Piso tátil / pessoa cega', libras: 'Libras / pessoa surda', 'meia-pcd': 'Meia/gratuidade PCD' } },
   en: { grupo: 'Accessibility', itens: { cadeirantes: 'Wheelchair access', banheiro: 'Accessible restroom', 'piso-tatil': 'Tactile paving / blind visitors', libras: 'Sign language / deaf visitors', 'meia-pcd': 'Discounted/free entry (disabled)' } },
-  es: { grupo: 'Accesibilidad', itens: { cadeirantes: 'Acceso para silla de ruedas', banheiro: 'Baño accesible', 'piso-tatil': 'Piso táctil / personas ciegas', libras: 'Lengua de señas / personas sordas', 'meia-pcd': 'Entrada reducida/gratuita PCD' } },
+  es: { grupo: 'Accesibilidad', itens: { cadeirantes: 'Acceso para silla de ruedas', banheiro: 'Baño accesible', 'piso-tatil': 'Piso táctil / personas ciegas', libras: 'Lengua de señas / personas sordas', 'meia-pcd': 'Entrada reducida/gratuita para personas con discapacidad' } },
   fr: { grupo: 'Accessibilité', itens: { cadeirantes: 'Accès fauteuil roulant', banheiro: 'Toilettes accessibles', 'piso-tatil': 'Bandes podotactiles / visiteurs aveugles', libras: 'Langue des signes / visiteurs sourds', 'meia-pcd': 'Tarif réduit/gratuit (handicap)' } },
   ja: { grupo: 'バリアフリー', itens: { cadeirantes: '車椅子アクセス', banheiro: 'バリアフリートイレ', 'piso-tatil': '点字ブロック／視覚障害者向け', libras: '手話／聴覚障害者向け', 'meia-pcd': '障害者割引・無料' } },
   zh: { grupo: '无障碍', itens: { cadeirantes: '轮椅通道', banheiro: '无障碍洗手间', 'piso-tatil': '盲道/视障游客', libras: '手语/听障游客', 'meia-pcd': '残障优惠/免费' } },
 };
 const rotAcess = rotulosAcessibilidadeFiltro[lang];
+// Símbolo internacional junto ao termo (nunca sozinho): ♿ cadeirantes/
+// banheiro, 🦯 pessoa cega, 🧏 pessoa surda.
+const SIMBOLOS_ACESSIBILIDADE: Record<string, string> = {
+  cadeirantes: '♿ ',
+  banheiro: '♿ ',
+  'piso-tatil': '🦯 ',
+  libras: '🧏 ',
+  'meia-pcd': '',
+};
 const filtrosAcessibilidade = ['cadeirantes', 'banheiro', 'piso-tatil', 'libras', 'meia-pcd'].map(
-  (id) => ({ id, label: rotAcess.itens[id] })
+  (id) => ({ id, label: SIMBOLOS_ACESSIBILIDADE[id] + rotAcess.itens[id] })
 );
 
 

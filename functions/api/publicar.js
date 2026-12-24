@@ -1,6 +1,6 @@
 const IDIOMAS = {
-  en: 'Inglês (en-US)',
-  es: 'Espanhol (es-ES)',
+  en: 'Inglês americano (en-US)',
+  es: 'Espanhol neutro latino-americano (es-419)',
   fr: 'Francês (fr-FR)',
   ja: 'Japonês (ja-JP)',
   zh: 'Chinês Simplificado / Mandarim (zh-CN)',
@@ -1009,38 +1009,57 @@ function montarMdx(
 // Link de compartilhamento do Instagram (instagram.com/share/...) não
 // funciona no embed do guia. Resolve o redirecionamento e devolve o
 // link direto no formato /p/CODIGO/ ou /reel/CODIGO/.
+// Atenção: com User-Agent completo de Chrome o Instagram responde 200
+// com página de erro (sem Location); com UA simples responde 302 para
+// o post. Por isso tenta UA simples primeiro e segue a cadeia de
+// redirecionamentos manualmente (share -> /p/ ou /reel/).
 async function normalizarReelUrl(url) {
   if (!url) return url;
   const direta = url.match(/instagram\.com\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
   if (direta) {
     return `https://www.instagram.com/${direta[1] === 'p' ? 'p' : 'reel'}/${direta[2]}/`;
   }
-  if (/instagram\.com\/share\//.test(url)) {
+  if (!/instagram\.com\/share\//.test(url)) return url;
+  const agentes = [
+    'Mozilla/5.0',
+    'facebookexternalhit/1.1',
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15',
+  ];
+  for (const agente of agentes) {
     try {
-      const cabecalhos = {
-        'User-Agent':
-          'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36',
-        'Accept-Language': 'pt-BR,pt;q=0.9',
-      };
-      let resposta = await fetch(url, {
-        redirect: 'manual',
-        headers: cabecalhos,
-      });
-      let destino = resposta.headers.get('location') || '';
-      if (!/\/(reel|reels|p)\//.test(destino)) {
-        // Sem Location aproveitavel: segue o redirecionamento e usa
-        // a URL final da resposta.
-        resposta = await fetch(url, { headers: cabecalhos });
-        destino = resposta.url || destino;
-      }
-      const achou = destino.match(/\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
-      if (achou) {
-        return `https://www.instagram.com/${achou[1] === 'p' ? 'p' : 'reel'}/${achou[2]}/`;
+      let atual = url;
+      for (let salto = 0; salto < 5; salto++) {
+        const resposta = await fetch(atual, {
+          redirect: 'manual',
+          headers: { 'User-Agent': agente },
+        });
+        const destino = resposta.headers.get('location') || '';
+        const achou = destino.match(/\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
+        if (achou) {
+          return `https://www.instagram.com/${achou[1] === 'p' ? 'p' : 'reel'}/${achou[2]}/`;
+        }
+        if (!destino) {
+          // Sem Location: procura o link direto no HTML (canonical/og:url).
+          const html = await resposta.text();
+          const noHtml = html.match(
+            /instagram\.com\/(reel|reels|p)\/([A-Za-z0-9_-]+)/
+          );
+          if (noHtml) {
+            return `https://www.instagram.com/${noHtml[1] === 'p' ? 'p' : 'reel'}/${noHtml[2]}/`;
+          }
+          break;
+        }
+        atual = new URL(destino, atual).toString();
+        const final = atual.match(/instagram\.com\/(reel|reels|p)\/([A-Za-z0-9_-]+)/);
+        if (final) {
+          return `https://www.instagram.com/${final[1] === 'p' ? 'p' : 'reel'}/${final[2]}/`;
+        }
       }
     } catch {
-      // Se não resolver, mantém o link original.
+      // Tenta o próximo User-Agent.
     }
   }
+  // Se não resolver, mantém o link original.
   return url;
 }
 
@@ -1441,6 +1460,159 @@ async function criarCommitAtomico({
   );
 }
 
+// Glossário fixo de tradução (pacote rápido 24/12/2026): nome que o
+// visitante de cada idioma realmente busca primeiro, com o original
+// em português entre parênteses só na primeira menção. Vale para o
+// prompt do Gemini e para a checagem automática pós-tradução abaixo.
+const GLOSSARIO_TRADUCAO = {
+  en: [
+    ['Pão de Açúcar', 'Sugarloaf Mountain'],
+    ['Cristo Redentor', 'Christ the Redeemer'],
+    ['Baía de Guanabara', 'Guanabara Bay'],
+    ['Escadaria Selarón', 'Selarón Steps'],
+    ['Zona Sul', 'South Zone'],
+    ['bondinho (do Pão de Açúcar)', 'cable car'],
+    ['trem do Corcovado', 'Corcovado train'],
+    ['PcD', 'disabled visitors (written out, never the Brazilian abbreviation)'],
+  ],
+  es: [
+    ['Pão de Açúcar', 'Pan de Azúcar'],
+    ['Cristo Redentor', 'Cristo Redentor'],
+    ['Baía de Guanabara', 'Bahía de Guanabara'],
+    ['Escadaria Selarón', 'Escalera Selarón'],
+    ['Zona Sul', 'Zona Sur'],
+    ['bondinho (do Pão de Açúcar)', 'teleférico'],
+    ['trem do Corcovado', 'tren del Corcovado'],
+    ['PcD', 'personas con discapacidad'],
+  ],
+  fr: [
+    ['Pão de Açúcar', 'Pain de Sucre'],
+    ['Cristo Redentor', 'Christ Rédempteur'],
+    ['Baía de Guanabara', 'baie de Guanabara'],
+    ['Escadaria Selarón', 'Escaliers Selarón'],
+    ['Zona Sul', 'Zone Sud'],
+    ['bondinho (do Pão de Açúcar)', 'téléphérique'],
+    ['trem do Corcovado', 'train du Corcovado'],
+    ['PcD', 'personnes handicapées'],
+  ],
+  ja: [
+    ['Pão de Açúcar', 'シュガーローフ（ポン・ヂ・アスーカル）'],
+    ['Cristo Redentor', 'コルコバードのキリスト像'],
+    ['Baía de Guanabara', 'グアナバラ湾'],
+    ['Escadaria Selarón', 'セラロン階段'],
+    ['Zona Sul', 'リオ南部'],
+    ['bondinho (do Pão de Açúcar)', 'ロープウェイ（ケーブルカーは使わない）'],
+    ['trem do Corcovado', 'コルコバード登山電車'],
+    ['PcD', '障害のある方'],
+  ],
+  zh: [
+    ['Pão de Açúcar', '糖面包山'],
+    ['Cristo Redentor', '基督像'],
+    ['Baía de Guanabara', '瓜纳巴拉湾'],
+    ['Escadaria Selarón', '塞拉隆阶梯'],
+    ['Zona Sul', '南区'],
+    ['bondinho (do Pão de Açúcar)', '缆车'],
+    ['trem do Corcovado', '科尔科瓦多小火车'],
+    ['PcD', '残障人士'],
+  ],
+};
+
+const REGRAS_TRADUCAO = {
+  en: 'American English (meters, center, program). Dates written out (Dec 10, 2026) and times as 10am-5pm. Use "landmark/icon", never the calque "postcard" for a sight.',
+  es: 'Español neutro latinoamericano: entrada/boleto (nunca "billete"), boletería/taquilla, fila, auto (nunca "coche"), snack (nunca "tentempié"). Fechas por extenso y horas como 10:00-17:00.',
+  fr: 'Français de France, sentence case nos títulos e rótulos. Datas por extenso e horas como 10h-17h. "en-cas", não "collation"; "billet à part", não "billet propre".',
+  ja: '日本語：地名はカタカナで、初出時に原語を括弧で。日付は2026年12月10日、時刻は10時〜17時。場所の見学は「見学/訪問」で「ツアー」は使わない。「リオ」を使い「Rio」と混ぜない。',
+  zh: '简体中文：地名用中文名，首次出现时括号内加葡萄牙语原名。日期写全（2026年12月10日），时间如10:00-17:00。统一用“糖面包山”。',
+};
+
+function instrucoesTraducao(idiomaCodigo) {
+  const glossario = (GLOSSARIO_TRADUCAO[idiomaCodigo] || [])
+    .map(([pt, local]) => `- ${pt} -> ${local}`)
+    .join('\n');
+  return [
+    'Regras obrigatórias:',
+    '1. Glossário fixo (nome local primeiro; original em português entre parênteses só na primeira menção):',
+    glossario,
+    `2. Variante e formato: ${REGRAS_TRADUCAO[idiomaCodigo] || ''}`,
+    '3. Manter a formatação Markdown e o negrito (**...**) exatamente como no original: não criar, apagar nem deslocar asteriscos.',
+    '4. Nenhum vazamento de português: nada de "às", "s/nº", "produtos à venda", "PcD" ou trechos sem traduzir (nomes próprios de bairros, estações e atrações podem ficar).',
+    '5. Títulos orientados pelo termo que o visitante busca nesse idioma, sem exagero de palavras-chave e sem prometer o que o guia não entrega.',
+  ].join('\n');
+}
+
+// Correções determinísticas pós-tradução (vale para Gemini, DeepL e
+// Cloudflare): troca vazamentos conhecidos pelo termo do glossário,
+// preservando o original entre parênteses da primeira menção.
+const CORRECOES_VAZAMENTO = {
+  en: [['Pão de Açúcar','Sugarloaf Mountain'],['Cristo Redentor','Christ the Redeemer'],['Baía de Guanabara','Guanabara Bay'],['Escadaria Selarón','Selarón Steps'],['Zona Sul','South Zone'],['metres','meters'],['kilometres','kilometers']],
+  es: [['Pão de Açúcar','Pan de Azúcar'],['Baía de Guanabara','Bahía de Guanabara'],['Escadaria Selarón','Escalera Selarón'],['Zona Sul','Zona Sur'],['tentempié','snack']],
+  fr: [['Pão de Açúcar','Pain de Sucre'],['Cristo Redentor','Christ Rédempteur'],['Baía de Guanabara','baie de Guanabara'],['Escadaria Selarón','Escaliers Selarón'],['Zona Sul','Zone Sud'],['billet propre','billet à part']],
+  ja: [['ケーブルカー','ロープウェイ'],['Pão de Açúcar','シュガーローフ'],['Cristo Redentor','キリスト像'],['Baía de Guanabara','グアナバラ湾'],['Escadaria Selarón','セラロン階段'],['ゾーナ・スール','リオ南部']],
+  zh: [['Pão de Açúcar','糖面包山'],['Cristo Redentor','基督像'],['Baía de Guanabara','瓜纳巴拉湾'],['Escadaria Selarón','塞拉隆阶梯'],['塞勒隆','塞拉隆']],
+};
+
+// Termos que, se sobrarem fora de parênteses, reprovam a tradução e
+// fazem o publicador tentar o próximo tradutor em vez de publicar
+// com vazamento.
+const TERMOS_PROIBIDOS = {
+  en: ['Pão de Açúcar','Cristo Redentor','Baía de Guanabara','Escadaria Selarón','PcD','s/nº','produtos à venda'],
+  es: ['Pão de Açúcar','Baía de Guanabara','Escadaria Selarón','PcD','PCD','s/nº','produtos à venda','billete','tentempié'],
+  fr: ['Pão de Açúcar','Cristo Redentor','Baía de Guanabara','Escadaria Selarón','PcD','s/nº','produtos à venda','le Cristo'],
+  ja: ['ケーブルカー','ゾーナ・スール','PcD','s/nº','produtos à venda'],
+  zh: ['PcD','s/nº','produtos à venda'],
+};
+
+function corrigirEValidarTraducao(resultado, idiomaCodigo) {
+  if (!resultado || typeof resultado !== 'object') return resultado;
+  const correcoes = CORRECOES_VAZAMENTO[idiomaCodigo] || [];
+  const corrigirTexto = (texto) => {
+    if (typeof texto !== 'string') return texto;
+    let saida = texto;
+    const protegidos = [];
+    correcoes.forEach(([pt], i) => {
+      for (const pat of [`(${pt})`, `（${pt}）`]) {
+        if (saida.includes(pat)) {
+          const marcador = `\u0000${i}\u0000`;
+          protegidos.push([marcador, pat]);
+          saida = saida.split(pat).join(marcador);
+        }
+      }
+    });
+    for (const [pt, local] of correcoes) saida = saida.split(pt).join(local);
+    if (idiomaCodigo === 'es') {
+      saida = saida
+        .replace(/\bPcD\b/g, 'personas con discapacidad')
+        .replace(/\bPCD\b/g, 'personas con discapacidad')
+        .replace(/\bbilletes\b/g, 'entradas')
+        .replace(/\bbillete\b/g, 'entrada')
+        .replace(/\bcoches\b/g, 'autos')
+        .replace(/\bcoche\b/g, 'auto');
+    }
+    if (idiomaCodigo === 'fr') saida = saida.replace(/\ble Cristo\b/g, 'le Christ Rédempteur');
+    for (const [marcador, pat] of protegidos) saida = saida.split(marcador).join(pat);
+    return saida;
+  };
+  const aplicar = (valor) => {
+    if (typeof valor === 'string') return corrigirTexto(valor);
+    if (Array.isArray(valor)) return valor.map(aplicar);
+    return valor;
+  };
+  const corrigido = {};
+  for (const [chave, valor] of Object.entries(resultado)) corrigido[chave] = aplicar(valor);
+
+  const proibidos = TERMOS_PROIBIDOS[idiomaCodigo] || [];
+  const textoTodo = JSON.stringify(corrigido).replace(/\([^)]*\)/g, '').replace(/（[^）]*）/g, '');
+  const vazamentos = proibidos.filter((termo) => textoTodo.includes(termo));
+  if (/(^|[\s\"'(])às(?=[\s\d])/.test(textoTodo)) vazamentos.push('às');
+  if (vazamentos.length) {
+    throw new HttpError(
+      `Tradução para ${idiomaCodigo.toUpperCase()} com vazamento de português (${vazamentos.join(', ')}) - tentando o próximo tradutor.`,
+      400
+    );
+  }
+  return corrigido;
+}
+
 // Modelos do Gemini, na ordem de tentativa (igual ao publicador em Python).
 // Se o Google recusar um modelo (limite de uso, sobrecarga, indisponível),
 // tenta o próximo em vez de falhar na hora.
@@ -1453,9 +1625,12 @@ const MODELOS_GEMINI = [
 async function traduzirComGemini(
   payloadPt,
   idiomaNome,
-  apiKey
+  apiKey,
+  idiomaCodigo
 ) {
   const prompt = `Traduza e adapte naturalmente para ${idiomaNome} os campos turísticos abaixo do guia Dicas Rio (Rio de Janeiro). Mantenha nomes próprios de bairros, estações de metrô e atrações reconhecíveis, mantendo a formatação Markdown intacta. Retorne APENAS um JSON válido com as mesmas chaves do objeto de entrada.
+
+${instrucoesTraducao(idiomaCodigo)}
 
 Objeto:
 ${JSON.stringify(payloadPt)}`;
@@ -1613,15 +1788,15 @@ function remontarTraducao(payloadPt, itens, textos) {
 // Chave grátis termina em ":fx" e usa api-free.deepl.com; chave paga
 // usa api.deepl.com.
 const IDIOMAS_DEEPL = {
-  en: 'EN',
-  es: 'ES',
+  en: 'EN-US',
+  es: 'ES-419',
   fr: 'FR',
   ja: 'JA',
   zh: 'ZH',
 };
 
 const CONTEXTO_DEEPL =
-  'Guia turístico do Rio de Janeiro, Brasil, com tom informal e acolhedor, para turistas.';
+  'Guia turístico do Rio de Janeiro, Brasil, tom informal e acolhedor. Glossário: Pão de Açúcar=Sugarloaf Mountain/Pan de Azúcar/Pain de Sucre/シュガーローフ/糖面包山; Cristo Redentor=Christ the Redeemer/Christ Rédempteur/キリスト像/基督像; Baía de Guanabara=Guanabara Bay/Bahía de Guanabara/baie de Guanabara/グアナバラ湾/瓜纳巴拉湾; Escadaria Selarón=Selarón Steps/Escalera Selarón/Escaliers Selarón/セラロン階段/塞拉隆阶梯. Sem vazamento de português (às, s/nº, PcD).';
 
 async function traduzirComDeepL(payloadPt, idiomaCodigo, apiKey) {
   if (!apiKey) return null;
@@ -1816,11 +1991,11 @@ async function traduzirTexto(
 
   if (apiKeyGemini) {
     try {
-      return await comLimiteDeTempo(
-        traduzirComGemini(payloadPt, idiomaNome, apiKeyGemini),
+      return corrigirEValidarTraducao(await comLimiteDeTempo(
+        traduzirComGemini(payloadPt, idiomaNome, apiKeyGemini, idiomaCodigo),
         20000,
         `Gemini (${idiomaNome})`
-      );
+      ), idiomaCodigo);
     } catch (error) {
       erroGemini = error;
     }
@@ -1836,7 +2011,7 @@ async function traduzirTexto(
         `DeepL (${idiomaCodigo.toUpperCase()})`
       );
 
-      if (resultadoDeepL) return resultadoDeepL;
+      if (resultadoDeepL) return corrigirEValidarTraducao(resultadoDeepL, idiomaCodigo);
     } catch (error) {
       erroDeepL = error;
     }
@@ -1850,7 +2025,7 @@ async function traduzirTexto(
         `Cloudflare (${idiomaCodigo.toUpperCase()})`
       );
 
-      if (resultadoCloudflare) return resultadoCloudflare;
+      if (resultadoCloudflare) return corrigirEValidarTraducao(resultadoCloudflare, idiomaCodigo);
     } catch (error) {
       const motivos = [
         erroGemini ? `Gemini: ${erroGemini.message}` : null,

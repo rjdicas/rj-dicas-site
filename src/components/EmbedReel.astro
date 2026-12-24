@@ -20,15 +20,26 @@ const embedUrl = codigo
 
 {embedUrl ? (
   <section class="my-6 flex flex-col items-center lg:my-4">
-    <div class="w-full max-w-[340px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <iframe
-        src={embedUrl}
-        title={titulo || t.fallbackTitle}
-        class="h-[560px] w-full border-0"
-        loading="lazy"
-        allowtransparency="true"
-        allow="encrypted-media"
-      />
+    {/* Facade: o iframe do Instagram só é criado depois do clique.
+        Assim o guia não carrega o vídeo duas vezes (celular +
+        lateral), não deixa espaço em branco se o Instagram demorar
+        e a página fica mais leve. */}
+    <div
+      class="w-full max-w-[340px] overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-blue-950 via-blue-900 to-sky-800 shadow-sm"
+      data-embed-reel
+      data-embed-url={embedUrl}
+      data-embed-title={titulo || t.fallbackTitle}
+    >
+      <button
+        type="button"
+        data-embed-play
+        aria-label={t.play}
+        class="flex h-[560px] w-full flex-col items-center justify-center gap-4 px-6 text-center text-white transition hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-amber-400"
+      >
+        <span aria-hidden="true" class="flex h-16 w-16 items-center justify-center rounded-full bg-amber-400 text-2xl text-blue-950 shadow-lg">▶</span>
+        <span class="text-sm font-extrabold leading-snug">{titulo || t.fallbackTitle}</span>
+        <span class="text-xs font-semibold text-blue-100">{t.play}</span>
+      </button>
     </div>
 
     <a
@@ -39,6 +50,27 @@ const embedUrl = codigo
     >
       {t.openApp}
     </a>
+    <script is:inline>
+      // Um único listener por página, mesmo com a facade presente
+      // nas versões celular e lateral: o iframe nasce só no clique.
+      if (!window.__dicasRioEmbedReel) {
+        window.__dicasRioEmbedReel = true;
+        document.addEventListener('click', function (evento) {
+          var botao = evento.target.closest('[data-embed-play]');
+          if (!botao) return;
+          var caixa = botao.closest('[data-embed-reel]');
+          if (!caixa || caixa.querySelector('iframe')) return;
+          var iframe = document.createElement('iframe');
+          iframe.src = caixa.dataset.embedUrl;
+          iframe.title = caixa.dataset.embedTitle || 'Instagram';
+          iframe.className = 'h-[560px] w-full border-0 bg-white';
+          iframe.loading = 'lazy';
+          iframe.setAttribute('allowtransparency', 'true');
+          iframe.setAttribute('allow', 'encrypted-media');
+          caixa.replaceChildren(iframe);
+        });
+      }
+    </script>
   </section>
 ) : (
   <InstagramCarrossel lang={lang} />

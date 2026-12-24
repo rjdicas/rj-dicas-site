@@ -60,7 +60,7 @@
       "traducoes": {
         "en": {
           "nome": "Sweet Christmas at Parque Bondinho",
-          "preco": "Included in the ticket park",
+          "preco": "Included in the park ticket",
           "descricao": "Christmas programme on Morro da Urca with Santa, workshops and a Christmas market, included in the Parque Bondinho ticket."
         },
         "es": {
@@ -102,27 +102,27 @@
       "traducoes": {
         "en": {
           "nome": "Shopping Leblon Christmas Market — last day",
-          "preco": "Free (produtos à venda)",
+          "preco": "Free entry (items for sale)",
           "descricao": "Last day of the Christmas market with gift brands and Santa’s house from 1pm to 5pm; free entry."
         },
         "es": {
           "nome": "Mercado de Navidad del Shopping Leblon — último día",
-          "preco": "Gratis (produtos à venda)",
+          "preco": "Entrada gratis (productos a la venta)",
           "descricao": "Último día del mercado navideño con marcas de regalos y Casa de Papá Noel de 13h a 17h; entrada gratis."
         },
         "fr": {
           "nome": "Marché de Noël du Shopping Leblon — dernier jour",
-          "preco": "Gratuit (produtos à venda)",
+          "preco": "Entrée gratuite (produits en vente)",
           "descricao": "Dernier jour du marché de Noël avec marques de cadeaux et maison du Père Noël de 13h à 17h ; entrée gratuite."
         },
         "ja": {
           "nome": "Shopping Leblonクリスマスマーケット — 最終日",
-          "preco": "無料 (produtos à venda)",
+          "preco": "入場無料（商品販売あり）",
           "descricao": "ギフトブランドと13時〜17時のサンタの家があるクリスマスマーケット最終日。入場無料。"
         },
         "zh": {
           "nome": "Shopping Leblon圣诞市集——最后一天",
-          "preco": "免费 (produtos à venda)",
+          "preco": "免费入场（商品另售）",
           "descricao": "圣诞市集最后一天，有礼品品牌与13至17时的圣诞老人小屋；免费入场。"
         }
       }
@@ -438,7 +438,7 @@
       "traducoes": {
         "en": {
           "nome": "Sweet Christmas at Parque Bondinho",
-          "preco": "Included in the ticket park",
+          "preco": "Included in the park ticket",
           "descricao": "Christmas programme on Morro da Urca with Santa, workshops and a Christmas market, included in the Parque Bondinho ticket."
         },
         "es": {
