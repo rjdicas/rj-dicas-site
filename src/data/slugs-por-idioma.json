@@ -62,5 +62,13 @@
     "fr": "musee-national-beaux-arts-rio",
     "ja": "national-museum-fine-arts-rio-mnba",
     "zh": "national-museum-fine-arts-rio-mnba"
+  },
+  "theatro-municipal-rio-visita-guiada": {
+    "pt": "theatro-municipal-rio-visita-guiada",
+    "en": "theatro-municipal-rio-guided-tour",
+    "es": "theatro-municipal-rio-visita-guiada",
+    "fr": "theatro-municipal-rio-visite-guidee",
+    "ja": "theatro-municipal-rio-guided-tour",
+    "zh": "theatro-municipal-rio-guided-tour"
   }
 }
