@@ -282,7 +282,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
 
           <!-- Seletor de Idiomas (Desktop) -->
           <div class="hidden items-center gap-1 rounded-full border border-blue-800 bg-blue-900/60 p-0.5 text-xs font-bold lg:flex">
-            {(idiomasSeletor.map(([code, label]) => (
+            {idiomasSeletor.map(([code, label]) => (
               <a
                 href={caminhoIdioma(code)}
                 class:list={[
@@ -345,7 +345,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
               aria-label={menu.idioma}
               class="absolute right-0 top-full z-20 mt-2 hidden w-48 overflow-hidden rounded-2xl border border-slate-200 bg-white py-1.5 text-blue-950 shadow-xl"
             >
-              {(idiomasSeletor.map(([code, label]) => (
+              {idiomasSeletor.map(([code, label]) => (
                 <a
                   href={caminhoIdioma(code)}
                   role="menuitem"
@@ -406,7 +406,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
 
         <p class="mb-2 mt-3 text-xs font-extrabold uppercase tracking-wide text-blue-300">{menu.idioma}</p>
         <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
-          {(idiomasSeletor.map(([code, label]) => (
+          {idiomasSeletor.map(([code, label]) => (
             <a
               href={caminhoIdioma(code)}
               class:list={[
