@@ -1327,21 +1327,36 @@ async function verificarSlugDisponivel(
   imagemNova,
   slugsPorIdioma = {}
 ) {
+  // Uma única leitura da árvore do repositório em vez de um GET por
+  // idioma + capa: cada fetch conta como subrequest do Worker e o
+  // limite do plano gratuito (50 por invocação) estourava na
+  // publicação de guia com Combine recíproco.
+  const arvore = await (
+    await githubRequest(
+      owner,
+      repo,
+      `git/trees/${encodeURIComponent(branch)}?recursive=1`,
+      token
+    )
+  ).json();
+
+  if (arvore.truncated) {
+    throw new HttpError(
+      'Não foi possível conferir os slugs existentes (árvore do repositório truncada).',
+      400
+    );
+  }
+
+  const caminhos = new Set(
+    (arvore.tree || []).map((item) => item.path)
+  );
   const codigos = ['pt', ...Object.keys(IDIOMAS)];
 
   for (const codigo of codigos) {
     const slugLang = slugsPorIdioma[codigo] || slug;
     const caminho = `src/content/dicas/${codigo}/${slugLang}.mdx`;
 
-    const existente = await githubGetSha(
-      owner,
-      repo,
-      branch,
-      caminho,
-      token
-    );
-
-    if (existente) {
+    if (caminhos.has(caminho)) {
       throw new HttpError(
         `Já existe uma matéria com o slug "${slugLang}" no idioma ${codigo.toUpperCase()}. Escolha outro slug.`,
         409
@@ -1349,14 +1364,8 @@ async function verificarSlugDisponivel(
     }
   }
 
-  const caminhoCapa = `src/assets/dicas/${slug}.webp`;
-
-  const capaExistente = await githubGetSha(
-    owner,
-    repo,
-    branch,
-    caminhoCapa,
-    token
+  const capaExistente = caminhos.has(
+    `src/assets/dicas/${slug}.webp`
   );
 
   if (imagemNova && capaExistente) {
@@ -1366,7 +1375,7 @@ async function verificarSlugDisponivel(
     );
   }
 
-  return Boolean(capaExistente);
+  return capaExistente;
 }
 
 // Lê um arquivo de texto do repositório (null se não existir).
@@ -1393,6 +1402,62 @@ async function githubGetArquivoTexto(owner, repo, branch, path, token) {
 
   const dados = await response.json();
   return fromBase64Url(String(dados.content || '').replace(/\s/g, ''));
+}
+
+// Lê vários arquivos de texto numa única subrequest (GraphQL com um
+// alias por arquivo). O Combine recíproco lia até 3 guias x 6
+// idiomas = 18 GETs separados; somados ao resto da publicação,
+// passavam do limite de 50 subrequests do Worker. Devolve um array
+// na mesma ordem de `paths`, com null para arquivo inexistente.
+async function githubGetArquivosTexto(owner, repo, branch, paths, token) {
+  if (!paths.length) return [];
+
+  const campos = paths
+    .map(
+      (path, indice) =>
+        `f${indice}: object(expression: ${JSON.stringify(
+          `${branch}:${path}`
+        )}) { ... on Blob { text } }`
+    )
+    .join('\n');
+
+  const response = await fetch('https://api.github.com/graphql', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json',
+      'User-Agent': 'DicasRio-Admin',
+    },
+    body: JSON.stringify({
+      query: `query($owner: String!, $name: String!) {
+        repository(owner: $owner, name: $name) {
+          ${campos}
+        }
+      }`,
+      variables: { owner, name: repo },
+    }),
+  });
+
+  if (!response.ok) {
+    throw new HttpError(
+      `Não foi possível ler os guias do Combine no GitHub (${response.status}).`,
+      400
+    );
+  }
+
+  const dados = await response.json();
+  if (dados.errors?.length || !dados.data?.repository) {
+    throw new HttpError(
+      'Não foi possível ler os guias do Combine no GitHub.',
+      400
+    );
+  }
+
+  return paths.map((_, indice) => {
+    const texto = dados.data.repository[`f${indice}`]?.text;
+    return typeof texto === 'string' ? texto : null;
+  });
 }
 
 // Combine recíproco: acrescenta slugAtual à lista "relacionadas:" do
@@ -1481,6 +1546,7 @@ async function prepararCombineReciproco({
   token,
   slugAtual,
   relacionadas,
+  mapaSlugs: mapaInformado,
 }) {
   const files = [];
   const adicionados = [];
@@ -1490,36 +1556,53 @@ async function prepararCombineReciproco({
   // Guias com slug próprio por idioma (Jardim Botânico, Parque
   // Lage): o arquivo de cada idioma tem nome diferente do slug
   // canônico (PT) guardado nas relacionadas. O mapa resolve.
-  let mapaSlugs = {};
-  try {
-    const mapaTexto = await githubGetArquivoTexto(
-      owner,
-      repo,
-      branch,
-      'src/data/slugs-por-idioma.json',
-      token
-    );
-    if (mapaTexto) mapaSlugs = JSON.parse(mapaTexto);
-  } catch {
-    mapaSlugs = {};
+  // Quem chama já leu o mapa de slugs nesta mesma invocação:
+  // reaproveita em vez de gastar outra subrequest relendo.
+  let mapaSlugs = mapaInformado || {};
+  if (!mapaInformado) {
+    try {
+      const mapaTexto = await githubGetArquivoTexto(
+        owner,
+        repo,
+        branch,
+        'src/data/slugs-por-idioma.json',
+        token
+      );
+      if (mapaTexto) mapaSlugs = JSON.parse(mapaTexto);
+    } catch {
+      mapaSlugs = {};
+    }
   }
   const slugDoIdioma = (canonico, codigo) =>
     (mapaSlugs[canonico] && mapaSlugs[canonico][codigo]) || canonico;
 
-  for (const alvo of relacionadas) {
-    if (!alvo || alvo === slugAtual) continue;
+  // Todos os arquivos alvo (até 3 guias x 6 idiomas) numa leitura
+  // só; antes eram até 18 GETs e a publicação estourava o limite
+  // de subrequests do Worker.
+  const alvos = [...new Set(relacionadas)].filter(
+    (alvo) => alvo && alvo !== slugAtual
+  );
+  const caminhosAlvos = alvos.flatMap((alvo) =>
+    codigos.map(
+      (codigo) =>
+        `src/content/dicas/${codigo}/${slugDoIdioma(alvo, codigo)}.mdx`
+    )
+  );
+  const textosLidos = await githubGetArquivosTexto(
+    owner,
+    repo,
+    branch,
+    caminhosAlvos,
+    token
+  );
 
+  for (const [indiceAlvo, alvo] of alvos.entries()) {
     const textos = {};
     let faltou = false;
 
-    for (const codigo of codigos) {
-      const texto = await githubGetArquivoTexto(
-        owner,
-        repo,
-        branch,
-        `src/content/dicas/${codigo}/${slugDoIdioma(alvo, codigo)}.mdx`,
-        token
-      );
+    for (const [indiceCodigo, codigo] of codigos.entries()) {
+      const texto =
+        textosLidos[indiceAlvo * codigos.length + indiceCodigo];
       if (texto === null) {
         faltou = true;
         break;
@@ -1598,7 +1681,25 @@ async function criarCommitAtomico({
 
   const tree = [];
 
-  for (const file of files) {
+  // Arquivo de texto entra inline na árvore (campo `content` da
+  // API de trees), sem criar blob: antes era um POST git/blobs por
+  // arquivo — 6 idiomas + mapa + até 18 recíprocos do Combine —
+  // e a soma passava do limite de 50 subrequests do Worker
+  // ("Too many subrequests by single Worker invocation"). Blob
+  // separado só para binário (capa e fotos de afiliados).
+  const porCaminho = new Map(files.map((file) => [file.path, file]));
+
+  for (const file of porCaminho.values()) {
+    if (/\.(mdx|md|json|txt)$/i.test(file.path)) {
+      tree.push({
+        path: file.path,
+        mode: '100644',
+        type: 'blob',
+        content: fromBase64Url(file.contentBase64),
+      });
+      continue;
+    }
+
     const blob = await (
       await githubRequest(
         owner,
@@ -3295,6 +3396,7 @@ ${roteiroBruto}`;
       token,
       slugAtual: slug,
       relacionadas,
+      mapaSlugs,
     });
     files.push(...reciproco.files);
 
