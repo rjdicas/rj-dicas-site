@@ -541,6 +541,179 @@ function semMercadoLivre(afiliados) {
   });
 }
 
+
+// Reserva de cards internacionais (links já usados no site, textos
+// traduzidos): quando o pacote não traz substitutos para os cards do
+// Mercado Livre removidos — inclusive aba antiga do /publicar que
+// descartava os substitutos — o servidor completa o idioma até o
+// total de cards do PT (máx. 6), sem duplicar link. Assim nenhum
+// guia nasce com 3 cards fora do PT nem precisa de PR de correção.
+const CARDS_INTERNACIONAIS_RESERVA = {
+  "en": [
+    {
+      "parceiro": "getyourguide",
+      "texto": "Christ the Redeemer cog train ticket",
+      "url": "https://www.getyourguide.com/rio-de-janeiro-l9/christ-the-redeemer-cog-train-ticket-t161850/?partner_id=GNC9WBP&utm_medium=online_publisher",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Trem_do_Corcovado_na_Esta%C3%A7%C3%A3o_Paineiras_01.jpg?width=800",
+      "descricao": "The classic way up Corcovado. Check times and what is included when booking."
+    },
+    {
+      "parceiro": "getyourguide",
+      "texto": "Guided Tijuca National Park tour (4.5h)",
+      "url": "https://www.getyourguide.com/rio-de-janeiro-l9/rio-de-janeiro-tijuca-national-park-tour-t729395/?partner_id=GNC9WBP&utm_medium=online_publisher",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Cascatinha_Taunay_do_Rio_Cachoeira_01.jpg?width=800",
+      "descricao": "Waterfalls and viewpoints in Tijuca National Park, with a guide."
+    },
+    {
+      "parceiro": "awin",
+      "texto": "Where to stay in Copacabana",
+      "url": "https://www.awin1.com/cread.php?awinmid=105937&awinaffid=1949675&ued=https%3A%2F%2Fwww.trivago.com.br%2Fpt-BR%2Fopr%2Fhot%C3%A9is-perto-de-praia-de-copacabana%3Fsearch%3D500-137425%3Bdrs-3%3Bso-5",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/LuciolaVilella_Copacabana_Forte_de_Copacabana_Rio_de_Janeiro_RJ_(26091819097).jpg?width=800",
+      "descricao": "A practical South Zone base, no fixed dates: pick your days and compare prices."
+    }
+  ],
+  "es": [
+    {
+      "parceiro": "getyourguide",
+      "texto": "Entrada del tren del Corcovado al Cristo Redentor",
+      "url": "https://www.getyourguide.com/rio-de-janeiro-l9/christ-the-redeemer-cog-train-ticket-t161850/?partner_id=GNC9WBP&utm_medium=online_publisher",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Trem_do_Corcovado_na_Esta%C3%A7%C3%A3o_Paineiras_01.jpg?width=800",
+      "descricao": "La forma clásica de subir al Corcovado. Confirma horarios y qué incluye al reservar."
+    },
+    {
+      "parceiro": "getyourguide",
+      "texto": "Parque Nacional de Tijuca con guía (4 h 30)",
+      "url": "https://www.getyourguide.com/rio-de-janeiro-l9/rio-de-janeiro-tijuca-national-park-tour-t729395/?partner_id=GNC9WBP&utm_medium=online_publisher",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Cascatinha_Taunay_do_Rio_Cachoeira_01.jpg?width=800",
+      "descricao": "Cascadas y miradores en el Parque Nacional de Tijuca, con guía."
+    },
+    {
+      "parceiro": "awin",
+      "texto": "Dónde hospedarse en Copacabana",
+      "url": "https://www.awin1.com/cread.php?awinmid=105937&awinaffid=1949675&ued=https%3A%2F%2Fwww.trivago.com.br%2Fpt-BR%2Fopr%2Fhot%C3%A9is-perto-de-praia-de-copacabana%3Fsearch%3D500-137425%3Bdrs-3%3Bso-5",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/LuciolaVilella_Copacabana_Forte_de_Copacabana_Rio_de_Janeiro_RJ_(26091819097).jpg?width=800",
+      "descricao": "Base práctica en la Zona Sur, sin fechas fijas: elige tus días y compara precios."
+    }
+  ],
+  "fr": [
+    {
+      "parceiro": "getyourguide",
+      "texto": "Billet du train du Corcovado pour le Christ Rédempteur",
+      "url": "https://www.getyourguide.com/rio-de-janeiro-l9/christ-the-redeemer-cog-train-ticket-t161850/?partner_id=GNC9WBP&utm_medium=online_publisher",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Trem_do_Corcovado_na_Esta%C3%A7%C3%A3o_Paineiras_01.jpg?width=800",
+      "descricao": "La montée classique du Corcovado. Vérifiez horaires et inclusions à la réservation."
+    },
+    {
+      "parceiro": "getyourguide",
+      "texto": "Parc national de Tijuca avec guide (4 h 30)",
+      "url": "https://www.getyourguide.com/rio-de-janeiro-l9/rio-de-janeiro-tijuca-national-park-tour-t729395/?partner_id=GNC9WBP&utm_medium=online_publisher",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Cascatinha_Taunay_do_Rio_Cachoeira_01.jpg?width=800",
+      "descricao": "Cascades et belvédères dans le parc national de Tijuca, avec guide."
+    },
+    {
+      "parceiro": "awin",
+      "texto": "Où dormir à Copacabana",
+      "url": "https://www.awin1.com/cread.php?awinmid=105937&awinaffid=1949675&ued=https%3A%2F%2Fwww.trivago.com.br%2Fpt-BR%2Fopr%2Fhot%C3%A9is-perto-de-praia-de-copacabana%3Fsearch%3D500-137425%3Bdrs-3%3Bso-5",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/LuciolaVilella_Copacabana_Forte_de_Copacabana_Rio_de_Janeiro_RJ_(26091819097).jpg?width=800",
+      "descricao": "Une base pratique dans la Zone Sud, sans dates fixes : choisissez vos jours et comparez les prix."
+    }
+  ],
+  "ja": [
+    {
+      "parceiro": "getyourguide",
+      "texto": "コルコバード登山鉄道チケット（キリスト像）",
+      "url": "https://www.getyourguide.com/rio-de-janeiro-l9/christ-the-redeemer-cog-train-ticket-t161850/?partner_id=GNC9WBP&utm_medium=online_publisher",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Trem_do_Corcovado_na_Esta%C3%A7%C3%A3o_Paineiras_01.jpg?width=800",
+      "descricao": "コルコバードへ登る定番の方法。予約時に時間と含まれるものを確認してください。"
+    },
+    {
+      "parceiro": "getyourguide",
+      "texto": "ガイド付きチジュカ国立公園ツアー（4時間半）",
+      "url": "https://www.getyourguide.com/rio-de-janeiro-l9/rio-de-janeiro-tijuca-national-park-tour-t729395/?partner_id=GNC9WBP&utm_medium=online_publisher",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Cascatinha_Taunay_do_Rio_Cachoeira_01.jpg?width=800",
+      "descricao": "チジュカ国立公園の滝と展望台をガイドと巡ります。"
+    },
+    {
+      "parceiro": "awin",
+      "texto": "コパカバーナの宿泊先",
+      "url": "https://www.awin1.com/cread.php?awinmid=105937&awinaffid=1949675&ued=https%3A%2F%2Fwww.trivago.com.br%2Fpt-BR%2Fopr%2Fhot%C3%A9is-perto-de-praia-de-copacabana%3Fsearch%3D500-137425%3Bdrs-3%3Bso-5",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/LuciolaVilella_Copacabana_Forte_de_Copacabana_Rio_de_Janeiro_RJ_(26091819097).jpg?width=800",
+      "descricao": "リオ南部の便利な拠点。日付固定なし：日程を選んで価格を比較できます。"
+    }
+  ],
+  "zh": [
+    {
+      "parceiro": "getyourguide",
+      "texto": "科尔科瓦多小火车票（基督像）",
+      "url": "https://www.getyourguide.com/rio-de-janeiro-l9/christ-the-redeemer-cog-train-ticket-t161850/?partner_id=GNC9WBP&utm_medium=online_publisher",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Trem_do_Corcovado_na_Esta%C3%A7%C3%A3o_Paineiras_01.jpg?width=800",
+      "descricao": "登科尔科瓦多山的经典方式。预订时确认时间和包含内容。"
+    },
+    {
+      "parceiro": "getyourguide",
+      "texto": "蒂茹卡国家公园导览游（4.5 小时）",
+      "url": "https://www.getyourguide.com/rio-de-janeiro-l9/rio-de-janeiro-tijuca-national-park-tour-t729395/?partner_id=GNC9WBP&utm_medium=online_publisher",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Cascatinha_Taunay_do_Rio_Cachoeira_01.jpg?width=800",
+      "descricao": "蒂茹卡国家公园的瀑布与观景台，由导游带领。"
+    },
+    {
+      "parceiro": "awin",
+      "texto": "科帕卡巴纳住宿推荐",
+      "url": "https://www.awin1.com/cread.php?awinmid=105937&awinaffid=1949675&ued=https%3A%2F%2Fwww.trivago.com.br%2Fpt-BR%2Fopr%2Fhot%C3%A9is-perto-de-praia-de-copacabana%3Fsearch%3D500-137425%3Bdrs-3%3Bso-5",
+      "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/LuciolaVilella_Copacabana_Forte_de_Copacabana_Rio_de_Janeiro_RJ_(26091819097).jpg?width=800",
+      "descricao": "南区的实用据点，不固定日期：自选日期比价。"
+    }
+  ]
+};
+
+function completarCardsInternacionais(codigo, cards, totalPt) {
+  const alvo = Math.min(6, Math.max(cards.length, totalPt || 0));
+  if (cards.length >= alvo) return cards;
+  const urls = new Set(cards.map((c) => c.url));
+  const resultado = [...cards];
+  for (const reserva of CARDS_INTERNACIONAIS_RESERVA[codigo] || []) {
+    if (resultado.length >= alvo) break;
+    if (urls.has(reserva.url)) continue;
+    resultado.push({ ...reserva, imagemUploadBase64: '' });
+    urls.add(reserva.url);
+  }
+  return resultado;
+}
+
+// Slug próprio por idioma: o pacote pode trazer slugsPorIdioma
+// {en, es, fr, ja, zh} (ou traducoesProntas[codigo].slug). Sem isso,
+// o servidor deriva do título traduzido — JA/ZH, sem letras latinas,
+// usam o slug do inglês. O mapa src/data/slugs-por-idioma.json é
+// gravado no mesmo commit, então hreflang, seletor, Combine e
+// edição já nascem certos, sem PR de correção depois.
+const SLUG_IDIOMA_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const PALAVRAS_VAZIAS_SLUG = new Set([
+  'a','an','the','and','or','of','to','in','on','at','for','with',
+  'y','e','o','de','del','la','el','los','las','un','una','en','con','por','para','como',
+  'et','ou','du','des','le','les','au','aux','dans','sur','pour','avec','comment',
+]);
+
+function validarSlugIdioma(valor, codigo) {
+  if (valor === undefined || valor === null || valor === '') return '';
+  if (typeof valor !== 'string' || valor.length > 120 || !SLUG_IDIOMA_RE.test(valor.trim())) {
+    throw new HttpError(
+      `Slug do idioma ${codigo.toUpperCase()} inválido: use só letras minúsculas, números e hífens.`
+    );
+  }
+  return valor.trim();
+}
+
+function derivarSlugIdioma(titulo, slugPt) {
+  const palavras = gerarSlug(titulo || '')
+    .split('-')
+    .filter((p) => p && !PALAVRAS_VAZIAS_SLUG.has(p));
+  let slug = palavras.slice(0, 5).join('-');
+  if (slug.length > 64) {
+    slug = slug.slice(0, 64).replace(/-[^-]*$/, '');
+  }
+  return slug || slugPt;
+}
+
 function validarAfiliados(afiliados, slug) {
   if (
     !Array.isArray(afiliados) ||
@@ -1151,12 +1324,14 @@ async function verificarSlugDisponivel(
   branch,
   slug,
   token,
-  imagemNova
+  imagemNova,
+  slugsPorIdioma = {}
 ) {
   const codigos = ['pt', ...Object.keys(IDIOMAS)];
 
   for (const codigo of codigos) {
-    const caminho = `src/content/dicas/${codigo}/${slug}.mdx`;
+    const slugLang = slugsPorIdioma[codigo] || slug;
+    const caminho = `src/content/dicas/${codigo}/${slugLang}.mdx`;
 
     const existente = await githubGetSha(
       owner,
@@ -1168,7 +1343,7 @@ async function verificarSlugDisponivel(
 
     if (existente) {
       throw new HttpError(
-        `Já existe uma matéria com o slug "${slug}" no idioma ${codigo.toUpperCase()}. Escolha outro slug.`,
+        `Já existe uma matéria com o slug "${slugLang}" no idioma ${codigo.toUpperCase()}. Escolha outro slug.`,
         409
       );
     }
@@ -2884,7 +3059,11 @@ ${roteiroBruto}`;
               traducoesProntas[codigo]
             );
 
-        afiliadosLang = semMercadoLivre(afiliadosLang);
+        afiliadosLang = completarCardsInternacionais(
+          codigo,
+          semMercadoLivre(afiliadosLang),
+          afiliados.length
+        );
       } else {
         if (
           body.traduzirAuto !== true ||
@@ -2918,8 +3097,12 @@ ${roteiroBruto}`;
           codigo
         );
 
-        afiliadosLang = semMercadoLivre(
-          aplicarAfiliadosTraduzidos(afiliados, resposta)
+        afiliadosLang = completarCardsInternacionais(
+          codigo,
+          semMercadoLivre(
+            aplicarAfiliadosTraduzidos(afiliados, resposta)
+          ),
+          afiliados.length
         );
       }
 
@@ -2932,6 +3115,75 @@ ${roteiroBruto}`;
     if (!dadosPt.bairro) {
       for (const codigo of Object.keys(dadosPorIdioma)) {
         dadosPorIdioma[codigo].bairro = '';
+      }
+    }
+
+    // Resolve o slug de cada idioma ANTES de gravar: pacote
+    // (slugsPorIdioma / traducoesProntas[codigo].slug), mapa já
+    // existente na edição, ou derivado do título traduzido no
+    // guia novo. É isto que evita o guia nascer com slug em
+    // português nos outros idiomas.
+    let mapaSlugs = {};
+    try {
+      const mapaTexto = await githubGetArquivoTexto(
+        owner,
+        repo,
+        branch,
+        'src/data/slugs-por-idioma.json',
+        token
+      );
+      if (mapaTexto) mapaSlugs = JSON.parse(mapaTexto);
+    } catch {
+      mapaSlugs = {};
+    }
+
+    const slugsInformados =
+      body.slugsPorIdioma &&
+      typeof body.slugsPorIdioma === 'object' &&
+      !Array.isArray(body.slugsPorIdioma)
+        ? body.slugsPorIdioma
+        : {};
+
+    const slugsFinais = { pt: slug };
+    for (const codigo of Object.keys(IDIOMAS)) {
+      const informado = validarSlugIdioma(
+        slugsInformados[codigo] ??
+          traducoesProntas[codigo]?.slug,
+        codigo
+      );
+      const existente = mapaSlugs[slug]?.[codigo] || '';
+      if (modoEdicao) {
+        // Edição não renomeia arquivo (deixaria o antigo órfão):
+        // vale o slug já publicado; divergência é erro claro.
+        slugsFinais[codigo] = existente || slug;
+        if (informado && informado !== slugsFinais[codigo]) {
+          throw new HttpError(
+            `O slug ${codigo.toUpperCase()} já publicado é "${slugsFinais[codigo]}" e a edição não renomeia guias.`
+          );
+        }
+      } else {
+        slugsFinais[codigo] =
+          informado ||
+          derivarSlugIdioma(
+            dadosPorIdioma[codigo]?.title,
+            slug
+          );
+      }
+    }
+    // JA/ZH: título sem palavras latinas suficientes deriva slug
+    // fraco (ex.: só "arpoador"); nesses casos usa o do inglês.
+    for (const codigo of ['ja', 'zh']) {
+      const informadoJaZh = validarSlugIdioma(
+        slugsInformados[codigo] ??
+          traducoesProntas[codigo]?.slug,
+        codigo
+      );
+      if (
+        !modoEdicao &&
+        !informadoJaZh &&
+        slugsFinais[codigo].split('-').length < 3
+      ) {
+        slugsFinais[codigo] = slugsFinais.en;
       }
     }
 
@@ -2951,7 +3203,8 @@ ${roteiroBruto}`;
         branch,
         slug,
         token,
-        Boolean(imagemBase64)
+        Boolean(imagemBase64),
+        slugsFinais
       );
     }
 
@@ -2968,7 +3221,7 @@ ${roteiroBruto}`;
 
     const files = Object.entries(dadosPorIdioma).map(
       ([codigo, dados]) => ({
-        path: `src/content/dicas/${codigo}/${slug}.mdx`,
+        path: `src/content/dicas/${codigo}/${slugsFinais[codigo] || slug}.mdx`,
 
         contentBase64: toBase64Utf8(
           montarMdx(
@@ -2985,6 +3238,22 @@ ${roteiroBruto}`;
         ),
       })
     );
+
+    // Mapa de slugs no mesmo commit: hreflang, seletor de idioma,
+    // Combine e edição leem daqui.
+    if (
+      Object.entries(slugsFinais).some(
+        ([codigo, slugLang]) => codigo !== 'pt' && slugLang !== slug
+      )
+    ) {
+      mapaSlugs[slug] = { ...slugsFinais };
+      files.push({
+        path: 'src/data/slugs-por-idioma.json',
+        contentBase64: toBase64Utf8(
+          JSON.stringify(mapaSlugs, null, 2) + '\n'
+        ),
+      });
+    }
 
     if (imagemBase64) {
       files.push({
@@ -3031,6 +3300,12 @@ ${roteiroBruto}`;
     return jsonResponse({
       ok: true,
       slug,
+      slugsPorIdioma: slugsFinais,
+      cardsPorIdioma: Object.fromEntries(
+        Object.entries(afiliadosPorIdioma).map(
+          ([codigo, lista]) => [codigo, lista.length]
+        )
+      ),
       combineReciproco: {
         adicionados: reciproco.adicionados,
         avisos: reciproco.avisos,
