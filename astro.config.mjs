@@ -80,6 +80,15 @@ const paginasDeListagem = new Set([
   '/passeios-gratis-no-rio/',
   '/rio-com-criancas/',
   '/todos-os-guias/',
+  '/roteiros/',
+  '/itineraries/',
+]);
+
+// Roteiros publicados (PT/EN): lastmod fixo da última revisão do
+// conteúdo, atualizado à mão quando o roteiro mudar.
+const datasDosRoteiros = new Map([
+  ['/roteiros/3-dias-no-rio-primeira-vez/', '2026-12-25T00:00:00.000Z'],
+  ['/en/itineraries/3-days-in-rio-first-time/', '2026-12-25T00:00:00.000Z'],
 ]);
 
 
@@ -118,12 +127,13 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/admin') && !page.includes('/publicar') && !page.includes('/roteiros/') && !page.includes('/itineraries/'),
+      filter: (page) => !page.includes('/admin') && !page.includes('/publicar'),
       // Data de atualização de cada guia no sitemap (lastmod).
       serialize(item) {
         const caminho = new URL(item.url).pathname;
         const semIdioma = caminho.replace(/^\/(en|es|fr|ja|zh)(?=\/|$)/, '') || '/';
         const data =
+          datasDosRoteiros.get(caminho) ||
           datasDosGuias.get(caminho) ||
           (paginasDeListagem.has(semIdioma) ? dataMaisRecente : undefined);
         if (data) {
