@@ -7,6 +7,7 @@ import EmbedReel from './EmbedReel.astro';
 import InstagramCarrossel from './InstagramCarrossel.astro';
 import CombineBloco from './CombineBloco.astro';
 import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
+import slugsPorIdioma from '../data/slugs-por-idioma.json';
 
 interface Props {
   dica: CollectionEntry<'dicas'>;
@@ -92,6 +93,19 @@ const prefixoLang = lang === 'pt' ? '' : `/${lang}`;
 const regiaoGuia = (dica.data.regiao ?? [])[0] as string | undefined;
 const nomeRegiao = regiaoGuia ? nomesRegiao[regiaoGuia]?.[lang] : undefined;
 const slugBreadcrumb = dica.id.replace(new RegExp(`^${lang}/`), '').replace(/\.mdx?$/, '');
+// Guias com slug próprio por idioma: seletor e hreflang apontam
+// para o slug de cada idioma, não para o mesmo slug com prefixo.
+const mapaSlugs = Object.values(
+  slugsPorIdioma as Record<string, Partial<Record<Lang, string>>>,
+).find((m) => Object.values(m).includes(slugBreadcrumb));
+const alternatePaths = mapaSlugs
+  ? (Object.fromEntries(
+      Object.entries(mapaSlugs).map(([code, slug]) => [
+        code,
+        code === 'pt' ? `/${slug}/` : `/${code}/${slug}/`,
+      ]),
+    ) as Partial<Record<Lang, string>>)
+  : undefined;
 const tituloCurto = dica.data.title.split(':')[0];
 const schemaBreadcrumb = {
   '@context': 'https://schema.org',
@@ -436,6 +450,7 @@ const SIMBOLOS_ACESSIBILIDADE: Record<string, string> = {
   ogType="article"
   articlePublishedTime={dica.data.pubDate.toISOString()}
   articleModifiedTime={(dica.data.updatedDate ?? dica.data.pubDate).toISOString()}
+  alternatePaths={alternatePaths}
 >
   <script
     slot="head"
