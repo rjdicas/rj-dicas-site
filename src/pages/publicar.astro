@@ -1738,7 +1738,15 @@ import '../styles/global.css';
         atualizarLinksUtm();
       }
 
-      getEl('btn-clear').addEventListener('click', limparFormulario);
+      getEl('btn-clear').addEventListener('click', () => {
+        limparFormulario();
+        // Limpar também sai do modo edição: sem isto, um pacote
+        // colado depois era tratado como edição do guia anterior.
+        pubDateOriginal = null;
+        modoEdicao = false;
+        (fSlug as HTMLInputElement).readOnly = false;
+        modoEdicaoBox.classList.add('hidden');
+      });
 
       // Carregar pacote JSON: colando ou enviando o arquivo.
       // Enviar o arquivo é o caminho no celular, onde copiar e colar
@@ -1756,7 +1764,30 @@ import '../styles/global.css';
             throw new Error('O pacote JSON precisa ser um objeto válido.');
           }
 
+          // Estado de edição anterior à limpeza: colar o pacote por
+          // cima do MESMO guia mantém a edição (é o caminho de
+          // corrigir o guia); pacote de OUTRO guia sai da edição,
+          // para não herdar a data de publicação do guia errado.
+          const slugEditadoAntes = modoEdicao
+            ? fSlug.value.trim()
+            : '';
+          const mantemEdicao =
+            Boolean(slugEditadoAntes) &&
+            dados.modoEdicao !== true &&
+            (!dados.slug || dados.slug === slugEditadoAntes);
+          const pubDateAntes = pubDateOriginal;
+
           limparFormulario();
+
+          if (mantemEdicao) {
+            modoEdicao = true;
+            pubDateOriginal = pubDateAntes;
+          } else if (slugEditadoAntes && dados.modoEdicao !== true) {
+            modoEdicao = false;
+            pubDateOriginal = null;
+            (fSlug as HTMLInputElement).readOnly = false;
+            modoEdicaoBox.classList.add('hidden');
+          }
 
           // Se o pacote JSON trouxer modo de edição, marcar a publicação
           // como edição (mesmo que o guia não tenha sido carregado antes).
@@ -1783,8 +1814,19 @@ import '../styles/global.css';
           const pt = dados.pt || {};
 
           fTitle.value = pt.title || '';
-          fSlug.value = dados.slug || gerarSlug(pt.title || '');
+          fSlug.value =
+            dados.slug ||
+            (mantemEdicao ? slugEditadoAntes : gerarSlug(pt.title || ''));
           slugManual = true;
+          if (mantemEdicao) {
+            (fSlug as HTMLInputElement).readOnly = true;
+            modoEdicaoBox.textContent =
+              'Editando: ' +
+              fSlug.value +
+              ' — pacote colado por cima da edição; os endereços já ' +
+              'publicados em cada idioma serão mantidos.';
+            modoEdicaoBox.classList.remove('hidden');
+          }
 
           setVal('f-desc', pt.description || '');
 
@@ -2473,6 +2515,9 @@ import '../styles/global.css';
             }
             if (reciproco.avisos?.length) {
               extras.push(...reciproco.avisos);
+            }
+            if (Array.isArray(data.avisosSlugs) && data.avisosSlugs.length) {
+              extras.push(...data.avisosSlugs);
             }
             mostrarStatus(
               `Publicado (${data.idiomas.join(', ')})! Em ~1 minuto estará no ar em: ${data.url}` +
