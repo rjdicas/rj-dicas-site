@@ -18,7 +18,9 @@ interface Props {
   ogType?: string;
   articlePublishedTime?: string;
   articleModifiedTime?: string;
+  noindex?: boolean;
   alternatePaths?: Partial<Record<Lang, string>>;
+  semFaixa?: boolean;
 }
 
 const detectedLang = getLangFromUrl(Astro.url);
@@ -30,7 +32,9 @@ const {
   ogType = 'website',
   articlePublishedTime,
   articleModifiedTime,
+  noindex = false,
   alternatePaths,
+  semFaixa = false,
 } = Astro.props;
 
 const t = UI[lang];
@@ -154,6 +158,7 @@ const caminhoIdioma = (code: Lang) =>
 // adicionado aqui); "textos" tem o texto de cada idioma.
 const validoAteFaixa = (faixaSazonal as { validoAte?: string }).validoAte;
 const faixaSazonalVisivel =
+  !semFaixa &&
   faixaSazonal.ativa &&
   (!validoAteFaixa || Date.parse(validoAteFaixa) > Date.now());
 const textoFaixa =
@@ -169,7 +174,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="max-image-preview:large" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'max-image-preview:large'} />
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Links alternativos por idioma para SEO (Google) -->
@@ -249,7 +254,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
       <div class="flex w-full items-center justify-between px-4 py-3 sm:px-8 lg:px-12">
         <a href={getLocalizedPath('/', lang)} class="flex shrink-0 items-center gap-2.5">
           <img
-            src="/logo.png"
+            src="/logo-72.webp"
             alt="Logo Dicas Rio"
             width="36"
             height="36"

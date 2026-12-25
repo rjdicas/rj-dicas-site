@@ -107,7 +107,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/admin') && !page.includes('/publicar'),
+      filter: (page) => !page.includes('/admin') && !page.includes('/publicar') && !page.includes('/roteiros/') && !page.includes('/itineraries/'),
       // Data de atualização de cada guia no sitemap (lastmod).
       serialize(item) {
         const caminho = new URL(item.url).pathname;

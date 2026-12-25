@@ -6,10 +6,13 @@ interface Props {
   atual: string;
   // Nível intermediário opcional (ex.: seção do menu sem página própria,
   // como "Parcerias"): aparece no visual, sem link, e fora do JSON-LD.
+  // Com meioHref (seção com página própria, ex.: /roteiros/), vira link
+  // no visual e nível intermediário do BreadcrumbList, alinhando os dois.
   meio?: string;
+  meioHref?: string;
   classe?: string;
 }
-const { lang = 'pt', atual, meio, classe = '' } = Astro.props;
+const { lang = 'pt', atual, meio, meioHref, classe = '' } = Astro.props;
 const rotulosInicio: Record<string, string> = {
   pt: 'Início',
   en: 'Home',
@@ -33,9 +36,19 @@ const schemaBreadcrumb = {
       name: inicio,
       item: `https://dicasrio.com.br${prefixo}/`,
     },
+    ...(meio && meioHref
+      ? [
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: meio,
+            item: `https://dicasrio.com.br${meioHref}`,
+          },
+        ]
+      : []),
     {
       '@type': 'ListItem',
-      position: 2,
+      position: meio && meioHref ? 3 : 2,
       name: atual,
       item: `https://dicasrio.com.br${caminhoAtual}`,
     },
@@ -52,7 +65,7 @@ const schemaBreadcrumb = {
     <li aria-hidden="true">›</li>
     {meio && (
       <>
-        <li>{meio}</li>
+        <li>{meioHref ? <a href={meioHref} class="transition hover:text-sky-800 hover:underline">{meio}</a> : meio}</li>
         <li aria-hidden="true">›</li>
       </>
     )}
