@@ -525,6 +525,22 @@ function aplicarAfiliadosTraduzidos(afiliados, fonte) {
   }));
 }
 
+// Mercado Livre só nas páginas em português: idioma, entrega e CPF
+// criam atrito para o visitante estrangeiro. Nos outros idiomas os
+// cards do Mercado Livre nunca são gravados — o pacote pode trazer
+// substitutos internacionais em traducoesProntas[codigo].afiliados.
+function semMercadoLivre(afiliados) {
+  return afiliados.filter((item) => {
+    if (item.parceiro === 'mercadolivre') return false;
+    try {
+      const host = new URL(item.url).hostname;
+      return !/(^|\.)meli\.la$/.test(host) && !/mercadolivre/.test(host);
+    } catch {
+      return true;
+    }
+  });
+}
+
 function validarAfiliados(afiliados, slug) {
   if (
     !Array.isArray(afiliados) ||
@@ -2833,10 +2849,22 @@ ${roteiroBruto}`;
           codigo
         );
 
-        afiliadosLang = aplicarAfiliadosTraduzidos(
-          afiliados,
-          traducoesProntas[codigo]
-        );
+        // Pacote pode trazer os afiliados completos do idioma
+        // (substitutos internacionais); sem isso, usa os do PT
+        // traduzidos. Mercado Livre nunca entra fora do PT.
+        afiliadosLang = Array.isArray(
+          traducoesProntas[codigo].afiliados
+        )
+          ? validarAfiliados(
+              traducoesProntas[codigo].afiliados,
+              slug
+            )
+          : aplicarAfiliadosTraduzidos(
+              afiliados,
+              traducoesProntas[codigo]
+            );
+
+        afiliadosLang = semMercadoLivre(afiliadosLang);
       } else {
         if (
           body.traduzirAuto !== true ||
@@ -2870,9 +2898,8 @@ ${roteiroBruto}`;
           codigo
         );
 
-        afiliadosLang = aplicarAfiliadosTraduzidos(
-          afiliados,
-          resposta
+        afiliadosLang = semMercadoLivre(
+          aplicarAfiliadosTraduzidos(afiliados, resposta)
         );
       }
 

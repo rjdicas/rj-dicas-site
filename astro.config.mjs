@@ -92,6 +92,15 @@ export default defineConfig({
       prefixDefaultLocale: false,
     },
   },
+  // Slugs por idioma: endereços estrangeiros antigos do Jardim
+  // Botânico redirecionam para o slug de cada idioma.
+  redirects: {
+    '/en/jardim-botanico-rio-de-janeiro': '/en/rio-botanical-garden-tickets-hours/',
+    '/es/jardim-botanico-rio-de-janeiro': '/es/jardin-botanico-rio-de-janeiro-entrada-horario/',
+    '/fr/jardim-botanico-rio-de-janeiro': '/fr/jardin-botanique-rio-billet-horaires/',
+    '/ja/jardim-botanico-rio-de-janeiro': '/ja/rio-shokubutsuen-nyuenryo-jikan/',
+    '/zh/jardim-botanico-rio-de-janeiro': '/zh/liyue-zhiwuyuan-menpiao/',
+  },
   vite: {
     plugins: [tailwindcss()],
   },

@@ -18,6 +18,7 @@ interface Props {
   ogType?: string;
   articlePublishedTime?: string;
   articleModifiedTime?: string;
+  alternatePaths?: Partial<Record<Lang, string>>;
 }
 
 const detectedLang = getLangFromUrl(Astro.url);
@@ -29,6 +30,7 @@ const {
   ogType = 'website',
   articlePublishedTime,
   articleModifiedTime,
+  alternatePaths,
 } = Astro.props;
 
 const t = UI[lang];
@@ -129,10 +131,18 @@ const cookies = rotulosCookies[lang];
 const paginasSoPt = ['/publicar', '/rio-acessivel'];
 const caminhoAtual = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const paginaSoPt = paginasSoPt.includes(caminhoAtual);
+// Quando alternatePaths é parcial (página só em alguns idiomas),
+// o seletor mostra só os idiomas que existem — nada de mandar
+// para a home do idioma fingindo que é a mesma página.
+const idiomasSeletor = (Object.entries(LANGUAGES) as [Lang, string][]).filter(
+  ([code]) => !alternatePaths || Boolean(alternatePaths[code]),
+);
 const caminhoIdioma = (code: Lang) =>
-  paginaSoPt && code !== 'pt'
-    ? getLocalizedPath('/', code)
-    : getLocalizedPath(Astro.url.pathname, code);
+  alternatePaths
+    ? (alternatePaths[code] ?? getLocalizedPath('/', code))
+    : paginaSoPt && code !== 'pt'
+      ? getLocalizedPath('/', code)
+      : getLocalizedPath(Astro.url.pathname, code);
 
 // Faixa sazonal fina no topo de todas as páginas. Para trocar o
 // tema (ex.: Carnaval), basta editar src/data/faixa-sazonal.json:
@@ -164,18 +174,18 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
 
     <!-- Links alternativos por idioma para SEO (Google) -->
     {(Object.keys(LANGUAGES) as Lang[])
-      .filter((code) => !paginaSoPt || code === 'pt')
+      .filter((code) => alternatePaths ? Boolean(alternatePaths[code]) : !paginaSoPt || code === 'pt')
       .map((code) => (
         <link
           rel="alternate"
           hreflang={htmlLangMap[code]}
-          href={new URL(getLocalizedPath(Astro.url.pathname, code), siteBase)}
+          href={new URL(caminhoIdioma(code), siteBase)}
         />
       ))}
     <link
       rel="alternate"
       hreflang="x-default"
-      href={new URL(getLocalizedPath(Astro.url.pathname, DEFAULT_LANG), siteBase)}
+      href={new URL(caminhoIdioma(DEFAULT_LANG), siteBase)}
     />
 
     <!-- Ícone do site (Favicon) -->
@@ -272,7 +282,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
 
           <!-- Seletor de Idiomas (Desktop) -->
           <div class="hidden items-center gap-1 rounded-full border border-blue-800 bg-blue-900/60 p-0.5 text-xs font-bold lg:flex">
-            {(Object.entries(LANGUAGES) as [Lang, string][]).map(([code, label]) => (
+            {(idiomasSeletor.map(([code, label]) => (
               <a
                 href={caminhoIdioma(code)}
                 class:list={[
@@ -335,7 +345,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
               aria-label={menu.idioma}
               class="absolute right-0 top-full z-20 mt-2 hidden w-48 overflow-hidden rounded-2xl border border-slate-200 bg-white py-1.5 text-blue-950 shadow-xl"
             >
-              {(Object.entries(LANGUAGES) as [Lang, string][]).map(([code, label]) => (
+              {(idiomasSeletor.map(([code, label]) => (
                 <a
                   href={caminhoIdioma(code)}
                   role="menuitem"
@@ -396,7 +406,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
 
         <p class="mb-2 mt-3 text-xs font-extrabold uppercase tracking-wide text-blue-300">{menu.idioma}</p>
         <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
-          {(Object.entries(LANGUAGES) as [Lang, string][]).map(([code, label]) => (
+          {(idiomasSeletor.map(([code, label]) => (
             <a
               href={caminhoIdioma(code)}
               class:list={[
