@@ -3145,23 +3145,33 @@ ${roteiroBruto}`;
         : {};
 
     const slugsFinais = { pt: slug };
+    const avisosSlugs = [];
     for (const codigo of Object.keys(IDIOMAS)) {
-      const informado = validarSlugIdioma(
+      const informadoBruto =
         slugsInformados[codigo] ??
-          traducoesProntas[codigo]?.slug,
-        codigo
-      );
+        traducoesProntas[codigo]?.slug;
       const existente = mapaSlugs[slug]?.[codigo] || '';
       if (modoEdicao) {
         // Edição não renomeia arquivo (deixaria o antigo órfão):
-        // vale o slug já publicado; divergência é erro claro.
+        // vale o slug já publicado. Colar o pacote JSON de novo por
+        // cima da edição é o caminho de corrigir o guia, então slug
+        // do pacote divergente (ou inválido) NÃO bloqueia: é
+        // ignorado e vira aviso no retorno.
         slugsFinais[codigo] = existente || slug;
-        if (informado && informado !== slugsFinais[codigo]) {
-          throw new HttpError(
-            `O slug ${codigo.toUpperCase()} já publicado é "${slugsFinais[codigo]}" e a edição não renomeia guias.`
+        const informadoTexto =
+          typeof informadoBruto === 'string'
+            ? informadoBruto.trim()
+            : '';
+        if (informadoTexto && informadoTexto !== slugsFinais[codigo]) {
+          avisosSlugs.push(
+            `Slug ${codigo.toUpperCase()} do pacote ("${informadoTexto}") ignorado na edição: mantido o já publicado ("${slugsFinais[codigo]}").`
           );
         }
       } else {
+        const informado = validarSlugIdioma(
+          informadoBruto,
+          codigo
+        );
         slugsFinais[codigo] =
           informado ||
           derivarSlugIdioma(
@@ -3173,11 +3183,13 @@ ${roteiroBruto}`;
     // JA/ZH: título sem palavras latinas suficientes deriva slug
     // fraco (ex.: só "arpoador"); nesses casos usa o do inglês.
     for (const codigo of ['ja', 'zh']) {
-      const informadoJaZh = validarSlugIdioma(
-        slugsInformados[codigo] ??
-          traducoesProntas[codigo]?.slug,
-        codigo
-      );
+      const informadoJaZh = modoEdicao
+        ? ''
+        : validarSlugIdioma(
+            slugsInformados[codigo] ??
+              traducoesProntas[codigo]?.slug,
+            codigo
+          );
       if (
         !modoEdicao &&
         !informadoJaZh &&
@@ -3301,6 +3313,7 @@ ${roteiroBruto}`;
       ok: true,
       slug,
       slugsPorIdioma: slugsFinais,
+      avisosSlugs,
       cardsPorIdioma: Object.fromEntries(
         Object.entries(afiliadosPorIdioma).map(
           ([codigo, lista]) => [codigo, lista.length]
