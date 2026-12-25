@@ -5,6 +5,16 @@ import type { Lang } from '../../i18n/ui';
 
 export async function getStaticPaths() {
   const todasAsDicas = await getCollection('dicas');
+  // Relacionadas guardam o slug canônico (PT); guias com slug
+  // próprio por idioma (Jardim Botânico, Parque Lage) são
+  // resolvidos pelo mapa para o slug de cada idioma.
+  const { default: slugsPorIdioma } = await import(
+    '../../data/slugs-por-idioma.json'
+  );
+  const mapaSlugs = slugsPorIdioma as Record<
+    string,
+    Partial<Record<string, string>>
+  >;
   const idiomas: Lang[] = ['en', 'es', 'fr', 'ja', 'zh'];
 
   return idiomas.flatMap((lang) => {
@@ -21,16 +31,6 @@ export async function getStaticPaths() {
       // igual à versão em português: só aparece o que o Leko marcou,
       // nos mesmos guias e na mesma ordem em todos os idiomas.
       // Sem escolha salva, não aparece nada.
-      // Relacionadas guardam o slug canônico (PT); guias com slug
-      // próprio por idioma (Jardim Botânico, Parque Lage) são
-      // resolvidos pelo mapa para o slug deste idioma.
-      const { default: slugsPorIdioma } = await import(
-        '../../data/slugs-por-idioma.json'
-      );
-      const mapaSlugs = slugsPorIdioma as Record<
-        string,
-        Partial<Record<string, string>>
-      >;
       const relacionadas: typeof dicasDoIdioma = [];
       for (const slug of dica.data.relacionadas ?? []) {
         const rel = porSlug.get(mapaSlugs[slug]?.[lang] ?? slug);
