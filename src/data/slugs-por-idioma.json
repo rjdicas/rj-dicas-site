@@ -14,5 +14,13 @@
     "fr": "parque-lage-rio-entree-gratuite-horaires",
     "ja": "parque-lage-rio-free-entry-hours",
     "zh": "parque-lage-rio-free-entry-hours"
+  },
+  "arpoador-rio-por-do-sol": {
+    "pt": "arpoador-rio-por-do-sol",
+    "en": "arpoador-rio-sunset",
+    "es": "arpoador-rio-atardecer",
+    "fr": "arpoador-rio-coucher-soleil",
+    "ja": "arpoador-rio-sunset",
+    "zh": "arpoador-rio-sunset"
   }
 }
