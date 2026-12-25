@@ -544,6 +544,7 @@ import '../styles/global.css';
 
       let coverBase64 = '';
       let traducoesProntas: Record<string, unknown> | null = null;
+      let slugsPorIdioma: Record<string, string> | null = null;
 
       // Original carregado na edição, para comparar só o que mudou.
       let ptOriginal: Record<string, string> | null = null;
@@ -1723,6 +1724,7 @@ import '../styles/global.css';
 
         coverBase64 = '';
         traducoesProntas = null;
+        slugsPorIdioma = null;
         ptOriginal = null;
         updatedDateOriginal = null;
         traducoesOriginais = null;
@@ -1862,6 +1864,23 @@ import '../styles/global.css';
             traducoesProntas = prontos;
           }
 
+          // Slugs próprios por idioma do pacote (sem isto o guia
+          // nascia com slug em português nos outros idiomas).
+          slugsPorIdioma = null;
+          const slugsPacote: Record<string, string> = {};
+          ['en', 'es', 'fr', 'ja', 'zh'].forEach((cod) => {
+            const slugLang =
+              dados.slugsPorIdioma?.[cod] ||
+              dados.traducoesProntas?.[cod]?.slug ||
+              dados[cod]?.slug;
+            if (typeof slugLang === 'string' && slugLang.trim()) {
+              slugsPacote[cod] = slugLang.trim();
+            }
+          });
+          if (Object.keys(slugsPacote).length > 0) {
+            slugsPorIdioma = slugsPacote;
+          }
+
           atualizarLinksUtm();
           const cardsIntl = ['en', 'es', 'fr', 'ja', 'zh']
             .map((cod) => {
@@ -1876,6 +1895,13 @@ import '../styles/global.css';
             'Pacote JSON carregado!' +
               (cardsIntl
                 ? ' Cards internacionais: ' + cardsIntl + '.'
+                : '') +
+              (slugsPorIdioma
+                ? ' Slugs por idioma: ' +
+                  Object.entries(slugsPorIdioma)
+                    .map(([cod, s]) => cod.toUpperCase() + ' ' + s)
+                    .join(', ') +
+                  '.'
                 : '') +
               ' Agora basta escolher a foto (opcional) e publicar.',
             'ok'
@@ -2409,6 +2435,7 @@ import '../styles/global.css';
             relacionadas,
             traduzirAuto: getCheck('c-traduzir'),
             traducoesProntas,
+            slugsPorIdioma,
             pt: {
               title: fTitle.value.trim(),
               description: getVal('f-desc').trim(),
