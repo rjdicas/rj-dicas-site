@@ -1294,7 +1294,8 @@ function adicionarRelacionadaReciproca(texto, slugAtual) {
 }
 
 // Para cada guia marcado no "Combine", prepara a entrada recíproca nos
-// 6 idiomas (as relacionadas são slugs, iguais nos idiomas). Se o guia
+// 6 idiomas (relacionadas guardam o slug canônico PT; o arquivo
+// de cada idioma é resolvido pelo mapa de slugs). Se o guia
 // alvo já estiver cheio (3) ou não existir em algum idioma, pula o guia
 // inteiro (para os idiomas não divergirem) e devolve um aviso para
 // mostrar no retorno do salvamento. Desmarcar não remove o recíproco.
@@ -1311,6 +1312,25 @@ async function prepararCombineReciproco({
   const avisos = [];
   const codigos = ['pt', ...Object.keys(IDIOMAS)];
 
+  // Guias com slug próprio por idioma (Jardim Botânico, Parque
+  // Lage): o arquivo de cada idioma tem nome diferente do slug
+  // canônico (PT) guardado nas relacionadas. O mapa resolve.
+  let mapaSlugs = {};
+  try {
+    const mapaTexto = await githubGetArquivoTexto(
+      owner,
+      repo,
+      branch,
+      'src/data/slugs-por-idioma.json',
+      token
+    );
+    if (mapaTexto) mapaSlugs = JSON.parse(mapaTexto);
+  } catch {
+    mapaSlugs = {};
+  }
+  const slugDoIdioma = (canonico, codigo) =>
+    (mapaSlugs[canonico] && mapaSlugs[canonico][codigo]) || canonico;
+
   for (const alvo of relacionadas) {
     if (!alvo || alvo === slugAtual) continue;
 
@@ -1322,7 +1342,7 @@ async function prepararCombineReciproco({
         owner,
         repo,
         branch,
-        `src/content/dicas/${codigo}/${alvo}.mdx`,
+        `src/content/dicas/${codigo}/${slugDoIdioma(alvo, codigo)}.mdx`,
         token
       );
       if (texto === null) {
@@ -1363,7 +1383,7 @@ async function prepararCombineReciproco({
 
     for (const r of mudados) {
       files.push({
-        path: `src/content/dicas/${r.codigo}/${alvo}.mdx`,
+        path: `src/content/dicas/${r.codigo}/${slugDoIdioma(alvo, r.codigo)}.mdx`,
         contentBase64: toBase64Utf8(r.texto),
       });
     }
