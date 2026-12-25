@@ -93,13 +93,18 @@ export default defineConfig({
     },
   },
   // Slugs por idioma: endereços estrangeiros antigos do Jardim
-  // Botânico redirecionam para o slug de cada idioma.
+  // Botânico e do Parque Lage redirecionam para o slug de cada idioma.
   redirects: {
     '/en/jardim-botanico-rio-de-janeiro': '/en/rio-botanical-garden-tickets-hours/',
     '/es/jardim-botanico-rio-de-janeiro': '/es/jardin-botanico-rio-de-janeiro-entrada-horario/',
     '/fr/jardim-botanico-rio-de-janeiro': '/fr/jardin-botanique-rio-billet-horaires/',
     '/ja/jardim-botanico-rio-de-janeiro': '/ja/rio-shokubutsuen-nyuenryo-jikan/',
     '/zh/jardim-botanico-rio-de-janeiro': '/zh/liyue-zhiwuyuan-menpiao/',
+    '/en/parque-lage': '/en/parque-lage-rio-free-entry-opening-hours/',
+    '/es/parque-lage': '/es/parque-lage-rio-entrada-gratis-horario/',
+    '/fr/parque-lage': '/fr/parque-lage-rio-entree-gratuite-horaires/',
+    '/ja/parque-lage': '/ja/parque-lage-rio-free-entry-hours/',
+    '/zh/parque-lage': '/zh/parque-lage-rio-free-entry-hours/',
   },
   vite: {
     plugins: [tailwindcss()],

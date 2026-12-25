@@ -5,6 +5,16 @@ import type { Lang } from '../../i18n/ui';
 
 export async function getStaticPaths() {
   const todasAsDicas = await getCollection('dicas');
+  // Relacionadas guardam o slug canônico (PT); guias com slug
+  // próprio por idioma (Jardim Botânico, Parque Lage) são
+  // resolvidos pelo mapa para o slug de cada idioma.
+  const { default: slugsPorIdioma } = await import(
+    '../../data/slugs-por-idioma.json'
+  );
+  const mapaSlugs = slugsPorIdioma as Record<
+    string,
+    Partial<Record<string, string>>
+  >;
   const idiomas: Lang[] = ['en', 'es', 'fr', 'ja', 'zh'];
 
   return idiomas.flatMap((lang) => {
@@ -23,7 +33,7 @@ export async function getStaticPaths() {
       // Sem escolha salva, não aparece nada.
       const relacionadas: typeof dicasDoIdioma = [];
       for (const slug of dica.data.relacionadas ?? []) {
-        const rel = porSlug.get(slug);
+        const rel = porSlug.get(mapaSlugs[slug]?.[lang] ?? slug);
         if (rel && rel.id !== dica.id) relacionadas.push(rel);
       }
 
