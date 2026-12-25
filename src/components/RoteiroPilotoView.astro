@@ -100,10 +100,10 @@ const coords = [
 const mapsUrl = (di: number) => `https://www.google.com/maps/dir/?api=1&origin=${coords[di][0]}&destination=${coords[di][coords[di].length - 1]}&waypoints=${coords[di].slice(1, -1).join('|')}&travelmode=transit`;
 const legMapsUrl = (di: number, pi: number) => `https://www.google.com/maps/dir/?api=1&origin=${coords[di][pi]}&destination=${coords[di][pi + 1]}&travelmode=walking`;
 // Regra de distância mínima: só oferecer carro/transporte público quando a caminhada
-// passa de 20 min (cerca de 1,5 km). Abaixo disso, é só a pé — sem caixa de Uber/metrô.
+// passa de 1 km (cerca de 13 min a pé). Abaixo disso, é só a pé — sem caixa de Uber/metrô.
 // Exceção: trecho em que o transporte é a própria atração (bonde de Santa Teresa).
 const minutosAPe = (leg: any) => { const nums = (leg.walk || '').match(/\d+/g); return nums ? Math.max(...nums.map(Number)) : null; };
-const mostraTransporte = (leg: any) => leg.sempreTransporte || minutosAPe(leg) === null || minutosAPe(leg) > 20;
+const mostraTransporte = (leg: any) => leg.sempreTransporte || minutosAPe(leg) === null || minutosAPe(leg) > 13;
 const slugDe = (parada: any) => en && parada.slugEn ? parada.slugEn : parada.slug;
 const checklist = en
   ? ['Christ train ticket (day 1 morning)', 'Sugarloaf cable car ticket (day 2 afternoon)', 'Hotel near a metro station in Copacabana/Ipanema', 'Keep Day 3 on Thu/Fri; buy the Municipal tour ticket same-day from 10:00, Real Gabinete 10:20, lunch at Colombo at 11:00']
