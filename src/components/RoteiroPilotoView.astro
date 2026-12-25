@@ -475,11 +475,15 @@ const schema = [
         });
       }, { passive: true });
     }
-    // Chegar com #dia-N na URL: posiciona no dia certo também no carrossel.
+    // Padrão ao carregar/atualizar no desktop: só o Dia 1 aberto; Dias 2 e 3 ocultos.
+    // O hash deixado por um clique anterior (#dia-3) não pode reabrir outro dia no refresh.
+    panels.forEach((_, i) => setOpen(i, i === 0));
+    setActive(0);
+    // No celular, #dia-N só posiciona o carrossel no dia certo (lá não há ocultar).
     const hashMatch = location.hash.match(/^#dia-(\d+)$/);
-    if (hashMatch) {
+    if (hashMatch && isMobile()) {
       const idx = Number(hashMatch[1]) - 1;
       if (panels[idx]) requestAnimationFrame(() => goDay(idx, false));
-    } else setActive(0);
+    }
   </script>
 </BaseLayout>
