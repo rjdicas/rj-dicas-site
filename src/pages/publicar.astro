@@ -1828,7 +1828,15 @@ import '../styles/global.css';
 
           ['en', 'es', 'fr', 'ja', 'zh'].forEach((cod) => {
             if (dados[cod]) {
-              prontos[cod] = dados[cod];
+              // Substitutos internacionais do pacote (sem Mercado
+              // Livre fora do PT) viajam junto da tradução pronta;
+              // sem isto, o idioma estrangeiro fica só com os
+              // cards que sobram do filtro.
+              const afiliadosLang =
+                dados.traducoesProntas?.[cod]?.afiliados;
+              prontos[cod] = Array.isArray(afiliadosLang)
+                ? { ...dados[cod], afiliados: afiliadosLang }
+                : dados[cod];
             }
           });
 
@@ -2298,6 +2306,9 @@ import '../styles/global.css';
                       ? { transporte: trad.transporte }
                       : {}),
                     ...(markdownFinal ? { markdown: markdownFinal } : {}),
+                    ...(Array.isArray(orig.afiliados)
+                      ? { afiliados: orig.afiliados }
+                      : {}),
                     afiliados_textos: afiliados.map((_, i) =>
                       typeof textosTrad[i] === 'string' &&
                       textosTrad[i].trim()
