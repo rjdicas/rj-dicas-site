@@ -93,7 +93,8 @@ export default defineConfig({
     },
   },
   // Slugs por idioma: endereços estrangeiros antigos do Jardim
-  // Botânico e do Parque Lage redirecionam para o slug de cada idioma.
+  // Botânico, do Parque Lage e do Arpoador redirecionam para o
+  // slug de cada idioma.
   redirects: {
     '/en/jardim-botanico-rio-de-janeiro': '/en/rio-botanical-garden-tickets-hours/',
     '/es/jardim-botanico-rio-de-janeiro': '/es/jardin-botanico-rio-de-janeiro-entrada-horario/',
@@ -105,6 +106,11 @@ export default defineConfig({
     '/fr/parque-lage': '/fr/parque-lage-rio-entree-gratuite-horaires/',
     '/ja/parque-lage': '/ja/parque-lage-rio-free-entry-hours/',
     '/zh/parque-lage': '/zh/parque-lage-rio-free-entry-hours/',
+    '/en/arpoador-rio-por-do-sol': '/en/arpoador-rio-sunset/',
+    '/es/arpoador-rio-por-do-sol': '/es/arpoador-rio-atardecer/',
+    '/fr/arpoador-rio-por-do-sol': '/fr/arpoador-rio-coucher-soleil/',
+    '/ja/arpoador-rio-por-do-sol': '/ja/arpoador-rio-sunset/',
+    '/zh/arpoador-rio-por-do-sol': '/zh/arpoador-rio-sunset/',
   },
   vite: {
     plugins: [tailwindcss()],

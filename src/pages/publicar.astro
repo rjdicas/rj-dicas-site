@@ -1321,12 +1321,25 @@ import '../styles/global.css';
           marcarRelacionadas(lerRelacionadas(bloco));
 
           // Baixa as 5 traduções que já existem, para reaproveitar o que não mudou.
+          // Guia com slug próprio por idioma (Jardim Botânico, Parque
+          // Lage, Arpoador): o arquivo de cada idioma tem outro nome;
+          // o mapa resolve. Sem isto a tradução não baixava (404).
+          let mapaSlugs: Record<string, Record<string, string>> = {};
+          try {
+            const rMapa = await fetch(
+              'https://raw.githubusercontent.com/rjdicas/rj-dicas-site/main/src/data/slugs-por-idioma.json'
+            );
+            if (rMapa.ok) mapaSlugs = await rMapa.json();
+          } catch {
+            mapaSlugs = {};
+          }
           traducoesOriginais = {};
           await Promise.all(
             ['en', 'es', 'fr', 'ja', 'zh'].map(async (cod) => {
               try {
+                const slugLang = mapaSlugs[slug]?.[cod] || slug;
                 const r = await fetch(
-                  `https://raw.githubusercontent.com/rjdicas/rj-dicas-site/main/src/content/dicas/${cod}/${slug}.mdx`
+                  `https://raw.githubusercontent.com/rjdicas/rj-dicas-site/main/src/content/dicas/${cod}/${slugLang}.mdx`
                 );
                 if (!r.ok) return;
                 const txt = await r.text();
@@ -1343,6 +1356,11 @@ import '../styles/global.css';
                   ingresso: lerServico(b, 'ingresso'),
                   transporte: lerServico(b, 'transporte'),
                   markdown: pp.slice(2).join('---').trim(),
+                  // Cards completos do idioma (com substitutos
+                  // internacionais): sem guardar aqui, a edição
+                  // remontava os cards a partir do PT e os
+                  // estrangeiros caíam de 6 para 3.
+                  afiliados: afs,
                   afiliados_textos: afs.map((a) => a.texto),
                   afiliados_descricoes: afs.map((a) => a.descricao || ''),
                 };
@@ -1845,8 +1863,21 @@ import '../styles/global.css';
           }
 
           atualizarLinksUtm();
+          const cardsIntl = ['en', 'es', 'fr', 'ja', 'zh']
+            .map((cod) => {
+              const lista = (prontos[cod] as any)?.afiliados;
+              return Array.isArray(lista)
+                ? cod.toUpperCase() + ' ' + lista.length
+                : null;
+            })
+            .filter(Boolean)
+            .join(', ');
           mostrarStatus(
-            'Pacote JSON carregado! Agora basta escolher a foto (opcional) e publicar.',
+            'Pacote JSON carregado!' +
+              (cardsIntl
+                ? ' Cards internacionais: ' + cardsIntl + '.'
+                : '') +
+              ' Agora basta escolher a foto (opcional) e publicar.',
             'ok'
           );
 

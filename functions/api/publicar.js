@@ -2872,6 +2872,24 @@ ${roteiroBruto}`;
         // Pacote pode trazer os afiliados completos do idioma
         // (substitutos internacionais); sem isso, usa os do PT
         // traduzidos. Mercado Livre nunca entra fora do PT.
+        // Trava: se os textos traduzidos são mais do que os cards
+        // do PT que sobrevivem sem Mercado Livre, o pacote tinha
+        // substitutos que não chegaram (ex.: aba do /publicar
+        // aberta antes de uma correção, sem recarregar). Melhor
+        // barrar com aviso do que publicar o idioma com 3 cards.
+        if (!Array.isArray(traducoesProntas[codigo].afiliados)) {
+          const textos = traducoesProntas[codigo].afiliados_textos;
+          const sobrevivem = semMercadoLivre(afiliados).length;
+          if (
+            Array.isArray(textos) &&
+            textos.length > sobrevivem &&
+            sobrevivem < afiliados.length
+          ) {
+            throw new HttpError(
+              'Os cards internacionais do pacote não chegaram ao servidor (a página /publicar aberta pode estar desatualizada). Recarregue a página com Ctrl+F5, carregue o pacote de novo e publique outra vez. Nada foi publicado.'
+            );
+          }
+        }
         afiliadosLang = Array.isArray(
           traducoesProntas[codigo].afiliados
         )
@@ -2966,9 +2984,29 @@ ${roteiroBruto}`;
       ? updatedDateEnviada || hojeIso
       : null;
 
+    // Guia com slug próprio por idioma (Jardim Botânico, Parque
+    // Lage, Arpoador): cada idioma grava no arquivo do slug dele.
+    // Sem isto, editar um desses guias recriava os arquivos com o
+    // slug PT nos idiomas estrangeiros, duplicando o guia.
+    let mapaSlugs = {};
+    try {
+      const mapaTexto = await githubGetArquivoTexto(
+        owner,
+        repo,
+        branch,
+        'src/data/slugs-por-idioma.json',
+        token
+      );
+      if (mapaTexto) mapaSlugs = JSON.parse(mapaTexto);
+    } catch {
+      mapaSlugs = {};
+    }
+    const slugDoIdioma = (codigo) =>
+      (mapaSlugs[slug] && mapaSlugs[slug][codigo]) || slug;
+
     const files = Object.entries(dadosPorIdioma).map(
       ([codigo, dados]) => ({
-        path: `src/content/dicas/${codigo}/${slug}.mdx`,
+        path: `src/content/dicas/${codigo}/${slugDoIdioma(codigo)}.mdx`,
 
         contentBase64: toBase64Utf8(
           montarMdx(
