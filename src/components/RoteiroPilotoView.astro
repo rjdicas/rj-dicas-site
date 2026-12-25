@@ -80,8 +80,8 @@ const dias = [
       { from: 'Confeitaria Colombo', car: '5–10 min', pub: en ? 'walk' : 'a pé', tarifa: en ? 'free' : 'grátis', walk: '10 min', tip: en ? 'After lunch, walk via Rua do Ouvidor/Av. Rio Branco to Cinelândia.' : 'Depois do almoço, vá a pé pela Rua do Ouvidor/Av. Rio Branco até a Cinelândia.' },
       { from: en ? 'National Library' : 'Biblioteca Nacional', car: '2 min', pub: en ? 'walk' : 'a pé', tarifa: en ? 'free' : 'grátis', walk: '2 min', tip: en ? 'MNBA is next door on Av. Rio Branco.' : 'O MNBA fica ao lado, na Av. Rio Branco.' },
       { from: 'MNBA', car: '2 min', pub: en ? 'walk' : 'a pé', tarifa: en ? 'free' : 'grátis', walk: '3 min', tip: en ? 'Lunch was at Colombo; cross Praça Floriano and arrive at the theatre by 13:45 for the 14:00 tour.' : 'O almoço foi na Colombo; atravesse a Praça Floriano e chegue ao teatro às 13h45 para a visita das 14h.' },
-      { from: en ? 'Municipal Theatre' : 'Theatro Municipal', car: '5–10 min', pub: en ? 'walk' : 'a pé', tarifa: en ? 'free' : 'grátis', walk: '10–15 min', tip: en ? 'Walk via Lapa in daylight; app car if tired.' : 'Vá a pé pela Lapa com luz do dia; carro de aplicativo se estiver cansado.' },
-      { from: en ? 'Selarón Steps (back down in Lapa)' : 'Escadaria Selarón (de volta à Lapa)', car: '', pub: en ? '35–45 min · walk to Estação Carioca (Rua Lélio Gama, 2) + tram' : '35–45 min · caminhada até a Estação Carioca (Rua Lélio Gama, 2) + bonde', tarifa: en ? 'R$ 20 return' : 'R$ 20 ida e volta', walk: en ? '15 min to the tram station' : '15 min até a estação do bonde', tip: en ? 'One route only: come down the steps to Lapa, walk to Estação Carioca and ride the tram over the Arcos da Lapa to Santa Teresa. Do not climb the steps all the way into Santa Teresa in this itinerary.' : 'Um caminho só: desça a escadaria até a Lapa, caminhe até a Estação Carioca e suba de bonde sobre os Arcos da Lapa até Santa Teresa. Não suba a escadaria até Santa Teresa neste roteiro.' },
+      { from: en ? 'Municipal Theatre' : 'Theatro Municipal', car: '5–10 min', pub: en ? 'walk' : 'a pé', tarifa: en ? 'free' : 'grátis', walk: '10–15 min', tip: en ? 'Walk via Lapa in daylight.' : 'Vá a pé pela Lapa com luz do dia.' },
+      { sempreTransporte: true, from: en ? 'Selarón Steps (back down in Lapa)' : 'Escadaria Selarón (de volta à Lapa)', car: '', pub: en ? '35–45 min · walk to Estação Carioca (Rua Lélio Gama, 2) + tram' : '35–45 min · caminhada até a Estação Carioca (Rua Lélio Gama, 2) + bonde', tarifa: en ? 'R$ 20 return' : 'R$ 20 ida e volta', walk: en ? '15 min to the tram station' : '15 min até a estação do bonde', tip: en ? 'One route only: come down the steps to Lapa, walk to Estação Carioca and ride the tram over the Arcos da Lapa to Santa Teresa. Do not climb the steps all the way into Santa Teresa in this itinerary.' : 'Um caminho só: desça a escadaria até a Lapa, caminhe até a Estação Carioca e suba de bonde sobre os Arcos da Lapa até Santa Teresa. Não suba a escadaria até Santa Teresa neste roteiro.' },
     ],
     noite: en ? 'Finish with dinner or live music in Santa Teresa or nearby Lapa, on busy, well-lit streets, and return by app car rather than walking down empty streets at night.' : 'Feche com jantar ou música ao vivo em Santa Teresa ou na Lapa vizinha, em ruas movimentadas e bem iluminadas, e volte de carro de aplicativo em vez de descer a pé por ruas vazias à noite.',
     rainB: [{n:'AquaRio',slug:'aquario-rio',note:en?'open daily':'abre todos os dias'},{n:'CCBB',slug:'ccbb-rio',note:en?'check closing day in guide':'confira o dia de fechamento no guia'}] },
@@ -99,6 +99,11 @@ const coords = [
 ];
 const mapsUrl = (di: number) => `https://www.google.com/maps/dir/?api=1&origin=${coords[di][0]}&destination=${coords[di][coords[di].length - 1]}&waypoints=${coords[di].slice(1, -1).join('|')}&travelmode=transit`;
 const legMapsUrl = (di: number, pi: number) => `https://www.google.com/maps/dir/?api=1&origin=${coords[di][pi]}&destination=${coords[di][pi + 1]}&travelmode=walking`;
+// Regra de distância mínima: só oferecer carro/transporte público quando a caminhada
+// passa de 20 min (cerca de 1,5 km). Abaixo disso, é só a pé — sem caixa de Uber/metrô.
+// Exceção: trecho em que o transporte é a própria atração (bonde de Santa Teresa).
+const minutosAPe = (leg: any) => { const nums = (leg.walk || '').match(/\d+/g); return nums ? Math.max(...nums.map(Number)) : null; };
+const mostraTransporte = (leg: any) => leg.sempreTransporte || minutosAPe(leg) === null || minutosAPe(leg) > 20;
 const slugDe = (parada: any) => en && parada.slugEn ? parada.slugEn : parada.slug;
 const checklist = en
   ? ['Christ train ticket (day 1 morning)', 'Sugarloaf cable car ticket (day 2 afternoon)', 'Hotel near a metro station in Copacabana/Ipanema', 'Keep Day 3 on Thu/Fri; buy the Municipal tour ticket same-day from 10:00, Real Gabinete 10:20, lunch at Colombo at 11:00']
@@ -309,8 +314,8 @@ const schema = [
               {d.legs[pi] && (
                 <li class="grid gap-3 rounded-3xl bg-slate-50 p-4 text-sm md:grid-cols-2">
                   <p class="font-bold text-blue-950 md:col-span-2">{T.from}: {d.legs[pi].from} → {d.paradas[pi + 1].n}</p>
-                  {d.legs[pi].car && <div class="rounded-2xl bg-white p-3"><strong>🚗 {T.car}:</strong> {d.legs[pi].car} · {en ? 'dynamic price, check the app' : 'preço dinâmico, confira no app'}</div>}
-                  {!['a pé','walk','não precisa','no need'].includes(d.legs[pi].pub) && <div class="rounded-2xl bg-white p-3"><strong>🚇 {T.pub}:</strong> {d.legs[pi].pub} · {d.legs[pi].tarifa} <span class="text-slate-500">({T.fareNote})</span></div>}
+                  {mostraTransporte(d.legs[pi]) && d.legs[pi].car && <div class="rounded-2xl bg-white p-3"><strong>🚗 {T.car}:</strong> {d.legs[pi].car} · {en ? 'dynamic price, check the app' : 'preço dinâmico, confira no app'}</div>}
+                  {mostraTransporte(d.legs[pi]) && !['a pé','walk','não precisa','no need'].includes(d.legs[pi].pub) && <div class="rounded-2xl bg-white p-3"><strong>🚇 {T.pub}:</strong> {d.legs[pi].pub} · {d.legs[pi].tarifa} <span class="text-slate-500">({T.fareNote})</span></div>}
                   {d.legs[pi].walk && <div class="rounded-2xl bg-white p-3"><strong>🚶 {T.walk}:</strong> {d.legs[pi].walk}</div>}
                   <p class="md:col-span-2"><strong>{T.tip}:</strong> {d.legs[pi].tip} <a href={legMapsUrl(di, pi)} target="_blank" rel="noopener" class="ml-2 font-bold text-blue-900 underline">🗺️ {T.routeMaps} →</a></p>
                 </li>
