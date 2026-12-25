@@ -1,0 +1,496 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+interface Props { lang: 'pt' | 'en' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const alt = { pt: '/roteiros/3-dias-no-rio-primeira-vez/', en: '/en/itineraries/3-days-in-rio-first-time/' };
+const g = (slug: string) => en ? `/en/${slug}/` : `/${slug}/`;
+const canonicalPath = alt[lang];
+const canonicalUrl = `https://dicasrio.com.br${canonicalPath}`;
+const T = en ? {
+  title: '3 days in Rio: first-time itinerary + map',
+  desc: 'A realistic 3-day Rio itinerary for first-timers: Christ, Ipanema, Sugarloaf, Urca, Cinelândia, Selarón and Santa Teresa, with map and transport.',
+  home: 'Home', section: 'Itineraries', crumb: '3 days in Rio',
+  pills: ['Itinerary', 'First time', '3 days', 'Moderate pace'],
+  h1: '3 days in Rio de Janeiro for first-time visitors',
+  sub: 'The classics without rushing, one neighbourhood at a time: Christ, Ipanema, the Lagoon and Arpoador; Urca and Sugarloaf; then Cinelândia, Selarón and Santa Teresa — each day ending after dark.',
+  whyTitle: 'Why follow this itinerary?', why: 'Rio is big, and the order of visits makes a real difference. Here, each day stays in one area, the viewpoints come in the morning — when the sky is usually clearer and lines are shorter — and there is time left for lunch, the beach and simply enjoying the city. We also flag what to book ahead, how to move between stops and what to swap if it rains. In short: you see the classics without turning the trip into a race across town.',
+  summary: 'Quick summary', duration: 'Duration', durationV: '3 days, with mornings saved for the viewpoints', base: 'Best base', baseV: 'Copacabana or Ipanema, near a metro station', pace: 'Pace', paceV: 'Easygoing: short hops, time for lunch and a relaxed evening finish', book: 'Book ahead', bookV: 'Christ train and Sugarloaf cable car; check the forecast before choosing the day', cost: 'Estimated cost', costV: 'About R$ 400–480 per person for main tickets + public transport, excluding hotel and food (checked Dec 2026)',
+  day: 'Day', overviewTitle: 'All 3 days on one map', overviewHint: 'Each colour is one day, with pins at the stops. The line shows the order of stops, not the actual path. Tap a pin to open its guide, or a route to jump to that day.', mapTitle: 'Map of the day', mapHint: 'Real map of the region: pins show where each stop is. The line shows the order of stops, not the actual path.',
+  seeGuide: 'See guide', rain: 'Rain plan B', checklist: 'Book before you go', checklistHint: 'Your ticks are saved on this device, so you can come back later and pick up where you left off.', food: 'Lunch', night: 'Evening finish', lunchHint: 'Where to eat at this point in the day — pick one and keep the schedule relaxed.',
+  partners: 'Prepare your trip: tickets and useful items', partnerNote: 'Partner links: if you buy through them, Dicas Rio may earn a commission at no extra cost to you.',
+  faq: 'Frequently asked questions', car: 'Car / Uber', pub: 'Public transport', walk: 'On foot', tip: 'Our tip', author: 'By Leko Castro · Updated 25 Dec 2026', share: 'Share on WhatsApp', copy: 'Copy link', copied: 'Link copied!', print: 'Print / save PDF', maps: 'Open day in Google Maps', routeMaps: 'Route in Google Maps', stayTitle: 'Where to stay for this itinerary', stayText: 'Stay in Copacabana or Ipanema near the metro to make all 3 days easy.', stayLink: 'See where to stay, by neighbourhood', from: 'From', rainLinks: 'Rain options', expand: 'Expand day', collapse: 'Hide day', fareNote: 'fares checked Dec 2026', costTitle: 'How the cost estimate adds up', costNote: 'Per person, checked Dec 2026. Prices vary by date and ticket type — confirm in each guide before booking. Hotel and food not included.',
+} : {
+  title: 'Roteiro de 3 dias no Rio de Janeiro (primeira vez) + mapa',
+  desc: 'Roteiro de 3 dias no Rio para primeira vez: Cristo, Ipanema, Pão de Açúcar, Urca, Cinelândia, Selarón e Santa Teresa, com mapa e transporte.',
+  home: 'Início', section: 'Roteiros', crumb: '3 dias no Rio',
+  pills: ['Roteiro', 'Primeira vez', '3 dias', 'Ritmo moderado'],
+  h1: 'Roteiro de 3 dias no Rio de Janeiro para primeira vez',
+  sub: 'Os clássicos sem correria, um bairro por vez: Cristo, Ipanema, Lagoa e Arpoador; Urca e Pão de Açúcar; depois Cinelândia, Selarón e Santa Teresa — cada dia fechando à noite.',
+  whyTitle: 'Por que seguir este roteiro?', why: 'O Rio é grande, e a ordem das visitas faz diferença. Aqui, cada dia fica concentrado numa região, os mirantes entram pela manhã — quando o céu costuma estar mais limpo e a fila, menor — e sobra tempo para almoçar, pegar uma praia e curtir a cidade sem pressa. Também indicamos o que reservar antes, como se deslocar entre as paradas e o que trocar se chover. Resumindo: você conhece os clássicos sem transformar a viagem numa corrida de um lado para o outro.',
+  summary: 'Resumo rápido', duration: 'Duração', durationV: '3 dias, com as manhãs reservadas para os mirantes', base: 'Base ideal', baseV: 'Copacabana ou Ipanema, perto de uma estação do metrô', pace: 'Ritmo', paceV: 'Tranquilo: deslocamentos curtos, tempo para almoço e fechamento à noite sem pressa', book: 'Reserve antes', bookV: 'Trem do Cristo e bondinho do Pão de Açúcar; confira a previsão antes de escolher o dia', cost: 'Custo estimado', costV: 'Cerca de R$ 400–480 por pessoa em ingressos principais + transporte público, sem hospedagem e alimentação (conferido em dez/2026)',
+  day: 'Dia', overviewTitle: 'Os 3 dias num mapa só', overviewHint: 'Cada cor é um dia, com pinos nas paradas. A linha mostra a ordem das paradas, não é o caminho. Toque num pino para abrir o guia, ou numa rota para ir ao dia.', mapTitle: 'Mapa do dia', mapHint: 'Mapa real da região: os pinos mostram onde fica cada parada. A linha mostra a ordem das paradas, não é o caminho.',
+  seeGuide: 'Ver guia', rain: 'Plano B se chover', checklist: 'Reserve antes de ir', checklistHint: 'Suas marcações ficam salvas neste aparelho, para você voltar depois e continuar de onde parou.', food: 'Almoço', night: 'Fechamento à noite', lunchHint: 'Onde comer neste ponto do dia — escolha uma opção e siga sem pressa.',
+  partners: 'Prepare sua viagem: ingressos e itens úteis', partnerNote: 'Links de parceiros: se você comprar por eles, o Dicas Rio pode receber uma comissão — sem custo extra para você.',
+  faq: 'Perguntas frequentes', car: 'Carro / Uber', pub: 'Transporte público', walk: 'A pé', tip: 'Nossa dica', author: 'Por Leko Castro · Atualizado em 25/12/2026', share: 'Compartilhar no WhatsApp', copy: 'Copiar link', copied: 'Link copiado!', print: 'Imprimir / salvar PDF', maps: 'Abrir dia no Google Maps', routeMaps: 'Rota no Google Maps', stayTitle: 'Onde ficar para este roteiro', stayText: 'Fique em Copacabana ou Ipanema perto do metrô para facilitar os 3 dias.', stayLink: 'Veja onde ficar, por bairro', from: 'Saindo de', rainLinks: 'Opções para chuva', expand: 'Expandir dia', collapse: 'Ocultar dia', fareNote: 'tarifas conferidas em dez/2026', costTitle: 'De onde vem o custo estimado', costNote: 'Por pessoa, conferido em dez/2026. Preços variam por data e tipo de ingresso — confirme em cada guia antes de reservar. Sem hospedagem e alimentação.',
+};
+// Paradas: nome PT/EN, slug do guia, horário, duração, porquê, coordenadas, posição no mapa (%)
+const dias = [
+  { cor: '#1e3a8a', titulo: en ? 'Christ, Ipanema, Lagoon and Arpoador' : 'Cristo, Ipanema, Lagoa e Arpoador',
+    paradas: [
+      { n: en ? 'Christ the Redeemer by train' : 'Cristo Redentor de trem', slug: 'cristo-redentor', hora: '08:00', dur: en ? '2.5–3h' : '2h30–3h', x: 44.8, y: 29.95, why: en ? 'Book the first train you can and arrive 30 min early: morning usually means clearer views, softer light and shorter lines. The ride through Tijuca Forest is part of the visit; at the top, walk the full terrace circuit before photos at the statue. Practical: no metro in Cosme Velho — metro to Largo do Machado, then bus toward Cosme Velho or app car to Rua Cosme Velho, 513. Bring water and a light layer; if clouds cover the summit, swap this day with Day 2.' : 'Reserve o trem mais cedo que conseguir e chegue 30 min antes: de manhã a vista costuma estar mais limpa, a luz mais bonita e a fila menor. A subida pela Floresta da Tijuca já faz parte do passeio; lá em cima, dê a volta completa no terraço antes das fotos aos pés da estátua. Prático: não há metrô no Cosme Velho — metrô até o Largo do Machado e depois ônibus sentido Cosme Velho ou carro de aplicativo até a Rua Cosme Velho, 513. Leve água e um casaquinho; se a nuvem cobrir o topo, troque este dia com o Dia 2.' },
+      { n: en ? 'Ipanema Beach' : 'Praia de Ipanema', slug: 'ipanema', hora: '11:45', dur: '45 min', x: 51.53, y: 64.96, why: en ? 'Come down from Christ straight into beach mode: walk the promenade from Posto 9 toward Arpoador, swim only where lifeguards and flags say it is safe, and keep belongings with someone or in a waterproof pouch — do not leave bags alone on the sand. Practical: showers and kiosks along the promenade, metro General Osório nearby, and lunch streets just behind the beach, so the afternoon continues without a long transfer.' : 'Desça do Cristo direto para o clima de praia: caminhe pelo calçadão do Posto 9 em direção ao Arpoador, entre no mar só onde salva-vidas e bandeiras indicarem segurança e mantenha os pertences com alguém ou em bolsa impermeável — nada de deixar bolsa sozinha na areia. Prático: chuveiros e quiosques ao longo do calçadão, metrô General Osório perto e restaurantes logo atrás da praia, para a tarde seguir sem deslocamento longo.' },
+      { n: en ? 'Rodrigo de Freitas Lagoon' : 'Lagoa Rodrigo de Freitas', slug: 'lagoa-rodrigo-de-freitas', slugEn: 'rodrigo-freitas-lagoon-rio-things', hora: '15:00', dur: en ? '1.5h' : '1h30', x: 44.24, y: 49.06, why: en ? 'Slow the pace: walk or rent a bike on the flat lagoon path, stop for coconut water and watch rowers and capybaras near the shore. The Parque das Taboas/Cantagalo stretch is practical from Ipanema; stay on lit, busy paths and leave in time for Arpoador.' : 'Diminua o ritmo: caminhe ou alugue uma bicicleta na ciclovia plana da Lagoa, pare para uma água de coco e observe remadores e capivaras perto da margem. O trecho do Cantagalo/Parque das Taboas é o mais prático vindo de Ipanema; fique nos caminhos iluminados e movimentados e saia a tempo do Arpoador.' },
+      { n: en ? 'Arpoador sunset' : 'Pôr do sol no Arpoador', slug: 'arpoador-rio-por-do-sol', slugEn: 'arpoador-rio-sunset', hora: en ? '1h before sunset' : '1h antes do pôr do sol', dur: en ? 'until after dark' : 'até escurecer', x: 55.33, y: 65.4, why: en ? 'Arrive 1h before sunset (about 17:20 in winter, 18:30 in summer) to get a spot on the rock; the sun sets behind Dois Irmãos and the crowd applauds. Practical: the rock is uneven and not wheelchair accessible — the promenade by Parque Garota de Ipanema gives a similar view with easier access. Stay 15 min after for the colours, then leave with the crowd toward General Osório metro.' : 'Chegue 1h antes do pôr do sol (cerca de 17:20 no inverno e 18:30 no verão) para garantir lugar na pedra; o sol se põe atrás dos Dois Irmãos e a galera aplaude. Prático: a pedra é irregular e não é acessível para cadeirantes — o calçadão junto ao Parque Garota de Ipanema tem vista parecida com acesso mais fácil. Fique 15 min depois para as cores do céu e saia com a multidão rumo ao metrô General Osório.' },
+    ],
+    legs: [
+      { from: en ? 'Cosme Velho station / Christ descent' : 'estação do Cosme Velho / descida do Cristo', car: '20–35 min', pub: en ? '35–50 min · metro + walk' : '35–50 min · metrô + caminhada', tarifa: 'R$ 7,90', tip: en ? 'The metro is the predictable option late in the morning.' : 'O metrô é a opção previsível no fim da manhã.' },
+      { from: 'Ipanema', car: '10–20 min', pub: en ? '15–25 min · metro + walk' : '15–25 min · metrô + caminhada', tarifa: 'R$ 7,90', walk: en ? '20–30 min' : '20–30 min', tip: en ? 'After lunch, walking toward the Lagoon is pleasant if the heat allows.' : 'Depois do almoço, ir a pé até a Lagoa é gostoso se o calor deixar.' },
+      { from: en ? 'Rodrigo de Freitas Lagoon' : 'Lagoa Rodrigo de Freitas', car: '10–20 min', pub: en ? '15–25 min · metro + walk' : '15–25 min · metrô + caminhada', tarifa: 'R$ 7,90', walk: en ? '25–35 min' : '25–35 min', tip: en ? 'Leave the Lagoon in time to reach Arpoador 1h before sunset.' : 'Saia da Lagoa a tempo de chegar ao Arpoador 1h antes do pôr do sol.' },
+    ],
+    noite: en ? 'After sunset, stay around Arpoador/Ipanema for dinner or a drink on the busy streets near the beach, then return by metro from General Osório or an app car. Avoid empty stretches of sand after dark.' : 'Depois do pôr do sol, fique pelo Arpoador/Ipanema para jantar ou tomar algo nas ruas movimentadas perto da praia e volte pelo metrô General Osório ou de carro de aplicativo. Evite trechos vazios da areia depois que escurece.',
+    rainB: [{n:en?'Museum of Tomorrow':'Museu do Amanhã',slug:'museu-do-amanha',note:en?'closed Mondays':'fecha às segundas'},{n:'AquaRio',slug:'aquario-rio',note:en?'open daily':'abre todos os dias'}] },
+  { cor: '#0f766e', titulo: en ? 'Urca: trail, beach, Sugarloaf and Mureta' : 'Urca: pista, praia, Pão de Açúcar e Mureta',
+    paradas: [
+      { n: en ? 'Cláudio Coutinho Trail' : 'Pista Cláudio Coutinho', slug: 'pista-claudio-coutinho-urca', slugEn: 'claudio-coutinho-path-rio-sugarloaf-walk', hora: '09:00', dur: en ? '1–1.5h' : '1h–1h30', x: 44.21, y: 65.7, lado: 'esq', why: en ? 'Start at Praia Vermelha and walk the paved, mostly shaded 1.25 km path around Morro da Urca, between forest and sea — look for marmosets and birds, and stop at the viewpoints over the bay entrance. Go in the morning before the heat, bring water and repellent, and turn back at the end of the paved stretch unless you are prepared for the steeper trail up.' : 'Comece na Praia Vermelha e caminhe pelos 1,25 km pavimentados e bem sombreados ao redor do Morro da Urca, entre mata e mar — repare nos saguis e pássaros e pare nos mirantes para a entrada da baía. Vá de manhã, antes do calor, leve água e repelente e volte no fim do trecho pavimentado, a menos que esteja preparado para a trilha mais íngreme de subida.' },
+      { n: en ? 'Praia Vermelha' : 'Praia Vermelha', slug: 'praia-vermelha-rio-urca', slugEn: 'praia-vermelha-rio-red-beach', hora: '13:15', dur: en ? '1h' : '1h', x: 43.78, y: 70.38, why: en ? 'A small, sheltered cove at the foot of Sugarloaf, usually calmer than the ocean beaches: swim, rent a chair or simply rest in the shade after lunch while watching the cable cars. Practical: it fills on sunny weekends, so keep belongings close and check lifeguard flags before swimming.' : 'Enseada pequena e abrigada aos pés do Pão de Açúcar, geralmente mais calma que as praias oceânicas: mergulhe, alugue uma cadeira ou só descanse na sombra depois do almoço vendo os bondinhos passarem. Prático: enche em fim de semana de sol, então mantenha os pertences por perto e confira as bandeiras dos salva-vidas antes de entrar.' },
+      { n: en ? 'Sugarloaf cable car' : 'Bondinho do Pão de Açúcar', slug: 'pao-de-acucar', hora: '15:00', dur: en ? '2h' : '2h', x: 63.14, y: 48.6, lado: 'esq', why: en ? 'Book ahead and ride both stages: Morro da Urca for gardens, viewpoints and a snack, then Sugarloaf summit for the bay, beaches and Christ in one panorama. Late-afternoon light is the prize; in winter start earlier so you are back down for sunset at the Mureta. Practical: keep the ticket/QR handy for each boarding and allow queue time even with advance purchase.' : 'Reserve antes e suba os dois trechos: Morro da Urca para jardins, mirantes e um lanche, depois o topo do Pão de Açúcar para baía, praias e Cristo num panorama só. A luz do fim da tarde é o prêmio; no inverno comece mais cedo para já ter descido no pôr do sol da Mureta. Prático: deixe ingresso/QR à mão para cada embarque e conte tempo de fila mesmo comprando antes.' },
+      { n: en ? 'Mureta da Urca at sunset' : 'Mureta da Urca no pôr do sol', slug: 'mureta-da-urca', hora: en ? '1h before sunset' : '1h antes do pôr do sol', dur: en ? 'until after dark' : 'até escurecer', x: 54.01, y: 23.89, why: en ? 'Walk the quiet Urca streets to the low wall by the bay, order snacks and a cold drink from the bars across the street and watch the sun drop behind the mountains with Sugarloaf and Christ in view. Practical: arrive 1h before sunset for a good spot, bring small notes/card for the bars and plan an app car back — there is no metro in Urca.' : 'Caminhe pelas ruas quietas da Urca até o murinho à beira da baía, peça petiscos e algo gelado nos bares do outro lado da rua e veja o sol cair atrás das montanhas, com Pão de Açúcar e Cristo na vista. Prático: chegue 1h antes do pôr do sol para pegar bom lugar, leve cartão ou trocado para os bares e já conte com carro de aplicativo na volta — a Urca não tem metrô.' },
+    ],
+    legs: [
+      { from: en ? 'Cláudio Coutinho Trail' : 'Pista Cláudio Coutinho', car: '5 min', pub: en ? 'no need' : 'não precisa', tarifa: en ? 'free' : 'grátis', walk: en ? '5–10 min' : '5–10 min', tip: en ? 'Lunch comes first, then the beach: everything is within a few minutes on foot.' : 'Primeiro o almoço, depois a praia: tudo a poucos minutos a pé.' },
+      { from: en ? 'Praia Vermelha' : 'Praia Vermelha', car: '5 min', pub: en ? 'no need' : 'não precisa', tarifa: en ? 'free' : 'grátis', walk: en ? '5 min' : '5 min', tip: en ? 'The cable-car station is right by the beach.' : 'A estação do bondinho fica ali do lado da praia.' },
+      { from: en ? 'Sugarloaf cable-car station' : 'estação do bondinho do Pão de Açúcar', car: '5–10 min', pub: en ? 'bus or app car' : 'ônibus ou carro de aplicativo', tarifa: en ? 'check in the app' : 'confira no app', walk: en ? '15–20 min' : '15–20 min', tip: en ? 'Walking through Urca at dusk is part of the day; take an app car back to the hotel after dark.' : 'Caminhar pela Urca no entardecer faz parte do dia; para voltar ao hotel à noite, carro de aplicativo.' },
+    ],
+    noite: en ? 'Stay on the Mureta after dark for snacks and a cold drink by the bay, then return by app car — Urca has no metro station and gets quiet late at night.' : 'Fique na Mureta depois que escurecer para petiscar e tomar algo gelado à beira da baía e volte de carro de aplicativo — a Urca não tem metrô e fica quieta tarde da noite.',
+    rainB: [{n:'CCBB',slug:'ccbb-rio',note:en?'check closing day in guide':'confira o dia de fechamento no guia'},{n:en?'Museum of Tomorrow':'Museu do Amanhã',slug:'museu-do-amanha',note:en?'closed Mondays':'fecha às segundas'}] },
+  { cor: '#d97706', titulo: en ? 'Real Gabinete, Colombo, Cinelândia, Selarón and Santa Teresa' : 'Real Gabinete, Colombo, Cinelândia, Selarón e Santa Teresa', nota: en ? 'Best on Thursday or Friday: Colombo opens 11:00 Mon–Sat (closed Sun), Real Gabinete and National Library open Mon–Fri, MNBA Tue–Sat, and the Municipal Theatre public tour runs Wed 16:00, Thu/Fri 11:00, 14:00 and 16:00 (Fri 14:15 Spanish, 16:15 English), Sat 11:00 and 12:15 — checked Dec 2026, confirm before going. Buy the 14:00 Municipal ticket at the box office from 10:00, then start at Real Gabinete at 10:20 and have lunch at Colombo when it opens at 11:00 — Colombo is the lunch, there is no separate lunch stop after it. On Mon/Tue swap this day with Day 1 or 2.' : 'Melhor na quinta ou sexta: a Colombo abre às 11h de segunda a sábado (fecha domingo), Real Gabinete e Biblioteca Nacional abrem de segunda a sexta, o MNBA de terça a sábado, e a visita guiada pública do Theatro Municipal é qua 16h, qui/sex 11h, 14h e 16h (sex 14h15 espanhol, 16h15 inglês), sáb 11h e 12h15 — conferido em dez/2026, confirme antes de ir. Compre o ingresso da visita das 14h do Municipal na bilheteria a partir das 10h, comece pelo Real Gabinete às 10h20 e almoce na Colombo quando ela abre, às 11h — a Colombo é o almoço, não há outro almoço depois dela. Segunda ou terça, troque este dia com o Dia 1 ou 2.',
+    paradas: [
+      { n: 'Real Gabinete Português de Leitura', slug: 'real-gabinete-portugues-de-leitura', hora: '10:20', dur: '35 min', x: 63, y: 28, lado: 'esq', why: en ? 'Start here at 10:20, after buying the 14:00 Municipal ticket from 10:00: the most beautiful library in Latin America, free entry Mon–Fri 10:00–17:00, no booking for a look inside. Admire the reading room quietly for about 35 min, then walk 5 min to Colombo for lunch as it opens at 11:00.' : 'Comece por aqui às 10h20, depois de comprar o ingresso da visita das 14h do Municipal a partir das 10h: a biblioteca mais bonita da América Latina, entrada grátis de segunda a sexta, 10h–17h, sem agendamento para conhecer. Admire o salão de leitura em silêncio por uns 35 min e caminhe 5 min até a Colombo para almoçar quando ela abre, às 11h.' },
+      { n: 'Confeitaria Colombo', slug: 'confeitaria-colombo-rio', slugEn: 'confeitaria-colombo-rio-de-janeiro', hora: '11:00', dur: en ? '1h · lunch' : '1h · almoço', x: 60, y: 24, why: en ? 'This is lunch — not a stop before lunch. Colombo opens at 11:00 Mon–Sat (closed Sunday), so arrive from Real Gabinete and sit down for a proper lunch in the historic 1894 hall on Rua Gonçalves Dias: savoury dishes, coffee and Portuguese-Brazilian pastries under the stained-glass skylight and Belgian mirrors; you pay for what you order. About 1h, then walk 10 min to Cinelândia for the National Library and MNBA.' : 'Aqui é o almoço — não uma parada antes do almoço. A Colombo abre às 11h de segunda a sábado (fecha domingo), então chegue do Real Gabinete e sente para almoçar com calma no salão histórico de 1894 na Rua Gonçalves Dias: pratos salgados, café e doces luso-brasileiros sob a claraboia de vitrais e os espelhos belgas; você paga o que consumir. Cerca de 1h, depois 10 min a pé até a Cinelândia para a Biblioteca Nacional e o MNBA.' },
+      { n: en ? 'National Library (Biblioteca Nacional)' : 'Biblioteca Nacional', slug: 'biblioteca-nacional-rio-visita-orientada', slugEn: 'national-library-brazil-rio-guided-tour', hora: '12:15', dur: '30 min', x: 58, y: 36, why: en ? 'In this sequence, do the free self-guided visit (weekdays 10:00–17:00, last entry 16:30): the 1910 headquarters, monumental staircase, stained-glass skylight and exhibitions in about 30 min. Guided visits run Mon–Fri at 11:00, 12:00, 14:00, 15:00 and 16:00 with advance booking — they do not fit this sequence (11:00/12:00 clash with Colombo lunch, 14:00 with the Municipal tour), so book one only if you swap the order. Bring photo ID and use the lockers for bags.' : 'Nesta sequência, faça a visita livre gratuita (dias úteis 10h–17h, última entrada 16h30): a sede de 1910, a escadaria monumental, a claraboia de vitral e as exposições em uns 30 min. A visita orientada é de segunda a sexta às 11h, 12h, 14h, 15h e 16h, com agendamento prévio — não encaixa nesta sequência (11h/12h batem com o almoço na Colombo, 14h com a visita do Municipal), então agende só se trocar a ordem. Leve documento com foto e guarde bolsas no guarda-volumes.' },
+      { n: en ? 'National Museum of Fine Arts (MNBA)' : 'Museu Nacional de Belas Artes (MNBA)', slug: 'museu-nacional-belas-artes-rio', slugEn: 'national-museum-fine-arts-rio-mnba', hora: '12:50', dur: '40 min', x: 62, y: 42, lado: 'esq', why: en ? 'Right beside the library: free admission, Tue–Sat 11:00–17:00, last entry 16:30 (official Ibram page, checked Dec 2026). In 40 min, do the highlights — Brazilian 19th-century painting and the plaster-cast gallery — without trying to see everything.' : 'Logo ao lado da biblioteca: entrada gratuita, terça a sábado 11h–17h, última entrada 16h30 (página oficial do Ibram, conferido em dez/2026). Em 40 min, faça o essencial — pintura brasileira do século XIX e a galeria de moldagens — sem tentar ver tudo.' },
+      { n: en ? 'Municipal Theatre guided tour' : 'Visita guiada ao Theatro Municipal', slug: 'theatro-municipal-rio-visita-guiada', slugEn: 'theatro-municipal-rio-guided-tour', hora: '14:00', dur: '45 min', x: 55, y: 46, why: en ? 'The guided tour is how you see the auditorium and foyers of the 1909 opera house: R$ 20 / R$ 10 half-price, tickets same-day from 10:00 at the Av. 13 de Maio box office. Public tours Wed 16:00, Thu/Fri 11:00, 14:00 and 16:00 (Fri 14:15 Spanish, 16:15 English), Sat 11:00 and 12:15. This plan uses Thu/Fri 14:00; on Wed use 16:00 and skip Selarón to catch the tram before 17:00.' : 'A visita guiada é o jeito de conhecer a sala de espetáculos e os foyers do teatro de 1909: R$ 20 inteira / R$ 10 meia, ingresso só no dia, a partir das 10h, na bilheteria da Av. 13 de Maio. Público geral: qua 16h, qui/sex 11h, 14h e 16h (sex 14h15 espanhol, 16h15 inglês), sáb 11h e 12h15. Este plano usa qui/sex 14h; na quarta, use 16h e pule a Selarón para pegar o bonde antes das 17h.' },
+      { n: en ? 'Selarón Steps' : 'Escadaria Selarón', slug: 'escadaria-selaron', hora: '15:00', dur: '30 min', x: 51.86, y: 55.12, why: en ? 'Climb slowly reading the tiles from all over the world and take the classic photo midway — then come back down the same steps to Lapa. Do not continue to the top on foot: in this itinerary, the climb to Santa Teresa is by tram, so you do not climb twice. Practical: it is steep and not wheelchair accessible; go in daylight, keep your phone discreet between photos and watch your footing on worn steps.' : 'Suba devagar lendo os azulejos do mundo inteiro e faça a foto clássica no meio — depois desça pela mesma escadaria de volta à Lapa. Não siga até o topo a pé: neste roteiro, a subida para Santa Teresa é de bonde, para você não subir duas vezes. Prático: é íngreme e não é acessível para cadeirantes; vá com luz do dia, mantenha o celular discreto entre uma foto e outra e cuidado com os degraus gastos.' },
+      { n: 'Santa Teresa', slug: 'santa-teresa', hora: '16:15', dur: en ? 'into the evening' : 'até a noite', x: 35.92, y: 79.88, why: en ? 'You arrive on the yellow tram over the Arcos da Lapa; get off around Largo do Curvelo/Guimarães and wander studios, cafés and viewpoints at an easy pace; Parque das Ruínas is the viewpoint stop if time allows. Practical: on Thu/Fri the tram runs until 17:00, so board at Estação Carioca well before then and check times in the guide, wear comfortable shoes for cobblestones and slopes, and stay on busy, well-lit streets as evening falls.' : 'Você chega no bonde amarelo sobre os Arcos da Lapa; desça na região do Largo do Curvelo/Guimarães e passeie por ateliês, cafés e mirantes sem pressa; o Parque das Ruínas é a parada de vista se o tempo permitir. Prático: na quinta/sexta o bonde circula até 17h, então embarque na Estação Carioca bem antes disso e confira os horários no guia, use calçado confortável para paralelepípedos e ladeiras e fique nas ruas movimentadas e bem iluminadas quando a noite cair.' },
+    ],
+    legs: [
+      { from: 'Real Gabinete', car: '', pub: en ? 'walk' : 'a pé', tarifa: en ? 'free' : 'grátis', walk: '5 min', tip: en ? 'Short walk via Rua Luís de Camões to Rua Gonçalves Dias — arrive as Colombo opens at 11:00 for lunch.' : 'Caminhada curta pela Rua Luís de Camões até a Rua Gonçalves Dias — chegue na abertura da Colombo, às 11h, para o almoço.' },
+      { from: 'Confeitaria Colombo', car: '5–10 min', pub: en ? 'walk' : 'a pé', tarifa: en ? 'free' : 'grátis', walk: '10 min', tip: en ? 'After lunch, walk via Rua do Ouvidor/Av. Rio Branco to Cinelândia.' : 'Depois do almoço, vá a pé pela Rua do Ouvidor/Av. Rio Branco até a Cinelândia.' },
+      { from: en ? 'National Library' : 'Biblioteca Nacional', car: '2 min', pub: en ? 'walk' : 'a pé', tarifa: en ? 'free' : 'grátis', walk: '2 min', tip: en ? 'MNBA is next door on Av. Rio Branco.' : 'O MNBA fica ao lado, na Av. Rio Branco.' },
+      { from: 'MNBA', car: '', pub: en ? 'walk' : 'a pé', tarifa: en ? 'free' : 'grátis', walk: '3 min', tip: en ? 'Lunch was at Colombo; cross Praça Floriano and arrive at the theatre by 13:45 for the 14:00 tour.' : 'O almoço foi na Colombo; atravesse a Praça Floriano e chegue ao teatro às 13h45 para a visita das 14h.' },
+      { from: en ? 'Municipal Theatre' : 'Theatro Municipal', car: '5–10 min', pub: en ? 'walk' : 'a pé', tarifa: en ? 'free' : 'grátis', walk: '10–15 min', tip: en ? 'Walk via Lapa in daylight.' : 'Vá a pé pela Lapa com luz do dia.' },
+      { sempreTransporte: true, from: en ? 'Selarón Steps (back down in Lapa)' : 'Escadaria Selarón (de volta à Lapa)', car: '', pub: en ? '35–45 min · walk to Estação Carioca (Rua Lélio Gama, 2) + tram' : '35–45 min · caminhada até a Estação Carioca (Rua Lélio Gama, 2) + bonde', tarifa: en ? 'R$ 20 return' : 'R$ 20 ida e volta', walk: en ? '15 min to the tram station' : '15 min até a estação do bonde', tip: en ? 'One route only: come down the steps to Lapa, walk to Estação Carioca and ride the tram over the Arcos da Lapa to Santa Teresa. Do not climb the steps all the way into Santa Teresa in this itinerary.' : 'Um caminho só: desça a escadaria até a Lapa, caminhe até a Estação Carioca e suba de bonde sobre os Arcos da Lapa até Santa Teresa. Não suba a escadaria até Santa Teresa neste roteiro.' },
+    ],
+    noite: en ? 'Finish with dinner or live music in Santa Teresa or nearby Lapa, on busy, well-lit streets, and return by app car rather than walking down empty streets at night.' : 'Feche com jantar ou música ao vivo em Santa Teresa ou na Lapa vizinha, em ruas movimentadas e bem iluminadas, e volte de carro de aplicativo em vez de descer a pé por ruas vazias à noite.',
+    rainB: [{n:'AquaRio',slug:'aquario-rio',note:en?'open daily':'abre todos os dias'},{n:'CCBB',slug:'ccbb-rio',note:en?'check closing day in guide':'confira o dia de fechamento no guia'}] },
+];
+// Posições (%) dos pinos no mapa geral, por dia/parada
+const mapaGeral = [
+  [{x:38.87,y:48.8},{x:44.48,y:81.99},{x:38.4,y:66.91},{x:47.65,y:82.41}],
+  [{x:61.42,y:50.91},{x:61.33,y:52.02},{x:65.36,y:46.86},{x:63.46,y:41}],
+  [{x:57.5,y:8.5},{x:56.5,y:7.5},{x:55.88,y:10.48},{x:57.8,y:11.5},{x:54.5,y:12.5},{x:54.27,y:14.67},{x:50.95,y:20.54}],
+];
+const coords = [
+  ['-22.95172224,-43.21092966','-22.98713251,-43.19937551','-22.97104578,-43.21188765','-22.98758115,-43.19284273'],
+  ['-22.95396981,-43.1644832','-22.95515512,-43.16467003','-22.94964494,-43.15636269','-22.94339578,-43.16027743'],
+  ['-22.9056,-43.1816','-22.9047,-43.1795','-22.9106,-43.1753','-22.9089,-43.1757','-22.9093,-43.1765','-22.91529563,-43.17920379','-22.92155814,-43.18604101'],
+];
+const mapsUrl = (di: number) => `https://www.google.com/maps/dir/?api=1&origin=${coords[di][0]}&destination=${coords[di][coords[di].length - 1]}&waypoints=${coords[di].slice(1, -1).join('|')}&travelmode=transit`;
+const legMapsUrl = (di: number, pi: number) => `https://www.google.com/maps/dir/?api=1&origin=${coords[di][pi]}&destination=${coords[di][pi + 1]}&travelmode=walking`;
+// Regra de distância mínima: só oferecer carro/transporte público quando a caminhada
+// passa de 1 km (cerca de 13 min a pé). Abaixo disso, é só a pé — sem caixa de Uber/metrô.
+// Exceção: trecho em que o transporte é a própria atração (bonde de Santa Teresa).
+const minutosAPe = (leg: any) => { const nums = (leg.walk || '').match(/\d+/g); return nums ? Math.max(...nums.map(Number)) : null; };
+const mostraTransporte = (leg: any) => leg.sempreTransporte || minutosAPe(leg) === null || minutosAPe(leg) > 13;
+const slugDe = (parada: any) => en && parada.slugEn ? parada.slugEn : parada.slug;
+const checklist = en
+  ? ['Christ train ticket (day 1 morning)', 'Sugarloaf cable car ticket (day 2 afternoon)', 'Hotel near a metro station in Copacabana/Ipanema', 'Keep Day 3 on Thu/Fri; buy the Municipal tour ticket same-day from 10:00, Real Gabinete 10:20, lunch at Colombo at 11:00']
+  : ['Ingresso do trem do Cristo (manhã do dia 1)', 'Ingresso do bondinho do Pão de Açúcar (tarde do dia 2)', 'Hospedagem perto do metrô em Copacabana/Ipanema', 'Deixar o Dia 3 na quinta/sexta; comprar o ingresso do Municipal no dia a partir das 10h, Real Gabinete 10h20, almoço na Colombo às 11h'];
+const comida = en ? [
+  { regiao: 'Ipanema', itens: [
+    { n: 'Zazá Bistrô Tropical', tipo: 'Contemporary Brazilian cooking with tropical and Asian touches, in Ipanema', url: 'https://www.riotur.rio/onde-comer/zaza-bistro' },
+    { n: 'Quitéria', tipo: 'Brazilian cooking at Ipanema Inn, with lunch service — check hours before going', url: 'https://www.ipanemainn.com.br/en/quiteria' },
+  ]},
+  { regiao: 'Urca / Praia Vermelha', itens: [
+    { n: 'Terra Brasilis', tipo: 'Brazilian regional cooking facing Praia Vermelha, at the foot of Sugarloaf', url: 'https://restauranteterrabrasilis.com.br/' },
+    { n: 'Bar Urca', tipo: 'Classic Rio bar food — shrimp pastéis, cod fritters and seafood by the Mureta da Urca', url: 'https://barurca.com.br/' },
+  ]},
+  { regiao: 'Historic centre', itens: [
+    { n: 'Confeitaria Colombo', tipo: 'Lunch at stop 2 itself, from 11:00 — historic 1894 hall, pay for what you order', url: 'https://www.confeitariacolombo.com.br/' },
+  ]},
+] : [
+  { regiao: 'Ipanema', itens: [
+    { n: 'Zazá Bistrô Tropical', tipo: 'Cozinha brasileira contemporânea com toques tropicais e asiáticos, em Ipanema', url: 'https://www.riotur.rio/onde-comer/zaza-bistro' },
+    { n: 'Quitéria', tipo: 'Cozinha brasileira no Ipanema Inn, com serviço de almoço — confira o horário antes de ir', url: 'https://www.ipanemainn.com.br/en/quiteria' },
+  ]},
+  { regiao: 'Urca / Praia Vermelha', itens: [
+    { n: 'Terra Brasilis', tipo: 'Cozinha regional brasileira de frente para a Praia Vermelha, aos pés do Pão de Açúcar', url: 'https://restauranteterrabrasilis.com.br/' },
+    { n: 'Bar Urca', tipo: 'Comida de boteco clássica — pastel de camarão, bolinho de bacalhau e frutos do mar junto à Mureta da Urca', url: 'https://barurca.com.br/' },
+  ]},
+  { regiao: 'Centro histórico', itens: [
+    { n: 'Confeitaria Colombo', tipo: 'Almoço na própria parada 2, a partir das 11h — salão histórico de 1894, paga o que consumir', url: 'https://www.confeitariacolombo.com.br/' },
+  ]},
+];
+const horariosAlmoco = ['12:30–14:00', '11:30–13:00', '11:00–12:00'];
+// Dia 3 sem bloco de almoço separado: o almoço é a própria parada da Colombo (11h).
+const almocoAposParada = [1, 0, -1];
+const faqs = en ? [
+  ['Can I swap the days?', 'Yes — just keep Christ on a clear morning, Sugarloaf in the late afternoon and Day 3 on Thu/Fri for the Cinelândia cluster.'],
+  ['What if it rains?', 'Each day has a rain plan B above; museums and AquaRio save the day.'],
+  ['Do I need a car?', 'No. Metro + walking + occasional Uber covers everything in this itinerary.'],
+  ['Where should I stay?', 'Copacabana or Ipanema near the metro — see our where-to-stay guide.'],
+  ['How much does 3 days in Rio cost?', 'About R$ 400–480 per person for main tickets + public transport, excluding hotel and food (checked Dec 2026).'],
+  ['Is it safe to do this itinerary on my own?', 'Yes, with normal big-city care: metro by day, app cars at night, keep your phone discreet on the beach and avoid empty areas after dark.'],
+] : [
+  ['Dá para inverter os dias?', 'Dá — só mantenha o Cristo em manhã limpa, o Pão de Açúcar no fim da tarde e o Dia 3 na quinta/sexta para o conjunto da Cinelândia.'],
+  ['E se chover?', 'Cada dia tem plano B acima; museus e AquaRio salvam o programa.'],
+  ['Precisa de carro?', 'Não. Metrô + caminhada + Uber ocasional cobrem tudo neste roteiro.'],
+  ['Onde ficar?', 'Copacabana ou Ipanema perto do metrô — veja nosso guia de onde ficar.'],
+  ['Quanto custa um roteiro de 3 dias no Rio?', 'Cerca de R$ 400–480 por pessoa em ingressos principais + transporte público, sem hospedagem e alimentação (conferido em dez/2026).'],
+  ['É seguro fazer esse roteiro por conta própria?', 'Sim, com cuidados normais de cidade grande: metrô de dia, carro de aplicativo à noite, celular discreto na praia e nada de área vazia depois que escurece.'],
+];
+const custos = en ? [
+  ['Christ train ticket', 'R$ 139'], ['Sugarloaf cable car (from)', 'R$ 210'],
+  ['Santa Teresa tram', 'R$ 20'], ['Metro rides (about 4 × R$ 7.90)', 'R$ 32'],
+  ['Municipal Theatre guided tour', 'R$ 20'], ['Trail, beaches, Lagoon, Mureta, Selarón, Real Gabinete, National Library and MNBA', 'Free'], ['Typical total', 'About R$ 421 — range R$ 400–480 with extra rides'],
+] : [
+  ['Trem do Cristo', 'R$ 139'], ['Bondinho do Pão de Açúcar (a partir de)', 'R$ 210'],
+  ['Bonde de Santa Teresa', 'R$ 20'], ['Metrô (cerca de 4 × R$ 7,90)', 'R$ 32'],
+  ['Visita guiada ao Theatro Municipal', 'R$ 20'], ['Pista, praias, Lagoa, Mureta, Selarón, Real Gabinete, Biblioteca Nacional e MNBA', 'Grátis'], ['Total típico', 'Cerca de R$ 421 — faixa de R$ 400–480 com corridas extras'],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'TouristTrip', name: T.h1, description: T.desc, url: canonicalUrl, mainEntityOfPage: canonicalUrl,
+    image: 'https://dicasrio.com.br/roteiros/og-roteiro-3-dias.jpg', inLanguage: en ? 'en' : 'pt-BR',
+    author: { '@type': 'Person', name: 'Leko Castro' },
+    publisher: { '@type': 'Organization', name: 'Dicas Rio', url: 'https://dicasrio.com.br/', logo: 'https://dicasrio.com.br/logo.png' },
+    datePublished: '2026-12-24', dateModified: '2026-12-25',
+    itinerary: { '@type': 'ItemList', itemListElement: dias.flatMap((d, di) => d.paradas.map((parada, pi) => ({ '@type': 'ListItem', position: dias.slice(0, di).reduce((acc, x) => acc + x.paradas.length, 0) + pi + 1, item: { '@type': 'TouristAttraction', name: parada.n, ...(slugDe(parada) ? { url: `https://dicasrio.com.br${g(slugDe(parada))}` } : {}) } }))) } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} semFaixa image="/roteiros/og-roteiro-3-dias.jpg" ogType="article" articlePublishedTime="2026-12-24T00:00:00-03:00" articleModifiedTime="2026-12-25T00:00:00-03:00">
+  <article class="mx-auto w-full max-w-6xl px-4 pb-16">
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <Breadcrumb lang={lang} meio={T.section} meioHref={en ? '/en/itineraries/' : '/roteiros/'} atual={T.crumb} />
+    <div class="mt-4 flex flex-wrap gap-2">{T.pills.map((p) => <span class="rounded-full bg-blue-950 px-3 py-1 text-xs font-bold text-white">{p}</span>)}</div>
+    <h1 class="mt-4 text-3xl font-extrabold text-blue-950 md:text-5xl">{T.h1}</h1>
+    <p class="mt-3 max-w-3xl text-lg text-slate-800">{T.sub}</p>
+    <p class="mt-3 text-sm font-semibold text-slate-700">{T.author}</p>
+    <div class="mt-4 flex flex-wrap gap-2 print:hidden">
+      <a id="share-whatsapp" href={`https://wa.me/?text=${encodeURIComponent(`${T.h1} ${canonicalUrl}`)}`} target="_blank" rel="noopener" class="rounded-full bg-emerald-700 px-4 py-2 text-sm font-extrabold text-white">{T.share}</a>
+      <button type="button" id="copy-link" class="rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white">{T.copy}</button>
+      <button type="button" onclick="window.print()" class="rounded-full border border-blue-950 px-4 py-2 text-sm font-extrabold text-blue-950">{T.print}</button>
+    </div>
+    <section class="mt-6 grid items-start gap-6 lg:grid-cols-3">
+      <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-sky-50 lg:col-span-2">
+        <div class="relative">
+          <img src="/roteiros/mapa-roteiro-geral-1600.webp?v=rotas-novas1" srcset="/roteiros/mapa-roteiro-geral-800.webp?v=rotas-novas1 800w, /roteiros/mapa-roteiro-geral-1600.webp?v=rotas-novas1 1600w, /roteiros/mapa-roteiro-geral.webp?v=rotas-novas1 2400w" sizes="(max-width: 1023px) 100vw, 66vw" width="1200" height="675" loading="eager" fetchpriority="high"
+            alt={`${T.overviewTitle}: ${dias.map((d, i) => `${T.day} ${i + 1} ${d.paradas.map((p) => p.n).join(' → ')}`).join('; ')}`}
+            class="aspect-video w-full object-cover" />
+          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
+            {dias.map((d, di) => (
+              <polyline points={mapaGeral[di].map((pt) => `${pt.x},${pt.y * 0.5625}`).join(' ')}
+                fill="none" stroke="transparent" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                class="cursor-pointer" data-rota-dia={di}>
+                <title>{T.day} {di + 1} — {d.titulo}</title>
+              </polyline>
+            ))}
+          </svg>
+          {dias.map((d, di) => d.paradas.map((parada, pi) => (
+            <a href={slugDe(parada) ? g(slugDe(parada)) : `#dia-${di + 1}`} title={`${T.day} ${di + 1} · ${parada.n}`}
+              aria-label={`${T.day} ${di + 1} · ${parada.n} — ${T.seeGuide}`}
+              class="absolute flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-xs font-extrabold text-white shadow-md transition hover:scale-125 focus:scale-125"
+              style={`left:${mapaGeral[di][pi].x}%;top:${mapaGeral[di][pi].y}%;background:${d.cor};transform:translate(-50%,-50%)`}>{pi + 1}<span class="sr-only">{parada.n}</span></a>
+          )))}
+        </div>
+        <figcaption class="p-4">
+          <strong class="text-blue-950">{T.overviewTitle}</strong>
+          <span class="mt-1 block text-sm text-slate-600">{T.overviewHint}</span>
+          <ul class="mt-3 flex flex-wrap gap-4 text-sm font-semibold">
+            {dias.map((d, i) => <li><button type="button" data-rota-dia={i} class="cursor-pointer underline-offset-2 hover:underline"><span class="mr-1 inline-block h-3 w-3 rounded-full" style={`background:${d.cor}`}></span>{T.day} {i + 1} — {d.titulo}</button></li>)}
+          </ul>
+          <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener" class="mt-2 inline-block text-xs text-slate-500">© OpenStreetMap contributors, Map Data Legal Notices</a>
+        </figcaption>
+      </figure>
+      <div class="flex flex-col gap-6">
+      <aside class="rounded-3xl border border-amber-300 bg-amber-50 p-5 text-slate-900">
+        <h2 class="text-lg font-extrabold text-blue-950">{T.summary}</h2>
+        <dl class="mt-3 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-1">
+          <div><dt class="font-bold text-blue-950">{T.duration}</dt><dd>{T.durationV}</dd></div>
+          <div><dt class="font-bold text-blue-950">{T.base}</dt><dd>{T.baseV}</dd></div>
+          <div><dt class="font-bold text-blue-950">{T.pace}</dt><dd>{T.paceV}</dd></div>
+          <div><dt class="font-bold text-blue-950">{T.book}</dt><dd>{T.bookV}</dd></div>
+          <div><dt class="font-bold text-blue-950">{T.cost}</dt><dd>{T.costV}</dd></div>
+        </dl>
+      </aside>
+      <section class="rounded-3xl border border-blue-200 bg-blue-50 p-5">
+        <h2 class="text-xl font-extrabold text-blue-950">{T.stayTitle}</h2>
+        <p class="mt-2 text-slate-900">{T.stayText}</p>
+        <a href={g('onde-ficar-no-rio-de-janeiro')} aria-label={T.stayLink} class="mt-3 inline-block rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950">{T.stayLink} →</a>
+      </section>
+      </div>
+    </section>
+    <section class="mt-6 rounded-3xl border border-amber-200 bg-amber-50 p-5">
+      <h2 class="text-xl font-extrabold text-blue-950">{T.whyTitle}</h2>
+      <p class="mt-2 leading-relaxed text-slate-900">{T.why}</p>
+    </section>
+
+    <section class="mt-6 rounded-3xl border border-slate-200 bg-white p-5">
+      <h2 class="text-xl font-extrabold text-blue-950">{T.costTitle}</h2>
+      <table class="mt-3 w-full text-sm">
+        <tbody>{custos.map(([item, valor], i) => <tr class={i === custos.length - 1 ? 'border-t-2 border-amber-300 font-extrabold text-blue-950' : 'border-b border-slate-100'}><td class="py-2 pr-4">{item}</td><td class="py-2 text-right">{valor}</td></tr>)}</tbody>
+      </table>
+      <p class="mt-3 text-sm text-slate-600">{T.costNote}</p>
+    </section>
+
+    <nav class="sticky top-[7.3125rem] z-10 mt-10 flex gap-2 bg-white/95 py-2 print:hidden lg:top-16" aria-label={T.day}>
+      {dias.map((d, i) => (
+        <a href={`#dia-${i + 1}`} data-dia-link={i} class="roteiro-dia-pill rounded-full px-4 py-2 text-sm font-bold text-white" style={`background:${d.cor}`}>{T.day} {i + 1}</a>
+      ))}
+    </nav>
+
+    <div id="roteiro-dias" class="roteiro-dias" data-roteiro-dias>
+    {dias.map((d, di) => (
+      <section id={`dia-${di + 1}`} data-dia-panel={di} data-open={di === 0 ? 'true' : 'false'} class="roteiro-dia mt-12 scroll-mt-44 lg:scroll-mt-32">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-2xl font-extrabold" style={`color:${d.cor}`}>{T.day} {di + 1} — {d.titulo}</h2>
+          <button type="button" data-dia-toggle={di} aria-expanded={di === 0 ? 'true' : 'false'} aria-controls={`dia-${di + 1}-conteudo`} class="roteiro-dia-toggle hidden rounded-full border-2 px-4 py-2 text-sm font-extrabold md:inline-block" style={`border-color:${d.cor};color:${d.cor}`}>{di === 0 ? `▾ ${T.collapse}` : `▸ ${T.expand}`}</button>
+        </div>
+        {(d as any).nota && <p class="mt-3 rounded-2xl bg-amber-50 border border-amber-200 p-4 font-semibold text-slate-900">⚠️ {(d as any).nota}</p>}
+        <div id={`dia-${di + 1}-conteudo`} data-dia-body>
+        <figure class="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-sky-50">
+          <div class="relative">
+            <img src={`/roteiros/mapa-roteiro-dia-${di + 1}.webp?v=rotas-novas1`} width="1000" height="640" loading="lazy"
+              alt={`${T.mapTitle} — ${T.day} ${di + 1}: ${d.paradas.map((parada) => parada.n).join(' → ')}. ${T.mapHint}`}
+              class="w-full" />
+            {d.paradas.map((parada, pi) => (
+              <a href={slugDe(parada) ? g(slugDe(parada)) : `#dia-${di + 1}`} aria-label={`${T.seeGuide}: ${parada.n}`} title={parada.n}
+                class={`absolute flex items-center gap-1 rounded-full border-2 border-white py-0.5 text-xs font-extrabold text-white shadow-md ${(parada as any).lado === 'esq' || parada.x > 62 ? 'flex-row-reverse pl-2 pr-0.5' : 'pl-0.5 pr-2'}`}
+                style={`left:${parada.x}%;top:${parada.y}%;background:${d.cor};transform:translate(${(parada as any).lado === 'esq' || parada.x > 62 ? 'calc(-100% + 16px)' : '-16px'},-50%)`}><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/25">{pi + 1}</span><span class="hidden md:inline">{parada.n}</span></a>
+            ))}
+          </div>
+          <figcaption class="p-4 text-sm text-slate-700"><strong class="text-blue-950">{T.mapTitle} — {T.day} {di + 1}.</strong> {T.mapHint}
+            <span class="mt-2 flex flex-wrap gap-x-4 gap-y-1">{d.paradas.map((parada, pi) => <a href={slugDe(parada) ? g(slugDe(parada)) : `#dia-${di + 1}`} aria-label={`${T.seeGuide}: ${parada.n}`} class="font-semibold text-blue-900 underline">{pi + 1}. {parada.n}</a>)}</span>
+            <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener" class="mt-2 inline-block text-xs text-slate-600">© OpenStreetMap contributors, Map Data Legal Notices</a>
+          </figcaption>
+        </figure>
+        <a href={mapsUrl(di)} target="_blank" rel="noopener" class="mt-4 inline-block rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white">🗺️ {T.maps} — {T.day} {di + 1}</a>
+        <ol class="mt-4 space-y-4">
+          {d.paradas.map((p, pi) => (
+            <Fragment>
+              <li class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="flex flex-wrap items-baseline gap-3">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full font-extrabold text-white" style={`background:${d.cor}`}>{pi + 1}</span>
+                  <h3 class="text-xl font-extrabold text-blue-950">{p.n}</h3>
+                  <span class="text-sm font-bold text-slate-500">{p.hora} · {p.dur}</span>
+                </div>
+                <p class="mt-2 text-slate-700">{p.why}</p>
+                {(p as any).slug2 ? (
+                  <span class="mt-3 flex flex-wrap gap-2">
+                    <a href={g(p.slug)} aria-label={`${T.seeGuide}: ${en ? 'Museum of Tomorrow' : 'Museu do Amanhã'}`} class="inline-block rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950">{T.seeGuide}: {en ? 'Museum of Tomorrow' : 'Museu do Amanhã'} →</a>
+                    <a href={g((p as any).slug2)} aria-label={`${T.seeGuide}: ${(p as any).n2}`} class="inline-block rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950">{T.seeGuide}: {(p as any).n2} →</a>
+                  </span>
+                ) : slugDe(p) ? (
+                  <a href={g(slugDe(p))} aria-label={`${T.seeGuide}: ${p.n}`} class="mt-3 inline-block rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950">{T.seeGuide}: {p.n} →</a>
+                ) : null}
+              </li>
+              {pi === almocoAposParada[di] && (
+                <li class="rounded-3xl border border-amber-200 bg-amber-50 p-5">
+                  <div class="flex flex-wrap items-baseline gap-3">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-amber-400 text-base" aria-hidden="true">🍽️</span>
+                    <h3 class="text-xl font-extrabold text-blue-950">{T.food} · {comida[di].regiao}</h3>
+                    <span class="text-sm font-bold text-slate-500">{horariosAlmoco[di]}</span>
+                  </div>
+                  <p class="mt-2 text-slate-700">{T.lunchHint}</p>
+                  <ul class="mt-3 space-y-2">
+                    {comida[di].itens.map((r) => (
+                      <li class="text-slate-700"><a href={r.url} target="_blank" rel="noopener" class="font-bold text-blue-900 underline">{r.n}</a> — {r.tipo}.</li>
+                    ))}
+                  </ul>
+                </li>
+              )}
+              {d.legs[pi] && (
+                <li class="grid gap-3 rounded-3xl bg-slate-50 p-4 text-sm md:grid-cols-2">
+                  <p class="font-bold text-blue-950 md:col-span-2">{T.from}: {d.legs[pi].from} → {d.paradas[pi + 1].n}</p>
+                  {mostraTransporte(d.legs[pi]) && d.legs[pi].car && <div class="rounded-2xl bg-white p-3"><strong>🚗 {T.car}:</strong> {d.legs[pi].car} · {en ? 'dynamic price, check the app' : 'preço dinâmico, confira no app'}</div>}
+                  {mostraTransporte(d.legs[pi]) && !['a pé','walk','não precisa','no need'].includes(d.legs[pi].pub) && <div class="rounded-2xl bg-white p-3"><strong>🚇 {T.pub}:</strong> {d.legs[pi].pub} · {d.legs[pi].tarifa} <span class="text-slate-500">({T.fareNote})</span></div>}
+                  {d.legs[pi].walk && <div class="rounded-2xl bg-white p-3"><strong>🚶 {T.walk}:</strong> {d.legs[pi].walk}</div>}
+                  <p class="md:col-span-2"><strong>{T.tip}:</strong> {d.legs[pi].tip} <a href={legMapsUrl(di, pi)} target="_blank" rel="noopener" class="ml-2 font-bold text-blue-900 underline">🗺️ {T.routeMaps} →</a></p>
+                </li>
+              )}
+            </Fragment>
+          ))}
+        </ol>
+        <div class="mt-4 rounded-3xl border border-indigo-200 bg-indigo-50 p-5">
+          <h3 class="text-xl font-extrabold text-blue-950">🌙 {T.night} — {T.day} {di + 1}</h3>
+          <p class="mt-2 text-slate-800">{(d as any).noite}</p>
+        </div>
+        <div class="mt-4 rounded-2xl bg-sky-50 p-4"><strong>🌧️ {T.rain} — {T.rainLinks}:</strong>
+          <ul class="mt-2 space-y-1">{d.rainB.map((r) => <li><a class="font-bold text-blue-900 underline" aria-label={`${T.seeGuide}: ${r.n}`} href={g(r.slug)}>{r.n}</a> <span class="text-slate-700">({r.note})</span></li>)}</ul>
+        </div>
+        </div>
+      </section>
+    ))}
+    </div>
+    <div class="roteiro-dots" role="tablist" aria-label={T.day}>
+      {dias.map((d, i) => (
+        <button type="button" data-dia-dot={i} aria-label={`${T.day} ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} class="roteiro-dot" style={`--dot:${d.cor}`}></button>
+      ))}
+    </div>
+
+    <section class="mt-10">
+      <div class="rounded-3xl border border-slate-200 p-5">
+        <h2 class="text-xl font-extrabold text-blue-950">✅ {T.checklist}</h2>
+        <p class="mt-1 text-sm text-slate-600">{T.checklistHint}</p>
+        <ul class="mt-3 grid gap-2 md:grid-cols-2">{checklist.map((c, i) => <li><label class="flex gap-2"><input type="checkbox" class="mt-1" data-checklist-item={i} /> {c}</label></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="mt-10 print:hidden">
+      <h2 class="text-xl font-extrabold text-blue-950">{T.partners}</h2>
+      <p class="text-sm text-slate-600">{T.partnerNote}</p>
+      <div class="mt-4 grid gap-4 md:grid-cols-3">
+        <a href="https://www.getyourguide.com/rio-de-janeiro-l9/christ-the-redeemer-cog-train-ticket-t161850/?partner_id=GNC9WBP&utm_medium=online_publisher" target="_blank" rel="noopener sponsored" data-afiliado data-parceiro="getyourguide" data-item={en ? 'Christ the Redeemer cog train ticket' : 'Ingresso do Cristo Redentor com Trem do Corcovado'} class="rounded-3xl border border-slate-200 p-4">
+          <img src="/afiliados/cristo-redentor-1.webp" alt="" class="h-36 w-full rounded-2xl object-cover" />
+          <strong class="mt-3 block">{en ? 'Christ the Redeemer cog train ticket' : 'Ingresso do Cristo Redentor com Trem do Corcovado'}</strong>
+          <span class="mt-2 inline-block rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-blue-950">GetYourGuide</span>
+        </a>
+        <a href="https://www.getyourguide.com/rio-de-janeiro-l9/rio-de-janeiro-teleferico-do-pao-de-acucar-t289500/?partner_id=GNC9WBP&utm_medium=online_publisher" target="_blank" rel="noopener sponsored" data-afiliado data-parceiro="getyourguide" data-item={en ? 'Sugarloaf cable car ticket' : 'Ingresso do bondinho do Pão de Açúcar'} class="rounded-3xl border border-slate-200 p-4">
+          <img src="/afiliados/pao-de-acucar-1.webp" alt="" class="h-36 w-full rounded-2xl object-cover" />
+          <strong class="mt-3 block">{en ? 'Sugarloaf cable car ticket' : 'Ingresso do bondinho do Pão de Açúcar'}</strong>
+          <span class="mt-2 inline-block rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-blue-950">GetYourGuide</span>
+        </a>
+        {!en && (
+          <a href="https://meli.la/31H24iD" target="_blank" rel="noopener sponsored" data-afiliado data-parceiro="mercadolivre" data-item="Power Bank 20000mAh carga rápida 22.5W" class="rounded-3xl border border-slate-200 p-4">
+            <img src="/afiliados/power-bank-20000mah.webp" alt="" class="h-36 w-full rounded-2xl bg-white object-contain" />
+            <strong class="mt-3 block">Power Bank 20000mAh carga rápida 22.5W</strong>
+            <span class="mt-2 inline-block rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-blue-950">Mercado Livre</span>
+          </a>
+        )}
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-extrabold text-blue-950">{T.faq}</h2>
+      {faqs.map(([q, a]) => <details class="mt-3 rounded-2xl border border-slate-200 p-4"><summary class="cursor-pointer font-bold text-blue-950">{q}</summary><p class="mt-2 text-slate-700">{a}</p></details>)}
+    </section>
+  </article>
+  <style>
+    .roteiro-dots { display: none; }
+    @media (min-width: 768px) {
+      .roteiro-dia[data-open="false"] [data-dia-body] { display: none; }
+      .roteiro-dia[data-open="false"] { margin-top: 1.5rem; padding: 1rem 1.25rem; border: 1px solid #e2e8f0; border-radius: 1.5rem; background: #f8fafc; }
+    }
+    @media print {
+      :global(header), :global(footer), :global(#aviso-cookies), .roteiro-dots, .roteiro-dia-toggle { display: none !important; }
+      .roteiro-dias { display: block !important; overflow: visible !important; }
+      .roteiro-dia { break-before: page; margin-top: 0 !important; }
+      .roteiro-dia [data-dia-body] { display: block !important; }
+      :global(body) { background: #fff !important; color: #000 !important; }
+      ol a[href^="/"]::after { content: " (dicasrio.com.br" attr(href) ")"; font-size: .8em; font-weight: normal; }
+    }
+    @media (max-width: 767px) {
+      .roteiro-dias {
+        display: flex; align-items: flex-start; gap: 1rem;
+        overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x mandatory; scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        margin-inline: -1rem; padding-inline: 1rem; padding-bottom: .5rem;
+      }
+      .roteiro-dias::-webkit-scrollbar { display: none; }
+      .roteiro-dia { flex: 0 0 calc(100vw - 3rem); max-width: calc(100vw - 3rem); scroll-snap-align: start; scroll-snap-stop: always; margin-top: 2rem; }
+      .roteiro-dots { display: flex; justify-content: center; gap: .5rem; padding: .75rem 0 .25rem; }
+      .roteiro-dot { width: .65rem; height: .65rem; border-radius: 999px; border: 2px solid var(--dot); background: transparent; padding: 0; cursor: pointer; transition: all .2s; }
+      .roteiro-dot[aria-current="true"] { width: 1.75rem; background: var(--dot); }
+      .roteiro-dia-pill[aria-current="true"] { outline: 3px solid #fbbf24; outline-offset: 2px; }
+    }
+  </style>
+  <script is:inline define:vars={{ expandText: T.expand, collapseText: T.collapse, copiedText: T.copied, shareText: T.h1, canonicalUrl, checklistKey: `dicasrio:roteiro:3-dias-primeira-vez:${lang}:checklist:v1` }}>
+    // Checklist salvo no aparelho (localStorage), por roteiro e idioma. Sem conta, sem servidor.
+    const checklistBoxes = [...document.querySelectorAll('[data-checklist-item]')];
+    try {
+      const saved = JSON.parse(localStorage.getItem(checklistKey) || '[]');
+      checklistBoxes.forEach((box) => { box.checked = saved.includes(box.dataset.checklistItem); });
+    } catch {}
+    checklistBoxes.forEach((box) => box.addEventListener('change', () => {
+      try {
+        const checked = checklistBoxes.filter((b) => b.checked).map((b) => b.dataset.checklistItem);
+        localStorage.setItem(checklistKey, JSON.stringify(checked));
+      } catch {}
+    }));
+
+    const share = document.getElementById('share-whatsapp');
+    if (share) share.href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + canonicalUrl);
+    document.getElementById('copy-link')?.addEventListener('click', async (e) => {
+      await navigator.clipboard.writeText(canonicalUrl);
+      e.currentTarget.textContent = copiedText;
+    });
+
+    // Roteiro: no celular os dias rolam para o lado (scroll-snap); no desktop, empilhados.
+    const diasBox = document.querySelector('[data-roteiro-dias]');
+    const panels = [...document.querySelectorAll('[data-dia-panel]')];
+    const dots = [...document.querySelectorAll('[data-dia-dot]')];
+    const pills = [...document.querySelectorAll('[data-dia-link]')];
+    const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
+    const setActive = (idx) => {
+      dots.forEach((el, i) => i === idx ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current'));
+      pills.forEach((el, i) => i === idx ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current'));
+    };
+    const toggles = [...document.querySelectorAll('[data-dia-toggle]')];
+    const setOpen = (idx, open) => {
+      const panel = panels[idx]; if (!panel) return;
+      panel.setAttribute('data-open', open ? 'true' : 'false');
+      const btn = toggles[idx];
+      if (btn) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.textContent = (open ? '▾ ' : '▸ ') + (open ? collapseText : expandText); }
+    };
+    toggles.forEach((btn, i) => btn.addEventListener('click', () => setOpen(i, panels[i].getAttribute('data-open') !== 'true')));
+    const goDay = (idx, updateHash = true) => {
+      const panel = panels[idx];
+      if (!panel) return;
+      if (!isMobile()) setOpen(idx, true);
+      if (isMobile() && diasBox) {
+        diasBox.scrollTo({ left: panel.offsetLeft - diasBox.offsetLeft, behavior: 'smooth' });
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+      } else {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setActive(idx);
+      if (updateHash) history.replaceState(null, '', '#dia-' + (idx + 1));
+    };
+    pills.forEach((el, i) => el.addEventListener('click', (e) => { e.preventDefault(); goDay(i); }));
+    dots.forEach((el, i) => el.addEventListener('click', () => goDay(i)));
+    document.querySelectorAll('[data-rota-dia]').forEach((el) => {
+      el.addEventListener('click', () => goDay(Number(el.getAttribute('data-rota-dia'))));
+    });
+    if (diasBox) {
+      let ticking = false;
+      diasBox.addEventListener('scroll', () => {
+        if (!isMobile() || ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const center = diasBox.scrollLeft + diasBox.clientWidth / 2;
+          let best = 0, bestDist = Infinity;
+          panels.forEach((panel, i) => {
+            const c = (panel.offsetLeft - diasBox.offsetLeft) + panel.clientWidth / 2;
+            const dist = Math.abs(c - center);
+            if (dist < bestDist) { bestDist = dist; best = i; }
+          });
+          setActive(best);
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+    // Padrão ao carregar/atualizar no desktop: só o Dia 1 aberto; Dias 2 e 3 ocultos.
+    // O hash deixado por um clique anterior (#dia-3) não pode reabrir outro dia no refresh.
+    panels.forEach((_, i) => setOpen(i, i === 0));
+    setActive(0);
+    // No celular, #dia-N só posiciona o carrossel no dia certo (lá não há ocultar).
+    const hashMatch = location.hash.match(/^#dia-(\d+)$/);
+    if (hashMatch && isMobile()) {
+      const idx = Number(hashMatch[1]) - 1;
+      if (panels[idx]) requestAnimationFrame(() => goDay(idx, false));
+    }
+  </script>
+</BaseLayout>

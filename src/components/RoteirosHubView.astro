@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+
+interface Props { lang: 'pt' | 'en' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const alt = { pt: '/roteiros/', en: '/en/itineraries/' };
+const T = en ? {
+  title: 'Rio itineraries: ready-made routes by day | Dicas Rio',
+  desc: 'Ready-made Rio de Janeiro itineraries with maps, times, transport and a guide for every stop — starting with 3 days for first-time visitors.',
+  section: 'Itineraries',
+  h1: 'Rio itineraries, day by day',
+  intro: 'Guides tell you what each place is; itineraries show how to put them together in a day that works — short hops, the right time for each viewpoint, lunch in the route and a finish after dark.',
+  cardTitle: '3 days in Rio de Janeiro for first-time visitors',
+  cardDesc: 'The classics without rushing, one area at a time, with map, transport between stops, rain plan B and a checklist saved on your device.',
+  days: [
+    'Day 1 — Christ, Ipanema, the Lagoon and Arpoador at sunset',
+    'Day 2 — Cláudio Coutinho Trail, Praia Vermelha, Sugarloaf and Mureta da Urca',
+    'Day 3 — Real Gabinete, Colombo, Cinelândia, Selarón and Santa Teresa',
+  ],
+  pills: ['3 days', 'First time', 'Moderate pace', 'Map included'],
+  cta: 'Open the 3-day itinerary',
+  href: '/en/itineraries/3-days-in-rio-first-time/',
+  alt: 'Map of the 3-day Rio itinerary with the routes of each day',
+  soon: 'New itineraries will join this page as they are published.',
+} : {
+  title: 'Roteiros no Rio de Janeiro: rotas prontas por dia | Dicas Rio',
+  desc: 'Roteiros prontos no Rio de Janeiro com mapa, horários, deslocamentos e guia de cada parada — começando por 3 dias para quem vem pela primeira vez.',
+  section: 'Roteiros',
+  h1: 'Roteiros no Rio, dia a dia',
+  intro: 'Os guias dizem o que é cada lugar; os roteiros mostram como juntar tudo num dia que funciona — distâncias curtas, o horário certo de cada mirante, almoço dentro da rota e fechamento à noite.',
+  cardTitle: 'Roteiro de 3 dias no Rio de Janeiro (primeira vez)',
+  cardDesc: 'Os clássicos sem pressa, uma região por vez, com mapa, deslocamento entre as paradas, plano B de chuva e checklist salva no seu aparelho.',
+  days: [
+    'Dia 1 — Cristo, Ipanema, Lagoa e Arpoador no pôr do sol',
+    'Dia 2 — Pista Cláudio Coutinho, Praia Vermelha, Pão de Açúcar e Mureta da Urca',
+    'Dia 3 — Real Gabinete, Colombo, Cinelândia, Escadaria Selarón e Santa Teresa',
+  ],
+  pills: ['3 dias', 'Primeira vez', 'Ritmo tranquilo', 'Com mapa'],
+  cta: 'Abrir o roteiro de 3 dias',
+  href: '/roteiros/3-dias-no-rio-primeira-vez/',
+  alt: 'Mapa do roteiro de 3 dias no Rio com as rotas de cada dia',
+  soon: 'Novos roteiros entram nesta página conforme forem publicados.',
+};
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: T.h1,
+  numberOfItems: 1,
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: T.cardTitle,
+      url: `https://dicasrio.com.br${T.href}`,
+    },
+  ],
+};
+---
+
+<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} image="/roteiros/og-roteiro-3-dias.jpg">
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Breadcrumb lang={lang} atual={T.section} />
+
+  <section class="mb-6 rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-5 text-white shadow-sm sm:p-8">
+    <h1 class="text-2xl font-extrabold tracking-tight sm:text-4xl">{T.h1}</h1>
+    <p class="mt-2 max-w-2xl text-sm text-blue-100 sm:text-base">{T.intro}</p>
+  </section>
+
+  <article class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm md:grid md:grid-cols-2">
+    <a href={T.href} class="block" aria-label={T.cardTitle}>
+      <img
+        src="/roteiros/og-roteiro-3-dias.jpg"
+        alt={T.alt}
+        width="1200"
+        height="630"
+        loading="eager"
+        class="h-full w-full object-cover"
+      />
+    </a>
+    <div class="flex flex-col p-5 sm:p-7">
+      <div class="flex flex-wrap gap-2">
+        {T.pills.map((p) => (
+          <span class="rounded-full bg-blue-950 px-3 py-1 text-xs font-bold text-white">{p}</span>
+        ))}
+      </div>
+      <h2 class="mt-3 text-xl font-extrabold text-blue-950 sm:text-2xl">
+        <a href={T.href} class="transition hover:text-sky-800 hover:underline">{T.cardTitle}</a>
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">{T.cardDesc}</p>
+      <ul class="mt-4 space-y-1.5 text-sm font-semibold text-slate-800">
+        {T.days.map((d) => <li>{d}</li>)}
+      </ul>
+      <a
+        href={T.href}
+        class="mt-5 inline-block self-start rounded-full bg-amber-400 px-5 py-2.5 text-sm font-extrabold text-blue-950 transition hover:bg-amber-300"
+      >
+        {T.cta} →
+      </a>
+    </div>
+  </article>
+
+  <p class="mt-6 text-sm text-slate-600">{T.soon}</p>
+</BaseLayout>

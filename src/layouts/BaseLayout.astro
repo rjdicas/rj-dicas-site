@@ -18,7 +18,9 @@ interface Props {
   ogType?: string;
   articlePublishedTime?: string;
   articleModifiedTime?: string;
+  noindex?: boolean;
   alternatePaths?: Partial<Record<Lang, string>>;
+  semFaixa?: boolean;
 }
 
 const detectedLang = getLangFromUrl(Astro.url);
@@ -30,7 +32,9 @@ const {
   ogType = 'website',
   articlePublishedTime,
   articleModifiedTime,
+  noindex = false,
   alternatePaths,
+  semFaixa = false,
 } = Astro.props;
 
 const t = UI[lang];
@@ -71,13 +75,13 @@ const rotulosRodape: Record<Lang, { sobre: string; contato: string; privacidade:
 
 const r = rotulosRodape[lang];
 
-const rotulosMenu: Record<Lang, { hoje: string; guias: string; calendario: string; natal: string; reveillon: string; gratis: string; criancas: string; ondeFicar: string; buscar: string; abrirMenu: string; fecharMenu: string; idioma: string; redes: string }> = {
-  pt: { hoje: 'Hoje', guias: 'Guias', calendario: 'Calendário', natal: 'Natal no Rio', reveillon: 'Réveillon', gratis: 'Passeios grátis', criancas: 'Com crianças', ondeFicar: 'Onde ficar', buscar: 'Buscar guias', abrirMenu: 'Abrir menu', fecharMenu: 'Fechar menu', idioma: 'Idioma', redes: 'Redes sociais' },
-  en: { hoje: 'Today', guias: 'Guides', calendario: 'Calendar', natal: 'Christmas in Rio', reveillon: "New Year's Eve", gratis: 'Free things to do', criancas: 'With kids', ondeFicar: 'Where to stay', buscar: 'Search guides', abrirMenu: 'Open menu', fecharMenu: 'Close menu', idioma: 'Language', redes: 'Social media' },
-  es: { hoje: 'Hoy', guias: 'Guías', calendario: 'Calendario', natal: 'Navidad en Río', reveillon: 'Año Nuevo', gratis: 'Paseos gratis', criancas: 'Con niños', ondeFicar: 'Dónde alojarse', buscar: 'Buscar guías', abrirMenu: 'Abrir menú', fecharMenu: 'Cerrar menú', idioma: 'Idioma', redes: 'Redes sociales' },
-  fr: { hoje: "Aujourd'hui", guias: 'Guides', calendario: 'Calendrier', natal: 'Noël à Rio', reveillon: 'Réveillon', gratis: 'Sorties gratuites', criancas: 'Avec enfants', ondeFicar: 'Où dormir', buscar: 'Rechercher un guide', abrirMenu: 'Ouvrir le menu', fecharMenu: 'Fermer le menu', idioma: 'Langue', redes: 'Réseaux sociaux' },
-  ja: { hoje: '今日', guias: 'ガイド', calendario: 'イベント', natal: 'リオのクリスマス', reveillon: '大晦日', gratis: '無料スポット', criancas: '子連れ', ondeFicar: '宿泊', buscar: 'ガイドを検索', abrirMenu: 'メニューを開く', fecharMenu: 'メニューを閉じる', idioma: '言語', redes: 'SNS' },
-  zh: { hoje: '今天', guias: '指南', calendario: '活动日历', natal: '里约圣诞', reveillon: '跨年夜', gratis: '免费游玩', criancas: '亲子游', ondeFicar: '住宿', buscar: '搜索指南', abrirMenu: '打开菜单', fecharMenu: '关闭菜单', idioma: '语言', redes: '社交媒体' },
+const rotulosMenu: Record<Lang, { hoje: string; guias: string; roteiros: string; calendario: string; natal: string; reveillon: string; gratis: string; criancas: string; ondeFicar: string; buscar: string; abrirMenu: string; fecharMenu: string; idioma: string; redes: string }> = {
+  pt: { hoje: 'Hoje', guias: 'Guias', roteiros: 'Roteiros', calendario: 'Calendário', natal: 'Natal no Rio', reveillon: 'Réveillon', gratis: 'Passeios grátis', criancas: 'Com crianças', ondeFicar: 'Onde ficar', buscar: 'Buscar guias', abrirMenu: 'Abrir menu', fecharMenu: 'Fechar menu', idioma: 'Idioma', redes: 'Redes sociais' },
+  en: { hoje: 'Today', guias: 'Guides', roteiros: 'Itineraries', calendario: 'Calendar', natal: 'Christmas in Rio', reveillon: "New Year's Eve", gratis: 'Free things to do', criancas: 'With kids', ondeFicar: 'Where to stay', buscar: 'Search guides', abrirMenu: 'Open menu', fecharMenu: 'Close menu', idioma: 'Language', redes: 'Social media' },
+  es: { hoje: 'Hoy', guias: 'Guías', roteiros: 'Itinerarios', calendario: 'Calendario', natal: 'Navidad en Río', reveillon: 'Año Nuevo', gratis: 'Paseos gratis', criancas: 'Con niños', ondeFicar: 'Dónde alojarse', buscar: 'Buscar guías', abrirMenu: 'Abrir menú', fecharMenu: 'Cerrar menú', idioma: 'Idioma', redes: 'Redes sociales' },
+  fr: { hoje: "Aujourd'hui", guias: 'Guides', roteiros: 'Itinéraires', calendario: 'Calendrier', natal: 'Noël à Rio', reveillon: 'Réveillon', gratis: 'Sorties gratuites', criancas: 'Avec enfants', ondeFicar: 'Où dormir', buscar: 'Rechercher un guide', abrirMenu: 'Ouvrir le menu', fecharMenu: 'Fermer le menu', idioma: 'Langue', redes: 'Réseaux sociaux' },
+  ja: { hoje: '今日', guias: 'ガイド', roteiros: 'モデルコース', calendario: 'イベント', natal: 'リオのクリスマス', reveillon: '大晦日', gratis: '無料スポット', criancas: '子連れ', ondeFicar: '宿泊', buscar: 'ガイドを検索', abrirMenu: 'メニューを開く', fecharMenu: 'メニューを閉じる', idioma: '言語', redes: 'SNS' },
+  zh: { hoje: '今天', guias: '指南', roteiros: '行程路线', calendario: '活动日历', natal: '里约圣诞', reveillon: '跨年夜', gratis: '免费游玩', criancas: '亲子游', ondeFicar: '住宿', buscar: '搜索指南', abrirMenu: '打开菜单', fecharMenu: '关闭菜单', idioma: '语言', redes: '社交媒体' },
 };
 const menu = rotulosMenu[lang];
 // Rótulos acessíveis dos ícones (busca e redes sociais) por idioma:
@@ -114,6 +118,9 @@ const rotulosWhatsapp: Record<Lang, string> = {
 };
 const rotuloWhatsapp = rotulosWhatsapp[lang];
 const prefixoLang = lang === 'pt' ? '' : `/${lang}`;
+// Roteiros existem só em PT/EN por enquanto: o link do menu só
+// aparece nesses idiomas, para não mandar ninguém a um 404.
+const hrefRoteiros = lang === 'pt' ? '/roteiros/' : lang === 'en' ? '/en/itineraries/' : null;
 
 const rotulosCookies: Record<Lang, { texto: string; saibaMais: string; recusar: string; aceitar: string }> = {
   pt: { texto: 'Usamos cookies do Google Analytics para saber quais guias são mais lidos e melhorar o site. São dados agregados, que não identificam você.', saibaMais: 'Saiba mais', recusar: 'Recusar', aceitar: 'Aceitar' },
@@ -154,6 +161,7 @@ const caminhoIdioma = (code: Lang) =>
 // adicionado aqui); "textos" tem o texto de cada idioma.
 const validoAteFaixa = (faixaSazonal as { validoAte?: string }).validoAte;
 const faixaSazonalVisivel =
+  !semFaixa &&
   faixaSazonal.ativa &&
   (!validoAteFaixa || Date.parse(validoAteFaixa) > Date.now());
 const textoFaixa =
@@ -169,7 +177,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="max-image-preview:large" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'max-image-preview:large'} />
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Links alternativos por idioma para SEO (Google) -->
@@ -249,7 +257,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
       <div class="flex w-full items-center justify-between px-4 py-3 sm:px-8 lg:px-12">
         <a href={getLocalizedPath('/', lang)} class="flex shrink-0 items-center gap-2.5">
           <img
-            src="/logo.png"
+            src="/logo-72.webp"
             alt="Logo Dicas Rio"
             width="36"
             height="36"
@@ -266,6 +274,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
               {t.navHome}
             </a>
             <a href={`${prefixoLang}/todos-os-guias/`} class="whitespace-nowrap transition hover:text-amber-400">{menu.guias}</a>
+            {hrefRoteiros && <a href={hrefRoteiros} class="whitespace-nowrap transition hover:text-amber-400">{menu.roteiros}</a>}
             <a href={`${prefixoLang}/calendario-de-eventos/`} class="whitespace-nowrap transition hover:text-amber-400">{menu.calendario}</a>
             <div class="group relative">
               <button type="button" aria-haspopup="true" class="flex items-center gap-1 whitespace-nowrap transition hover:text-amber-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400">
@@ -397,6 +406,7 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
       <div id="menu-gaveta" class="hidden border-t border-blue-900/80 bg-blue-950 px-4 pb-5 pt-2 lg:hidden">
         <nav class="flex flex-col" aria-label={aria.menu}>
           <a href={`${prefixoLang}/todos-os-guias/`} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.guias}</a>
+          {hrefRoteiros && <a href={hrefRoteiros} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.roteiros}</a>}
           <a href={`${prefixoLang}/natal-no-rio/`} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.natal}</a>
           <a href={`${prefixoLang}/reveillon-de-copacabana/`} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.reveillon}</a>
           <a href={`${prefixoLang}/onde-ficar-no-rio-de-janeiro/`} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.ondeFicar}</a>
