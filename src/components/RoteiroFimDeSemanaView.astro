@@ -12,7 +12,7 @@ const T = en ? {
   title: 'Weekend in Rio: 2-day itinerary + map',
   desc: 'A realistic weekend in Rio in 2 days: Christ, Lagoon, Ipanema, Arpoador and Copacabana at night on Saturday; Urca, Praia Vermelha, Sugarloaf and Mureta on Sunday, with map.',
   home: 'Home', section: 'Itineraries', crumb: 'Weekend in Rio',
-  pills: ['Pilot — not published', 'Itinerary', 'Weekend', '2 days', 'Moderate pace'],
+  pills: ['Itinerary', 'Weekend', '2 days', 'Moderate pace'],
   h1: 'Weekend in Rio de Janeiro: 2-day itinerary',
   sub: 'Only have one weekend in Rio and want the most famous sights without wasting time crossing the city? This itinerary puts Christ the Redeemer, the Lagoon, Ipanema, Arpoador, Sugarloaf and Urca in an order that flows — each day in one area, sunset in the right place and a proper night out to finish, with map, times, transport and what to book ahead.',
   whyTitle: 'Why follow this itinerary?', why: 'Because we brought together Rio’s biggest sights and alternated them with genuinely local, easygoing stops — a lagoon stroll, beach time, sunset with the crowd and a night out — so you see the best of Rio in the time you have, without turning the weekend into a race. The order is the secret: Christ early, before the clouds and queues; Saturday then flows downhill through the Lagoon to Ipanema and Arpoador, ending in Copacabana with no backtracking; Sunday stays almost entirely on foot in Urca, with the trail, a sheltered beach, Sugarloaf in late-afternoon light and the Mureta at sunset. You also get what to book ahead, how to move between stops, where to have lunch and what to swap if it rains.',
@@ -25,7 +25,7 @@ const T = en ? {
   title: 'Fim de semana no Rio: roteiro de 2 dias + mapa',
   desc: 'Fim de semana no Rio em 2 dias: sábado com Cristo, Lagoa, Ipanema, Arpoador e noite em Copacabana; domingo na Urca, com Praia Vermelha, Pão de Açúcar e Mureta, com mapa.',
   home: 'Início', section: 'Roteiros', crumb: 'Fim de semana no Rio',
-  pills: ['Piloto — não publicado', 'Roteiro', 'Fim de semana', '2 dias', 'Ritmo moderado'],
+  pills: ['Roteiro', 'Fim de semana', '2 dias', 'Ritmo moderado'],
   h1: 'Fim de semana no Rio de Janeiro: roteiro de 2 dias',
   sub: 'Vai passar somente um fim de semana no Rio e quer conhecer os pontos turísticos mais bombados sem perder tempo atravessando a cidade? Este roteiro coloca Cristo Redentor, Lagoa, Ipanema, Arpoador, Pão de Açúcar e Urca numa ordem que flui — cada dia numa região, pôr do sol no lugar certo e uma noite de verdade para fechar, com mapa, horários, deslocamentos e o que reservar antes.',
   whyTitle: 'Por que seguir este roteiro?', why: 'Porque reunimos os maiores pontos turísticos do Rio intercalados com rolés bem cariocas — uma volta na Lagoa, praia sem pressa, pôr do sol com a galera e noite para fechar o dia — para você conhecer o melhor do Rio no seu tempo, sem transformar o fim de semana numa corrida. O segredo está na ordem: o Cristo entra cedinho, antes da nuvem e da fila; o sábado depois desce fluindo pela Lagoa até Ipanema e o Arpoador e termina em Copacabana, sem voltar para trás; o domingo fica quase todo a pé na Urca, com pista, praia abrigada, Pão de Açúcar na luz do fim da tarde e Mureta no pôr do sol. E ainda indicamos o que reservar antes, como se deslocar entre as paradas, onde almoçar e o que trocar se chover.',
@@ -133,7 +133,7 @@ const custos = en ? [
 ];
 const schema = [
   { '@context': 'https://schema.org', '@type': 'TouristTrip', name: T.h1, description: T.desc, url: canonicalUrl, mainEntityOfPage: canonicalUrl,
-    image: 'https://dicasrio.com.br/roteiros/og-roteiro-3-dias.jpg', inLanguage: en ? 'en' : 'pt-BR',
+    image: 'https://dicasrio.com.br/roteiros/og-roteiro-fim-de-semana.jpg', inLanguage: en ? 'en' : 'pt-BR',
     author: { '@type': 'Person', name: 'Leko Castro' },
     publisher: { '@type': 'Organization', name: 'Dicas Rio', url: 'https://dicasrio.com.br/', logo: 'https://dicasrio.com.br/logo.png' },
     datePublished: '2026-12-26', dateModified: '2026-12-26',
@@ -141,7 +141,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
-<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} semFaixa image="/roteiros/og-roteiro-3-dias.jpg" ogType="article" articlePublishedTime="2026-12-26T00:00:00-03:00" articleModifiedTime="2026-12-26T00:00:00-03:00" noindex>
+<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} semFaixa image="/roteiros/og-roteiro-fim-de-semana.jpg" ogType="article" articlePublishedTime="2026-12-26T00:00:00-03:00" articleModifiedTime="2026-12-26T00:00:00-03:00">
   <article class="mx-auto w-full max-w-6xl px-4 pb-16">
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <Breadcrumb lang={lang} meio={T.section} meioHref={en ? '/en/itineraries/' : '/roteiros/'} atual={T.crumb} />
