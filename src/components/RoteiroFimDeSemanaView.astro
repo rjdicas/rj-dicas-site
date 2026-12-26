@@ -164,8 +164,6 @@ const schema = [
             {dias.map((d, di) => (
               <Fragment>
                 <polyline points={mapaGeral[di].map((pt) => `${pt.x},${pt.y * 0.5625}`).join(' ')}
-                  fill="none" stroke={d.cor} stroke-width="0.45" stroke-dasharray="1.4 0.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
-                <polyline points={mapaGeral[di].map((pt) => `${pt.x},${pt.y * 0.5625}`).join(' ')}
                   fill="none" stroke="transparent" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
                   class="cursor-pointer" data-rota-dia={di}>
                   <title>{T.day} {di + 1} — {d.titulo}</title>
