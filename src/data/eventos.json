@@ -1,384 +1,6 @@
 {
-  "atualizadoEm": "2026-12-25",
+  "atualizadoEm": "2026-12-26",
   "eventos": [
-    {
-      "nome": "Missa solene de Natal na Catedral Metropolitana",
-      "data": "2026-12-25",
-      "hora": "10h",
-      "local": "Catedral Metropolitana de São Sebastião, Av. República do Chile, 245, Centro",
-      "preco": "Grátis",
-      "descricao": "Missa solene de Natal presidida pelo cardeal Dom Orani Tempesta na Catedral Metropolitana, às 10h. Celebração aberta ao público, sem ingresso. No mesmo dia, à noite, há fogos da Árvore da Enseada de Botafogo.",
-      "link": "https://mancheterio.com.br/arquidiocese-do-rio-tera-programacao-especial-de-natal-com-concertos-e-missas/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Solemn Christmas Mass at Rio Cathedral",
-          "preco": "Free",
-          "descricao": "Solemn Christmas Mass led by Cardinal Dom Orani Tempesta at the Metropolitan Cathedral, at 10am. Open to the public, no ticket. That evening, fireworks at the Botafogo Enseada Christmas tree."
-        },
-        "es": {
-          "nome": "Misa solemne de Navidad en la Catedral Metropolitana",
-          "preco": "Gratis",
-          "descricao": "Misa solemne de Navidad presidida por el cardenal Dom Orani Tempesta en la Catedral Metropolitana, a las 10h. Abierta al público, sin entrada. Esa noche, fuegos en el árbol de la Enseada de Botafogo."
-        },
-        "fr": {
-          "nome": "Messe solennelle de Noël à la Cathédrale Métropolitaine",
-          "preco": "Gratuit",
-          "descricao": "Messe solennelle de Noël présidée par le cardinal Dom Orani Tempesta à la Cathédrale Métropolitaine, à 10h. Ouverte au public, sans billet. Le soir, feu d’artifice à l’arbre de l’Enseada de Botafogo."
-        },
-        "ja": {
-          "nome": "大聖堂のクリスマス荘厳ミサ",
-          "preco": "無料",
-          "descricao": "大聖堂でDom Orani Tempesta枢機卿司式のクリスマス荘厳ミサ、10時開始。入場無料・チケット不要。同日夜にはBotafogoのツリーで花火もあります。"
-        },
-        "zh": {
-          "nome": "大教堂圣诞庄严弥撒",
-          "preco": "免费",
-          "descricao": "Dom Orani Tempesta枢机在大教堂主持圣诞庄严弥撒，10点开始。免费开放，无需门票。当晚Botafogo圣诞树有烟花。"
-        }
-      }
-    },
-    {
-      "nome": "Doce Natal no Parque Bondinho — último dia",
-      "data": "2026-12-25",
-      "hora": "10h às 17h",
-      "local": "Morro da Urca, Parque Bondinho Pão de Açúcar, Av. Pasteur, 520, Urca",
-      "preco": "Incluído no ingresso do parque",
-      "descricao": "Programação natalina no Morro da Urca com Papai Noel, oficinas, Mercado de Natal e decoração, incluída no ingresso do Parque Bondinho. Bilhete divulgado de R$ 210 inteira e R$ 105 meia, com tarifa especial para moradores do estado — confirme no site oficial.",
-      "link": "https://blog.bondinho.com.br/natal-no-rio-de-janeiro-doce-natal-no-parque-bondinho/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Sweet Christmas at Parque Bondinho",
-          "preco": "Included in the ticket park",
-          "descricao": "Christmas programme on Morro da Urca with Santa, workshops and a Christmas market, included in the Parque Bondinho ticket."
-        },
-        "es": {
-          "nome": "Dulce Navidad en el Parque Bondinho",
-          "preco": "Incluido en la entrada del parque",
-          "descricao": "Programación navideña en el Morro da Urca con Papá Noel, talleres y mercado de Navidad, incluida en la entrada del Parque Bondinho."
-        },
-        "fr": {
-          "nome": "Noël sucré au Parque Bondinho",
-          "preco": "Inclus dans le billet du parc",
-          "descricao": "Programme de Noël au Morro da Urca avec Père Noël, ateliers et marché de Noël, inclus dans le billet du Parque Bondinho."
-        },
-        "ja": {
-          "nome": "Parque Bondinhoのクリスマス",
-          "preco": "パーク入場券に含む",
-          "descricao": "Morro da Urcaでサンタ、ワークショップ、クリスマスマーケット。Parque Bondinho入場券に含まれます。"
-        },
-        "zh": {
-          "nome": "Parque Bondinho甜蜜圣诞",
-          "preco": "含在公园门票内",
-          "descricao": "Morro da Urca圣诞活动：圣诞老人、工作坊与圣诞市集，含在Parque Bondinho门票内。"
-        }
-      }
-    },
-    {
-      "nome": "Papai Noel mergulhador no AquaRio",
-      "data": "2026-12-25",
-      "hora": "14h",
-      "local": "AquaRio, Praça Muhammad Ali, s/nº, Gamboa",
-      "preco": "Ingresso do AquaRio (ver site oficial)",
-      "descricao": "O Papai Noel entra no Grande Tanque Oceânico do AquaRio para participar da alimentação dos animais, levando o clima natalino para debaixo d'água. No dia de Natal o aquário abre à tarde e o Papai Noel recebe o público das 12h às 16h. A atividade está incluída no ingresso do aquário; confira o preço da data e os horários especiais de fim de ano no site oficial.",
-      "link": "https://abihrj.com.br/noticias/rio-natal-aquario-papai-noel-mergulho-18-a-25-dezembro-2026",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "aquario-rio",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Diving Santa Claus at AquaRio",
-          "preco": "AquaRio ticket (see official site)",
-          "descricao": "Santa Claus dives into AquaRio's Great Ocean Tank to join the animal feeding, bringing Christmas underwater. The activity is included in the aquarium ticket; check prices and holiday hours on the official site."
-        },
-        "es": {
-          "nome": "Papá Noel buceador en AquaRio",
-          "preco": "Entrada de AquaRio (ver sitio oficial)",
-          "descricao": "Papá Noel entra en el Gran Tanque Oceánico de AquaRio para participar en la alimentación de los animales, llevando la Navidad bajo el agua. La actividad está incluida en la entrada; consulta precios y horarios de fin de año en el sitio oficial."
-        },
-        "fr": {
-          "nome": "Père Noël plongeur à l'AquaRio",
-          "preco": "Billet AquaRio (voir site officiel)",
-          "descricao": "Le Père Noël plonge dans le Grand Bassin Océanique de l'AquaRio pour participer au nourrissage des animaux, apportant Noël sous l'eau. L'activité est incluse dans le billet ; vérifiez prix et horaires des fêtes sur le site officiel."
-        },
-        "ja": {
-          "nome": "AquaRioでダイビングするサンタクロース",
-          "preco": "AquaRio入場券（公式サイト参照）",
-          "descricao": "サンタクロースがAquaRioの大水槽に潜り、動物の餌やりに参加するクリスマス企画。入場券に含まれます。料金と年末年始の営業時間は公式サイトで確認を。"
-        },
-        "zh": {
-          "nome": "AquaRio潜水圣诞老人",
-          "preco": "AquaRio门票（见官方网站）",
-          "descricao": "圣诞老人潜入AquaRio大洋水槽参与动物喂食，把圣诞气氛带到水下。该活动包含在水族馆门票内；价格和节日时间请查看官方网站。"
-        }
-      }
-    },
-    {
-      "nome": "Mostra HoHoHo — filmes de Natal no Estação",
-      "data": "2026-12-25",
-      "hora": "18h30, 21h e 23h59",
-      "local": "Estação Claro Rio, Botafogo (e Estação Claro Gávea)",
-      "preco": "R$ 20 (qui–dom)",
-      "descricao": "Mostra de filmes de Natal e clássicos das festas no Circuito Estação. Nesta data: Curtas Animados Natalinos (18h30), Milagre na Rua 34 (21h) e Natal Sangrento (23h59), no Estação Claro Rio, em Botafogo. Confira classificação e disponibilidade na bilheteria.",
-      "link": "https://grupoestacao.com.br/experimente/mostra-ho-ho-ho/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "HoHoHo Festival — Christmas films at Estação",
-          "preco": "R$ 18 (Mon–Wed) / R$ 20 (Thu–Sun)",
-          "descricao": "Christmas film festival at Grupo Estação, 17–27 December, with classics and holiday-set films. Check the full schedule and buy on the Grupo Estação website."
-        },
-        "es": {
-          "nome": "Muestra HoHoHo — cine de Navidad en el Estação",
-          "preco": "R$ 18 (lun–mié) / R$ 20 (jue–dom)",
-          "descricao": "Muestra de cine navideño en el Grupo Estação, del 17 al 27 de diciembre, con clásicos y películas de fiestas. Consulte la programación completa en el sitio del Grupo Estação."
-        },
-        "fr": {
-          "nome": "Mostra HoHoHo — films de Noël à l’Estação",
-          "preco": "R$ 18 (lun–mer) / R$ 20 (jeu–dim)",
-          "descricao": "Festival de films de Noël au Grupo Estação, du 17 au 27 décembre, classiques et films des fêtes. Programme complet sur le site du Grupo Estação."
-        },
-        "ja": {
-          "nome": "Mostra HoHoHo — Estaçãoのクリスマス映画祭",
-          "preco": "R$18（月〜水）/ R$20（木〜日）",
-          "descricao": "Grupo Estaçãoで12月17日〜27日のクリスマス映画祭。名作やホリデー映画を上映。詳細はGrupo Estação公式サイトで。"
-        },
-        "zh": {
-          "nome": "Mostra HoHoHo — Estação圣诞电影展",
-          "preco": "R$18（周一至周三）/ R$20（周四至周日）",
-          "descricao": "Grupo Estação圣诞电影展，12月17日至27日，放映经典与节日题材影片。完整排片见Grupo Estação官网。"
-        }
-      }
-    },
-    {
-      "nome": "Projeção mapeada do Theatro Municipal (Vila de Natal fechada)",
-      "data": "2026-12-25",
-      "hora": "18h45 às 21h45",
-      "local": "Fachada e boulevard do Theatro Municipal, Praça Floriano, s/nº, Cinelândia",
-      "preco": "Grátis",
-      "descricao": "Projeções na fachada do Theatro Municipal inspiradas em O Quebra-Nozes, das 18h45 às 21h45, gratuitas. Atenção: a Vila/Boulevard de Natal ao lado do teatro fica fechada nos dias 24 e 25 de dezembro e reabre no dia 26, até 27 de dezembro. Confirme nos canais oficiais antes de sair.",
-      "link": "https://cultura.rj.gov.br/projecao-de-o-quebra-nozes-volta-a-iluminar-a-fachada-do-theatro-municipal-do-rio-neste-natal/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Theatro Municipal façade projections (Christmas Village closed)",
-          "preco": "Free",
-          "descricao": "Free projection mapping inspired by The Nutcracker on the Theatro Municipal façade, with a Christmas village on the boulevard, until 27 Dec."
-        },
-        "es": {
-          "nome": "Proyecciones en la fachada del Theatro Municipal (Villa de Navidad cerrada)",
-          "preco": "Gratis",
-          "descricao": "Proyección inspirada en El Cascanueces en la fachada del Theatro Municipal, con Villa de Navidad en el bulevar, gratis hasta el 27/12."
-        },
-        "fr": {
-          "nome": "Projections sur la façade du Theatro Municipal (Village de Noël fermé)",
-          "preco": "Gratuit",
-          "descricao": "Projection inspirée de Casse-Noisette sur la façade du Theatro Municipal, avec village de Noël sur le boulevard, gratuit jusqu’au 27/12."
-        },
-        "ja": {
-          "nome": "テアトロ・ムニシパルのプロジェクション（クリスマス村は休業）",
-          "preco": "無料",
-          "descricao": "くるみ割り人形をテーマにしたTheatro Municipal外壁のプロジェクションマッピングとクリスマス村。12月27日まで無料。"
-        },
-        "zh": {
-          "nome": "市立剧院外墙投影（圣诞村关闭）",
-          "preco": "免费",
-          "descricao": "以《胡桃夹子》为灵感的Theatro Municipal外墙投影，步道设有圣诞村，免费至12月27日。"
-        }
-      }
-    },
-    {
-      "nome": "O Quebra-Nozes — Cia. de Dança Thiago Soares",
-      "data": "2026-12-25",
-      "hora": "20h",
-      "local": "Teatro Multiplan, VillageMall, Barra da Tijuca",
-      "preco": "Plateia R$ 280 (meia R$ 140); VIP R$ 360",
-      "descricao": "Versão inédita de O Quebra-Nozes criada por Thiago Soares, ex-primeiro bailarino do Royal Ballet, com sua companhia carioca. Montagem pensada para toda a família, com clima de Natal brasileiro. Duração de 1h45 com intervalo.",
-      "link": "https://bileto.sympla.com.br/event/128228",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "The Nutcracker — Thiago Soares Dance Company",
-          "preco": "From R$ 50 (popular R$ 50/R$ 25)",
-          "descricao": "A brand-new Nutcracker created by Thiago Soares, former Royal Ballet principal, with his Rio company. A staging for the whole family with a Brazilian Christmas feel. Runs 1h45 with interval."
-        },
-        "es": {
-          "nome": "El Cascanueces — Cía. de Danza Thiago Soares",
-          "preco": "Desde R$ 50 (popular R$ 50/R$ 25)",
-          "descricao": "Versión inédita de El Cascanueces creada por Thiago Soares, ex primer bailarín del Royal Ballet, con su compañía carioca. Montaje para toda la familia con clima de Navidad brasileña. Dura 1h45 con intervalo."
-        },
-        "fr": {
-          "nome": "Casse-Noisette — Compagnie de danse Thiago Soares",
-          "preco": "À partir de 50 R$ (populaire 50/25 R$)",
-          "descricao": "Un Casse-Noisette inédit créé par Thiago Soares, ex-premier danseur du Royal Ballet, avec sa compagnie carioca. Une mise en scène familiale à l’ambiance de Noël brésilien. Durée 1h45 avec entracte."
-        },
-        "ja": {
-          "nome": "くるみ割り人形 — Thiago Soaresダンスカンパニー",
-          "preco": "50レアルから（ポピュラー50/25レアル）",
-          "descricao": "元ロイヤル・バレエのプリンシパルThiago Soaresがリオのカンパニーと創る新版くるみ割り人形。ブラジルのクリスマスの雰囲気で家族全員向け。上演1時間45分、休憩あり。"
-        },
-        "zh": {
-          "nome": "胡桃夹子——Thiago Soares舞蹈团",
-          "preco": "50雷亚尔起（大众票50/25雷亚尔）",
-          "descricao": "前皇家芭蕾舞团首席Thiago Soares与他的里约舞团打造的全新胡桃夹子。充满巴西圣诞气息，适合全家。时长1小时45分，含中场休息。"
-        }
-      }
-    },
-    {
-      "nome": "Cristo Redentor aberto no Natal — horário especial",
-      "data": "2026-12-25",
-      "hora": "9h às 18h",
-      "local": "Centro de Visitantes Paineiras, Estrada das Paineiras, s/nº, Alto da Boa Vista",
-      "preco": "Ingresso pago (confirmar no site oficial)",
-      "descricao": "O Cristo Redentor abre no dia de Natal com horário especial da Paineiras Corcovado: Centro de Visitantes das 9h às 18h e embarques na cidade (Largo do Machado, Praça do Lido e Catedral) das 10h às 16h30. O valor varia por ponto de embarque — confirme no site oficial.",
-      "link": "https://viventeandante.com/cristo-redentor-tera-horario-ampliado-no-verao/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Christ the Redeemer open on Christmas Day — special hours",
-          "preco": "Ingresso pago (check no site oficial)",
-          "descricao": "Paineiras visitor centre open 9am–6pm on Christmas Day, city boarding points 10am–4:30pm; prices vary by boarding point."
-        },
-        "es": {
-          "nome": "Cristo Redentor abierto en Navidad — horario especial",
-          "preco": "Ingresso pago (confirmar no site oficial)",
-          "descricao": "Centro de Visitantes Paineiras de 9h a 18h en Navidad y embarques en la ciudad de 10h a 16h30; el precio varía por punto de embarque."
-        },
-        "fr": {
-          "nome": "Christ Rédempteur ouvert à Noël — horaires spéciaux",
-          "preco": "Ingresso pago (à confirmer no site oficial)",
-          "descricao": "Centre de visiteurs Paineiras ouvert de 9h à 18h à Noël, embarquements en ville de 10h à 16h30 ; prix selon le point d’embarquement."
-        },
-        "ja": {
-          "nome": "クリスマスも営業するコルコバードのキリスト像",
-          "preco": "Ingresso pago (要確認 no site oficial)",
-          "descricao": "クリスマスはPaineirasビジターセンター9時〜18時、市内乗車地点は10時〜16時30分。料金は乗車地点により異なります。"
-        },
-        "zh": {
-          "nome": "圣诞节开放的救世基督像——特殊时间",
-          "preco": "Ingresso pago (请确认 no site oficial)",
-          "descricao": "圣诞节Paineiras游客中心9至18时开放，市内上车点10至16时30分；价格因上车点而异。"
-        }
-      }
-    },
-    {
-      "nome": "Arena Samba Especial de Natal com Pretinho da Serrinha",
-      "data": "2026-12-25",
-      "hora": "Horário a confirmar",
-      "local": "Brava Arena Jockey, Praça Santos Dumont, 31, Gávea",
-      "preco": "A partir de R$ 85 (meia)",
-      "descricao": "A roda Arena Samba, normalmente às quintas, ganha edição especial no dia de Natal na Brava Arena Jockey, com Pretinho da Serrinha e convidados. O horário diverge nas fontes (19h ou 20h) — confirme na Ticketmaster.",
-      "link": "https://www.agendacarioca.com.br/brava-arena-jockey-2026-reune-marisa-monte-kid-abelha-lenine-e-joao-gomes-no-rio/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Arena Samba Christmas Special with Pretinho da Serrinha",
-          "preco": "From R$ 85 (half-price)",
-          "descricao": "Special Christmas edition of the Arena Samba circle at Brava Arena Jockey; showtime varies between sources, check Ticketmaster."
-        },
-        "es": {
-          "nome": "Arena Samba Especial de Navidad con Pretinho da Serrinha",
-          "preco": "Desde R$ 85 (media entrada)",
-          "descricao": "Edición especial de Navidad de la rueda Arena Samba en Brava Arena Jockey; el horario varía entre fuentes, confirma en Ticketmaster."
-        },
-        "fr": {
-          "nome": "Arena Samba spécial Noël avec Pretinho da Serrinha",
-          "preco": "À partir de R$ 85 (tarif réduit)",
-          "descricao": "Édition spéciale de Noël du cercle Arena Samba à la Brava Arena Jockey ; horaire variable, vérifiez sur Ticketmaster."
-        },
-        "ja": {
-          "nome": "Pretinho da SerrinhaのArena Sambaクリスマス特別編",
-          "preco": "R$ 85 (半額)",
-          "descricao": "Brava Arena Jockeyでクリスマス特別公演。開演時刻は情報源で異なるためTicketmasterで確認を。"
-        },
-        "zh": {
-          "nome": "Pretinho da Serrinha Arena Samba圣诞特辑",
-          "preco": "起价 R$ 85 (半价)",
-          "descricao": "在Brava Arena Jockey举行的圣诞特别场；开演时间各来源不一，请在Ticketmaster确认。"
-        }
-      }
-    },
-    {
-      "nome": "Fogos da Árvore de Natal da Enseada de Botafogo",
-      "data": "2026-12-25",
-      "hora": "à noite (horário não confirmado)",
-      "local": "Praia de Botafogo, Enseada de Botafogo",
-      "preco": "Grátis",
-      "descricao": "Queima de fogos de Natal na árvore de 80 metros da Enseada de Botafogo, que fica acesa diariamente das 19h à meia-noite até 6 de janeiro. Horário exato dos fogos não confirmado: chegue no início da noite.",
-      "link": "https://pequenosnorio.com.br/programacao-infantil-de-dezembro-de-2026-no-rio-de-janeiro/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Fireworks at the Botafogo Cove Christmas tree",
-          "preco": "Free",
-          "descricao": "Christmas fireworks at the 80-metre tree in Botafogo Cove, lit daily from 7pm to midnight until 6 January. Exact fireworks time not confirmed: arrive early in the evening."
-        },
-        "es": {
-          "nome": "Fuegos artificiales del árbol de Navidad de la Ensenada de Botafogo",
-          "preco": "Gratis",
-          "descricao": "Fuegos de Navidad en el árbol de 80 metros de la Ensenada de Botafogo, encendido a diario de 19h a medianoche hasta el 6 de enero. Hora exacta no confirmada: llega al inicio de la noche."
-        },
-        "fr": {
-          "nome": "Feu d’artifice du sapin de Noël de l’anse de Botafogo",
-          "preco": "Gratuit",
-          "descricao": "Feu d’artifice de Noël au sapin de 80 mètres de l’anse de Botafogo, allumé chaque jour de 19h à minuit jusqu’au 6 janvier. Heure exacte non confirmée : arrivez en début de soirée."
-        },
-        "ja": {
-          "nome": "ボタフォゴ湾クリスマスツリーの花火",
-          "preco": "無料",
-          "descricao": "ボタフォゴ湾の高さ80メートルのツリーでクリスマス花火。ツリーは1月6日まで毎日19時から深夜まで点灯。花火の正確な時刻は未確認のため、夕方早めにどうぞ。"
-        },
-        "zh": {
-          "nome": "博塔弗戈湾圣诞树烟花",
-          "preco": "免费",
-          "descricao": "博塔弗戈湾80米圣诞树的圣诞烟花，圣诞树1月6日前每天19点至午夜亮灯。烟花确切时间未确认，建议傍晚早到。"
-        }
-      }
-    },
     {
       "nome": "Mostra HoHoHo — filmes de Natal no Estação",
       "data": "2026-12-26",
@@ -763,8 +385,8 @@
       "hora": "17h às 23h",
       "local": "Palco Rio, Praia de Copacabana, em frente ao Copacabana Palace",
       "preco": "Grátis",
-      "descricao": "Show gratuito na areia: 17h DJ Tamy, 18h Pretinho da Serrinha com BK, 19h30 Zeca Pagodinho, Alcione e Jorge Aragão com Arlindinho, 22h DJ Júlio Rodrigues e fim às 23h. A Av. Atlântica fecha a partir da 0h de sábado, com revista aos pedestres — chegue de metrô e hidrate-se, pois o Rio está em Calor 5.",
-      "link": "https://abihrj.com.br/noticias/show-de-natal-copacabana-bk-arlindinho-participacoes-horarios-26-dezembro-2026",
+      "descricao": "Show gratuito na areia que abre o Rio Réveillon 2027: 17h DJ Tamy, 18h Pretinho da Serrinha com BK, 19h30 Zeca Pagodinho, Alcione e Jorge Aragão com Arlindinho, 22h DJ Júlio Rodrigues e fim às 23h. A Av. Atlântica fica fechada até 4h de domingo; o metrô funciona até meia-noite e a estação indicada é Siqueira Campos. Leve água: sábado de calor forte.",
+      "link": "https://www.riotur.rio/noticias/prefeitura-do-rio-planejamento-operacional-encontro-de-natal-rio-reveillon-2027",
       "gratis": true,
       "acessivel": false,
       "criancas": true,
@@ -1090,6 +712,48 @@
           "nome": "Rio Scenarium 2027跨年前夜派对",
           "preco": "70雷亚尔（预售55／半价35）+手续费",
           "descricao": "在Rua do Lavradio历史建筑Rio Scenarium举行的跨年前夜派对，两个舞台有桑巴、MPB和摇滚。按晚售票，节目可能变更。"
+        }
+      }
+    },
+    {
+      "nome": "SIBC de Sábado — Samba Independente dos Bons Costumes com Bonde das Maravilhas",
+      "data": "2026-12-26",
+      "hora": "21h",
+      "local": "Fundição Progresso, Rua dos Arcos, 24, Lapa",
+      "preco": "Grátis antecipado até 21h30; depois R$ 30 (meia)",
+      "descricao": "Edição de sábado do Samba Independente dos Bons Costumes na Fundição Progresso, com participação do Bonde das Maravilhas, a partir das 21h. A agenda indica entrada gratuita antecipada até 21h30 e meia de R$ 30 depois; confira as condições na bilheteria oficial.",
+      "link": "https://shotgun.live/pt-br/cities/rio-de-janeiro/-/2026-12-26?page=10",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "SIBC Saturday — Samba Independente dos Bons Costumes with Bonde das Maravilhas",
+          "preco": "Free in advance until 9.30pm; then R$30 (half)",
+          "descricao": "Saturday edition of Samba Independente dos Bons Costumes at Fundição Progresso, Lapa, with Bonde das Maravilhas, from 9pm. Check ticket conditions at the official box office."
+        },
+        "es": {
+          "nome": "SIBC de Sábado — Samba Independente dos Bons Costumes con Bonde das Maravilhas",
+          "preco": "Gratis anticipado hasta las 21.30h; después R$ 30 (media)",
+          "descricao": "Edición de sábado del Samba Independente dos Bons Costumes en Fundição Progresso, Lapa, con Bonde das Maravilhas, desde las 21h."
+        },
+        "fr": {
+          "nome": "SIBC du samedi — Samba Independente dos Bons Costumes avec Bonde das Maravilhas",
+          "preco": "Gratuit en avance jusqu'à 21h30 ; ensuite 30 R$ (tarif réduit)",
+          "descricao": "Édition du samedi du Samba Independente dos Bons Costumes à la Fundição Progresso, Lapa, avec Bonde das Maravilhas, dès 21h."
+        },
+        "ja": {
+          "nome": "SIBC土曜版 — Samba Independente dos Bons CostumesとBonde das Maravilhas",
+          "preco": "21時30分までの事前予約は無料、以降R$30（半額）",
+          "descricao": "Fundição Progresso（Lapa）で21時から行われるサンバの土曜版。Bonde das Maravilhasが参加します。"
+        },
+        "zh": {
+          "nome": "SIBC周六版 — Samba Independente dos Bons Costumes与Bonde das Maravilhas",
+          "preco": "21:30前提前预约免费；之后R$30（半价）",
+          "descricao": "周六版桑巴演出在Lapa的Fundição Progresso举行，21点开始，Bonde das Maravilhas参演。"
         }
       }
     },
@@ -2986,10 +2650,10 @@
     {
       "nome": "SIBC de Sábado — Samba Independente dos Bons Costumes na Fundição",
       "data": "2027-01-02",
-      "hora": "Horário não confirmado",
+      "hora": "21h às 4h",
       "local": "Fundição Progresso, Rua dos Arcos, 24, Lapa",
       "preco": "Preço não confirmado",
-      "descricao": "O Samba Independente dos Bons Costumes (SIBC) abre o ano na Fundição Progresso, na Lapa, em edição de sábado que já esquenta o pré-Carnaval carioca. Horário e preço ainda não confirmados — confira na bilheteria da Fundição.",
+      "descricao": "Edição de sábado do Samba Independente dos Bons Costumes na Fundição Progresso, na Lapa, levando para o fim de semana a proposta dos encontros de quinta. A casa anuncia atividade das 21h às 4h. Confira o preço e o lote na bilheteria oficial antes de comprar, pois há edições com o mesmo nome em outras semanas.",
       "link": "https://events.lat/blog/shows-rio-de-janeiro-janeiro-marco-2027-lista-completa",
       "gratis": false,
       "acessivel": false,
@@ -3320,6 +2984,48 @@
       }
     },
     {
+      "nome": "ABBA Alive — tributo ao ABBA no Teatro Fashion Mall",
+      "data": "2027-01-07",
+      "hora": "20h",
+      "local": "Teatro Fashion Mall, Estrada da Gávea, 899, São Conrado",
+      "preco": "Preço não confirmado",
+      "descricao": "O espetáculo ABBA Alive, tributo com banda 100% ao vivo, estreia no Teatro Fashion Mall, em São Conrado, em apresentação única. Começa às 20h; confirme o preço dos ingressos na Sympla.",
+      "link": "https://bileto.sympla.com.br/event/131373",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "ABBA Alive — ABBA tribute at Teatro Fashion Mall",
+          "preco": "Price not confirmed",
+          "descricao": "ABBA Alive, a tribute show with a fully live band, premieres at Teatro Fashion Mall in São Conrado for one night only. Starts 8pm; check ticket prices on Sympla."
+        },
+        "es": {
+          "nome": "ABBA Alive — tributo a ABBA en el Teatro Fashion Mall",
+          "preco": "Precio no confirmado",
+          "descricao": "El espectáculo ABBA Alive, tributo con banda 100% en vivo, se estrena en el Teatro Fashion Mall, en São Conrado, en función única. Empieza a las 20h; confirmá el precio en Sympla."
+        },
+        "fr": {
+          "nome": "ABBA Alive — hommage à ABBA au Teatro Fashion Mall",
+          "preco": "Prix non confirmé",
+          "descricao": "Le spectacle ABBA Alive, hommage avec groupe 100 % live, arrive au Teatro Fashion Mall, à São Conrado, pour une seule représentation. Début à 20h ; vérifiez les prix sur Sympla."
+        },
+        "ja": {
+          "nome": "ABBA Alive — ABBAトリビュート Teatro Fashion Mall",
+          "preco": "料金未確認",
+          "descricao": "完全生演奏バンドによるABBAトリビュート「ABBA Alive」がサン・コンラードのTeatro Fashion Mallに一夜限りで登場。20時開演、料金はSymplaでご確認を。"
+        },
+        "zh": {
+          "nome": "ABBA Alive — ABBA 致敬演出 Teatro Fashion Mall",
+          "preco": "价格未确认",
+          "descricao": "全现场乐队的 ABBA 致敬演出 ABBA Alive 在 São Conrado 的 Teatro Fashion Mall 仅演一场。20点开演，票价请在 Sympla 查询。"
+        }
+      }
+    },
+    {
       "nome": "Adulto — estreia no Espaço Cultural Sérgio Porto",
       "data": "2027-01-07",
       "hora": "20h",
@@ -3404,48 +3110,6 @@
       }
     },
     {
-      "nome": "ABBA Alive — tributo ao ABBA no Teatro Fashion Mall",
-      "data": "2027-01-07",
-      "hora": "20h",
-      "local": "Teatro Fashion Mall, Estrada da Gávea, 899, São Conrado",
-      "preco": "Preço não confirmado",
-      "descricao": "O espetáculo ABBA Alive, tributo com banda 100% ao vivo, estreia no Teatro Fashion Mall, em São Conrado, em apresentação única. Começa às 20h; confirme o preço dos ingressos na Sympla.",
-      "link": "https://bileto.sympla.com.br/event/131373",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "ABBA Alive — ABBA tribute at Teatro Fashion Mall",
-          "preco": "Price not confirmed",
-          "descricao": "ABBA Alive, a tribute show with a fully live band, premieres at Teatro Fashion Mall in São Conrado for one night only. Starts 8pm; check ticket prices on Sympla."
-        },
-        "es": {
-          "nome": "ABBA Alive — tributo a ABBA en el Teatro Fashion Mall",
-          "preco": "Precio no confirmado",
-          "descricao": "El espectáculo ABBA Alive, tributo con banda 100% en vivo, se estrena en el Teatro Fashion Mall, en São Conrado, en función única. Empieza a las 20h; confirmá el precio en Sympla."
-        },
-        "fr": {
-          "nome": "ABBA Alive — hommage à ABBA au Teatro Fashion Mall",
-          "preco": "Prix non confirmé",
-          "descricao": "Le spectacle ABBA Alive, hommage avec groupe 100 % live, arrive au Teatro Fashion Mall, à São Conrado, pour une seule représentation. Début à 20h ; vérifiez les prix sur Sympla."
-        },
-        "ja": {
-          "nome": "ABBA Alive — ABBAトリビュート Teatro Fashion Mall",
-          "preco": "料金未確認",
-          "descricao": "完全生演奏バンドによるABBAトリビュート「ABBA Alive」がサン・コンラードのTeatro Fashion Mallに一夜限りで登場。20時開演、料金はSymplaでご確認を。"
-        },
-        "zh": {
-          "nome": "ABBA Alive — ABBA 致敬演出 Teatro Fashion Mall",
-          "preco": "价格未确认",
-          "descricao": "全现场乐队的 ABBA 致敬演出 ABBA Alive 在 São Conrado 的 Teatro Fashion Mall 仅演一场。20点开演，票价请在 Sympla 查询。"
-        }
-      }
-    },
-    {
       "nome": "Estratagemas Desesperados — estreia no Teatro Poeira",
       "data": "2027-01-07",
       "hora": "20h",
@@ -3484,6 +3148,48 @@
           "nome": "Estratagemas Desesperados — Teatro Poeira 首演",
           "preco": "100雷亚尔（全价）/ 50雷亚尔（半价）",
           "descricao": "获2025年 Shell 与 APCA 奖提名的喜剧恐怖剧《Estratagemas Desesperados》在圣保罗演出后登陆里约 Botafogo 的 Teatro Poeira。周四至周六20点、周日19点，至2月28日。"
+        }
+      }
+    },
+    {
+      "nome": "Samba Independente dos Bons Costumes (SIBC) na Fundição Progresso",
+      "data": "2027-01-07",
+      "hora": "Horário não confirmado",
+      "local": "Fundição Progresso, Rua dos Arcos, 24, Lapa",
+      "preco": "Preço não confirmado",
+      "descricao": "O Samba Independente dos Bons Costumes volta à Fundição Progresso, na Lapa, na quinta-feira 7 de janeiro, na sua tradicional noite de samba. Horário e preço ainda não foram confirmados nas fontes consultadas; confira na bilheteria oficial da casa antes de sair.",
+      "link": "https://events.lat/blog/shows-rio-de-janeiro-janeiro-marco-2027-lista-completa",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Samba Independente dos Bons Costumes (SIBC) at Fundição Progresso",
+          "preco": "Price not confirmed",
+          "descricao": "Samba Independente dos Bons Costumes returns to Fundição Progresso, Lapa, on Thursday 7 January for its traditional samba night. Time and price not yet confirmed."
+        },
+        "es": {
+          "nome": "Samba Independente dos Bons Costumes (SIBC) en Fundição Progresso",
+          "preco": "Precio no confirmado",
+          "descricao": "El Samba Independente dos Bons Costumes vuelve a Fundição Progresso, Lapa, el jueves 7 de enero. Horario y precio aún no confirmados."
+        },
+        "fr": {
+          "nome": "Samba Independente dos Bons Costumes (SIBC) à la Fundição Progresso",
+          "preco": "Prix non confirmé",
+          "descricao": "Le Samba Independente dos Bons Costumes revient à la Fundição Progresso, Lapa, le jeudi 7 janvier. Horaire et prix non confirmés."
+        },
+        "ja": {
+          "nome": "Samba Independente dos Bons Costumes (SIBC) — Fundição Progresso",
+          "preco": "料金未確認",
+          "descricao": "1月7日（木）、LapaのFundição Progressoで恒例のサンバナイト。時間と料金は未確認です。"
+        },
+        "zh": {
+          "nome": "Samba Independente dos Bons Costumes (SIBC) — Fundição Progresso",
+          "preco": "价格未确认",
+          "descricao": "1月7日周四在Lapa的Fundição Progresso举行传统桑巴之夜，时间和价格尚未确认。"
         }
       }
     },
@@ -3530,6 +3236,48 @@
       }
     },
     {
+      "nome": "Inter Alia — estreia no Teatro Clara Nunes",
+      "data": "2027-01-08",
+      "hora": "20h",
+      "local": "Teatro Clara Nunes, Shopping da Gávea",
+      "preco": "Preço não confirmado",
+      "descricao": "Estreia da temporada de Inter Alia no Teatro Clara Nunes, no Shopping da Gávea, com sessões às sextas e sábados às 20h e domingos às 19h, até 31 de janeiro. Preço ainda não confirmado nas fontes consultadas; confira na bilheteria do teatro.",
+      "link": "",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Inter Alia — opening at Teatro Clara Nunes",
+          "preco": "Price not confirmed",
+          "descricao": "Inter Alia opens at Teatro Clara Nunes, Shopping da Gávea, Fridays and Saturdays at 8pm and Sundays at 7pm until 31 January. Price not yet confirmed."
+        },
+        "es": {
+          "nome": "Inter Alia — estreno en el Teatro Clara Nunes",
+          "preco": "Precio no confirmado",
+          "descricao": "Estreno de Inter Alia en el Teatro Clara Nunes, Shopping da Gávea, viernes y sábados a las 20h y domingos a las 19h hasta el 31 de enero."
+        },
+        "fr": {
+          "nome": "Inter Alia — première au Teatro Clara Nunes",
+          "preco": "Prix non confirmé",
+          "descricao": "Première d'Inter Alia au Teatro Clara Nunes, Shopping da Gávea, vendredis et samedis à 20h et dimanches à 19h jusqu'au 31 janvier."
+        },
+        "ja": {
+          "nome": "Inter Alia — Teatro Clara Nunes初日",
+          "preco": "料金未確認",
+          "descricao": "Shopping da Gávea内のTeatro Clara Nunesで開幕。1月31日まで金・土20時、日19時公演。"
+        },
+        "zh": {
+          "nome": "Inter Alia — Teatro Clara Nunes首演",
+          "preco": "价格未确认",
+          "descricao": "在Shopping da Gávea的Teatro Clara Nunes首演，至1月31日，周五周六20点、周日19点。"
+        }
+      }
+    },
+    {
       "nome": "Bangalafumenga — Ensaio Geral 2027 na Fundição Progresso",
       "data": "2027-01-08",
       "hora": "Horário não confirmado",
@@ -3568,6 +3316,90 @@
           "nome": "Bangalafumenga 2027总彩排 Fundição Progresso",
           "preco": "价格未确认",
           "descricao": "狂欢节乐团 Bangalafumenga 在拉帕的 Fundição Progresso 举行2027年总彩排，开启狂欢节前彩排季。时间和价格尚未确认，请查询售票处。"
+        }
+      }
+    },
+    {
+      "nome": "Violeta de Outono — 40 anos do disco de estreia no Circo Voador",
+      "data": "2027-01-09",
+      "hora": "20h (abertura dos portões)",
+      "local": "Circo Voador, Rua dos Arcos, s/n, Lapa",
+      "preco": "A partir de R$ 80 (meia/solidária, 1º lote)",
+      "descricao": "O Violeta de Outono celebra os 40 anos do álbum de estreia, de 1987, com a formação original — Fabio Golfetti, Claudio Souza e Angelo Pastorello — executando o disco na íntegra, com músicas como Dia Eterno e Outono. A abertura é o encontro de Edgard Scandurra, do Ira!, com o trio Ema Stoned; portões às 20h e ingressos na Eventim.",
+      "link": "https://abihrj.com.br/noticias/violeta-de-outono-40-anos-disco-estreia-circo-voador-9-janeiro-2027",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Violeta de Outono — 40 years of the debut album at Circo Voador",
+          "preco": "From R$80 (half/charity, first batch)",
+          "descricao": "Violeta de Outono celebrates 40 years of its 1987 debut album with the original line-up, playing the record in full. Edgard Scandurra with Ema Stoned opens; doors 8pm."
+        },
+        "es": {
+          "nome": "Violeta de Outono — 40 años del disco debut en Circo Voador",
+          "preco": "Desde R$ 80 (media/solidaria, 1er lote)",
+          "descricao": "Violeta de Outono celebra 40 años de su disco debut de 1987 con la formación original, tocándolo íntegro. Apertura con Edgard Scandurra y Ema Stoned; puertas 20h."
+        },
+        "fr": {
+          "nome": "Violeta de Outono — 40 ans du premier album au Circo Voador",
+          "preco": "À partir de 80 R$ (réduit/solidaire, 1er lot)",
+          "descricao": "Violeta de Outono célèbre les 40 ans de son premier album de 1987 avec la formation originale, joué en intégralité. Ouverture des portes à 20h."
+        },
+        "ja": {
+          "nome": "Violeta de Outono — デビュー40周年 Circo Voador",
+          "preco": "R$80から（半額／寄付付き）",
+          "descricao": "1987年のデビューアルバム40周年をオリジナル編成で全曲演奏。20時開場。"
+        },
+        "zh": {
+          "nome": "Violeta de Outono — 首张专辑40周年 Circo Voador",
+          "preco": "R$80起（半价/公益票）",
+          "descricao": "以原班阵容完整演奏1987年首张专辑，庆祝40周年。20点开门。"
+        }
+      }
+    },
+    {
+      "nome": "Bloco do Silva na Fundição Progresso — esquenta do Carnaval",
+      "data": "2027-01-09",
+      "hora": "21h (abertura da casa)",
+      "local": "Fundição Progresso, Rua dos Arcos, 24, Lapa",
+      "preco": "Preço não confirmado (Shotgun)",
+      "descricao": "O Bloco do Silva, projeto carnavalesco do cantor Silva, abre o clima de Carnaval na Fundição Progresso, na Lapa, resgatando sucessos do início dos anos 1990 de Daniela Mercury, Timbalada e Olodum. A casa abre às 21h, classificação 18 anos, e os ingressos são vendidos pela Shotgun; a página oficial não informa os preços.",
+      "link": "https://abihrj.com.br/noticias/rio-bloco-do-silva-fundicao-progresso-9-janeiro-2027",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Bloco do Silva at Fundição Progresso — Carnival warm-up",
+          "preco": "Price not confirmed (Shotgun)",
+          "descricao": "Silva's Carnival project Bloco do Silva opens the Carnival season at Fundição Progresso, Lapa, reviving early-1990s hits by Daniela Mercury, Timbalada and Olodum. Doors 9pm, 18+."
+        },
+        "es": {
+          "nome": "Bloco do Silva en Fundição Progresso — previa del Carnaval",
+          "preco": "Precio no confirmado (Shotgun)",
+          "descricao": "El Bloco do Silva abre el clima de Carnaval en Fundição Progresso, Lapa, con éxitos de Daniela Mercury, Timbalada y Olodum. Apertura a las 21h, +18."
+        },
+        "fr": {
+          "nome": "Bloco do Silva à la Fundição Progresso — avant-goût du Carnaval",
+          "preco": "Prix non confirmé (Shotgun)",
+          "descricao": "Le Bloco do Silva ouvre la saison du Carnaval à la Fundição Progresso, Lapa, avec des succès de Daniela Mercury, Timbalada et Olodum. Ouverture 21h, 18+."
+        },
+        "ja": {
+          "nome": "Bloco do Silva — Fundição Progresso",
+          "preco": "料金未確認（Shotgun）",
+          "descricao": "歌手Silvaのカーニバル企画がFundição Progressoで開幕。Daniela Mercury、Timbalada、Olodumの90年代ヒットを演奏。21時開場、18歳以上。"
+        },
+        "zh": {
+          "nome": "Bloco do Silva — Fundição Progresso",
+          "preco": "价格未确认（Shotgun）",
+          "descricao": "Silva的狂欢节项目在Lapa的Fundição Progresso开启狂欢季，演奏Daniela Mercury、Timbalada和Olodum的90年代金曲。21点开门，18岁以上。"
         }
       }
     }
