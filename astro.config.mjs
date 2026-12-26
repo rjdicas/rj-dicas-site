@@ -127,7 +127,7 @@ export default defineConfig({
   integrations: [
     mdx(),
     sitemap({
-      filter: (page) => !page.includes('/admin') && !page.includes('/publicar'),
+      filter: (page) => !page.includes('/admin') && !page.includes('/publicar') && !page.includes('/roteiros/fim-de-semana-no-rio') && !page.includes('/en/itineraries/weekend-in-rio'),
       // Data de atualização de cada guia no sitemap (lastmod).
       serialize(item) {
         const caminho = new URL(item.url).pathname;
