@@ -73,14 +73,14 @@ const T = en ? {
   title: 'Rio itineraries: ready-made routes by day | Dicas Rio',
   desc: 'Ready-made Rio de Janeiro itineraries with maps, times, transport and a guide for every stop — a weekend in 2 days or 3 days for first-time visitors.',
   section: 'Itineraries',
-  h1: 'Rio itineraries, day by day',
+  h1: 'The best itineraries to enjoy Rio de Janeiro',
   intro: 'Guides tell you what each place is; itineraries show how to put them together in a day that works — short hops, the right time for each viewpoint, lunch in the route and a finish after dark. Pick by how much time you have: shortest first.',
   search: 'Search itineraries…', counter: 'itineraries · shortest first', searchLabel: 'Search itineraries', noResults: 'No itinerary found for that search.', soon: 'New itineraries will join this page as they are published — 1 day, 5 days and themed routes are on the way.',
 } : {
   title: 'Roteiros no Rio de Janeiro: rotas prontas por dia | Dicas Rio',
   desc: 'Roteiros prontos no Rio de Janeiro com mapa, horários, deslocamentos e guia de cada parada — fim de semana em 2 dias ou 3 dias para quem vem pela primeira vez.',
   section: 'Roteiros',
-  h1: 'Roteiros no Rio, dia a dia',
+  h1: 'Os melhores roteiros para aproveitar o Rio de Janeiro',
   intro: 'Os guias dizem o que é cada lugar; os roteiros mostram como juntar tudo num dia que funciona — distâncias curtas, o horário certo de cada mirante, almoço dentro da rota e fechamento à noite. Escolha pelo tempo que você tem: do mais curto ao mais longo.',
   search: 'Buscar roteiro…', counter: 'roteiros · do mais curto ao mais longo', searchLabel: 'Buscar roteiro', noResults: 'Nenhum roteiro encontrado para essa busca.', soon: 'Novos roteiros entram nesta página conforme forem publicados — 1 dia, 5 dias e roteiros por tema estão a caminho.',
 };
@@ -104,7 +104,7 @@ const schema = {
 
   <section class="mb-6 rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-sky-900 p-5 text-white shadow-sm sm:p-8">
     <h1 class="text-2xl font-extrabold tracking-tight sm:text-4xl">{T.h1}</h1>
-    <p class="mt-2 max-w-2xl text-sm text-blue-100 sm:text-base">{T.intro}</p>
+    <p class="mt-2 text-sm text-blue-100 sm:text-base">{T.intro}</p>
     <div class="mt-5">
       <label for="busca-input" class="sr-only">{T.searchLabel}</label>
       <input
