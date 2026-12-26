@@ -336,8 +336,12 @@ const schemaEvento = dadosEvento
         priceCurrency: 'BRL',
         availability: 'https://schema.org/InStock',
         url: new URL(Astro.url.pathname, siteBase).toString(),
+        validFrom: formatarDataEvento(dica.data.pubDate),
       },
-      organizer: { '@type': 'Organization', name: 'Dicas Rio' },
+      organizer: {
+        '@type': 'Organization', name: 'Dicas Rio',
+        url: new URL('/', siteBase).toString(),
+      },
     }
   : null;
 
