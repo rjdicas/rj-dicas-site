@@ -157,7 +157,7 @@ const schema = [
     <section class="mt-6 grid items-start gap-6 lg:grid-cols-3">
       <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-sky-50 lg:col-span-2">
         <div class="relative">
-          <img src="/roteiros/mapa-fim-de-semana-geral.webp?v=mapas-novos1" sizes="(max-width: 1023px) 100vw, 66vw" width="2400" height="1350" loading="eager" fetchpriority="high"
+          <img src="/roteiros/mapa-fim-de-semana-geral.webp?v=mapas-meta1" sizes="(max-width: 1023px) 100vw, 66vw" width="2400" height="1350" loading="eager" fetchpriority="high"
             alt={`${T.overviewTitle}: ${dias.map((d, i) => `${T.day} ${i + 1} ${d.paradas.map((p) => p.n).join(' → ')}`).join('; ')}`}
             class="aspect-video w-full object-cover" />
           <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
@@ -188,7 +188,7 @@ const schema = [
           <ul class="mt-3 flex flex-wrap gap-4 text-sm font-semibold">
             {dias.map((d, i) => <li><button type="button" data-rota-dia={i} class="cursor-pointer underline-offset-2 hover:underline"><span class="mr-1 inline-block h-3 w-3 rounded-full" style={`background:${d.cor}`}></span>{T.day} {i + 1} — {d.titulo}</button></li>)}
           </ul>
-          <a href="https://www.esri.com/en-us/legal/terms/data-attributions" target="_blank" rel="noopener" class="mt-2 inline-block text-xs text-slate-500">Esri, HERE, Garmin, © OpenStreetMap contributors</a>
+          <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener" class="mt-2 inline-block text-xs text-slate-500">© OpenStreetMap contributors, Map Data Legal Notices</a>
         </figcaption>
       </figure>
       <div class="flex flex-col gap-6">
@@ -239,7 +239,7 @@ const schema = [
         <div id={`dia-${di + 1}-conteudo`} data-dia-body>
         <figure class="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-sky-50">
           <div class="relative">
-            <img src={`/roteiros/mapa-fim-de-semana-dia-${di + 1}.webp?v=mapas-novos1`} width="2000" height="1280" loading="lazy"
+            <img src={`/roteiros/mapa-fim-de-semana-dia-${di + 1}.webp?v=mapas-meta1`} width="2000" height="1280" loading="lazy"
               alt={`${T.mapTitle} — ${T.day} ${di + 1}: ${d.paradas.map((parada) => parada.n).join(' → ')}. ${T.mapHint}`}
               class="w-full" />
             <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true">
@@ -256,7 +256,7 @@ const schema = [
           </div>
           <figcaption class="p-4 text-sm text-slate-700"><strong class="text-blue-950">{T.mapTitle} — {T.day} {di + 1}.</strong> {T.mapHint}
             <span class="mt-2 flex flex-wrap gap-x-4 gap-y-1">{d.paradas.map((parada, pi) => <a href={slugDe(parada) ? g(slugDe(parada)) : `#dia-${di + 1}`} aria-label={`${T.seeGuide}: ${parada.n}`} class="font-semibold text-blue-900 underline">{pi + 1}. {parada.n}</a>)}</span>
-            <a href="https://www.esri.com/en-us/legal/terms/data-attributions" target="_blank" rel="noopener" class="mt-2 inline-block text-xs text-slate-600">Esri, HERE, Garmin, © OpenStreetMap contributors</a>
+            <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener" class="mt-2 inline-block text-xs text-slate-600">© OpenStreetMap contributors, Map Data Legal Notices</a>
           </figcaption>
         </figure>
         <a href={mapsUrl(di)} target="_blank" rel="noopener" class="mt-4 inline-block rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white">🗺️ {T.maps} — {T.day} {di + 1}</a>
