@@ -1,0 +1,503 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from './Breadcrumb.astro';
+interface Props { lang: 'pt' | 'en' | 'es' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const es = lang === 'es';
+const alt = { pt: '/roteiros/1-dia-no-rio-com-100-reais-para-2/', en: '/en/itineraries/1-day-in-rio-on-100-reais-for-2/', es: '/es/itinerarios/1-dia-en-rio-con-100-reales-para-2/' };
+const g = (slug: string) => es ? `/es/${slug}/` : en ? `/en/${slug}/` : `/${slug}/`;
+const canonicalPath = alt[lang];
+const canonicalUrl = `https://dicasrio.com.br${canonicalPath}`;
+const T = es ? {
+  title: '1 día en Río con R$ 100 para 2 personas: itinerario + mapa',
+  desc: 'Río con poco dinero: CCBB, Real Gabinete, MNBA, Biblioteca Nacional, Selarón y Flamengo, todo gratis, con presupuesto cerrado para 2 personas.',
+  home: 'Inicio', section: 'Itinerarios', crumb: '1 día con R$ 100 para 2',
+  pills: ['Itinerario piloto', '1 día', 'R$ 100 para 2', 'Viernes'],
+  h1: '1 día en Río con R$ 100 para 2 personas',
+  sub: '¿Se puede pasar un día entero en Río gastando R$ 100 entre dos? Sí — si el día es un viernes, todo se hace a pie por el Centro, la Lapa y Flamengo, y las atracciones son las gratuitas: CCBB, Real Gabinete Portugués de Lectura, Museo Nacional de Bellas Artes, Biblioteca Nacional, Escalera Selarón y atardecer en la Praia do Flamengo. El dinero va solo al metro de ida y vuelta, un almuerzo sencillo con techo de precio y una reserva para agua o merienda. Sin Cristo ni teleférico: eso queda para otro presupuesto, como mostramos abajo.',
+  whyTitle: '¿Por qué seguir este itinerario?', why: 'Porque el Centro de Río concentra, a pocos minutos a pie, algunos de los edificios más bonitos de la ciudad — y casi todos abren gratis entre semana. El secreto es el día: el viernes el CCBB abre (cierra los martes), el Real Gabinete y la Biblioteca Nacional reciben visitas (solo de lunes a viernes) y el MNBA también abre (de martes a sábado). El sábado perderías dos paradas y el martes, el CCBB. Todo el recorrido entre paradas se hace caminando, así el transporte es solo la ida y la vuelta en metro, y el almuerzo es un plato hecho (PF) del Centro con techo de R$ 25 por persona. Es un día de cultura e historia con vista a la bahía al final, no el día de las postales caras.',
+  summary: 'Resumen rápido', duration: 'Duración', durationV: '1 día completo, un viernes: 9h en el CCBB y atardecer en Flamengo', base: 'Base ideal', baseV: 'Cerca de una estación de metro (Centro, Lapa, Flamengo, Botafogo o Zona Sur)', pace: 'Ritmo', paceV: 'Tranquilo y todo a pie entre paradas: unos 4 km en el día, sin subidas', book: 'Reserva antes', bookV: 'Entrada gratuita del CCBB y visita orientada de las 15h en la Biblioteca Nacional', cost: 'Costo estimado', costV: 'R$ 91,60 para 2 personas: metro ida y vuelta, almuerzo con techo y reserva de agua/merienda (verificado el 26/12/2026)',
+  day: 'Día', overviewTitle: 'El día en un solo mapa', overviewHint: 'Sigue los pines numerados en orden; la línea une solo la secuencia de paradas. Toca un pin para abrir su guía; la leyenda completa está debajo del mapa.', mapTitle: 'Mapa del día', mapHint: 'Mapa real de la zona: sigue los pines numerados en orden (1 > 2 > 3 > 4 > 5 > 6); la línea une solo la secuencia. ',
+  seeGuide: 'Ver guía', rain: 'Plan B si llueve', checklist: 'Prepara antes de ir', checklistHint: 'Tus marcas se guardan en este dispositivo, para que puedas volver después y seguir donde lo dejaste.', food: 'Almuerzo', night: 'Cierre de noche', lunchHint: 'Almuerzo con techo de R$ 25 por persona, sin bebida alcohólica: busca el PF (plato hecho) del día en los restaurantes sencillos del Centro, entre el Real Gabinete y la Cinelândia. Revisa el precio en el menú de la puerta antes de sentarte; si el PF cuesta R$ 30, el ajuste está en la tabla de costos.',
+  partners: 'Prepara tu viaje (fuera de los R$ 100)', partnerNote: 'Enlaces de socios: si compras a través de ellos, Dicas Rio puede recibir una comisión, sin costo extra para ti. Nada de esto entra en el presupuesto del día.',
+  faq: 'Preguntas frecuentes', car: 'Auto / Uber', pub: 'Transporte público', walk: 'A pie', tip: 'Nuestro consejo', author: 'Por Leko Castro · Actualizado el 26/12/2026 · Piloto en revisión (noindex)', share: 'Compartir en WhatsApp', copy: 'Copiar enlace', copied: '¡Enlace copiado!', print: 'Imprimir / guardar PDF', maps: 'Abrir el día en Google Maps', routeMaps: 'Ruta en Google Maps', stayTitle: 'Dónde alojarse para este itinerario', stayText: 'El alojamiento no entra en los R$ 100. Para este día, quedarse cerca del metro en el Centro, la Lapa o Flamengo elimina traslados; Copacabana e Ipanema también funcionan, con el metro de ida y vuelta ya contado.', stayLink: 'Ver dónde alojarse, por barrio', from: 'Desde', rainLinks: 'Opciones para la lluvia', expand: 'Expandir día', collapse: 'Ocultar día', fareNote: 'tarifas verificadas el 26/12/2026', costTitle: 'El presupuesto, real por real (para 2 personas)', costNote: 'Verificado el 26/12/2026, para 2 personas, sin alojamiento. La condición del almuerzo es el techo de R$ 25 por persona: los PF del Centro suelen costar de R$ 25 a R$ 45, así que busca la promoción del día y confirma el precio antes de pedir. Si pagan R$ 30 por persona, el total sube a R$ 101,60; volviendo en autobús (R$ 5) en vez de metro ahorran R$ 5,80 y cierra en R$ 95,80, o recorten la reserva de merienda. Yendo y volviendo en autobús/VLT (R$ 20 en total para los dos), el día cierra en R$ 80,00 con PF de R$ 25 o R$ 90,00 con PF de R$ 30 — pero el autobús no acepta efectivo: hace falta tarjeta Jaé o débito por aproximación donde esté disponible.',
+} : en ? {
+  title: '1 day in Rio on R$ 100 for 2 people: itinerary + map',
+  desc: 'Rio on a shoestring: CCBB, Royal Portuguese Reading Room, MNBA, National Library, Selarón Steps and Flamengo — all free, budget for 2 closed.',
+  home: 'Home', section: 'Itineraries', crumb: '1 day on R$ 100 for 2',
+  pills: ['Pilot itinerary', '1 day', 'R$ 100 for 2', 'Friday'],
+  h1: '1 day in Rio on R$ 100 for 2 people',
+  sub: 'Can two people spend a whole day in Rio for R$ 100 total? Yes — if the day is a Friday, everything is walked through Centro, Lapa and Flamengo, and the sights are the free ones: CCBB, the Royal Portuguese Reading Room, the National Museum of Fine Arts, the National Library, the Selarón Steps and sunset at Praia do Flamengo. The money goes only to metro rides there and back, a simple lunch with a price cap, and a small water/snack reserve. No Christ, no cable car — those need another budget, as shown below.',
+  whyTitle: 'Why follow this itinerary?', why: 'Because downtown Rio packs some of the city’s most beautiful buildings within a few minutes’ walk of each other — and almost all of them open free on weekdays. The secret is the day of the week: on Friday the CCBB is open (it closes on Tuesdays), the Reading Room and the National Library receive visitors (Monday to Friday only) and the MNBA is open too (Tuesday to Saturday). On Saturday you would lose two stops, and on Tuesday the CCBB. Every leg between stops is walked, so transport is just the metro there and back, and lunch is a Centro PF (plate lunch) capped at R$ 25 per person. This is a day of culture and history ending with a bay view — not the expensive-postcard day.',
+  summary: 'Quick summary', duration: 'Duration', durationV: '1 full day, on a Friday: 9am at CCBB, sunset in Flamengo', base: 'Best base', baseV: 'Near a metro station (Centro, Lapa, Flamengo, Botafogo or Zona Sul)', pace: 'Pace', paceV: 'Easygoing and all on foot between stops: about 4 km in the day, no climbs', book: 'Book ahead', bookV: 'Free CCBB ticket and the 3pm guided visit at the National Library', cost: 'Estimated cost', costV: 'R$ 91.60 for 2 people: metro there and back, capped lunch and a water/snack reserve (checked 26 Dec 2026)',
+  day: 'Day', overviewTitle: 'The day on one map', overviewHint: 'Follow the numbered pins in order; the line joins only the sequence of stops. Tap a pin to open its guide; the full legend is below the map.', mapTitle: 'Map of the day', mapHint: 'Real map of the region: follow the numbered pins in order (1 > 2 > 3 > 4 > 5 > 6); the line joins only the sequence. ',
+  seeGuide: 'See guide', rain: 'Rain plan B', checklist: 'Prepare before you go', checklistHint: 'Your ticks are saved on this device, so you can come back later and pick up where you left off.', food: 'Lunch', night: 'Evening finish', lunchHint: 'Lunch capped at R$ 25 per person, no alcohol: look for the PF (prato feito, plate lunch) of the day in simple Centro restaurants, between the Reading Room and Cinelândia. Check the price on the door menu before sitting down; if the PF is R$ 30, the adjustment is in the cost table.',
+  partners: 'Prepare your trip (outside the R$ 100)', partnerNote: 'Partner links: if you buy through them, Dicas Rio may earn a commission at no extra cost to you. None of this is in the day’s budget.',
+  faq: 'Frequently asked questions', car: 'Car / Uber', pub: 'Public transport', walk: 'On foot', tip: 'Our tip', author: 'By Leko Castro · Updated 26 Dec 2026 · Pilot under review (noindex)', share: 'Share on WhatsApp', copy: 'Copy link', copied: 'Link copied!', print: 'Print / save PDF', maps: 'Open day in Google Maps', routeMaps: 'Route in Google Maps', stayTitle: 'Where to stay for this itinerary', stayText: 'Lodging is not in the R$ 100. For this day, staying near the metro in Centro, Lapa or Flamengo removes transfers; Copacabana and Ipanema also work, with the metro there and back already counted.', stayLink: 'See where to stay, by neighbourhood', from: 'From', rainLinks: 'Rain options', expand: 'Expand day', collapse: 'Hide day', fareNote: 'fares checked 26 Dec 2026', costTitle: 'The budget, real by real (for 2 people)', costNote: 'Checked 26 Dec 2026, for 2 people, lodging excluded. The lunch condition is the R$ 25-per-person cap: Centro PFs usually run R$ 25–45, so look for the daily special and confirm the price before ordering. If you pay R$ 30 each, the total rises to R$ 101.60; coming back by bus (R$ 5) instead of metro saves R$ 5.80 and closes at R$ 95.80, or cut the snack reserve. Going and returning by bus/VLT (R$ 20 total for two), the day closes at R$ 80.00 with a R$ 25 PF or R$ 90.00 with a R$ 30 PF — but buses take no cash: you need a Jaé card or contactless debit where available.',
+} : {
+  title: '1 dia no Rio com R$ 100 para 2 pessoas: roteiro + mapa',
+  desc: 'Rio gastando pouco: CCBB, Real Gabinete, MNBA, Biblioteca Nacional, Selarón e Flamengo, tudo grátis, com orçamento fechado para 2 pessoas.',
+  home: 'Início', section: 'Roteiros', crumb: '1 dia com R$ 100 para 2',
+  pills: ['Roteiro piloto', '1 dia', 'R$ 100 para 2', 'Sexta-feira'],
+  h1: '1 dia no Rio com R$ 100 para 2 pessoas',
+  sub: 'Dá para passar um dia inteiro no Rio gastando R$ 100 no total, para duas pessoas? Dá — se o dia for uma sexta-feira, tudo for a pé pelo Centro, Lapa e Flamengo, e as atrações forem as gratuitas: CCBB, Real Gabinete Português de Leitura, Museu Nacional de Belas Artes, Biblioteca Nacional, Escadaria Selarón e pôr do sol na Praia do Flamengo. O dinheiro vai só no metrô de ida e volta, num almoço simples com teto de preço e numa reserva para água ou lanche. Sem Cristo e sem bondinho: isso é outro orçamento, como mostramos abaixo.',
+  whyTitle: 'Por que seguir este roteiro?', why: 'Porque o Centro do Rio concentra, a poucos minutos a pé um do outro, alguns dos prédios mais bonitos da cidade — e quase todos abrem de graça em dia útil. O segredo é o dia da semana: na sexta o CCBB abre (fecha às terças), o Real Gabinete e a Biblioteca Nacional recebem visita (só de segunda a sexta) e o MNBA também abre (de terça a sábado). No sábado você perderia duas paradas; na terça, o CCBB. Todos os trechos entre paradas são a pé, então o transporte é só a ida e a volta de metrô, e o almoço é um PF do Centro com teto de R$ 25 por pessoa. É um dia de cultura e história com vista para a baía no fim — não é o dia dos cartões-postais caros.',
+  summary: 'Resumo rápido', duration: 'Duração', durationV: '1 dia inteiro, numa sexta-feira: 9h no CCBB e pôr do sol no Flamengo', base: 'Base ideal', baseV: 'Perto de uma estação do metrô (Centro, Lapa, Flamengo, Botafogo ou Zona Sul)', pace: 'Ritmo', paceV: 'Tranquilo e tudo a pé entre as paradas: cerca de 4 km no dia, sem subida', book: 'Reserve antes', bookV: 'Ingresso gratuito do CCBB e visita orientada das 15h na Biblioteca Nacional', cost: 'Custo estimado', costV: 'R$ 91,60 para 2 pessoas: metrô ida e volta, almoço com teto e reserva de água/lanche (conferido em 26/12/2026)',
+  day: 'Dia', overviewTitle: 'O dia num mapa só', overviewHint: 'Siga os pinos numerados em ordem; a linha liga só a sequência das paradas. Toque num pino para abrir o guia; a legenda completa fica abaixo do mapa.', mapTitle: 'Mapa do dia', mapHint: 'Mapa real da região: siga os pinos numerados em ordem (1 > 2 > 3 > 4 > 5 > 6); a linha liga só a sequência. ',
+  seeGuide: 'Ver guia', rain: 'Plano B se chover', checklist: 'Prepare antes de ir', checklistHint: 'Suas marcações ficam salvas neste aparelho, para você voltar depois e continuar de onde parou.', food: 'Almoço', night: 'Fechamento à noite', lunchHint: 'Almoço com teto de R$ 25 por pessoa, sem bebida alcoólica: procure o PF do dia nos restaurantes simples do Centro, entre o Real Gabinete e a Cinelândia. Confira o preço no cardápio da porta antes de sentar; se o PF for R$ 30, o ajuste está na tabela de custos.',
+  partners: 'Prepare sua viagem (fora dos R$ 100)', partnerNote: 'Links de parceiros: se você comprar por eles, o Dicas Rio pode receber uma comissão — sem custo extra para você. Nada disso entra no orçamento do dia.',
+  faq: 'Perguntas frequentes', car: 'Carro / Uber', pub: 'Transporte público', walk: 'A pé', tip: 'Nossa dica', author: 'Por Leko Castro · Atualizado em 26/12/2026 · Piloto em revisão (noindex)', share: 'Compartilhar no WhatsApp', copy: 'Copiar link', copied: 'Link copiado!', print: 'Imprimir / salvar PDF', maps: 'Abrir dia no Google Maps', routeMaps: 'Rota no Google Maps', stayTitle: 'Onde ficar para este roteiro', stayText: 'Hospedagem não entra nos R$ 100. Para este dia, ficar perto do metrô no Centro, na Lapa ou no Flamengo elimina deslocamento; Copacabana e Ipanema também funcionam, com o metrô de ida e volta já contado.', stayLink: 'Veja onde ficar, por bairro', from: 'Saindo de', rainLinks: 'Opções para chuva', expand: 'Expandir dia', collapse: 'Ocultar dia', fareNote: 'tarifas conferidas em 26/12/2026', costTitle: 'O orçamento, real por real (para 2 pessoas)', costNote: 'Conferido em 26/12/2026, para 2 pessoas, sem hospedagem. A condição do almoço é o teto de R$ 25 por pessoa: PF no Centro costuma ficar entre R$ 25 e R$ 45, então procure a promoção do dia e confirme o preço antes de pedir. Se pagarem R$ 30 por pessoa, o total sobe para R$ 101,60; voltar de ônibus (R$ 5) em vez de metrô economiza R$ 5,80 e fecha em R$ 95,80, ou cortem a reserva do lanche. Indo e voltando de ônibus/VLT (R$ 20 no total para os dois), o dia fecha em R$ 80,00 com PF de R$ 25 ou R$ 90,00 com PF de R$ 30 — mas ônibus não aceita dinheiro: precisa de cartão Jaé ou débito por aproximação onde houver.',
+};
+// Paradas: nome PT/EN/ES, slug do guia, horário, duração, porquê, coordenadas, posição no mapa do dia (%)
+const dias = [
+  { cor: '#0f766e', titulo: es ? 'CCBB > Real Gabinete > MNBA > Biblioteca Nacional > Selarón > Flamengo' : en ? 'CCBB > Reading Room > MNBA > National Library > Selarón > Flamengo' : 'CCBB > Real Gabinete > MNBA > Biblioteca Nacional > Selarón > Flamengo',
+    nota: es ? 'Este itinerario solo cierra así un viernes (jueves también funciona). El martes el CCBB cierra — es el día gratuito del MAR, pero pierdes el CCBB — y el sábado el Real Gabinete y la Biblioteca Nacional no reciben visitas. Lleva botella de agua: la reserva de R$ 10 es para reponer, no para comprar todo el día.' : en ? 'This itinerary only works like this on a Friday (Thursday works too). On Tuesday CCBB closes — that is MAR’s free day, but you lose CCBB — and on Saturday the Reading Room and the National Library receive no visitors. Bring a water bottle: the R$ 10 reserve is for a top-up, not for buying drinks all day.' : 'Este roteiro só fecha assim numa sexta-feira (quinta também funciona). Na terça o CCBB fecha — é o dia grátis do MAR, mas você perde o CCBB — e no sábado o Real Gabinete e a Biblioteca Nacional não recebem visita. Leve garrafa de água: a reserva de R$ 10 é para repor, não para comprar bebida o dia todo.',
+    paradas: [
+      { n: 'CCBB Rio', slug: 'ccbb-rio', hora: '09:00', dur: es ? '1h15 · gratis' : en ? '1h15 · free' : '1h15 · grátis', x: 53.01, y: 12.96, why: es ? 'Empieza a las 9h en el Centro Cultural Banco do Brasil (Rua Primeiro de Março, 66), a 8 min a pie del metro Uruguaiana. El edificio de 1906 ya vale la visita — rotunda, cúpula de vidrio y escaleras de mármol — y las exposiciones son gratuitas: retira la entrada gratuita en la bilhetería o reserva antes en bb.com.br/cultura. Abre de miércoles a lunes, de 9h a 20h, y cierra los martes. Quédate 1h15 en la exposición principal sin intentar verlo todo: el día es largo y todo lo demás también es gratis.' : en ? 'Start at 9am at the Banco do Brasil Cultural Centre (Rua Primeiro de Março, 66), an 8-min walk from Uruguaiana metro. The 1906 building alone is worth it — rotunda, glass dome and marble stairs — and exhibitions are free: pick up a free ticket at the box office or book ahead at bb.com.br/cultura. It opens Wednesday to Monday, 9am–8pm, and closes on Tuesdays. Spend 1h15 on the main exhibition without trying to see everything: the day is long and everything else is free too.' : 'Comece às 9h no Centro Cultural Banco do Brasil (Rua Primeiro de Março, 66), a 8 min a pé do metrô Uruguaiana. O prédio de 1906 já vale a visita — rotunda, cúpula de vidro e escadarias de mármol — e as exposições são gratuitas: retire o ingresso gratuito na bilheteria ou reserve antes em bb.com.br/cultura. Abre de quarta a segunda, das 9h às 20h, e fecha às terças. Fique 1h15 na exposição principal sem tentar ver tudo: o dia é longo e o resto também é grátis.' },
+      { n: es ? 'Real Gabinete Portugués de Lectura' : en ? 'Royal Portuguese Reading Room' : 'Real Gabinete Português de Leitura', slug: 'real-gabinete-portugues-de-leitura', hora: '10:40', dur: es ? '40 min · gratis' : en ? '40 min · free' : '40 min · grátis', x: 37.19, y: 30.72, why: es ? 'A unos 12 min a pie está la biblioteca más bonita de la ciudad (Rua Luís de Camões, 30): estanterías de madera hasta el techo, claraboya de vitral y silencio de otro siglo. La visita regular es gratuita, de lunes a viernes de 10h a 17h, sin reserva; no se puede tocar los libros ni entrar a las estanterías. Es parada corta, de unos 40 min, y es la razón de elegir un día laborable: el fin de semana está cerrada. Habla bajo y respeta a quien está leyendo.' : en ? 'About a 12-min walk away is the city’s most beautiful library (Rua Luís de Camões, 30): wooden shelves to the ceiling, a stained-glass skylight and silence from another century. Regular visits are free, Monday to Friday 10am–5pm, no booking; you cannot touch the books or enter the stacks. It is a short stop, about 40 min, and the reason to pick a weekday: it is closed at weekends. Keep voices low and respect people reading.' : 'A uns 12 min a pé fica a biblioteca mais bonita da cidade (Rua Luís de Camões, 30): estantes de madeira até o teto, claraboia de vitral e um silêncio de outro século. A visita regular é gratuita, de segunda a sexta das 10h às 17h, sem agendamento; não pode tocar nos livros nem entrar nas estantes. É parada curta, de uns 40 min, e é o motivo de escolher dia útil: no fim de semana ela fecha. Fale baixo e respeite quem está lendo.' },
+      { n: es ? 'MNBA — Museo Nacional de Bellas Artes' : en ? 'MNBA — National Museum of Fine Arts' : 'MNBA — Museu Nacional de Belas Artes', slug: 'museu-nacional-belas-artes-rio', slugEn: 'national-museum-fine-arts-rio-mnba', slugEs: 'museo-nacional-bellas-artes-rio', hora: '13:15', dur: es ? '1h · gratis' : en ? '1h · free' : '1h · grátis', x: 53.45, y: 43.2, why: es ? 'Después del almuerzo, la Cinelândia: el MNBA (Av. Rio Branco, 199) abre de martes a sábado, de 11h a 17h (última entrada 16h30), con visita gratuita. Es el museo de arte brasileño del siglo XIX — pintura histórica, escultura y la galería de moldes — en un edificio ecléctico de 1908 frente a la plaza. Una hora alcanza para lo principal; si una sala está cerrada por la reapertura gradual, el resto compensa. Aire acondicionado y baños: buen refugio del calor de la tarde.' : en ? 'After lunch, Cinelândia: the MNBA (Av. Rio Branco, 199) opens Tuesday to Saturday, 11am–5pm (last entry 4:30pm), with free admission. It is the museum of 19th-century Brazilian art — historical painting, sculpture and the plaster-cast gallery — in a 1908 eclectic building facing the square. One hour covers the highlights; if a gallery is closed during the phased reopening, the rest makes up for it. Air conditioning and restrooms: a good refuge from the afternoon heat.' : 'Depois do almoço, a Cinelândia: o MNBA (Av. Rio Branco, 199) abre de terça a sábado, das 11h às 17h (última entrada às 16h30), com visitação gratuita. É o museu da arte brasileira do século XIX — pintura histórica, escultura e a galeria de moldagens — num prédio eclético de 1908 de frente para a praça. Uma hora cobre o principal; se alguma sala estiver fechada na reabertura gradual, o resto compensa. Ar-condicionado e banheiro: bom refúgio do calor da tarde.' },
+      { n: es ? 'Biblioteca Nacional' : en ? 'National Library' : 'Biblioteca Nacional', slug: 'biblioteca-nacional-rio-visita-orientada', slugEn: 'national-library-brazil-rio-guided-tour', slugEs: 'biblioteca-nacional-rio-visita-guiada', hora: '15:00', dur: es ? '30–45 min · gratis, con reserva' : en ? '30–45 min · free, booked ahead' : '30–45 min · grátis, com agendamento', x: 54.34, y: 48.11, why: es ? 'Al lado del MNBA, la Biblioteca Nacional (Av. Rio Branco, 219) hace visita orientada gratuita de lunes a viernes a las 11h, 12h, 14h, 15h y 16h, con reserva previa — la de las 15h encaja aquí. Reserva antes por el portal gov.br (extranjeros sin CPF piden por el correo visiguia@bn.gov.br). Por dentro: escalera monumental, salas de lectura y la cúpula verde que se ve desde la plaza. Sin reserva, mira el edificio por fuera y usa el tiempo en la Cinelândia: Theatro Municipal y Câmara por fuera, todo gratis.' : en ? 'Next door to the MNBA, the National Library (Av. Rio Branco, 219) runs free guided visits Monday to Friday at 11am, noon, 2pm, 3pm and 4pm, booked ahead — the 3pm one fits here. Book in advance via the gov.br portal (foreigners without a CPF request by email at visiguia@bn.gov.br). Inside: monumental staircase, reading rooms and the green dome you see from the square. Without a booking, admire the building from outside and use the time in Cinelândia: Theatro Municipal and City Council from outside, all free.' : 'Ao lado do MNBA, a Biblioteca Nacional (Av. Rio Branco, 219) faz visita orientada gratuita de segunda a sexta às 11h, 12h, 14h, 15h e 16h, com agendamento prévio — a das 15h encaixa aqui. Agende antes pelo portal gov.br (estrangeiro sem CPF pede pelo e-mail visiguia@bn.gov.br). Por dentro: escadaria monumental, salas de leitura e a cúpula verde que se vê da praça. Sem agendamento, veja o prédio por fora e use o tempo na Cinelândia: Theatro Municipal e Câmara por fora, tudo grátis.' },
+      { n: es ? 'Escalera Selarón y Arcos de Lapa' : en ? 'Selarón Steps and Lapa Arches' : 'Escadaria Selarón e Arcos da Lapa', slug: 'escadaria-selaron', hora: '16:15', dur: es ? '45 min · gratis' : en ? '45 min · free' : '45 min · grátis', x: 46.1, y: 66.25, why: es ? 'Camina unos 10 min hasta la Lapa: los Arcos y, a 3 min, la Escalera Selarón (Rua Manuel Carneiro), 215 escalones de azulejos de colores entre la Lapa y Santa Teresa. Es calle pública, gratis y abierta siempre, pero ve de día: a esta hora la luz es bonita y todavía hay movimiento. Sube un tramo, mira los azulejos de cerca y baja sin prisa. Ojo: no es accesible para silla de ruedas (solo se ve desde la base) y mantén el celular discreto en la zona.' : en ? 'Walk about 10 min to Lapa: the Arches and, 3 min away, the Selarón Steps (Rua Manuel Carneiro), 215 tiled steps between Lapa and Santa Teresa. It is a public street, free and always open, but go by day: at this hour the light is pretty and there are still people around. Climb one stretch, look at the tiles up close and come down unhurried. Note: it is not wheelchair accessible (you see it from the base) and keep your phone discreet in the area.' : 'Caminhe uns 10 min até a Lapa: os Arcos e, a 3 min, a Escadaria Selarón (Rua Manuel Carneiro), 215 degraus de azulejos coloridos entre a Lapa e Santa Teresa. É via pública, grátis e aberta sempre, mas vá de dia: a essa hora a luz é bonita e ainda há movimento. Suba um trecho, olhe os azulejos de perto e desça sem pressa. Atenção: não é acessível para cadeirante (só se vê da base) e mantenha o celular discreto na região.' },
+      { n: es ? 'Praia do Flamengo y Aterro al atardecer' : en ? 'Praia do Flamengo and Aterro at sunset' : 'Praia do Flamengo e Aterro no pôr do sol', slug: '', hora: es ? '1h antes del atardecer' : en ? '1h before sunset' : '1h antes do pôr do sol', dur: es ? 'hasta que oscurezca · gratis' : en ? 'until after dark · free' : 'até escurecer · grátis', x: 62.81, y: 87.04, why: es ? 'Cierra el día caminando unos 18 min hasta la Praia do Flamengo, en el Aterro: césped, ciclovía y la bahía de Guanabara enfrente, con el Pan de Azúcar a lo lejos — la vista es gratis aunque subir no lo sea. Llega 1h antes del atardecer (revisa la hora según la época: en diciembre es cerca de las 18h40, en invierno cerca de las 17h30) y quédate hasta que oscurezca. No es playa para bañarse sin revisar la balneabilidad; el plan es pasear, sentarse en el césped y ver la ciudad encenderse. El metro Glória está a pocos minutos para volver.' : en ? 'Close the day walking about 18 min to Praia do Flamengo, on the Aterro: lawns, cycle path and Guanabara Bay in front of you, with Sugarloaf in the distance — the view is free even if going up is not. Arrive 1h before sunset (check the time for the season: about 6:40pm in December, about 5:30pm in winter) and stay until dark. It is not a swimming beach without checking water quality; the plan is to stroll, sit on the grass and watch the city light up. Glória metro is a few minutes away for the ride back.' : 'Feche o dia caminhando uns 18 min até a Praia do Flamengo, no Aterro: gramado, ciclovia e a Baía de Guanabara na frente, com o Pão de Açúcar ao longe — a vista é grátis, mesmo que subir não seja. Chegue 1h antes do pôr do sol (confira o horário da época: em dezembro é perto das 18h40, no inverno perto das 17h30) e fique até escurecer. Não é praia de banho sem conferir a balneabilidade; o plano é passear, sentar no gramado e ver a cidade acender. O metrô Glória fica a poucos minutos para a volta.' },
+    ],
+    legs: [
+      { from: 'CCBB', walk: '12 min', tip: es ? 'A pie por el Centro histórico, pasando cerca de la Confeitaria Colombo por fuera. Todo el día es a pie: el transporte pago es solo la ida y la vuelta en metro.' : en ? 'On foot through the historic centre, passing Confeitaria Colombo from outside. The whole day is walked: paid transport is only the metro there and back.' : 'A pé pelo Centro histórico, passando perto da Confeitaria Colombo por fora. O dia inteiro é a pé: transporte pago é só a ida e a volta de metrô.' },
+      { from: es ? 'Real Gabinete (con almuerzo en el camino)' : en ? 'Reading Room (lunch on the way)' : 'Real Gabinete (com almoço no caminho)', walk: '12 min', tip: es ? 'Almuerza en el camino, entre la Praça Tiradentes y la Cinelândia, donde el PF del día es más barato para quien trabaja en el Centro.' : en ? 'Have lunch on the way, between Praça Tiradentes and Cinelândia, where the PF of the day is cheapest for people who work downtown.' : 'Almoce no caminho, entre a Praça Tiradentes e a Cinelândia, onde o PF do dia é mais barato para quem trabalha no Centro.' },
+      { from: 'MNBA', walk: '2 min', tip: es ? 'Están lado a lado en la Av. Rio Branco, frente a la Cinelândia.' : en ? 'They sit side by side on Av. Rio Branco, facing Cinelândia square.' : 'Ficam lado a lado na Av. Rio Branco, de frente para a Cinelândia.' },
+      { from: es ? 'Biblioteca Nacional' : en ? 'National Library' : 'Biblioteca Nacional', walk: '10 min', tip: es ? 'A pie por la Cinelândia hacia los Arcos de Lapa, por calles con movimiento a esta hora.' : en ? 'On foot through Cinelândia toward the Lapa Arches, along streets that are still busy at this hour.' : 'A pé pela Cinelândia em direção aos Arcos da Lapa, por ruas ainda movimentadas a essa hora.' },
+      { from: es ? 'Escalera Selarón' : en ? 'Selarón Steps' : 'Escadaria Selarón', walk: '18 min', tip: es ? 'A pie por la Glória hasta el Aterro. Si están cansados, el metro Cinelândia > Glória cuesta R$ 7,90 por persona y rompe el presupuesto: caminen o recorten la merienda.' : en ? 'On foot through Glória to the Aterro. If you are tired, metro Cinelândia > Glória costs R$ 7.90 per person and breaks the budget: walk, or cut the snack.' : 'A pé pela Glória até o Aterro. Se estiverem cansados, o metrô Cinelândia > Glória custa R$ 7,90 por pessoa e estoura o orçamento: caminhem ou cortem o lanche.' },
+    ],
+    noite: es ? 'La noche es gratis y sin cruzar la ciudad: quédense en el Aterro hasta que oscurezca y vuelvan en metro desde Glória (la vuelta ya está en el presupuesto). ¿Es viernes y quieren noche de verdad? Vuelvan caminando a las calles con movimiento de la Lapa — ver los Arcos iluminados y el ambiente de los bares desde la calle no cuesta nada; entrar a un bar o pedir algo ya sale de los R$ 100. Vuelvan en metro desde Cinelândia o Glória antes de que la zona se vacíe, con el celular discreto.' : en ? 'The night is free and needs no crossing the city: stay on the Aterro until dark and ride back from Glória metro (the return is already in the budget). Friday night and want a real night out? Walk back to Lapa’s busy streets — seeing the illuminated Arches and the bar scene from the street costs nothing; going into a bar or ordering anything is outside the R$ 100. Ride back from Cinelândia or Glória metro before the area empties, phone discreet.' : 'A noite é grátis e sem atravessar a cidade: fiquem no Aterro até escurecer e voltem de metrô pela Glória (a volta já está no orçamento). É sexta e querem noite de verdade? Voltem a pé para as ruas movimentadas da Lapa — ver os Arcos iluminados e o clima dos bares da rua não custa nada; entrar em bar ou pedir qualquer coisa já sai dos R$ 100. Voltem de metrô pela Cinelândia ou Glória antes de a região esvaziar, com o celular discreto.',
+    rainB: [{n:es?'Qué hacer en Río con lluvia (guía completa)':en?'What to do in Rio in the rain (full guide)':'O que fazer no Rio com chuva (guia completo)',slug:'o-que-fazer-no-rio-com-chuva',note:es?'este itinerario ya es casi todo bajo techo':en?'this itinerary is already mostly indoors':'este roteiro já é quase todo coberto'},{n:'CCBB Rio',slug:'ccbb-rio',note:es?'quédate más tiempo: abre hasta las 20h':en?'stay longer: open until 8pm':'fique mais tempo: abre até às 20h'}] },
+];
+// Posições (%) dos pinos no mapa geral, por dia/parada
+const mapaGeral = [
+  [{x:52.64,y:12.96},{x:38.74,y:30.72},{x:53.04,y:43.2},{x:53.82,y:48.11},{x:46.57,y:66.25},{x:61.26,y:87.04}],
+];
+const coords = [
+  ['-22.9009,-43.1759','-22.9056,-43.1830','-22.9089,-43.1757','-22.9102,-43.1753','-22.9150,-43.1790','-22.9205,-43.1715'],
+];
+const mapsUrl = (di: number) => `https://www.google.com/maps/dir/?api=1&origin=${coords[di][0]}&destination=${coords[di][coords[di].length - 1]}&waypoints=${coords[di].slice(1, -1).join('|')}&travelmode=walking`;
+const legMapsUrl = (di: number, pi: number) => `https://www.google.com/maps/dir/?api=1&origin=${coords[di][pi]}&destination=${coords[di][pi + 1]}&travelmode=walking`;
+// Regra de distância mínima: só oferecer carro/transporte público quando a caminhada
+// passa de 1 km (cerca de 13 min a pé). Abaixo disso, é só a pé — sem caixa de Uber/metrô.
+// Exceção: trecho em que o transporte é a própria atração (bonde de Santa Teresa).
+const minutosAPe = (leg: any) => { const nums = (leg.walk || '').match(/\d+/g); return nums ? Math.max(...nums.map(Number)) : null; };
+const mostraTransporte = (leg: any) => leg.sempreTransporte || minutosAPe(leg) === null || minutosAPe(leg) > 13;
+const slugDe = (parada: any) => es && parada.slugEs ? parada.slugEs : en && parada.slugEn ? parada.slugEn : parada.slug;
+const checklist = es
+  ? ['Elegir un viernes (o jueves): CCBB, Real Gabinete, MNBA y Biblioteca abiertos', 'Entrada gratuita del CCBB (bilhetería o bb.com.br/cultura)', 'Reservar la visita orientada de las 15h en la Biblioteca Nacional (gov.br o visiguia@bn.gov.br)', 'Botella de agua llena y calzado cómodo: unos 4 km a pie', 'Tarjeta por aproximación para el metro (R$ 7,90 por viaje)', 'Almuerzo con techo de R$ 25 por persona: confirmar el precio del PF antes de pedir', 'Revisar la hora del atardecer para llegar 1h antes a Flamengo']
+  : en
+  ? ['Pick a Friday (or Thursday): CCBB, Reading Room, MNBA and National Library all open', 'Free CCBB ticket (box office or bb.com.br/cultura)', 'Book the 3pm guided visit at the National Library (gov.br or visiguia@bn.gov.br)', 'Full water bottle and comfortable shoes: about 4 km on foot', 'Contactless card for the metro (R$ 7.90 per ride)', 'Lunch capped at R$ 25 per person: confirm the PF price before ordering', 'Check sunset time to arrive in Flamengo 1h before']
+  : ['Escolher uma sexta-feira (ou quinta): CCBB, Real Gabinete, MNBA e Biblioteca abertos', 'Ingresso gratuito do CCBB (bilheteria ou bb.com.br/cultura)', 'Agendar a visita orientada das 15h na Biblioteca Nacional (gov.br ou visiguia@bn.gov.br)', 'Garrafa de água cheia e calçado confortável: cerca de 4 km a pé', 'Cartão por aproximação para o metrô (R$ 7,90 por viagem)', 'Almoço com teto de R$ 25 por pessoa: confirmar o preço do PF antes de pedir', 'Conferir o horário do pôr do sol para chegar 1h antes no Flamengo'];
+const comida = es ? [
+  { regiao: 'Centro (entre el Real Gabinete y la Cinelândia)', itens: [
+    { n: 'PF del día con techo de R$ 25', tipo: 'restaurantes sencillos de plato hecho para quien trabaja en el Centro; el precio va en el menú de la puerta — si pasa de R$ 25, sigue caminando', url: '' },
+    { n: 'A quilo pesando poco', tipo: 'buffet por peso solo compensa con plato ligero; pesa antes de servirte de más', url: '' },
+    { n: 'Sin bebida en el almuerzo', tipo: 'agua de la botella; refresco y jugo son lo que rompe el techo', url: '' },
+  ]},
+] : en ? [
+  { regiao: 'Centro (between the Reading Room and Cinelândia)', itens: [
+    { n: 'PF of the day capped at R$ 25', tipo: 'simple plate-lunch restaurants for people who work downtown; the price is on the door menu — if it is over R$ 25, keep walking', url: '' },
+    { n: 'Pay-by-weight, light plate', tipo: 'a quilo buffet only pays off with a light plate; weigh before piling on', url: '' },
+    { n: 'No drink with lunch', tipo: 'water from your bottle; soda and juice are what break the cap', url: '' },
+  ]},
+] : [
+  { regiao: 'Centro (entre o Real Gabinete e a Cinelândia)', itens: [
+    { n: 'PF do dia com teto de R$ 25', tipo: 'restaurantes simples de prato feito para quem trabalha no Centro; o preço fica no cardápio da porta — se passar de R$ 25, continue andando', url: '' },
+    { n: 'A quilo pesando pouco', tipo: 'buffet por peso só compensa com prato leve; pese antes de exagerar', url: '' },
+    { n: 'Sem bebida no almoço', tipo: 'água da garrafa; refrigerante e suco são o que estoura o teto', url: '' },
+  ]},
+];
+const horariosAlmoco = ['12:00–13:00'];
+const almocoAposParada = [1];
+const faqs = es ? [
+  ['¿De verdad cierra en R$ 100 para dos?', 'Sí, con las condiciones de la tabla: viernes, todo a pie entre paradas, metro solo ida y vuelta (R$ 31,60), almuerzo PF con techo de R$ 25 por persona (R$ 50) y reserva de R$ 10 para agua o merienda. Total: R$ 91,60, con R$ 8,40 de margen. Verificado el 26/12/2026, sin alojamiento.'],
+  ['¿Qué no cubren los R$ 100?', 'El Cristo y el Pan de Azúcar: el tren del Cristo cuesta unos R$ 139 por persona y el teleférico desde R$ 210 por persona — solo uno de los dos ya pasa de R$ 278 para la pareja. Tampoco cubre cena completa, bares, auto de aplicación ni alojamiento. Este es el día gratuito del Centro; las postales caras van en nuestro itinerario clásico de 1 día.'],
+  ['¿Por qué viernes y no sábado?', 'Porque el Real Gabinete y la Biblioteca Nacional solo reciben visitas de lunes a viernes, y el CCBB cierra los martes. El viernes (o jueves) es cuando las cuatro paradas culturales abren gratis el mismo día, y la Lapa tiene ambiente de noche. El sábado perderías dos paradas.'],
+  ['¿Y si el almuerzo cuesta más de R$ 25?', 'Los PF del Centro suelen costar de R$ 25 a R$ 45. Si pagan R$ 30 por persona, el total va a R$ 101,60: volviendo en autobús (R$ 5) en vez de metro ahorran R$ 5,80 y cierra en R$ 95,80, o recorten la reserva de merienda. Yendo y volviendo en autobús/VLT, el día cierra en R$ 90,00 incluso con PF de R$ 30.'],
+  ['¿Es seguro hacer este itinerario por tu cuenta?', 'Sí, de día y por calles con movimiento, con los cuidados normales de una ciudad grande: celular discreto, nada de zonas vacías después de que oscurezca y vuelta en metro desde Glória o Cinelândia. La Escalera Selarón se visita de día.'],
+  ['¿Y si llueve?', 'Este itinerario ya es casi todo bajo techo: CCBB, Real Gabinete, MNBA y Biblioteca. Cambia Selarón y Flamengo por más tiempo en el CCBB, que abre hasta las 20h, y mira nuestra guía completa de lluvia.'],
+] : en ? [
+  ['Does it really close at R$ 100 for two?', 'Yes, under the table’s conditions: a Friday, everything walked between stops, metro only there and back (R$ 31.60), a PF lunch capped at R$ 25 per person (R$ 50) and a R$ 10 water/snack reserve. Total: R$ 91.60, with R$ 8.40 to spare. Checked 26 Dec 2026, lodging excluded.'],
+  ['What does the R$ 100 not cover?', 'Christ and Sugarloaf: the Christ train is about R$ 139 per person and the cable car from R$ 210 per person — either one alone is over R$ 278 for the couple. It also does not cover a full dinner, bars, app cars or lodging. This is the free downtown day; the expensive postcards are in our classic 1-day itinerary.'],
+  ['Why Friday and not Saturday?', 'Because the Reading Room and the National Library only receive visitors Monday to Friday, and CCBB closes on Tuesdays. Friday (or Thursday) is when all four cultural stops open free on the same day, and Lapa has a night scene. On Saturday you would lose two stops.'],
+  ['What if lunch costs more than R$ 25?', 'Centro PFs usually run R$ 25–45. If you pay R$ 30 each, the total goes to R$ 101.60: coming back by bus (R$ 5) instead of metro saves R$ 5.80 and closes at R$ 95.80, or cut the snack reserve. Going and returning by bus/VLT, the day closes at R$ 90.00 even with a R$ 30 PF.'],
+  ['Is it safe to do this itinerary on my own?', 'Yes, by day and along busy streets, with normal big-city care: phone discreet, no empty areas after dark, and ride back from Glória or Cinelândia metro. Visit the Selarón Steps by day.'],
+  ['What if it rains?', 'This itinerary is already mostly indoors: CCBB, Reading Room, MNBA and National Library. Swap Selarón and Flamengo for more time at CCBB, open until 8pm, and see our full rain guide.'],
+] : [
+  ['Fecha mesmo em R$ 100 para dois?', 'Fecha, nas condições da tabela: sexta-feira, tudo a pé entre as paradas, metrô só ida e volta (R$ 31,60), almoço PF com teto de R$ 25 por pessoa (R$ 50) e reserva de R$ 10 para água ou lanche. Total: R$ 91,60, com R$ 8,40 de folga. Conferido em 26/12/2026, sem hospedagem.'],
+  ['O que os R$ 100 não cobrem?', 'Cristo e Pão de Açúcar: o trem do Cristo custa cerca de R$ 139 por pessoa e o bondinho a partir de R$ 210 por pessoa — só um dos dois já passa de R$ 278 para o casal. Também não cobre jantar completo, bar, carro de aplicativo nem hospedagem. Este é o dia gratuito do Centro; os cartões-postais caros estão no nosso roteiro clássico de 1 dia.'],
+  ['Por que sexta e não sábado?', 'Porque o Real Gabinete e a Biblioteca Nacional só recebem visita de segunda a sexta, e o CCBB fecha às terças. Sexta (ou quinta) é quando as quatro paradas culturais abrem grátis no mesmo dia, e a Lapa tem movimento à noite. No sábado você perderia duas paradas.'],
+  ['E se o almoço custar mais de R$ 25?', 'PF no Centro costuma ficar entre R$ 25 e R$ 45. Se pagarem R$ 30 por pessoa, o total vai a R$ 101,60: voltar de ônibus (R$ 5) em vez de metrô economiza R$ 5,80 e fecha em R$ 95,80, ou cortem a reserva do lanche. Indo e voltando de ônibus/VLT, o dia fecha em R$ 90,00 mesmo com PF de R$ 30.'],
+  ['É seguro fazer esse roteiro por conta própria?', 'Sim, de dia e por ruas movimentadas, com cuidados normais de cidade grande: celular discreto, nada de área vazia depois que escurece e volta de metrô pela Glória ou Cinelândia. A Escadaria Selarón se visita de dia.'],
+  ['E se chover?', 'Este roteiro já é quase todo coberto: CCBB, Real Gabinete, MNBA e Biblioteca. Troque Selarón e Flamengo por mais tempo no CCBB, que abre até às 20h, e veja nosso guia completo de chuva.'],
+];
+const custos = es ? [
+  ['Metro ida y vuelta para 2 (4 × R$ 7,90)', 'R$ 31,60'],
+  ['CCBB + Real Gabinete + MNBA + Biblioteca Nacional + Selarón + Flamengo', 'Gratis'],
+  ['Almuerzo PF con techo (2 × R$ 25)', 'R$ 50,00'],
+  ['Reserva de agua/merienda para 2', 'R$ 10,00'],
+  ['Total para 2 personas (margen de R$ 8,40)', 'R$ 91,60'],
+] : en ? [
+  ['Metro there and back for 2 (4 × R$ 7.90)', 'R$ 31.60'],
+  ['CCBB + Reading Room + MNBA + National Library + Selarón + Flamengo', 'Free'],
+  ['PF lunch with cap (2 × R$ 25)', 'R$ 50.00'],
+  ['Water/snack reserve for 2', 'R$ 10.00'],
+  ['Total for 2 people (R$ 8.40 to spare)', 'R$ 91.60'],
+] : [
+  ['Metrô ida e volta para 2 (4 × R$ 7,90)', 'R$ 31,60'],
+  ['CCBB + Real Gabinete + MNBA + Biblioteca Nacional + Selarón + Flamengo', 'Grátis'],
+  ['Almoço PF com teto (2 × R$ 25)', 'R$ 50,00'],
+  ['Reserva de água/lanche para 2', 'R$ 10,00'],
+  ['Total para 2 pessoas (folga de R$ 8,40)', 'R$ 91,60'],
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'TouristTrip', name: T.h1, description: T.desc, url: canonicalUrl, mainEntityOfPage: canonicalUrl,
+    image: 'https://dicasrio.com.br/roteiros/og-roteiro-100-reais.jpg', inLanguage: es ? 'es' : en ? 'en' : 'pt-BR',
+    author: { '@type': 'Person', name: 'Leko Castro' },
+    publisher: { '@type': 'Organization', name: 'Dicas Rio', url: 'https://dicasrio.com.br/', logo: 'https://dicasrio.com.br/logo.png' },
+    datePublished: '2026-12-26', dateModified: '2026-12-26',
+    itinerary: { '@type': 'ItemList', itemListElement: dias.flatMap((d, di) => d.paradas.map((parada, pi) => ({ '@type': 'ListItem', position: dias.slice(0, di).reduce((acc, x) => acc + x.paradas.length, 0) + pi + 1, item: { '@type': 'TouristAttraction', name: parada.n, ...(slugDe(parada) ? { url: `https://dicasrio.com.br${g(slugDe(parada))}` } : {}) } }))) } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} semFaixa image="/roteiros/og-roteiro-100-reais.jpg" noindex ogType="article" articlePublishedTime="2026-12-26T00:00:00-03:00" articleModifiedTime="2026-12-26T00:00:00-03:00">
+  <article class="mx-auto w-full max-w-6xl px-4 pb-16">
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <Breadcrumb lang={lang} meio={T.section} meioHref={es ? '/es/itinerarios/' : en ? '/en/itineraries/' : '/roteiros/'} atual={T.crumb} />
+    <div class="mt-4 flex flex-wrap gap-2">{T.pills.map((p) => <span class="rounded-full bg-blue-950 px-3 py-1 text-xs font-bold text-white">{p}</span>)}</div>
+    <h1 class="mt-4 text-3xl font-extrabold text-blue-950 md:text-5xl">{T.h1}</h1>
+    <p class="mt-3 w-full text-lg text-slate-800">{T.sub}</p>
+    <p class="mt-3 text-sm font-semibold text-slate-700">{T.author}</p>
+    <div class="mt-4 flex flex-wrap gap-2 print:hidden">
+      <a id="share-whatsapp" href={`https://wa.me/?text=${encodeURIComponent(`${T.h1} ${canonicalUrl}`)}`} target="_blank" rel="noopener" class="rounded-full bg-emerald-700 px-4 py-2 text-sm font-extrabold text-white">{T.share}</a>
+      <button type="button" id="copy-link" class="rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white">{T.copy}</button>
+      <button type="button" onclick="window.print()" class="rounded-full border border-blue-950 px-4 py-2 text-sm font-extrabold text-blue-950">{T.print}</button>
+    </div>
+    <section class="mt-6 grid items-start gap-6 lg:grid-cols-3">
+      <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-sky-50 lg:col-span-2">
+        <div class="relative">
+          <img src="/roteiros/mapa-100-reais-geral.webp?v=piloto1" sizes="(max-width: 1023px) 100vw, 66vw" width="2000" height="1125" loading="eager" fetchpriority="high"
+            alt={`${T.overviewTitle}: ${dias.map((d, i) => `${T.day} ${i + 1} ${d.paradas.map((p) => p.n).join(' → ')}`).join('; ')}`}
+            class="aspect-video w-full object-cover" />
+          <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
+            {dias.map((d, di) => (
+              <Fragment>
+                <polyline points={mapaGeral[di].map((pt) => `${pt.x},${pt.y * 0.5625}`).join(' ')}
+                  fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+                <polyline points={mapaGeral[di].map((pt) => `${pt.x},${pt.y * 0.5625}`).join(' ')}
+                  fill="none" stroke={d.cor} stroke-width="4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+                <polyline points={mapaGeral[di].map((pt) => `${pt.x},${pt.y * 0.5625}`).join(' ')}
+                  fill="none" stroke="transparent" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                  class="cursor-pointer" data-rota-dia={di}>
+                  <title>{T.day} {di + 1} — {d.titulo}</title>
+                </polyline>
+              </Fragment>
+            ))}
+          </svg>
+          {dias.map((d, di) => d.paradas.map((parada, pi) => (
+            <a href={slugDe(parada) ? g(slugDe(parada)) : `#dia-${di + 1}`} title={`${T.day} ${di + 1} · ${parada.n}`}
+              aria-label={`${T.day} ${di + 1} · ${parada.n} — ${T.seeGuide}`}
+              class="absolute flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-xs font-extrabold text-white shadow-md transition hover:scale-125 focus:scale-125"
+              style={`left:${mapaGeral[di][pi].x}%;top:${mapaGeral[di][pi].y}%;background:${d.cor};transform:translate(-50%,-50%)`}>{pi + 1}<span class="sr-only">{parada.n}</span></a>
+          )))}
+        </div>
+        <figcaption class="p-4">
+          <strong class="text-blue-950">{T.overviewTitle}</strong>
+          <span class="mt-1 block text-sm text-slate-600">{T.overviewHint}</span>
+          <ol class="mt-3 grid gap-1 text-sm font-semibold sm:grid-cols-2">
+            {dias[0].paradas.map((parada, pi) => <li>{slugDe(parada) ? <a href={g(slugDe(parada))} aria-label={`${T.seeGuide}: ${parada.n}`} class="text-blue-900 underline"><span class="mr-1 inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-extrabold text-white" style={`background:${dias[0].cor}`}>{pi + 1}</span>{parada.n}</a> : <span><span class="mr-1 inline-flex h-5 w-5 items-center justify-center rounded-full text-[11px] font-extrabold text-white" style={`background:${dias[0].cor}`}>{pi + 1}</span>{parada.n}</span>}</li>)}
+          </ol>
+          <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener" class="mt-2 inline-block text-xs text-slate-500">© OpenStreetMap contributors, Map Data Legal Notices</a>
+        </figcaption>
+      </figure>
+      <div class="flex flex-col gap-6">
+      <aside class="rounded-3xl border border-amber-300 bg-amber-50 p-5 text-slate-900">
+        <h2 class="text-lg font-extrabold text-blue-950">{T.summary}</h2>
+        <dl class="mt-3 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-1">
+          <div><dt class="font-bold text-blue-950">{T.duration}</dt><dd>{T.durationV}</dd></div>
+          <div><dt class="font-bold text-blue-950">{T.base}</dt><dd>{T.baseV}</dd></div>
+          <div><dt class="font-bold text-blue-950">{T.pace}</dt><dd>{T.paceV}</dd></div>
+          <div><dt class="font-bold text-blue-950">{T.book}</dt><dd>{T.bookV}</dd></div>
+          <div><dt class="font-bold text-blue-950">{T.cost}</dt><dd>{T.costV}</dd></div>
+        </dl>
+      </aside>
+      <section class="rounded-3xl border border-blue-200 bg-blue-50 p-5">
+        <h2 class="text-xl font-extrabold text-blue-950">{T.stayTitle}</h2>
+        <p class="mt-2 text-slate-900">{T.stayText}</p>
+        <a href={g('onde-ficar-no-rio-de-janeiro')} aria-label={T.stayLink} class="mt-3 inline-block rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950">{T.stayLink} →</a>
+      </section>
+      </div>
+    </section>
+    <section class="mt-6 rounded-3xl border border-amber-200 bg-amber-50 p-5">
+      <h2 class="text-xl font-extrabold text-blue-950">{T.whyTitle}</h2>
+      <p class="mt-2 leading-relaxed text-slate-900">{T.why}</p>
+    </section>
+
+    <section class="mt-6 rounded-3xl border border-slate-200 bg-white p-5">
+      <h2 class="text-xl font-extrabold text-blue-950">{T.costTitle}</h2>
+      <table class="mt-3 w-full text-sm">
+        <tbody>{custos.map(([item, valor], i) => <tr class={i === custos.length - 1 ? 'border-t-2 border-amber-300 font-extrabold text-blue-950' : 'border-b border-slate-100'}><td class="py-2 pr-4">{item}</td><td class="py-2 text-right">{valor}</td></tr>)}</tbody>
+      </table>
+      <p class="mt-3 text-sm text-slate-600">{T.costNote}</p>
+    </section>
+
+    <nav class="sticky top-[7.3125rem] z-10 mt-10 flex gap-2 bg-white/95 py-2 print:hidden lg:top-16" aria-label={T.day}>
+      {dias.map((d, i) => (
+        <a href={`#dia-${i + 1}`} data-dia-link={i} class="roteiro-dia-pill rounded-full px-4 py-2 text-sm font-bold text-white" style={`background:${d.cor}`}>{T.day} {i + 1}</a>
+      ))}
+    </nav>
+
+    <div id="roteiro-dias" class="roteiro-dias" data-roteiro-dias>
+    {dias.map((d, di) => (
+      <section id={`dia-${di + 1}`} data-dia-panel={di} data-open={di === 0 ? 'true' : 'false'} class="roteiro-dia mt-12 scroll-mt-44 lg:scroll-mt-32">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-2xl font-extrabold" style={`color:${d.cor}`}>{T.day} {di + 1} — {d.titulo}</h2>
+          <button type="button" data-dia-toggle={di} aria-expanded={di === 0 ? 'true' : 'false'} aria-controls={`dia-${di + 1}-conteudo`} class="roteiro-dia-toggle hidden rounded-full border-2 px-4 py-2 text-sm font-extrabold md:inline-block" style={`border-color:${d.cor};color:${d.cor}`}>{di === 0 ? `▾ ${T.collapse}` : `▸ ${T.expand}`}</button>
+        </div>
+        {(d as any).nota && <p class="mt-3 rounded-2xl bg-amber-50 border border-amber-200 p-4 font-semibold text-slate-900">⚠️ {(d as any).nota}</p>}
+        <div id={`dia-${di + 1}-conteudo`} data-dia-body>
+        <figure class="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-sky-50">
+          <div class="relative">
+            <img src={`/roteiros/mapa-100-reais-dia-${di + 1}.webp?v=piloto1`} width="1600" height="1024" loading="lazy"
+              alt={`${T.mapTitle} — ${T.day} ${di + 1}: ${d.paradas.map((parada) => parada.n).join(' → ')}. ${T.mapHint}`}
+              class="w-full" />
+            <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true">
+              <polyline points={d.paradas.map((parada) => `${parada.x},${parada.y * 0.64}`).join(' ')}
+                fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+              <polyline points={d.paradas.map((parada) => `${parada.x},${parada.y * 0.64}`).join(' ')}
+                fill="none" stroke={d.cor} stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+            </svg>
+            {d.paradas.map((parada, pi) => (
+              <a href={slugDe(parada) ? g(slugDe(parada)) : `#dia-${di + 1}`} aria-label={`${T.seeGuide}: ${parada.n}`} title={parada.n}
+                class="absolute flex h-8 w-8 items-center justify-center rounded-full border-2 border-white text-sm font-extrabold text-white shadow-md transition hover:scale-125 focus:scale-125"
+                style={`left:${parada.x}%;top:${parada.y}%;background:${d.cor};transform:translate(-50%,-50%)`}>{pi + 1}<span class="sr-only">{parada.n}</span></a>
+            ))}
+          </div>
+          <figcaption class="p-4 text-sm text-slate-700"><strong class="text-blue-950">{T.mapTitle} — {T.day} {di + 1}.</strong> {T.mapHint}
+            <span class="mt-2 flex flex-wrap gap-x-4 gap-y-1">{d.paradas.map((parada, pi) => <a href={slugDe(parada) ? g(slugDe(parada)) : `#dia-${di + 1}`} aria-label={`${T.seeGuide}: ${parada.n}`} class="font-semibold text-blue-900 underline">{pi + 1}. {parada.n}</a>)}</span>
+            <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener" class="mt-2 inline-block text-xs text-slate-600">© OpenStreetMap contributors, Map Data Legal Notices</a>
+          </figcaption>
+        </figure>
+        <a href={mapsUrl(di)} target="_blank" rel="noopener" class="mt-4 inline-block rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white">🗺️ {T.maps} — {T.day} {di + 1}</a>
+        <ol class="mt-4 space-y-4">
+          {d.paradas.map((p, pi) => (
+            <Fragment>
+              <li class="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+                <div class="flex flex-wrap items-baseline gap-3">
+                  <span class="flex h-8 w-8 items-center justify-center rounded-full font-extrabold text-white" style={`background:${d.cor}`}>{pi + 1}</span>
+                  <h3 class="text-xl font-extrabold text-blue-950">{p.n}</h3>
+                  <span class="text-sm font-bold text-slate-500">{p.hora} · {p.dur}</span>
+                </div>
+                <p class="mt-2 text-slate-700">{p.why}</p>
+                {(p as any).slug2 ? (
+                  <span class="mt-3 flex flex-wrap gap-2">
+                    <a href={g(p.slug)} aria-label={`${T.seeGuide}: ${es ? 'Museo del Mañana' : en ? 'Museum of Tomorrow' : 'Museu do Amanhã'}`} class="inline-block rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950">{T.seeGuide}: {es ? 'Museo del Mañana' : en ? 'Museum of Tomorrow' : 'Museu do Amanhã'} →</a>
+                    <a href={g((p as any).slug2)} aria-label={`${T.seeGuide}: ${(p as any).n2}`} class="inline-block rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950">{T.seeGuide}: {(p as any).n2} →</a>
+                  </span>
+                ) : slugDe(p) ? (
+                  <span class="mt-3 flex flex-wrap gap-2">
+                    <a href={g(slugDe(p))} aria-label={`${T.seeGuide}: ${p.n}`} class="inline-block rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950">{T.seeGuide}: {p.n} →</a>
+                    {p.slug === 'cristo-redentor' && <a href="https://www.tremdocorcovado.rio/" target="_blank" rel="noopener" class="inline-block rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white">{es ? 'Entrada oficial del tren: tremdocorcovado.rio' : en ? 'Official train tickets: tremdocorcovado.rio' : 'Ingresso oficial do trem: tremdocorcovado.rio'} →</a>}
+                  </span>
+                ) : null}
+              </li>
+              {pi === almocoAposParada[di] && (
+                <li class="rounded-3xl border border-amber-200 bg-amber-50 p-5">
+                  <div class="flex flex-wrap items-baseline gap-3">
+                    <span class="flex h-8 w-8 items-center justify-center rounded-full bg-amber-400 text-base" aria-hidden="true">🍽️</span>
+                    <h3 class="text-xl font-extrabold text-blue-950">{T.food} · {comida[di].regiao}</h3>
+                    <span class="text-sm font-bold text-slate-500">{horariosAlmoco[di]}</span>
+                  </div>
+                  <p class="mt-2 text-slate-700">{T.lunchHint}</p>
+                  <ul class="mt-3 space-y-2">
+                    {comida[di].itens.map((r) => (
+                      <li class="text-slate-700">{r.url ? <a href={r.url} target="_blank" rel="noopener" class="font-bold text-blue-900 underline">{r.n}</a> : <strong class="text-blue-950">{r.n}</strong>} — {r.tipo}.</li>
+                    ))}
+                  </ul>
+                </li>
+              )}
+              {d.legs[pi] && (
+                <li class="grid gap-3 rounded-3xl bg-slate-50 p-4 text-sm md:grid-cols-2">
+                  <p class="font-bold text-blue-950 md:col-span-2">{T.from}: {d.legs[pi].from} → {d.paradas[pi + 1].n}</p>
+                  {mostraTransporte(d.legs[pi]) && d.legs[pi].car && <div class="rounded-2xl bg-white p-3"><strong>🚗 {T.car}:</strong> {d.legs[pi].car} · {es ? 'precio dinámico, revisa la app' : en ? 'dynamic price, check the app' : 'preço dinâmico, confira no app'}</div>}
+                  {mostraTransporte(d.legs[pi]) && !['a pé','walk','não precisa','no need'].includes(d.legs[pi].pub) && <div class="rounded-2xl bg-white p-3"><strong>🚇 {T.pub}:</strong> {d.legs[pi].pub} · {d.legs[pi].tarifa} <span class="text-slate-500">({T.fareNote})</span></div>}
+                  {d.legs[pi].walk && <div class="rounded-2xl bg-white p-3"><strong>🚶 {T.walk}:</strong> {d.legs[pi].walk}</div>}
+                  <p class="md:col-span-2"><strong>{T.tip}:</strong> {d.legs[pi].tip} <a href={legMapsUrl(di, pi)} target="_blank" rel="noopener" class="ml-2 font-bold text-blue-900 underline">🗺️ {T.routeMaps} →</a></p>
+                </li>
+              )}
+            </Fragment>
+          ))}
+          <li class="rounded-3xl border border-indigo-200 bg-indigo-50 p-5">
+            <div class="flex flex-wrap items-baseline gap-3">
+              <span class="flex h-8 w-8 items-center justify-center rounded-full text-white" style={`background:${d.cor}`} aria-hidden="true">🌙</span>
+              <h3 class="text-xl font-extrabold text-blue-950">{T.night} — {T.day} {di + 1}</h3>
+            </div>
+            <p class="mt-2 text-slate-800">{(d as any).noite}</p>
+          </li>
+        </ol>
+        <div class="mt-4 rounded-2xl bg-sky-50 p-4"><strong>🌧️ {T.rain} — {T.rainLinks}:</strong>
+          <ul class="mt-2 space-y-1">{d.rainB.map((r) => <li><a class="font-bold text-blue-900 underline" aria-label={`${T.seeGuide}: ${r.n}`} href={g(r.slug)}>{r.n}</a> <span class="text-slate-700">({r.note})</span></li>)}</ul>
+        </div>
+        </div>
+      </section>
+    ))}
+    </div>
+    <div class="roteiro-dots" role="tablist" aria-label={T.day}>
+      {dias.map((d, i) => (
+        <button type="button" data-dia-dot={i} aria-label={`${T.day} ${i + 1}`} aria-current={i === 0 ? 'true' : undefined} class="roteiro-dot" style={`--dot:${d.cor}`}></button>
+      ))}
+    </div>
+
+    <section class="mt-10">
+      <div class="rounded-3xl border border-slate-200 p-5">
+        <h2 class="text-xl font-extrabold text-blue-950">✅ {T.checklist}</h2>
+        <p class="mt-1 text-sm text-slate-600">{T.checklistHint}</p>
+        <ul class="mt-3 grid gap-2 md:grid-cols-2">{checklist.map((c, i) => <li><label class="flex gap-2"><input type="checkbox" class="mt-1" data-checklist-item={i} /> {c}</label></li>)}</ul>
+      </div>
+    </section>
+
+    <section class="mt-10 print:hidden">
+      <h2 class="text-xl font-extrabold text-blue-950">{T.partners}</h2>
+      <p class="text-sm text-slate-600">{T.partnerNote}</p>
+      <div class="mt-4 grid gap-4 md:grid-cols-3">
+        <a href="https://tidd.ly/3XzH15Z" target="_blank" rel="noopener sponsored" data-afiliado data-parceiro="awin" data-item={es ? 'Hoteles en Lapa (Trivago vía Awin)' : en ? 'Hotels in Lapa (Trivago via Awin)' : 'Hotéis na Lapa (Trivago via Awin)'} class="rounded-3xl border border-slate-200 p-4">
+          <img src="/afiliados/onde-ficar-no-rio-de-janeiro-3.webp" alt="" class="h-36 w-full rounded-2xl object-cover" />
+          <strong class="mt-3 block">{es ? 'Dónde alojarse: hoteles en Lapa' : en ? 'Where to stay: hotels in Lapa' : 'Onde se hospedar: hotéis na Lapa'}</strong>
+          <span class="mt-2 block text-sm text-slate-600">{es ? 'Alojamiento fuera de los R$ 100: base cerca del metro para este día.' : en ? 'Lodging outside the R$ 100: a base near the metro for this day.' : 'Hospedagem fora dos R$ 100: base perto do metrô para este dia.'}</span>
+          <span class="mt-2 inline-block rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-blue-950">Trivago</span>
+        </a>
+        {lang === 'pt' && (
+          <a href="https://meli.la/31H24iD" target="_blank" rel="noopener sponsored" data-afiliado data-parceiro="mercadolivre" data-item="Power Bank 20000mAh carga rápida 22.5W" class="rounded-3xl border border-slate-200 p-4">
+            <img src="/afiliados/power-bank-20000mah.webp" alt="" class="h-36 w-full rounded-2xl bg-white object-contain" />
+            <strong class="mt-3 block">Power Bank 20000mAh carga rápida 22.5W</strong>
+            <span class="mt-2 inline-block rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-blue-950">Mercado Livre</span>
+          </a>
+        )}
+      </div>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="text-xl font-extrabold text-blue-950">{T.faq}</h2>
+      {faqs.map(([q, a]) => <details class="mt-3 rounded-2xl border border-slate-200 p-4"><summary class="cursor-pointer font-bold text-blue-950">{q}</summary><p class="mt-2 text-slate-700">{a}</p></details>)}
+    </section>
+  </article>
+  <style>
+    .roteiro-dots { display: none; }
+    @media (min-width: 768px) {
+      .roteiro-dia[data-open="false"] [data-dia-body] { display: none; }
+      .roteiro-dia[data-open="false"] { margin-top: 1.5rem; padding: 1rem 1.25rem; border: 1px solid #e2e8f0; border-radius: 1.5rem; background: #f8fafc; }
+    }
+    @media print {
+      :global(header), :global(footer), :global(#aviso-cookies), .roteiro-dots, .roteiro-dia-toggle { display: none !important; }
+      .roteiro-dias { display: block !important; overflow: visible !important; }
+      .roteiro-dia { break-before: page; margin-top: 0 !important; }
+      .roteiro-dia [data-dia-body] { display: block !important; }
+      :global(body) { background: #fff !important; color: #000 !important; }
+      ol a[href^="/"]::after { content: " (dicasrio.com.br" attr(href) ")"; font-size: .8em; font-weight: normal; }
+    }
+    @media (max-width: 767px) {
+      .roteiro-dias {
+        display: flex; align-items: flex-start; gap: 1rem;
+        overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x mandatory; scroll-behavior: smooth;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none;
+        margin-inline: -1rem; padding-inline: 1rem; padding-bottom: .5rem;
+      }
+      .roteiro-dias::-webkit-scrollbar { display: none; }
+      .roteiro-dia { flex: 0 0 calc(100vw - 3rem); max-width: calc(100vw - 3rem); scroll-snap-align: start; scroll-snap-stop: always; margin-top: 2rem; }
+      .roteiro-dots { display: flex; justify-content: center; gap: .5rem; padding: .75rem 0 .25rem; }
+      .roteiro-dot { width: .65rem; height: .65rem; border-radius: 999px; border: 2px solid var(--dot); background: transparent; padding: 0; cursor: pointer; transition: all .2s; }
+      .roteiro-dot[aria-current="true"] { width: 1.75rem; background: var(--dot); }
+      .roteiro-dia-pill[aria-current="true"] { outline: 3px solid #fbbf24; outline-offset: 2px; }
+    }
+  </style>
+  <script is:inline define:vars={{ expandText: T.expand, collapseText: T.collapse, copiedText: T.copied, shareText: T.h1, canonicalUrl, checklistKey: `dicasrio:roteiro:100-reais:${lang}:checklist:v1` }}>
+    // Checklist salvo no aparelho (localStorage), por roteiro e idioma. Sem conta, sem servidor.
+    const checklistBoxes = [...document.querySelectorAll('[data-checklist-item]')];
+    try {
+      const saved = JSON.parse(localStorage.getItem(checklistKey) || '[]');
+      checklistBoxes.forEach((box) => { box.checked = saved.includes(box.dataset.checklistItem); });
+    } catch {}
+    checklistBoxes.forEach((box) => box.addEventListener('change', () => {
+      try {
+        const checked = checklistBoxes.filter((b) => b.checked).map((b) => b.dataset.checklistItem);
+        localStorage.setItem(checklistKey, JSON.stringify(checked));
+      } catch {}
+    }));
+
+    const share = document.getElementById('share-whatsapp');
+    if (share) share.href = 'https://wa.me/?text=' + encodeURIComponent(shareText + ' ' + canonicalUrl);
+    document.getElementById('copy-link')?.addEventListener('click', async (e) => {
+      await navigator.clipboard.writeText(canonicalUrl);
+      e.currentTarget.textContent = copiedText;
+    });
+
+    // Roteiro: no celular os dias rolam para o lado (scroll-snap); no desktop, empilhados.
+    const diasBox = document.querySelector('[data-roteiro-dias]');
+    const panels = [...document.querySelectorAll('[data-dia-panel]')];
+    const dots = [...document.querySelectorAll('[data-dia-dot]')];
+    const pills = [...document.querySelectorAll('[data-dia-link]')];
+    const isMobile = () => window.matchMedia('(max-width: 767px)').matches;
+    const setActive = (idx) => {
+      dots.forEach((el, i) => i === idx ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current'));
+      pills.forEach((el, i) => i === idx ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current'));
+    };
+    const toggles = [...document.querySelectorAll('[data-dia-toggle]')];
+    const setOpen = (idx, open) => {
+      const panel = panels[idx]; if (!panel) return;
+      panel.setAttribute('data-open', open ? 'true' : 'false');
+      const btn = toggles[idx];
+      if (btn) { btn.setAttribute('aria-expanded', open ? 'true' : 'false'); btn.textContent = (open ? '▾ ' : '▸ ') + (open ? collapseText : expandText); }
+    };
+    toggles.forEach((btn, i) => btn.addEventListener('click', () => setOpen(i, panels[i].getAttribute('data-open') !== 'true')));
+    const goDay = (idx, updateHash = true) => {
+      const panel = panels[idx];
+      if (!panel) return;
+      if (!isMobile()) setOpen(idx, true);
+      if (isMobile() && diasBox) {
+        diasBox.scrollTo({ left: panel.offsetLeft - diasBox.offsetLeft, behavior: 'smooth' });
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
+      } else {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      setActive(idx);
+      if (updateHash) history.replaceState(null, '', '#dia-' + (idx + 1));
+    };
+    pills.forEach((el, i) => el.addEventListener('click', (e) => { e.preventDefault(); goDay(i); }));
+    dots.forEach((el, i) => el.addEventListener('click', () => goDay(i)));
+    document.querySelectorAll('[data-rota-dia]').forEach((el) => {
+      el.addEventListener('click', () => goDay(Number(el.getAttribute('data-rota-dia'))));
+    });
+    if (diasBox) {
+      let ticking = false;
+      diasBox.addEventListener('scroll', () => {
+        if (!isMobile() || ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const center = diasBox.scrollLeft + diasBox.clientWidth / 2;
+          let best = 0, bestDist = Infinity;
+          panels.forEach((panel, i) => {
+            const c = (panel.offsetLeft - diasBox.offsetLeft) + panel.clientWidth / 2;
+            const dist = Math.abs(c - center);
+            if (dist < bestDist) { bestDist = dist; best = i; }
+          });
+          setActive(best);
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+    // Padrão ao carregar/atualizar no desktop: só o Dia 1 aberto; Dias 2 e 3 ocultos.
+    // O hash deixado por um clique anterior (#dia-3) não pode reabrir outro dia no refresh.
+    panels.forEach((_, i) => setOpen(i, i === 0));
+    setActive(0);
+    // No celular, #dia-N só posiciona o carrossel no dia certo (lá não há ocultar).
+    const hashMatch = location.hash.match(/^#dia-(\d+)$/);
+    if (hashMatch && isMobile()) {
+      const idx = Number(hashMatch[1]) - 1;
+      if (panels[idx]) requestAnimationFrame(() => goDay(idx, false));
+    }
+  </script>
+</BaseLayout>
