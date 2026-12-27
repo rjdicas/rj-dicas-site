@@ -10,6 +10,19 @@ const alt = { pt: '/roteiros/', en: '/en/itineraries/' };
 // Para adicionar um novo roteiro, basta incluir um item nesta lista na posição da duração.
 const cards = en ? [
   {
+    duracao: 1,
+    title: "Rio's most famous sights in 1 day",
+    desc: 'Only one day in Rio? The classic postcard route in an order that flows, with map, times, transport and a night out to finish.',
+    days: [
+      'Day 1 — Christ > Copacabana > Ipanema > Arpoador > night out',
+    ],
+    pills: ['1 day', 'Classic sights', 'Moderate pace', 'Map included'],
+    cta: 'Open the 1-day itinerary',
+    href: '/en/itineraries/1-day-in-rio/',
+    img: '/roteiros/capa-roteiro-1-dia.jpg?v=texto-meio1',
+    alt: 'Mosaic with Christ the Redeemer, Copacabana, Ipanema and Arpoador',
+  },
+  {
     duracao: 2,
     title: 'Weekend in Rio de Janeiro: 2-day itinerary',
     desc: 'The most famous sights in one weekend, without crossing the city: Christ, Lagoon, Ipanema and Arpoador on Saturday; Urca, Praia Vermelha, Sugarloaf and Mureta on Sunday.',
@@ -39,6 +52,19 @@ const cards = en ? [
     alt: 'Mosaic with Christ the Redeemer, Sugarloaf, Selarón Steps and Confeitaria Colombo',
   },
 ] : [
+  {
+    duracao: 1,
+    title: 'Pontos turísticos mais famosos do Rio em 1 dia',
+    desc: 'Só um dia no Rio? O roteiro clássico dos cartões-postais numa ordem que flui, com mapa, horários, deslocamentos e noite para fechar.',
+    days: [
+      'Dia 1 — Cristo > Copacabana > Ipanema > Arpoador > noite',
+    ],
+    pills: ['1 dia', 'Cartões-postais', 'Ritmo moderado', 'Com mapa'],
+    cta: 'Abrir o roteiro de 1 dia',
+    href: '/roteiros/1-dia-no-rio/',
+    img: '/roteiros/capa-roteiro-1-dia.jpg?v=texto-meio1',
+    alt: 'Mosaico com Cristo Redentor, Copacabana, Ipanema e Arpoador',
+  },
   {
     duracao: 2,
     title: 'Fim de semana no Rio de Janeiro: roteiro de 2 dias',
@@ -71,18 +97,18 @@ const cards = en ? [
 ];
 const T = en ? {
   title: 'Rio itineraries: ready-made routes by day | Dicas Rio',
-  desc: 'Ready-made Rio de Janeiro itineraries with maps, times, transport and a guide for every stop — a weekend in 2 days or 3 days for first-time visitors.',
+  desc: 'Ready-made Rio de Janeiro itineraries with maps, times, transport and a guide for every stop — 1 day with the most famous sights, a weekend in 2 days or 3 days for first-time visitors.',
   section: 'Itineraries',
   h1: 'The best itineraries to enjoy Rio de Janeiro',
   intro: 'Guides tell you what each place is; itineraries show how to put them together in a day that works — short hops, the right time for each viewpoint, lunch in the route and a finish after dark. Pick by how much time you have: shortest first.',
-  search: 'Search itineraries…', counter: 'itineraries · shortest first', searchLabel: 'Search itineraries', noResults: 'No itinerary found for that search.', soon: 'New itineraries will join this page as they are published — 1 day, 5 days and themed routes are on the way.',
+  search: 'Search itineraries…', counter: 'itineraries · shortest first', searchLabel: 'Search itineraries', noResults: 'No itinerary found for that search.', soon: 'New itineraries will join this page as they are published — 5 days and themed routes are on the way.',
 } : {
   title: 'Roteiros no Rio de Janeiro: rotas prontas por dia | Dicas Rio',
-  desc: 'Roteiros prontos no Rio de Janeiro com mapa, horários, deslocamentos e guia de cada parada — fim de semana em 2 dias ou 3 dias para quem vem pela primeira vez.',
+  desc: 'Roteiros prontos no Rio de Janeiro com mapa, horários, deslocamentos e guia de cada parada — 1 dia com os pontos mais famosos, fim de semana em 2 dias ou 3 dias para quem vem pela primeira vez.',
   section: 'Roteiros',
   h1: 'Os melhores roteiros para aproveitar o Rio de Janeiro',
   intro: 'Os guias dizem o que é cada lugar; os roteiros mostram como juntar tudo num dia que funciona — distâncias curtas, o horário certo de cada mirante, almoço dentro da rota e fechamento à noite. Escolha pelo tempo que você tem: do mais curto ao mais longo.',
-  search: 'Buscar roteiro…', counter: 'roteiros · do mais curto ao mais longo', searchLabel: 'Buscar roteiro', noResults: 'Nenhum roteiro encontrado para essa busca.', soon: 'Novos roteiros entram nesta página conforme forem publicados — 1 dia, 5 dias e roteiros por tema estão a caminho.',
+  search: 'Buscar roteiro…', counter: 'roteiros · do mais curto ao mais longo', searchLabel: 'Buscar roteiro', noResults: 'Nenhum roteiro encontrado para essa busca.', soon: 'Novos roteiros entram nesta página conforme forem publicados — 5 dias e roteiros por tema estão a caminho.',
 };
 const schema = {
   '@context': 'https://schema.org',
