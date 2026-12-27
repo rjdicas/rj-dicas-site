@@ -275,8 +275,8 @@ const schema = [
             )}
             {d.paradas.map((parada, pi) => (
               <a href={slugDe(parada) ? g(slugDe(parada)) : `#dia-${di + 1}`} aria-label={`${T.seeGuide}: ${parada.n}`} title={parada.n}
-                class={`absolute flex items-center gap-1 rounded-full border-2 border-white py-0.5 text-xs font-extrabold text-white shadow-md ${(parada as any).lado === 'esq' || parada.x > 62 ? 'flex-row-reverse pl-2 pr-0.5' : 'pl-0.5 pr-2'}`}
-                style={`left:${parada.x}%;top:${parada.y}%;background:${d.cor};transform:translate(${(parada as any).lado === 'esq' || parada.x > 62 ? 'calc(-100% + 16px)' : '-16px'},-50%)`}><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/25">{pi + 1}</span><span class={di === 2 ? "hidden" : "hidden md:inline"}>{parada.n}</span></a>
+                class="absolute flex h-8 w-8 items-center justify-center rounded-full border-2 border-white text-sm font-extrabold text-white shadow-md transition hover:scale-125 focus:scale-125"
+                style={`left:${parada.x}%;top:${parada.y}%;background:${d.cor};transform:translate(-50%,-50%)`}>{pi + 1}<span class="sr-only">{parada.n}</span></a>
             ))}
           </div>
           <figcaption class="p-4 text-sm text-slate-700"><strong class="text-blue-950">{T.mapTitle} — {T.day} {di + 1}.</strong> {T.mapHint}
