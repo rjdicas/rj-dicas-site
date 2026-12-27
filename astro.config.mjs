@@ -129,7 +129,10 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes('/admin') &&
-        !page.includes('/publicar'),
+        !page.includes('/publicar') &&
+        !page.includes('/roteiros/5-dias-no-rio') &&
+        !page.includes('/en/itineraries/5-days-in-rio') &&
+        !page.includes('/es/itinerarios/5-dias-en-rio'),
       // Data de atualização de cada guia no sitemap (lastmod).
       serialize(item) {
         const caminho = new URL(item.url).pathname;
