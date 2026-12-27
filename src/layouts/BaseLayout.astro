@@ -118,9 +118,9 @@ const rotulosWhatsapp: Record<Lang, string> = {
 };
 const rotuloWhatsapp = rotulosWhatsapp[lang];
 const prefixoLang = lang === 'pt' ? '' : `/${lang}`;
-// Roteiros existem só em PT/EN por enquanto: o link do menu só
-// aparece nesses idiomas, para não mandar ninguém a um 404.
-const hrefRoteiros = lang === 'pt' ? '/roteiros/' : lang === 'en' ? '/en/itineraries/' : null;
+// Roteiros existem em PT/EN/ES: o link do menu só aparece
+// nesses idiomas, para não mandar ninguém a um 404.
+const hrefRoteiros = lang === 'pt' ? '/roteiros/' : lang === 'en' ? '/en/itineraries/' : lang === 'es' ? '/es/itinerarios/' : null;
 
 const rotulosCookies: Record<Lang, { texto: string; saibaMais: string; recusar: string; aceitar: string }> = {
   pt: { texto: 'Usamos cookies do Google Analytics para saber quais guias são mais lidos e melhorar o site. São dados agregados, que não identificam você.', saibaMais: 'Saiba mais', recusar: 'Recusar', aceitar: 'Aceitar' },
