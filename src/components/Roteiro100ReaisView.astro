@@ -176,7 +176,7 @@ const schema = [
       <button type="button" id="copy-link" class="rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white">{T.copy}</button>
       <button type="button" onclick="window.print()" class="rounded-full border border-blue-950 px-4 py-2 text-sm font-extrabold text-blue-950">{T.print}</button>
     </div>
-    <section class="mt-6 grid items-start gap-6 lg:grid-cols-3">
+    <section class="mt-6 grid items-start gap-6 lg:grid-cols-3 lg:items-stretch">
       <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-sky-50 lg:col-span-2">
         <div class="relative">
           <img src="/roteiros/mapa-100-reais-geral.webp?v=ordem-logica1" sizes="(max-width: 1023px) 100vw, 66vw" width="1420" height="799" loading="eager" fetchpriority="high"
@@ -198,10 +198,9 @@ const schema = [
           <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener" class="mt-2 inline-block text-xs text-slate-500">© OpenStreetMap contributors, Map Data Legal Notices</a>
         </figcaption>
       </figure>
-      <div class="flex flex-col gap-6 lg:col-start-3 lg:row-span-2 lg:row-start-1">
-      <aside class="rounded-3xl border border-amber-300 bg-amber-50 p-5 text-slate-900">
+      <aside class="flex flex-col rounded-3xl border border-amber-300 bg-amber-50 p-5 text-slate-900 lg:col-start-3 lg:row-start-1">
         <h2 class="text-lg font-extrabold text-blue-950">{T.summary}</h2>
-        <dl class="mt-3 grid gap-4 text-sm sm:grid-cols-2 lg:grid-cols-1">
+        <dl class="mt-3 grid gap-4 text-sm sm:grid-cols-2 lg:flex lg:flex-1 lg:flex-col lg:justify-between">
           <div><dt class="font-bold text-blue-950">{T.duration}</dt><dd>{T.durationV}</dd></div>
           <div><dt class="font-bold text-blue-950">{T.base}</dt><dd>{T.baseV}</dd></div>
           <div><dt class="font-bold text-blue-950">{T.pace}</dt><dd>{T.paceV}</dd></div>
@@ -209,13 +208,12 @@ const schema = [
           <div><dt class="font-bold text-blue-950">{T.cost}</dt><dd>{T.costV}</dd></div>
         </dl>
       </aside>
-      <section class="rounded-3xl border border-blue-200 bg-blue-50 p-5">
+      <section class="rounded-3xl border border-blue-200 bg-blue-50 p-5 lg:col-start-3 lg:row-start-2">
         <h2 class="text-xl font-extrabold text-blue-950">{T.stayTitle}</h2>
         <p class="mt-2 text-slate-900">{T.stayText}</p>
         <a href={g('onde-ficar-no-rio-de-janeiro')} aria-label={T.stayLink} class="mt-3 inline-block rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950">{T.stayLink} →</a>
       </section>
-      </div>
-    <section class="rounded-3xl border border-amber-200 bg-amber-50 p-5 lg:col-span-2">
+    <section class="rounded-3xl border border-amber-200 bg-amber-50 p-5 lg:col-span-2 lg:row-start-2">
       <h2 class="text-xl font-extrabold text-blue-950">{T.whyTitle}</h2>
       <p class="mt-2 leading-relaxed text-slate-900">{T.why}</p>
     </section>
