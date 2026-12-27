@@ -2,13 +2,55 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from './Breadcrumb.astro';
 
-interface Props { lang: 'pt' | 'en' }
+interface Props { lang: 'pt' | 'en' | 'es' }
 const { lang } = Astro.props;
 const en = lang === 'en';
-const alt = { pt: '/roteiros/', en: '/en/itineraries/' };
+const es = lang === 'es';
+const alt = { pt: '/roteiros/', en: '/en/itineraries/', es: '/es/itinerarios/' };
 // Roteiros ordenados por duração (do mais curto ao mais longo).
 // Para adicionar um novo roteiro, basta incluir um item nesta lista na posição da duração.
-const cards = en ? [
+const cards = es ? [
+  {
+    duracao: 1,
+    title: 'Los lugares turísticos más famosos de Río en 1 día',
+    desc: '¿Solo un día en Río? La ruta clásica de las postales en un orden que fluye, con mapa, horarios, desplazamientos y noche para cerrar.',
+    days: ['Día 1 — Cristo > Copacabana > Ipanema > Arpoador > noche'],
+    pills: ['1 día', 'Postales clásicas', 'Ritmo moderado', 'Con mapa'],
+    cta: 'Abrir el itinerario de 1 día',
+    href: '/es/itinerarios/1-dia-en-rio/',
+    img: '/roteiros/capa-roteiro-1-dia.jpg?v=texto-meio1',
+    alt: 'Mosaico con el Cristo Redentor, Copacabana, Ipanema y Arpoador',
+  },
+  {
+    duracao: 2,
+    title: 'Fin de semana en Río de Janeiro: itinerario de 2 días',
+    desc: 'Los lugares más famosos en un solo fin de semana, sin cruzar la ciudad: Cristo, Lagoa, Ipanema y Arpoador el sábado; Urca, Praia Vermelha, Pan de Azúcar y Mureta el domingo.',
+    days: [
+      'Día 1 — Cristo > Lagoa > Ipanema > Arpoador > noche en Copacabana',
+      'Día 2 — Pista de la Urca > Praia Vermelha > Pan de Azúcar > Mureta > noche',
+    ],
+    pills: ['2 días', 'Fin de semana', 'Ritmo moderado', 'Con mapa'],
+    cta: 'Abrir el itinerario de fin de semana',
+    href: '/es/itinerarios/fin-de-semana-en-rio/',
+    img: '/roteiros/capa-roteiro-fim-de-semana.jpg?v=texto-meio1',
+    alt: 'Mosaico con el Cristo Redentor, Arpoador, el Pan de Azúcar y la Mureta da Urca',
+  },
+  {
+    duracao: 3,
+    title: 'Itinerario de 3 días en Río de Janeiro (primera vez)',
+    desc: 'Los clásicos sin prisa, una zona por vez, con mapa, desplazamientos entre paradas, plan B de lluvia y lista de control guardada en tu dispositivo.',
+    days: [
+      'Día 1 — Cristo, Lagoa, Ipanema y Arpoador al atardecer',
+      'Día 2 — Pista Cláudio Coutinho, Praia Vermelha, Pan de Azúcar y Mureta da Urca',
+      'Día 3 — Real Gabinete, Colombo, Cinelândia, Escalera Selarón y Santa Teresa',
+    ],
+    pills: ['3 días', 'Primera vez', 'Ritmo tranquilo', 'Con mapa'],
+    cta: 'Abrir el itinerario de 3 días',
+    href: '/es/itinerarios/3-dias-en-rio-primera-vez/',
+    img: '/roteiros/capa-roteiro-3-dias.jpg?v=texto-meio1',
+    alt: 'Mosaico con el Cristo Redentor, el Pan de Azúcar, la Escalera Selarón y la Confeitaria Colombo',
+  },
+] : en ? [
   {
     duracao: 1,
     title: "Rio's most famous sights in 1 day",
@@ -95,7 +137,14 @@ const cards = en ? [
     alt: 'Mosaico com Cristo Redentor, Pão de Açúcar, Escadaria Selarón e Confeitaria Colombo',
   },
 ];
-const T = en ? {
+const T = es ? {
+  title: 'Itinerarios en Río de Janeiro: rutas listas por día | Dicas Rio',
+  desc: 'Itinerarios listos en Río de Janeiro con mapa, horarios, desplazamientos y guía de cada parada — 1 día con los lugares más famosos, fin de semana en 2 días o 3 días para la primera vez.',
+  section: 'Itinerarios',
+  h1: 'Los mejores itinerarios para disfrutar Río de Janeiro',
+  intro: 'Las guías dicen qué es cada lugar; los itinerarios muestran cómo juntar todo en un día que funciona — distancias cortas, la hora justa de cada mirador, almuerzo dentro de la ruta y cierre de noche. Elige según el tiempo que tengas: del más corto al más largo.',
+  search: 'Buscar itinerario…', counter: 'itinerarios · del más corto al más largo', searchLabel: 'Buscar itinerario', noResults: 'Ningún itinerario encontrado para esa búsqueda.', soon: 'Nuevos itinerarios entrarán en esta página a medida que se publiquen — 5 días e itinerarios por tema están en camino.',
+} : en ? {
   title: 'Rio itineraries: ready-made routes by day | Dicas Rio',
   desc: 'Ready-made Rio de Janeiro itineraries with maps, times, transport and a guide for every stop — 1 day with the most famous sights, a weekend in 2 days or 3 days for first-time visitors.',
   section: 'Itineraries',
