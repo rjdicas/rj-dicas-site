@@ -13,7 +13,7 @@ const T = es ? {
   title: 'Itinerario de 5 días en Río de Janeiro (primera vez) + mapa',
   desc: 'Itinerario de 5 días en Río sin prisa: Cristo, Pan de Azúcar, Centro histórico, Jardín Botánico, Leblon, Maracaná y Feira de São Cristóvão, con mapa.',
   home: 'Inicio', section: 'Itinerarios', crumb: '5 días en Río',
-  pills: ['Piloto — no publicado', 'Itinerario', 'Primera vez', '5 días', 'Ritmo tranquilo'],
+  pills: ['Itinerario', 'Primera vez', '5 días', 'Ritmo tranquilo'],
   h1: 'Itinerario de 5 días en Río de Janeiro para tu primera vez',
   sub: '¿Vas a pasar 5 días en Río por primera vez y quieres conocer los lugares más famosos sin convertir el viaje en una carrera? Este itinerario ordena el Cristo, la Lagoa, Ipanema, Arpoador, el Pan de Azúcar, Urca, Cinelândia, Selarón, Santa Teresa, el Jardín Botánico, el Parque Lage, Leblon, el Maracaná, la Quinta da Boa Vista y la Feira de São Cristóvão en un recorrido que fluye: cada día en una zona, el atardecer en el lugar indicado y una noche de verdad para cerrar, con mapa, horarios, traslados y qué reservar antes. El orden ideal va de miércoles a domingo, para casar con los días de funcionamiento de cada lugar.',
   whyTitle: '¿Por qué seguir este itinerario?', why: 'Porque reunimos los grandes íconos de Río intercalados con planes bien cariocas: un paseo por la Lagoa, playa sin prisa, atardecer con la gente, un día en el centro histórico, una mañana verde en el Jardín Botánico, el Maracaná y la fiesta nordestina de la Feira de São Cristóvão, con una noche para cerrar cada jornada, para que conozcas lo mejor de Río a tu ritmo, sin convertir el viaje en una carrera. El secreto está en el orden: miradores por la mañana, antes de las nubes y las filas; cada día en una zona, con traslados cortos; almuerzo donde ya estás. Además, te indicamos qué reservar antes, cómo moverte entre paradas y qué cambiar si llueve.',
@@ -26,7 +26,7 @@ const T = es ? {
   title: '5 days in Rio: first-time itinerary + map',
   desc: 'A relaxed 5-day Rio itinerary: Christ, Sugarloaf, historic centre, Botanical Garden, Leblon, Maracanã and São Cristóvão Fair, with map and transport.',
   home: 'Home', section: 'Itineraries', crumb: '5 days in Rio',
-  pills: ['Pilot — not published', 'Itinerary', 'First time', '5 days', 'Easy pace'],
+  pills: ['Itinerary', 'First time', '5 days', 'Easy pace'],
   h1: '5 days in Rio de Janeiro for first-time visitors',
   sub: 'Spending 5 days in Rio for the first time and want the most famous sights without turning the trip into a race? This itinerary puts Christ, the Lagoon, Ipanema, Arpoador, Sugarloaf, Urca, Cinelândia, Selarón, Santa Teresa, the Botanical Garden, Parque Lage, Leblon, Maracanã, Quinta da Boa Vista and the São Cristóvão Fair in an order that flows — each day in one area, sunset in the right place and a proper night out to finish, with map, times, transport and what to book ahead. The ideal order runs Wednesday to Sunday, matching each place’s opening days.',
   whyTitle: 'Why follow this itinerary?', why: 'Because we brought together Rio’s biggest sights and alternated them with genuinely local, easygoing stops — a lagoon stroll, beach time, sunset with the crowd, a historic-centre day, a green morning in the Botanical Garden, Maracanã and the northeastern party of the São Cristóvão Fair, with nights out — so you see the best of Rio in the time you have, without turning the trip into a race. The order is the secret: viewpoints in the morning, before clouds and queues; each day in one area with short hops; lunch where you already are. You also get what to book ahead, how to move between stops and what to swap if it rains.',
@@ -39,7 +39,7 @@ const T = es ? {
   title: 'Roteiro de 5 dias no Rio de Janeiro (primeira vez) + mapa',
   desc: 'Roteiro de 5 dias no Rio sem correria: Cristo, Pão de Açúcar, Centro histórico, Jardim Botânico, Leblon, Maracanã e Feira de São Cristóvão, com mapa.',
   home: 'Início', section: 'Roteiros', crumb: '5 dias no Rio',
-  pills: ['Piloto — não publicado', 'Roteiro', 'Primeira vez', '5 dias', 'Ritmo tranquilo'],
+  pills: ['Roteiro', 'Primeira vez', '5 dias', 'Ritmo tranquilo'],
   h1: 'Roteiro de 5 dias no Rio de Janeiro para primeira vez',
   sub: 'Vai passar 5 dias no Rio pela primeira vez e quer conhecer os pontos turísticos mais bombados sem transformar a viagem numa corrida? Este roteiro coloca Cristo, Lagoa, Ipanema, Arpoador, Pão de Açúcar, Urca, Cinelândia, Selarón, Santa Teresa, Jardim Botânico, Parque Lage, Leblon, Maracanã, Quinta da Boa Vista e Feira de São Cristóvão numa ordem que flui — cada dia numa região, pôr do sol no lugar certo e uma noite de verdade para fechar, com mapa, horários, deslocamentos e o que reservar antes. A ordem ideal vai de quarta a domingo, para casar com os dias de funcionamento de cada lugar.',
   whyTitle: 'Por que seguir este roteiro?', why: 'Porque reunimos os maiores pontos turísticos do Rio intercalados com rolés bem cariocas — volta na Lagoa, praia sem pressa, pôr do sol com a galera, um dia de Centro histórico, uma manhã verde no Jardim Botânico, o Maracanã e a festa nordestina da Feira de São Cristóvão, com noite para fechar cada dia — para você conhecer o melhor do Rio no seu tempo, sem transformar a viagem numa corrida. O segredo está na ordem: mirantes pela manhã, antes da nuvem e da fila; cada dia numa região, com deslocamentos curtos; almoço onde você já está. E ainda indicamos o que reservar antes, como se deslocar entre as paradas e o que trocar se chover.',
@@ -263,7 +263,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
-<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} semFaixa image="/roteiros/og-roteiro-5-dias.jpg" ogType="article" noindex articlePublishedTime="2026-12-27T00:00:00-03:00" articleModifiedTime="2026-12-27T00:00:00-03:00">
+<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} semFaixa image="/roteiros/og-roteiro-5-dias.jpg" ogType="article" articlePublishedTime="2026-12-27T00:00:00-03:00" articleModifiedTime="2026-12-27T00:00:00-03:00">
   <article class="mx-auto w-full max-w-6xl px-4 pb-16">
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <Breadcrumb lang={lang} meio={T.section} meioHref={es ? '/es/itinerarios/' : en ? '/en/itineraries/' : '/roteiros/'} atual={T.crumb} />
