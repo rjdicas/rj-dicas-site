@@ -279,7 +279,7 @@ const schema = [
     <section class="mt-6 grid items-start gap-6 lg:grid-cols-3 lg:items-stretch">
       <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-sky-50 lg:col-span-2">
         <div class="relative">
-          <img src="/roteiros/mapa-5-dias-geral-1600.webp?v=zoom-geral1" srcset="/roteiros/mapa-5-dias-geral-800.webp?v=zoom-geral1 800w, /roteiros/mapa-5-dias-geral-1600.webp?v=zoom-geral1 1600w, /roteiros/mapa-5-dias-geral.webp?v=zoom-geral1 2400w" sizes="(max-width: 1023px) 100vw, 66vw" width="1200" height="675" loading="eager" fetchpriority="high"
+          <img src="/roteiros/mapa-5-dias-geral-1600.webp?v=zoom-geral2" srcset="/roteiros/mapa-5-dias-geral-800.webp?v=zoom-geral2 800w, /roteiros/mapa-5-dias-geral-1600.webp?v=zoom-geral2 1600w, /roteiros/mapa-5-dias-geral.webp?v=zoom-geral2 2400w" sizes="(max-width: 1023px) 100vw, 66vw" width="1200" height="675" loading="eager" fetchpriority="high"
             alt={`${T.overviewTitle}: ${dias.map((d, i) => `${T.day} ${i + 1} ${d.paradas.map((p) => p.n).join(' → ')}`).join('; ')}`}
             class="aspect-video w-full object-cover" />
           {dias.map((d, di) => d.paradas.map((parada, pi) => (
