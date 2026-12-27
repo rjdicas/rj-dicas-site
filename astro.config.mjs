@@ -129,11 +129,7 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes('/admin') &&
-        !page.includes('/publicar') &&
-        // Piloto em revisão (noindex): fora do sitemap até o Leko aprovar.
-        !page.includes('100-reais-para-2') &&
-        !page.includes('100-reais-for-2') &&
-        !page.includes('100-reales-para-2'),
+        !page.includes('/publicar'),
       // Data de atualização de cada guia no sitemap (lastmod).
       serialize(item) {
         const caminho = new URL(item.url).pathname;
