@@ -260,15 +260,6 @@ const schema = [
                   </span>
                 ) : null}
               </li>
-              {d.legs[pi] && (
-                <li class="grid gap-3 rounded-3xl bg-slate-50 p-4 text-sm md:grid-cols-2">
-                  <p class="font-bold text-blue-950 md:col-span-2">{T.from}: {d.legs[pi].from} → {d.paradas[pi + 1].n}</p>
-                  {mostraTransporte(d.legs[pi]) && d.legs[pi].car && <div class="rounded-2xl bg-white p-3"><strong>🚗 {T.car}:</strong> {d.legs[pi].car} · {en ? 'dynamic price, check the app' : 'preço dinâmico, confira no app'}</div>}
-                  {mostraTransporte(d.legs[pi]) && !['a pé','walk','não precisa','no need'].includes(d.legs[pi].pub) && <div class="rounded-2xl bg-white p-3"><strong>🚇 {T.pub}:</strong> {d.legs[pi].pub} · {d.legs[pi].tarifa} <span class="text-slate-500">({T.fareNote})</span></div>}
-                  {d.legs[pi].walk && <div class="rounded-2xl bg-white p-3"><strong>🚶 {T.walk}:</strong> {d.legs[pi].walk}</div>}
-                  <p class="md:col-span-2"><strong>{T.tip}:</strong> {d.legs[pi].tip} <a href={legMapsUrl(di, pi)} target="_blank" rel="noopener" class="ml-2 font-bold text-blue-900 underline">🗺️ {T.routeMaps} →</a></p>
-                </li>
-              )}
               {pi === almocoAposParada[di] && (
                 <li class="rounded-3xl border border-amber-200 bg-amber-50 p-5">
                   <div class="flex flex-wrap items-baseline gap-3">
@@ -282,6 +273,15 @@ const schema = [
                       <li class="text-slate-700"><a href={r.url} target="_blank" rel="noopener" class="font-bold text-blue-900 underline">{r.n}</a> — {r.tipo}.</li>
                     ))}
                   </ul>
+                </li>
+              )}
+              {d.legs[pi] && (
+                <li class="grid gap-3 rounded-3xl bg-slate-50 p-4 text-sm md:grid-cols-2">
+                  <p class="font-bold text-blue-950 md:col-span-2">{T.from}: {d.legs[pi].from} → {d.paradas[pi + 1].n}</p>
+                  {mostraTransporte(d.legs[pi]) && d.legs[pi].car && <div class="rounded-2xl bg-white p-3"><strong>🚗 {T.car}:</strong> {d.legs[pi].car} · {en ? 'dynamic price, check the app' : 'preço dinâmico, confira no app'}</div>}
+                  {mostraTransporte(d.legs[pi]) && !['a pé','walk','não precisa','no need'].includes(d.legs[pi].pub) && <div class="rounded-2xl bg-white p-3"><strong>🚇 {T.pub}:</strong> {d.legs[pi].pub} · {d.legs[pi].tarifa} <span class="text-slate-500">({T.fareNote})</span></div>}
+                  {d.legs[pi].walk && <div class="rounded-2xl bg-white p-3"><strong>🚶 {T.walk}:</strong> {d.legs[pi].walk}</div>}
+                  <p class="md:col-span-2"><strong>{T.tip}:</strong> {d.legs[pi].tip} <a href={legMapsUrl(di, pi)} target="_blank" rel="noopener" class="ml-2 font-bold text-blue-900 underline">🗺️ {T.routeMaps} →</a></p>
                 </li>
               )}
             </Fragment>
