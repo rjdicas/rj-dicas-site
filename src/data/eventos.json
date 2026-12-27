@@ -1178,48 +1178,6 @@
       }
     },
     {
-      "nome": "Pink Flamingo Verão 2027 com Aretuza Lovi",
-      "data": "2026-12-28",
-      "hora": "21h",
-      "local": "Novo Pink Flamingo, Rua Raul Pompéia, 102, Copacabana",
-      "preco": "Preço não confirmado",
-      "descricao": "Aretuza Lovi comanda a noite de segunda da temporada de verão do Pink Flamingo, em Copacabana. Confirme ingresso e lote no canal oficial da casa.",
-      "link": "",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Pink Flamingo Verão 2027 with Aretuza Lovi",
-          "preco": "Price not confirmed",
-          "descricao": "Aretuza Lovi headlines the Monday night of Pink Flamingo's summer season in Copacabana. Check tickets via the venue's official channels."
-        },
-        "es": {
-          "nome": "Pink Flamingo Verão 2027 con Aretuza Lovi",
-          "preco": "Precio no confirmado",
-          "descricao": "Aretuza Lovi comanda la noche del lunes de la temporada de verano del Pink Flamingo, en Copacabana. Confirmá entradas por el canal oficial."
-        },
-        "fr": {
-          "nome": "Pink Flamingo Verão 2027 avec Aretuza Lovi",
-          "preco": "Prix non confirmé",
-          "descricao": "Aretuza Lovi anime la soirée du lundi de la saison d'été du Pink Flamingo, à Copacabana. Billets via les canaux officiels."
-        },
-        "ja": {
-          "nome": "Aretuza Lovi出演Pink Flamingo Verão 2027",
-          "preco": "料金未確認",
-          "descricao": "CopacabanaのPink Flamingo夏シーズン、月曜の夜はAretuza Loviが登場。公式でチケット確認を。"
-        },
-        "zh": {
-          "nome": "Pink Flamingo Verão 2027——Aretuza Lovi",
-          "preco": "价格未确认",
-          "descricao": "Aretuza Lovi领衔Copacabana Pink Flamingo夏季季周一之夜。请通过官方渠道确认门票。"
-        }
-      }
-    },
-    {
       "nome": "UNDR Rio — estreia da label na Marina da Glória (Cat Dealers)",
       "data": "2026-12-28",
       "hora": "a partir das 21h",
@@ -1598,48 +1556,6 @@
       }
     },
     {
-      "nome": "Treta — Pré-Réveillon com Grag Queen no Pink Flamingo",
-      "data": "2026-12-30",
-      "hora": "21h às 6h",
-      "local": "Pink Flamingo, Rua Raul Pompéia, 102, Copacabana",
-      "preco": "Preço não confirmado",
-      "descricao": "Festa Treta de pré-Réveillon no Pink Flamingo, em Copacabana, apresentada por Thi Araujo com show de Grag Queen, das 21h às 6h. Entradas à venda no Sympla; preço não confirmado.",
-      "link": "https://hype.waaz.com.br/evento/pink-flamingo-treta-festa-pre-reveillon-com-grag-queen-30-de-rio-de-janeiro-2026-12-31",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Treta — Pre-New Year’s Eve with Grag Queen at Pink Flamingo",
-          "preco": "Price not confirmed",
-          "descricao": "Treta pre-New Year’s Eve party at Pink Flamingo in Copacabana, hosted by Thi Araujo with a show by Grag Queen, 9pm to 6am. Tickets on Sympla; price not confirmed."
-        },
-        "es": {
-          "nome": "Treta — Pre-Año Nuevo con Grag Queen en Pink Flamingo",
-          "preco": "Precio no confirmado",
-          "descricao": "Fiesta Treta de pre-Año Nuevo en Pink Flamingo, Copacabana, presentada por Thi Araujo con show de Grag Queen, de 21h a 6h. Entradas en Sympla; precio no confirmado."
-        },
-        "fr": {
-          "nome": "Treta — Pré-Réveillon avec Grag Queen au Pink Flamingo",
-          "preco": "Prix non confirmé",
-          "descricao": "Fête Treta de pré-Réveillon au Pink Flamingo, Copacabana, présentée par Thi Araujo avec un show de Grag Queen, de 21h à 6h. Billets sur Sympla ; prix non confirmé."
-        },
-        "ja": {
-          "nome": "Treta — Pink FlamingoでGrag Queenとプレ年越し",
-          "preco": "価格未確認",
-          "descricao": "CopacabanaのPink Flamingoで21時から6時まで、Thi Araujo司会、Grag Queen出演のプレ年越しパーティーTreta。チケットはSympla、価格未確認。"
-        },
-        "zh": {
-          "nome": "Treta — Pink Flamingo与Grag Queen的跨年前夜派对",
-          "preco": "价格未确认",
-          "descricao": "Copacabana的Pink Flamingo举行Treta跨年前夜派对，Thi Araujo主持，Grag Queen演出，21时至6时。门票在Sympla，价格未确认。"
-        }
-      }
-    },
-    {
       "nome": "Alok — Rave The World no Museu do Amanhã",
       "data": "2026-12-30",
       "hora": "21h às 7h",
@@ -1860,9 +1776,9 @@
       "gratis": true,
       "acessivel": false,
       "criancas": false,
-      "guia": "",
+      "guia": "reveillon-de-copacabana",
       "destaque": false,
-      "manual": false,
+      "manual": true,
       "traducoes": {
         "en": {
           "nome": "Rio New Year's Eve 2027 in Copacabana — Djavan, Simone Mendes, Pedro Sampaio and more",
