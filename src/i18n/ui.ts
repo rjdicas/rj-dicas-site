@@ -32,7 +32,7 @@ export function getLocalizedPath(pathname: string, targetLang: Lang): string {
 
 export const UI: Record<Lang, any> = {
   pt: {
-    siteDescription: 'Guia prático do que fazer no Rio de Janeiro: roteiros, passeios gratuitos e dicas por bairro.',
+    siteDescription: 'Descubra o que fazer no Rio de Janeiro com guias práticos e atualizados: roteiros, praias, passeios gratuitos, eventos, preços, horários e dicas por bairro.',
     siteTagline: 'O seu guia prático do Rio de Janeiro',
     navHome: 'Início',
     navPartnerships: 'Parcerias',
@@ -102,7 +102,7 @@ export const UI: Record<Lang, any> = {
     },
   },
   en: {
-    siteDescription: 'Practical travel guide to Rio de Janeiro: itineraries, free attractions, and neighborhood tips.',
+    siteDescription: 'Discover what to do in Rio de Janeiro with practical, updated guides: itineraries, beaches, free attractions, events, prices, opening hours and local tips.',
     siteTagline: 'Your practical guide to Rio de Janeiro',
     navHome: 'Home',
     navPartnerships: 'Partnerships',
@@ -172,7 +172,7 @@ export const UI: Record<Lang, any> = {
     },
   },
   es: {
-    siteDescription: 'Guía práctica de qué hacer en Río de Janeiro: itinerarios, paseos gratuitos y consejos por barrio.',
+    siteDescription: 'Descubre qué hacer en Río de Janeiro con guías prácticas y actualizadas: itinerarios, playas, paseos gratuitos, eventos, precios, horarios y consejos locales.',
     siteTagline: 'Tu guía práctica de Río de Janeiro',
     navHome: 'Inicio',
     navPartnerships: 'Alianzas',
@@ -242,7 +242,7 @@ export const UI: Record<Lang, any> = {
     },
   },
   fr: {
-    siteDescription: 'Guide pratique de Rio de Janeiro : itinéraires, visites gratuites et conseils par quartier.',
+    siteDescription: 'Découvrez quoi faire à Rio de Janeiro avec des guides pratiques et à jour : itinéraires, plages, visites gratuites, événements, prix, horaires et conseils.',
     siteTagline: 'Votre guide pratique de Rio de Janeiro',
     navHome: 'Accueil',
     navPartnerships: 'Partenariats',
@@ -312,7 +312,7 @@ export const UI: Record<Lang, any> = {
     },
   },
   ja: {
-    siteDescription: 'リオデジャネイロ観光の実用ガイド：おすすめルート、無料スポット、エリア別の役立つ情報。',
+    siteDescription: 'リオデジャネイロ観光の実用ガイド。コパカバーナやキリスト像などの定番から無料スポット、イベント、料金、営業時間、エリア別の情報まで最新情報を紹介します。',
     siteTagline: 'リオデジャネイロ実用観光ガイド',
     navHome: 'ホーム',
     navPartnerships: 'パートナーシップ',
@@ -382,7 +382,7 @@ export const UI: Record<Lang, any> = {
     },
   },
   zh: {
-    siteDescription: '里约热内卢实用旅游指南：精选路线、免费景点及各街区游玩攻略。',
+    siteDescription: '里约热内卢实用旅游指南：从科帕卡巴纳海滩、基督像等经典景点，到免费景点、活动、门票价格、开放时间和各街区游玩攻略，最新信息一网打尽，助你轻松规划里约之旅。',
     siteTagline: '您的里约热内卢实用旅游指南',
     navHome: '首页',
     navPartnerships: '商务合作',
