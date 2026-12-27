@@ -89,6 +89,9 @@ const paginasDeListagem = new Set([
 const datasDosRoteiros = new Map([
   ['/roteiros/3-dias-no-rio-primeira-vez/', '2026-12-25T00:00:00.000Z'],
   ['/en/itineraries/3-days-in-rio-first-time/', '2026-12-25T00:00:00.000Z'],
+  ['/roteiros/5-dias-no-rio/', '2026-12-27T00:00:00.000Z'],
+  ['/en/itineraries/5-days-in-rio/', '2026-12-27T00:00:00.000Z'],
+  ['/es/itinerarios/5-dias-en-rio/', '2026-12-27T00:00:00.000Z'],
 ]);
 
 
@@ -129,10 +132,7 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !page.includes('/admin') &&
-        !page.includes('/publicar') &&
-        !page.includes('/roteiros/5-dias-no-rio') &&
-        !page.includes('/en/itineraries/5-days-in-rio') &&
-        !page.includes('/es/itinerarios/5-dias-en-rio'),
+        !page.includes('/publicar'),
       // Data de atualização de cada guia no sitemap (lastmod).
       serialize(item) {
         const caminho = new URL(item.url).pathname;
