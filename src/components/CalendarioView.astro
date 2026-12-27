@@ -4,10 +4,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import dados from '../data/eventos.json';
 import Breadcrumb from './Breadcrumb.astro';
+import slugsPorIdioma from '../data/slugs-por-idioma.json';
 
 interface Props { lang?: string }
 const { lang = 'pt' } = Astro.props;
 const prefixo = lang === 'pt' ? '' : `/${lang}`;
+
+// Eventos guardam o slug canônico (PT) do guia; guias com slug próprio
+// por idioma são resolvidos pelo mapa (mesmo padrão do Combine em
+// src/pages/[lang]/[slug].astro). Sem tradução no mapa, usa o slug PT.
+const mapaSlugs = slugsPorIdioma as Record<
+  string,
+  Partial<Record<string, string>>
+>;
+const linkGuia = (slug: string) =>
+  `${prefixo}/${mapaSlugs[slug]?.[lang] ?? slug}/`;
 
 const ROTULOS: Record<string, Record<string, string>> = {
   "pt": {
@@ -487,12 +498,12 @@ const schema = {
                 data-link={e.link || ''}
                 data-data={e.data}
                 data-hora={e.hora || ''}
-                data-guia={e.guia ? `${prefixo}/${e.guia}/` : ''}
+                data-guia={e.guia ? linkGuia(e.guia) : ''}
                 class="cursor-pointer text-sky-700 underline decoration-amber-400 decoration-2 underline-offset-2 transition hover:text-amber-700 hover:decoration-amber-500 focus-visible:text-amber-700 focus-visible:decoration-amber-500"
               >
                 {rotuloSaibaMais}
               </button>
-              {e.guia && <a href={`${prefixo}/${e.guia}/`} class="cursor-pointer text-sky-700 underline decoration-amber-400 decoration-2 underline-offset-2 transition hover:text-amber-700 hover:decoration-amber-500 focus-visible:text-amber-700 focus-visible:decoration-amber-500">{t.verGuia}</a>}
+              {e.guia && <a href={linkGuia(e.guia)} class="cursor-pointer text-sky-700 underline decoration-amber-400 decoration-2 underline-offset-2 transition hover:text-amber-700 hover:decoration-amber-500 focus-visible:text-amber-700 focus-visible:decoration-amber-500">{t.verGuia}</a>}
             </p>
           </article>
         ))}
