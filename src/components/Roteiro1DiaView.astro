@@ -227,22 +227,6 @@ const schema = [
         </div>
         {(d as any).nota && <p class="mt-3 rounded-2xl bg-amber-50 border border-amber-200 p-4 font-semibold text-slate-900">⚠️ {(d as any).nota}</p>}
         <div id={`dia-${di + 1}-conteudo`} data-dia-body>
-        <figure class="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-sky-50">
-          <div class="relative">
-            <img src={`/roteiros/mapa-1-dia-dia-${di + 1}.webp?v=sem-linhas1`} width="2000" height="1280" loading="lazy"
-              alt={`${T.mapTitle}: ${d.paradas.map((parada) => parada.n).join(' → ')}. ${T.mapHint}`}
-              class="w-full" />
-            {d.paradas.map((parada, pi) => (
-              <a href={slugDe(parada) ? g(slugDe(parada)) : `#dia-${di + 1}`} aria-label={`${T.seeGuide}: ${parada.n}`} title={parada.n}
-                class="absolute flex h-8 w-8 items-center justify-center rounded-full border-2 border-white text-sm font-extrabold text-white shadow-md transition hover:scale-125 focus:scale-125"
-                style={`left:${parada.x}%;top:${parada.y}%;background:${d.cor};transform:translate(-50%,-50%)`}>{pi + 1}<span class="sr-only">{parada.n}</span></a>
-            ))}
-          </div>
-          <figcaption class="p-4 text-sm text-slate-700"><strong class="text-blue-950">{T.mapTitle}.</strong> {T.mapHint}
-            <span class="mt-2 flex flex-wrap gap-x-4 gap-y-1">{d.paradas.map((parada, pi) => <a href={slugDe(parada) ? g(slugDe(parada)) : `#dia-${di + 1}`} aria-label={`${T.seeGuide}: ${parada.n}`} class="font-semibold text-blue-900 underline">{pi + 1}. {parada.n}</a>)}</span>
-            <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener" class="mt-2 inline-block text-xs text-slate-600">© OpenStreetMap contributors, Map Data Legal Notices</a>
-          </figcaption>
-        </figure>
         <a href={mapsUrl(di)} target="_blank" rel="noopener" class="mt-4 inline-block rounded-full bg-blue-950 px-4 py-2 text-sm font-extrabold text-white">🗺️ {T.maps}</a>
         <ol class="mt-4 space-y-4">
           {d.paradas.map((p, pi) => (
