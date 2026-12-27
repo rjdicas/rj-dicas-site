@@ -130,11 +130,11 @@ const dias = [
 ];
 // Posições (%) dos pinos no mapa geral, por dia/parada
 const mapaGeral = [
-  [{x:34.78,y:53.62},{x:34.27,y:62.67},{x:41.00,y:70.21},{x:44.53,y:70.42}],
-  [{x:59.82,y:54.67},{x:59.73,y:55.23},{x:64.20,y:52.65},{x:62.09,y:49.72}],
-  [{x:50.60,y:32.01},{x:51.73,y:31.59},{x:54.00,y:34.35},{x:53.78,y:33.55},{x:53.33,y:33.74},{x:51.89,y:36.55},{x:48.20,y:39.48}],
-  [{x:28.84,y:61.83},{x:33.82,y:58.02},{x:29.24,y:70.28},{x:25.84,y:71.59}],
-  [{x:24.36,y:35.07},{x:28.91,y:31.82},{x:25.04,y:31.39},{x:30.07,y:28.65}],
+  [{x:35.14,y:55.54},{x:34.34,y:69.68},{x:44.86,y:81.46},{x:50.37,y:81.79}],
+  [{x:74.26,y:57.18},{x:74.12,y:58.06},{x:81.11,y:54.02},{x:77.81,y:49.45}],
+  [{x:59.86,y:21.77},{x:61.62,y:21.12},{x:65.17,y:25.43},{x:64.83,y:24.18},{x:64.12,y:24.48},{x:61.87,y:28.87},{x:56.11,y:33.45}],
+  [{x:25.86,y:68.37},{x:33.64,y:62.42},{x:26.48,y:81.57},{x:21.17,y:83.62}],
+  [{x:18.86,y:26.56},{x:25.97,y:21.48},{x:19.92,y:20.81},{x:27.78,y:16.52}],
 ];
 const coords = [
   ['-22.95172224,-43.21092966','-22.97104578,-43.21188765','-22.98713251,-43.19937551','-22.98758115,-43.19284273'],
@@ -279,7 +279,7 @@ const schema = [
     <section class="mt-6 grid items-start gap-6 lg:grid-cols-3 lg:items-stretch">
       <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-sky-50 lg:col-span-2">
         <div class="relative">
-          <img src="/roteiros/mapa-5-dias-geral-1600.webp?v=roxo-dia4-1" srcset="/roteiros/mapa-roteiro-geral-800.webp?v=sem-linhas1 800w, /roteiros/mapa-5-dias-geral-1600.webp?v=roxo-dia4-1 1600w, /roteiros/mapa-roteiro-geral.webp?v=sem-linhas1 2400w" sizes="(max-width: 1023px) 100vw, 66vw" width="1200" height="675" loading="eager" fetchpriority="high"
+          <img src="/roteiros/mapa-5-dias-geral-1600.webp?v=zoom-geral1" srcset="/roteiros/mapa-5-dias-geral-800.webp?v=zoom-geral1 800w, /roteiros/mapa-5-dias-geral-1600.webp?v=zoom-geral1 1600w, /roteiros/mapa-5-dias-geral.webp?v=zoom-geral1 2400w" sizes="(max-width: 1023px) 100vw, 66vw" width="1200" height="675" loading="eager" fetchpriority="high"
             alt={`${T.overviewTitle}: ${dias.map((d, i) => `${T.day} ${i + 1} ${d.paradas.map((p) => p.n).join(' → ')}`).join('; ')}`}
             class="aspect-video w-full object-cover" />
           {dias.map((d, di) => d.paradas.map((parada, pi) => (
