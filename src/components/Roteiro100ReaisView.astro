@@ -232,7 +232,7 @@ const schema = [
 
     <div id="roteiro-dias" class="roteiro-dias" data-roteiro-dias>
     {dias.map((d, di) => (
-      <section id={`dia-${di + 1}`} data-dia-panel={di} data-open={di === 0 ? 'true' : 'false'} class="roteiro-dia mt-12 scroll-mt-44 lg:scroll-mt-32">
+      <section id={`dia-${di + 1}`} data-dia-panel={di} data-open={di === 0 ? 'true' : 'false'} class="roteiro-dia mt-6 scroll-mt-24">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="text-2xl font-extrabold" style={`color:${d.cor}`}>{d.titulo}</h2>
         </div>
@@ -351,15 +351,8 @@ const schema = [
       ol a[href^="/"]::after { content: " (dicasrio.com.br" attr(href) ")"; font-size: .8em; font-weight: normal; }
     }
     @media (max-width: 767px) {
-      .roteiro-dias {
-        display: flex; align-items: flex-start; gap: 1rem;
-        overflow-x: auto; overflow-y: hidden;
-        scroll-snap-type: x mandatory; scroll-behavior: smooth;
-        -webkit-overflow-scrolling: touch; scrollbar-width: none;
-        margin-inline: -1rem; padding-inline: 1rem; padding-bottom: .5rem;
-      }
-      .roteiro-dias::-webkit-scrollbar { display: none; }
-      .roteiro-dia { flex: 0 0 calc(100vw - 3rem); max-width: calc(100vw - 3rem); scroll-snap-align: start; scroll-snap-stop: always; margin-top: 2rem; }
+      .roteiro-dias { display: block; overflow: visible; }
+      .roteiro-dia { max-width: none; margin-top: 1.5rem; }
       .roteiro-dots { display: flex; justify-content: center; gap: .5rem; padding: .75rem 0 .25rem; }
       .roteiro-dot { width: .65rem; height: .65rem; border-radius: 999px; border: 2px solid var(--dot); background: transparent; padding: 0; cursor: pointer; transition: all .2s; }
       .roteiro-dot[aria-current="true"] { width: 1.75rem; background: var(--dot); }
