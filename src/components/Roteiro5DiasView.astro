@@ -143,7 +143,7 @@ const coords = [
   ['-22.96923392,-43.22191389','-22.961121,-43.21271309','-22.9872713,-43.22116474','-22.99006002,-43.22746669'],
   ['-22.91212837,-43.2302518','-22.9051926,-43.22178561','-22.904271,-43.228961','-22.89842216,-43.21967504'],
 ];
-const mapaDia = ['/roteiros/mapa-roteiro-dia-1.webp?v=sem-linhas1', '/roteiros/mapa-roteiro-dia-2.webp?v=sem-linhas1', '/roteiros/mapa-roteiro-dia-3.webp?v=sem-linhas1', '/roteiros/mapa-5-dias-dia-4.webp?v=1', '/roteiros/mapa-5-dias-dia-5.webp?v=1'];
+const mapaDia = ['/roteiros/mapa-roteiro-dia-1.webp?v=sem-linhas1', '/roteiros/mapa-roteiro-dia-2.webp?v=sem-linhas1', '/roteiros/mapa-roteiro-dia-3.webp?v=sem-linhas1', '/roteiros/mapa-5-dias-dia-4.webp?v=roxo-dia4-1', '/roteiros/mapa-5-dias-dia-5.webp?v=roxo-dia4-1'];
 const mapsUrl = (di: number) => `https://www.google.com/maps/dir/?api=1&origin=${coords[di][0]}&destination=${coords[di][coords[di].length - 1]}&waypoints=${coords[di].slice(1, -1).join('|')}&travelmode=transit`;
 const legMapsUrl = (di: number, pi: number) => `https://www.google.com/maps/dir/?api=1&origin=${coords[di][pi]}&destination=${coords[di][pi + 1]}&travelmode=walking`;
 // Regra de distância mínima: só oferecer carro/transporte público quando a caminhada
@@ -279,7 +279,7 @@ const schema = [
     <section class="mt-6 grid items-start gap-6 lg:grid-cols-3 lg:items-stretch">
       <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-sky-50 lg:col-span-2">
         <div class="relative">
-          <img src="/roteiros/mapa-5-dias-geral-1600.webp?v=1" srcset="/roteiros/mapa-roteiro-geral-800.webp?v=sem-linhas1 800w, /roteiros/mapa-5-dias-geral-1600.webp?v=1 1600w, /roteiros/mapa-roteiro-geral.webp?v=sem-linhas1 2400w" sizes="(max-width: 1023px) 100vw, 66vw" width="1200" height="675" loading="eager" fetchpriority="high"
+          <img src="/roteiros/mapa-5-dias-geral-1600.webp?v=roxo-dia4-1" srcset="/roteiros/mapa-roteiro-geral-800.webp?v=sem-linhas1 800w, /roteiros/mapa-5-dias-geral-1600.webp?v=roxo-dia4-1 1600w, /roteiros/mapa-roteiro-geral.webp?v=sem-linhas1 2400w" sizes="(max-width: 1023px) 100vw, 66vw" width="1200" height="675" loading="eager" fetchpriority="high"
             alt={`${T.overviewTitle}: ${dias.map((d, i) => `${T.day} ${i + 1} ${d.paradas.map((p) => p.n).join(' → ')}`).join('; ')}`}
             class="aspect-video w-full object-cover" />
           {dias.map((d, di) => d.paradas.map((parada, pi) => (
