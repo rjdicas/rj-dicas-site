@@ -560,17 +560,19 @@ const schema = {
 </BaseLayout>
 
 <script>
-  const hoje = new Date();
-  const hojeIso = hoje.getFullYear() + '-' + String(hoje.getMonth() + 1).padStart(2, '0') + '-' + String(hoje.getDate()).padStart(2, '0');
+  // "Hoje" é o dia no Rio, não o dia no aparelho do visitante:
+  // quem abre de outro fuso vê a mesma agenda de quem está aqui.
+  const hojeIso = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(new Date());
+  const hoje = new Date(hojeIso + 'T12:00:00Z');
   const cards = document.querySelectorAll<HTMLElement>('[data-evento]');
   const vazio = document.getElementById('sem-eventos');
   let periodoAtivo = 'todos';
   let bairroDigitado = '';
   const normalizar = (texto: string) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const atributosAtivos = new Set<string>();
-  const isoDe = (d: Date) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const daquiA = (dias: number) => { const d = new Date(hoje); d.setDate(d.getDate() + dias); return isoDe(d); };
-  const diaSemana = hoje.getDay();
+  const isoDe = (d: Date) => d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(d.getUTCDate()).padStart(2, '0');
+  const daquiA = (dias: number) => { const d = new Date(hoje); d.setUTCDate(d.getUTCDate() + dias); return isoDe(d); };
+  const diaSemana = hoje.getUTCDay();
   const ateSabado = diaSemana === 0 ? -1 : 6 - diaSemana;
   const sabadoIso = daquiA(ateSabado);
   const domingoIso = daquiA(ateSabado + 1);

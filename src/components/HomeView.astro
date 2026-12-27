@@ -7,6 +7,7 @@ import blocosHome from '../data/home-blocos.json';
 import dadosEventos from '../data/eventos.json';
 import BotaoCurtir from './BotaoCurtir.astro';
 import faixaDeslizante from '../data/faixa-deslizante.json';
+import { cardsRoteiros } from '../data/roteiros-cards';
 
 interface Props {
   lang?: Lang;
@@ -67,8 +68,23 @@ const bateVolta = (blocosHome.bateVolta as { slug: string; nomes: Record<string,
     href: getLocalizedPath(`/${item.slug}`, lang),
   }));
 const hrefTodosGuias = getLocalizedPath('/todos-os-guias', lang);
+
+// Bloco de roteiros da home ("Quantos dias você tem no Rio?"):
+// cards da fonte única compartilhada com o hub
+// (src/data/roteiros-cards.ts), sem lista de dias no card.
+// Roteiros só existem em PT/EN/ES; em FR/JA/ZH o bloco não
+// aparece (mesma regra do link Roteiros no menu), para não
+// mandar o visitante para uma página em outro idioma.
+const rotulosRoteiros = {
+  pt: { titulo: 'Quantos dias você tem no Rio?', sub: 'Roteiros prontos com mapa, horários e noite para fechar cada dia — escolha pelo tempo que você tem.', verTodos: 'Ver todos os roteiros', pill: 'Roteiros', hrefHub: '/roteiros/' },
+  en: { titulo: 'How many days do you have in Rio?', sub: 'Ready-made itineraries with maps, times and a night out to close each day — pick by how much time you have.', verTodos: 'See all itineraries', pill: 'Itineraries', hrefHub: '/en/itineraries/' },
+  es: { titulo: '¿Cuántos días tienes en Río?', sub: 'Itinerarios listos con mapa, horarios y noche para cerrar cada día: elige según el tiempo que tengas.', verTodos: 'Ver todos los itinerarios', pill: 'Itinerarios', hrefHub: '/es/itinerarios/' },
+} as const;
+const rr = lang === 'pt' || lang === 'en' || lang === 'es' ? rotulosRoteiros[lang] : null;
+const roteirosHome = rr ? cardsRoteiros(lang as 'pt' | 'en' | 'es') : [];
 const atalhosRapidos = [
   { rotulo: rd.hoje, href: '#hoje-no-rio', destaque: true },
+  ...(rr ? [{ rotulo: rr.pill, href: '#roteiros-home', destaque: false }] : []),
   { rotulo: rd.gratis, href: getLocalizedPath('/passeios-gratis-no-rio', lang), destaque: false },
   { rotulo: rd.chuva, href: `${hrefTodosGuias}?estilo=chuva`, destaque: false },
   { rotulo: rd.criancas, href: getLocalizedPath('/rio-com-criancas', lang), destaque: false },
@@ -376,6 +392,56 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
           </a>
           <BotaoCurtir slug={slug} lang={lang} variante="sobre-foto" />
           </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {rr && roteirosHome.length > 0 && (
+    <section id="roteiros-home" class="mb-6 scroll-mt-36" aria-label={rr.titulo}>
+      <div class="mb-1 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-blue-950 sm:text-xl">
+          <span aria-hidden="true">🗺️</span> {rr.titulo}
+        </h2>
+        <a
+          href={rr.hrefHub}
+          class="text-sm font-bold text-blue-900 underline decoration-amber-400 decoration-2 underline-offset-4 transition hover:text-blue-700"
+        >
+          {rr.verTodos} →
+        </a>
+      </div>
+      <p class="mb-3 text-sm text-slate-600">{rr.sub}</p>
+      <div class="flex snap-x gap-4 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:grid sm:grid-cols-2 sm:overflow-visible sm:pb-0 lg:grid-cols-3 xl:grid-cols-5">
+        {roteirosHome.map((c) => (
+          <article class="group relative flex w-[82%] max-w-sm shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-amber-400 hover:shadow-md sm:w-auto sm:max-w-none">
+            <a href={c.href} class="block" aria-label={c.title}>
+              <img
+                src={c.img}
+                alt={c.alt}
+                width="1200"
+                height="630"
+                loading="lazy"
+                class="aspect-video w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+            </a>
+            <div class="flex flex-1 flex-col p-4">
+              <div class="mb-2 flex flex-wrap content-start items-center gap-1.5">
+                {c.pills.slice(0, 2).map((pill) => (
+                  <span class="rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-bold text-blue-900">{pill}</span>
+                ))}
+              </div>
+              <h3 class="font-extrabold leading-snug text-slate-900 transition group-hover:text-blue-900">
+                <a href={c.href} class="transition hover:text-sky-800 hover:underline">{c.title}</a>
+              </h3>
+              <p class="mt-1.5 line-clamp-3 text-sm leading-relaxed text-slate-600">{c.desc}</p>
+              <a
+                href={c.href}
+                class="mt-auto inline-block self-start pt-3 text-sm font-extrabold text-blue-900 underline decoration-amber-400 decoration-2 underline-offset-4 transition hover:text-blue-700"
+              >
+                {c.cta} →
+              </a>
+            </div>
+          </article>
         ))}
       </div>
     </section>
