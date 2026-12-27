@@ -12,7 +12,7 @@ const T = en ? {
   title: "Rio's most famous sights in 1 day: itinerary + map",
   desc: 'Only 1 day in Rio? Classic itinerary with map: Christ the Redeemer early, Copacabana for lunch, Ipanema in the afternoon, Arpoador sunset and a night out.',
   home: 'Home', section: 'Itineraries', crumb: "Most famous sights in 1 day",
-  pills: ['Itinerary', '1 day', 'Classic sights', 'Moderate pace', 'Pilot — not published'],
+  pills: ['Itinerary', '1 day', 'Classic sights', 'Moderate pace'],
   h1: "Rio's most famous sights in 1 day",
   sub: 'Only have one day in Rio and want the most famous sights without wasting it crossing the city? This is the classic postcard route in an order that flows: Christ the Redeemer early, down to Copacabana for lunch, along the promenade to Ipanema, sunset at Arpoador and a proper night out to finish — with map, times, transport and what to book ahead.',
   whyTitle: 'Why follow this itinerary?', why: 'Because we brought together Rio’s biggest sights and alternated them with genuinely local, easygoing stops — a promenade stroll, beach time, sunset with the crowd and a night out — so you see the best of Rio in the time you have, without turning the day into a race. The order is the secret: Christ early, before clouds and queues; then everything flows downhill and west along the coast, Copacabana to Ipanema to Arpoador, with no backtracking. You also get what to book ahead, how to move between stops, where to have lunch and what to swap if it rains.',
@@ -25,7 +25,7 @@ const T = en ? {
   title: 'Pontos turísticos mais famosos do Rio em 1 dia: roteiro + mapa',
   desc: 'Só 1 dia no Rio? Roteiro clássico com mapa: Cristo Redentor cedinho, Copacabana no almoço, Ipanema à tarde, pôr do sol no Arpoador e noite para fechar.',
   home: 'Início', section: 'Roteiros', crumb: 'Pontos turísticos mais famosos em 1 dia',
-  pills: ['Roteiro', '1 dia', 'Cartões-postais', 'Ritmo moderado', 'Piloto — não publicado'],
+  pills: ['Roteiro', '1 dia', 'Cartões-postais', 'Ritmo moderado'],
   h1: 'Pontos turísticos mais famosos do Rio em 1 dia',
   sub: 'Vai passar somente um dia no Rio e quer conhecer os pontos turísticos mais bombados sem perder tempo atravessando a cidade? Este é o roteiro clássico dos cartões-postais numa ordem que flui: Cristo Redentor cedinho, descida para Copacabana no almoço, calçadão até Ipanema, pôr do sol no Arpoador e uma noite de verdade para fechar — com mapa, horários, deslocamentos e o que reservar antes.',
   whyTitle: 'Por que seguir este roteiro?', why: 'Porque reunimos os maiores pontos turísticos do Rio intercalados com rolés bem cariocas — calçadão sem pressa, praia, pôr do sol com a galera e noite para fechar o dia — para você conhecer o melhor do Rio no seu tempo, sem transformar o dia numa corrida. O segredo está na ordem: o Cristo entra cedinho, antes da nuvem e da fila; depois tudo desce e flui pela orla, de Copacabana a Ipanema até o Arpoador, sem voltar para trás. E ainda indicamos o que reservar antes, como se deslocar entre as paradas, onde almoçar e o que trocar se chover.',
@@ -119,7 +119,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
-<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} semFaixa noindex image="/roteiros/og-roteiro-1-dia.jpg" ogType="article" articlePublishedTime="2026-12-26T00:00:00-03:00" articleModifiedTime="2026-12-26T00:00:00-03:00">
+<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} semFaixa image="/roteiros/og-roteiro-1-dia.jpg" ogType="article" articlePublishedTime="2026-12-26T00:00:00-03:00" articleModifiedTime="2026-12-26T00:00:00-03:00">
   <article class="mx-auto w-full max-w-6xl px-4 pb-16">
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <Breadcrumb lang={lang} meio={T.section} meioHref={en ? '/en/itineraries/' : '/roteiros/'} atual={T.crumb} />
