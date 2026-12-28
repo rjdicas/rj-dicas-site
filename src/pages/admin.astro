@@ -85,8 +85,8 @@ const guiasPt = (await getCollection('dicas'))
       <div class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h2 class="text-sm font-extrabold text-blue-950">Blocos da home</h2>
         <p class="mt-1 text-xs text-slate-600">
-          Edite os blocos "Em alta agora", "Clássicos do Rio" e
-          "Bate e volta saindo do Rio" da página inicial: escolha o guia
+          Edite os blocos "Em alta agora" e "Clássicos do Rio"
+          da página inicial: escolha o guia
           (a foto vem dele), reordene com as setas e ajuste os textos.
           Tradução em branco usa o português — ao trocar um cartão,
           apague as traduções antigas dele. Depois de salvar, leva cerca
@@ -240,7 +240,7 @@ const guiasPt = (await getCollection('dicas'))
     });
 
 
-    // --- Blocos da home (Em alta agora, Clássicos, Bate e volta) ---
+    // --- Blocos da home (Em alta agora e Clássicos) ---
     const dadosBlocos = JSON.parse(document.getElementById('dados-blocos-home')!.textContent || '{}');
     const idiomasBlocos: [string, string][] = [
       ['en', 'Inglês'], ['es', 'Espanhol'], ['fr', 'Francês'],
@@ -256,11 +256,6 @@ const guiasPt = (await getCollection('dicas'))
         chave: 'classicos', rotulo: '⭐ Clássicos do Rio', max: 12, comHref: false,
         ajuda: 'Grade de guias curados, cada um com uma linha de preço ou dica.',
         campos: [['linhas', 'Linha de preço/dica']],
-      },
-      {
-        chave: 'bateVolta', rotulo: '🚌 Bate e volta saindo do Rio', max: 8, comHref: false,
-        ajuda: 'Pílulas de destinos perto do Rio.',
-        campos: [['nomes', 'Nome na pílula']],
       },
     ];
     const blocosHome: any = JSON.parse(JSON.stringify(dadosBlocos.blocos || {}));
