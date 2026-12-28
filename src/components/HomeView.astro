@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import { UI, DEFAULT_LANG, getLocalizedPath, type Lang } from '../i18n/ui';
 import blocosHome from '../data/home-blocos.json';
+import slugsPorIdioma from '../data/slugs-por-idioma.json';
 import dadosEventos from '../data/eventos.json';
 import BotaoCurtir from './BotaoCurtir.astro';
 import faixaDeslizante from '../data/faixa-deslizante.json';
@@ -45,17 +46,19 @@ const rd = rotulosDestaque[lang];
 // src/data/home-blocos.json. Título e capa vêm do guia no idioma.
 const slugDoGuia = (id: string) =>
   id.replace(/^[a-z]{2}\//, '').replace(/\.mdx$/, '');
+const slugNoIdioma = (slug: string) =>
+  (slugsPorIdioma as Record<string, Record<string, string>>)[slug]?.[lang] ?? slug;
 const guiaPorSlug = (slug: string) =>
-  dicasDoIdioma.find((dica) => slugDoGuia(dica.id) === slug);
+  dicasDoIdioma.find((dica) => slugDoGuia(dica.id) === slugNoIdioma(slug));
 interface BlocoHome { slug: string; href?: string; titulos?: Record<string, string>; linhas: Record<string, string> }
 const montarBlocos = (lista: BlocoHome[]) =>
   lista
     .map((item) => ({ item, guia: guiaPorSlug(item.slug) }))
     .filter((bloco) => bloco.guia)
     .map(({ item, guia }) => ({
-      slug: item.slug,
+      slug: slugNoIdioma(item.slug),
       guia: guia!,
-      href: getLocalizedPath(item.href ?? `/${item.slug}`, lang),
+      href: getLocalizedPath(item.href ?? `/${slugNoIdioma(item.slug)}`, lang),
       titulo: item.titulos?.[lang] ?? item.titulos?.pt ?? guia!.data.title,
       linha: item.linhas[lang] ?? item.linhas.pt,
     }));
@@ -65,7 +68,7 @@ const bateVolta = (blocosHome.bateVolta as { slug: string; nomes: Record<string,
   .filter((item) => guiaPorSlug(item.slug))
   .map((item) => ({
     nome: item.nomes[lang] ?? item.nomes.pt,
-    href: getLocalizedPath(`/${item.slug}`, lang),
+    href: getLocalizedPath(`/${slugNoIdioma(item.slug)}`, lang),
   }));
 const hrefTodosGuias = getLocalizedPath('/todos-os-guias', lang);
 
