@@ -17,21 +17,21 @@ const T = es ? {
   section: 'Itinerarios',
   h1: 'Los mejores itinerarios para disfrutar Río de Janeiro',
   intro: 'Las guías dicen qué es cada lugar; los itinerarios muestran cómo juntar todo en un día que funciona — distancias cortas, la hora justa de cada mirador, almuerzo dentro de la ruta y cierre de noche. Elige según el tiempo que tengas: del más corto al más largo.',
-  search: 'Buscar itinerario…', counter: 'itinerarios · del más corto al más largo', searchLabel: 'Buscar itinerario', noResults: 'Ningún itinerario encontrado para esa búsqueda.', soon: 'Nuevos itinerarios entrarán en esta página a medida que se publiquen — itinerarios por tema están en camino.',
+  search: 'Buscar itinerario…', counter: 'itinerarios · del más corto al más largo', searchLabel: 'Buscar itinerario', noResults: 'Ningún itinerario encontrado para esa búsqueda.', tryTitle: 'Prueba los más buscados:', byArea: 'O mira las guías por barrio →', guidesHref: '/es/todos-os-guias/', soon: 'Nuevos itinerarios entrarán en esta página a medida que se publiquen — itinerarios por tema están en camino.',
 } : en ? {
   title: 'Rio itineraries: ready-made routes by day | Dicas Rio',
   desc: 'Ready-made Rio de Janeiro itineraries with maps, times, transport and a guide for every stop — 1 day with the most famous sights, a weekend in 2 days, or 3 or 5 days for first-time visitors.',
   section: 'Itineraries',
   h1: 'The best itineraries to enjoy Rio de Janeiro',
   intro: 'Guides tell you what each place is; itineraries show how to put them together in a day that works — short hops, the right time for each viewpoint, lunch in the route and a finish after dark. Pick by how much time you have: shortest first.',
-  search: 'Search itineraries…', counter: 'itineraries · shortest first', searchLabel: 'Search itineraries', noResults: 'No itinerary found for that search.', soon: 'New itineraries will join this page as they are published — themed routes are on the way.',
+  search: 'Search itineraries…', counter: 'itineraries · shortest first', searchLabel: 'Search itineraries', noResults: 'No itinerary found for that search.', tryTitle: 'Try the most popular:', byArea: 'Or browse guides by neighbourhood →', guidesHref: '/en/todos-os-guias/', soon: 'New itineraries will join this page as they are published — themed routes are on the way.',
 } : {
   title: 'Roteiros no Rio de Janeiro: rotas prontas por dia | Dicas Rio',
   desc: 'Roteiros prontos no Rio de Janeiro com mapa, horários, deslocamentos e guia de cada parada — 1 dia com os pontos mais famosos, fim de semana em 2 dias, 3 ou 5 dias para quem vem pela primeira vez.',
   section: 'Roteiros',
   h1: 'Os melhores roteiros para aproveitar o Rio de Janeiro',
   intro: 'Os guias dizem o que é cada lugar; os roteiros mostram como juntar tudo num dia que funciona — distâncias curtas, o horário certo de cada mirante, almoço dentro da rota e fechamento à noite. Escolha pelo tempo que você tem: do mais curto ao mais longo.',
-  search: 'Buscar roteiro…', counter: 'roteiros · do mais curto ao mais longo', searchLabel: 'Buscar roteiro', noResults: 'Nenhum roteiro encontrado para essa busca.', soon: 'Novos roteiros entram nesta página conforme forem publicados — roteiros por tema estão a caminho.',
+  search: 'Buscar roteiro…', counter: 'roteiros · do mais curto ao mais longo', searchLabel: 'Buscar roteiro', noResults: 'Nenhum roteiro encontrado para essa busca.', tryTitle: 'Que tal os mais procurados?', byArea: 'Ou veja os guias por bairro →', guidesHref: '/todos-os-guias/', soon: 'Novos roteiros entram nesta página conforme forem publicados — roteiros por tema estão a caminho.',
 };
 const schema = {
   '@context': 'https://schema.org',
@@ -69,7 +69,16 @@ const schema = {
     </p>
   </section>
 
-  <p id="busca-sem-resultado" class="mb-6 hidden py-12 text-center text-sm text-slate-500">{T.noResults}</p>
+  <div id="busca-sem-resultado" class="mb-6 hidden rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center">
+    <p class="text-sm font-bold text-slate-700">{T.noResults}</p>
+    <p class="mt-4 text-xs font-extrabold uppercase tracking-wide text-slate-500">{T.tryTitle}</p>
+    <div class="mt-3 flex flex-wrap justify-center gap-2">
+      {[cards[3], cards[0], cards[2]].map((c) => (
+        <a href={c.href} class="rounded-full bg-amber-400 px-4 py-2 text-sm font-extrabold text-blue-950 transition hover:bg-amber-300">{c.title}</a>
+      ))}
+    </div>
+    <a href={T.guidesHref} class="mt-5 inline-block text-sm font-bold text-sky-800 underline hover:text-blue-950">{T.byArea}</a>
+  </div>
 
   <section id="grade-roteiros" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
     {cards.map((c) => (
