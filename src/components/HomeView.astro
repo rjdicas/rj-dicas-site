@@ -65,6 +65,20 @@ const emAlta = montarBlocos(blocosHome.emAlta as BlocoHome[]);
 const classicos = montarBlocos(blocosHome.classicos as BlocoHome[]);
 const hrefTodosGuias = getLocalizedPath('/todos-os-guias', lang);
 
+// Links simples para os hubs no rodapé da home, no lugar do
+// antigo bloco de pílulas. Mesmos rótulos/slugs da navegação
+// dos hubs (HubView), para não divergir por idioma.
+const HUBS_RODAPE: Record<Lang, { rotuloLista: string; hubs: [string, string][] }> = {
+  pt: { rotuloLista: 'Outras listas de guias', hubs: [['O que fazer no Rio', 'o-que-fazer-no-rio'], ['Passeios grátis', 'passeios-gratis-no-rio'], ['Rio com crianças', 'rio-com-criancas'], ['Réveillon no Rio', 'reveillon-no-rio'], ['Carnaval no Rio', 'carnaval-no-rio'], ['Praias do Rio', 'praias-do-rio']] },
+  en: { rotuloLista: 'More guide lists', hubs: [['What to do in Rio', 'o-que-fazer-no-rio'], ['Free things to do', 'passeios-gratis-no-rio'], ['Rio with kids', 'rio-com-criancas'], ["New Year's Eve in Rio", 'new-years-eve-rio'], ['Rio Carnival', 'rio-carnival'], ['Rio Beaches', 'rio-beaches']] },
+  es: { rotuloLista: 'Otras listas de guías', hubs: [['Qué hacer en Río', 'o-que-fazer-no-rio'], ['Paseos gratis', 'passeios-gratis-no-rio'], ['Río con niños', 'rio-com-criancas'], ['Año Nuevo en Río', 'ano-nuevo-en-rio'], ['Carnaval en Río', 'carnaval-en-rio'], ['Playas de Río', 'playas-de-rio']] },
+  fr: { rotuloLista: 'Autres listes de guides', hubs: [['Que faire à Rio', 'o-que-fazer-no-rio'], ['Sorties gratuites', 'passeios-gratis-no-rio'], ['Rio avec enfants', 'rio-com-criancas'], ['Nouvel An à Rio', 'nouvel-an-a-rio'], ['Carnaval à Rio', 'carnaval-a-rio'], ['Plages de Rio', 'plages-de-rio']] },
+  ja: { rotuloLista: '他のガイド一覧', hubs: [['リオで何をする？', 'o-que-fazer-no-rio'], ['無料スポット', 'passeios-gratis-no-rio'], ['子ども連れのリオ', 'rio-com-criancas'], ['リオの年越し', 'rio-new-year'], ['リオのカーニバル', 'rio-carnival-guide'], ['リオのビーチ', 'rio-beaches-guide']] },
+  zh: { rotuloLista: '其他指南列表', hubs: [['里约玩什么', 'o-que-fazer-no-rio'], ['免费景点', 'passeios-gratis-no-rio'], ['亲子里约', 'rio-com-criancas'], ['里约跨年', 'liyue-xinnian'], ['里约狂欢节', 'liyue-kuanghuanjie'], ['里约海滩', 'liyue-haitan']] },
+};
+const hubsRodape = HUBS_RODAPE[lang];
+const prefixoHubs = lang === 'pt' ? '' : `/${lang}`;
+
 // Bloco de roteiros da home ("Quantos dias você tem no Rio?"):
 // cards da fonte única compartilhada com o hub
 // (src/data/roteiros-cards.ts), sem lista de dias no card.
@@ -478,6 +492,24 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
       {rd.verTodos(dicasDoIdioma.length)} →
     </a>
   </div>
+
+  <nav
+    class="mt-10 border-t border-slate-200 pt-5 text-center"
+    aria-label={hubsRodape.rotuloLista}
+  >
+    <ul class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+      {hubsRodape.hubs.map(([rotulo, slug]) => (
+        <li>
+          <a
+            href={`${prefixoHubs}/${slug}/`}
+            class="text-sm font-bold text-blue-950 underline decoration-amber-400 decoration-2 underline-offset-4 transition hover:text-blue-700"
+          >
+            {rotulo}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 
   <style>
     /* Faixa deslizante: o trilho tem 4 cópias idênticas do texto e
