@@ -30,19 +30,18 @@ const dicasDoIdioma = todasAsDicas
   );
 
 // Rótulos da seção de destaques por idioma.
-const rotulosDestaque: Record<Lang, { emAlta: string; classicos: string; bateVolta: string; verTodos: (n: number) => string; buscar: string; hoje: string; gratis: string; chuva: string; criancas: string }> = {
-  pt: { emAlta: 'Em alta agora', classicos: 'Clássicos do Rio', bateVolta: 'Bate e volta saindo do Rio', verTodos: (n) => `Ver todos os ${n} guias`, buscar: 'Buscar', hoje: 'Hoje', gratis: 'Grátis', chuva: 'Dia de chuva', criancas: 'Com crianças' },
-  en: { emAlta: 'Trending now', classicos: 'Rio classics', bateVolta: 'Day trips from Rio', verTodos: (n) => `See all ${n} guides`, buscar: 'Search', hoje: 'Today', gratis: 'Free', chuva: 'Rainy day', criancas: 'With kids' },
-  es: { emAlta: 'En tendencia', classicos: 'Clásicos de Río', bateVolta: 'Excursiones de un día desde Río', verTodos: (n) => `Ver las ${n} guías`, buscar: 'Buscar', hoje: 'Hoy', gratis: 'Gratis', chuva: 'Día de lluvia', criancas: 'Con niños' },
-  fr: { emAlta: 'En ce moment', classicos: 'Les classiques de Rio', bateVolta: 'Excursions à la journée depuis Rio', verTodos: (n) => `Voir les ${n} guides`, buscar: 'Rechercher', hoje: "Aujourd'hui", gratis: 'Gratuit', chuva: 'Jour de pluie', criancas: 'En famille' },
-  ja: { emAlta: '今が旬', classicos: 'リオの定番', bateVolta: 'リオ発の日帰り旅行', verTodos: (n) => `全${n}ガイドを見る`, buscar: '検索', hoje: '今日', gratis: '無料', chuva: '雨の日', criancas: '子連れ' },
-  zh: { emAlta: '当下热门', classicos: '里约经典', bateVolta: '里约出发一日游', verTodos: (n) => `查看全部 ${n} 篇指南`, buscar: '搜索', hoje: '今天', gratis: '免费', chuva: '雨天', criancas: '亲子' },
+const rotulosDestaque: Record<Lang, { emAlta: string; classicos: string; verTodos: (n: number) => string; buscar: string; hoje: string; gratis: string; chuva: string; criancas: string }> = {
+  pt: { emAlta: 'Em alta agora', classicos: 'Clássicos do Rio', verTodos: (n) => `Ver todos os ${n} guias`, buscar: 'Buscar', hoje: 'Hoje', gratis: 'Grátis', chuva: 'Dia de chuva', criancas: 'Com crianças' },
+  en: { emAlta: 'Trending now', classicos: 'Rio classics', verTodos: (n) => `See all ${n} guides`, buscar: 'Search', hoje: 'Today', gratis: 'Free', chuva: 'Rainy day', criancas: 'With kids' },
+  es: { emAlta: 'En tendencia', classicos: 'Clásicos de Río', verTodos: (n) => `Ver las ${n} guías`, buscar: 'Buscar', hoje: 'Hoy', gratis: 'Gratis', chuva: 'Día de lluvia', criancas: 'Con niños' },
+  fr: { emAlta: 'En ce moment', classicos: 'Les classiques de Rio', verTodos: (n) => `Voir les ${n} guides`, buscar: 'Rechercher', hoje: "Aujourd'hui", gratis: 'Gratuit', chuva: 'Jour de pluie', criancas: 'En famille' },
+  ja: { emAlta: '今が旬', classicos: 'リオの定番', verTodos: (n) => `全${n}ガイドを見る`, buscar: '検索', hoje: '今日', gratis: '無料', chuva: '雨の日', criancas: '子連れ' },
+  zh: { emAlta: '当下热门', classicos: '里约经典', verTodos: (n) => `查看全部 ${n} 篇指南`, buscar: '搜索', hoje: '今天', gratis: '免费', chuva: '雨天', criancas: '亲子' },
 };
 
 const rd = rotulosDestaque[lang];
 
-// Blocos curados da home (Em alta agora, Clássicos e Bate e
-// volta): slugs e linhas úteis editáveis em
+// Blocos curados da home (Em alta agora e Clássicos): slugs e linhas úteis editáveis em
 // src/data/home-blocos.json. Título e capa vêm do guia no idioma.
 const slugDoGuia = (id: string) =>
   id.replace(/^[a-z]{2}\//, '').replace(/\.mdx$/, '');
@@ -64,12 +63,6 @@ const montarBlocos = (lista: BlocoHome[]) =>
     }));
 const emAlta = montarBlocos(blocosHome.emAlta as BlocoHome[]);
 const classicos = montarBlocos(blocosHome.classicos as BlocoHome[]);
-const bateVolta = (blocosHome.bateVolta as { slug: string; nomes: Record<string, string> }[])
-  .filter((item) => guiaPorSlug(item.slug))
-  .map((item) => ({
-    nome: item.nomes[lang] ?? item.nomes.pt,
-    href: getLocalizedPath(`/${slugNoIdioma(item.slug)}`, lang),
-  }));
 const hrefTodosGuias = getLocalizedPath('/todos-os-guias', lang);
 
 // Bloco de roteiros da home ("Quantos dias você tem no Rio?"):
@@ -485,24 +478,6 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
       {rd.verTodos(dicasDoIdioma.length)} →
     </a>
   </div>
-
-  {bateVolta.length > 0 && (
-    <section class="mt-8">
-      <h2 class="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-tight text-blue-950 sm:text-xl">
-        <span aria-hidden="true">🚌</span> {rd.bateVolta}
-      </h2>
-      <div class="flex flex-wrap gap-2">
-        {bateVolta.map((destino) => (
-          <a
-            href={destino.href}
-            class="rounded-full border-2 border-amber-400 bg-amber-50 px-4 py-1.5 text-sm font-extrabold text-blue-950 shadow-sm transition hover:bg-amber-400"
-          >
-            {destino.nome}
-          </a>
-        ))}
-      </div>
-    </section>
-  )}
 
   <style>
     /* Faixa deslizante: o trilho tem 4 cópias idênticas do texto e
