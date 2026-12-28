@@ -1,728 +1,14 @@
 {
-  "atualizadoEm": "2026-12-27",
+  "atualizadoEm": "2026-12-28",
   "eventos": [
     {
-      "nome": "Forró na Feira de São Cristóvão — programação de domingo",
-      "data": "2026-12-27",
-      "hora": "11h às 18h",
-      "local": "Feira de São Cristóvão (Centro Luiz Gonzaga), São Cristóvão",
-      "preco": "Preço não confirmado",
-      "descricao": "Domingo de forró na Feira de São Cristóvão: trios a partir das 11h, Forrozeiros do Nordeste às 12h e Lunar às 18h no Palco João do Vale. Confirme o ingresso da feira antes de ir.",
-      "link": "",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Forró at Feira de São Cristóvão — Sunday programme",
-          "preco": "Price not confirmed",
-          "descricao": "Sunday forró at Feira de São Cristóvão: trios from 11am, Forrozeiros do Nordeste at noon and Lunar at 6pm on Palco João do Vale. Check the fair's entry fee before going."
-        },
-        "es": {
-          "nome": "Forró en la Feira de São Cristóvão — programación del domingo",
-          "preco": "Precio no confirmado",
-          "descricao": "Domingo de forró en la Feira de São Cristóvão: tríos desde las 11h, Forrozeiros do Nordeste a las 12h y Lunar a las 18h en el Palco João do Vale. Confirmá el ingreso antes de ir."
-        },
-        "fr": {
-          "nome": "Forró à la Feira de São Cristóvão — programme du dimanche",
-          "preco": "Prix non confirmé",
-          "descricao": "Dimanche forró à la Feira de São Cristóvão : trios dès 11h, Forrozeiros do Nordeste à midi et Lunar à 18h sur le Palco João do Vale. Vérifiez le prix d'entrée avant de partir."
-        },
-        "ja": {
-          "nome": "Feira de São Cristóvãoの日曜フォホー",
-          "preco": "料金未確認",
-          "descricao": "Feira de São Cristóvãoの日曜フォホー。11時からトリオ、12時にForrozeiros do Nordeste、18時にPalco João do ValeでLunar。入場料を事前にご確認ください。"
-        },
-        "zh": {
-          "nome": "Feira de São Cristóvão周日forró节目",
-          "preco": "价格未确认",
-          "descricao": "Feira de São Cristóvão周日forró：11点起三重奏，12点Forrozeiros do Nordeste，18点Palco João do Vale的Lunar。出发前确认入场费。"
-        }
-      }
-    },
-    {
-      "nome": "Mostra HoHoHo — filmes de Natal no Estação",
-      "data": "2026-12-27",
-      "hora": "11h, 18h30 e 20h30",
-      "local": "Estação Claro Rio, Rua Voluntários da Pátria, 35, Botafogo",
-      "preco": "R$ 20",
-      "descricao": "Mostra de filmes de Natal e clássicos das festas no Estação Claro Rio, em Botafogo. Nesta data: Cronos (11h), Minha Noite Com Ela (18h30) e Brazil, o Filme (20h30) — encerramento da mostra. Confira classificação e disponibilidade na bilheteria.",
-      "link": "https://sindhoteisrj.com.br/eventos/rio-mostra-ho-ho-ho-estacao-claro-filmes-natal-17-a-27-dezembro-2026",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "HoHoHo film season — Christmas films at Estação",
-          "preco": "R$ 20",
-          "descricao": "Christmas and holiday-classic film season at Estação Claro Rio in Botafogo; check ratings and availability."
-        },
-        "es": {
-          "nome": "Muestra HoHoHo — películas de Navidad en Estação",
-          "preco": "R$ 20",
-          "descricao": "Muestra de películas navideñas y clásicos de las fiestas en Estação Claro Rio, Botafogo; consulta clasificación y disponibilidad."
-        },
-        "fr": {
-          "nome": "Cycle HoHoHo — films de Noël à l’Estação",
-          "preco": "R$ 20",
-          "descricao": "Cycle de films de Noël et classiques des fêtes à l’Estação Claro Rio, Botafogo ; vérifiez classifications et places."
-        },
-        "ja": {
-          "nome": "HoHoHo映画祭 — Estaçãoのクリスマス映画",
-          "preco": "R$ 20",
-          "descricao": "BotafogoのEstação Claro Rioでクリスマス映画特集。レイティングと空席を確認してください。"
-        },
-        "zh": {
-          "nome": "HoHoHo影展——Estação圣诞电影",
-          "preco": "R$ 20",
-          "descricao": "在Botafogo的Estação Claro Rio放映圣诞与节日经典电影；请确认分级与余票。"
-        }
-      }
-    },
-    {
-      "nome": "Banda Um Amô — Carnavalize-se grátis no Baródromo",
-      "data": "2026-12-27",
-      "hora": "12h",
-      "local": "Baródromo, Maracanã",
-      "preco": "Grátis",
-      "descricao": "A Banda Um Amô faz o show gratuito “Carnavalize-se” ao meio-dia de domingo no Baródromo, no Maracanã, em clima de pré-Carnaval. Entrada gratuita; chegue cedo para garantir lugar.",
-      "link": "https://abihrj.com.br/noticias/agenda-fim-de-semana-rio-de-janeiro-25-a-27-dezembro-2026",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Banda Um Amô — free “Carnavalize-se” at Baródromo",
-          "preco": "Free",
-          "descricao": "Banda Um Amô plays the free “Carnavalize-se” show at noon on Sunday at Baródromo, in Maracanã, in pre-Carnival mood. Free entry; arrive early."
-        },
-        "es": {
-          "nome": "Banda Um Amô — “Carnavalize-se” gratis en Baródromo",
-          "preco": "Gratis",
-          "descricao": "La Banda Um Amô presenta el show gratuito “Carnavalize-se” el domingo al mediodía en Baródromo, en Maracanã, en clima de precarnaval. Entrada gratuita; llegá temprano."
-        },
-        "fr": {
-          "nome": "Banda Um Amô — « Carnavalize-se » gratuit au Baródromo",
-          "preco": "Gratuit",
-          "descricao": "La Banda Um Amô donne le concert gratuit « Carnavalize-se » dimanche à midi au Baródromo, à Maracanã, dans une ambiance d’avant-Carnaval. Entrée gratuite ; arrivez tôt."
-        },
-        "ja": {
-          "nome": "Banda Um Amô 無料ライブ「Carnavalize-se」Baródromo",
-          "preco": "無料",
-          "descricao": "Banda Um Amôが日曜正午、マラカナンのBaródromoで無料ライブ「Carnavalize-se」。カーニバル前の雰囲気。入場無料、早めの来場がおすすめ。"
-        },
-        "zh": {
-          "nome": "Banda Um Amô 免费演出“Carnavalize-se”Baródromo",
-          "preco": "免费",
-          "descricao": "Banda Um Amô 周日中午在马拉卡纳的 Baródromo 举办免费演出“Carnavalize-se”，提前感受狂欢节气氛。免费入场，建议早到。"
-        }
-      }
-    },
-    {
-      "nome": "Rock 80 Festival grátis na Praça do Lido, Copacabana",
-      "data": "2026-12-27",
-      "hora": "12h às 22h",
-      "local": "Praça do Lido, Posto 2, Copacabana",
-      "preco": "Grátis (doação solidária de 2 kg de alimento)",
-      "descricao": "Última edição do ano do Rock 80 Festival, ao ar livre na Praça do Lido, com rock ao vivo, gastronomia, feira de moda e artesanato e espaço infantil. No domingo, às 15h, tem o show infantil Dinossauros do Rock. Entrada gratuita e solidária: leve 2 kg de alimento não perecível. Atenção ao calor: o Rio está em Calor 5, com máxima acima de 40°C prevista para sábado — leve água, boné e protetor.",
-      "link": "https://rock80festival.com.br/novidades/line-up-rock-80-festival-copacabana-26-27-dezembro-bandas-horarios",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Free Rock 80 Festival at Praça do Lido, Copacabana",
-          "preco": "Free (solidarity donation of 2 kg of food)",
-          "descricao": "Last edition of the year of Rock 80 Festival, outdoors at Praça do Lido, with live rock, food, a fashion and crafts fair and a children's area. On Sunday at 3pm there is the children's show Dinossauros do Rock. Free entry with a solidarity donation of 2 kg of non-perishable food."
-        },
-        "es": {
-          "nome": "Rock 80 Festival gratis en la Praça do Lido, Copacabana",
-          "preco": "Gratis (donación solidaria de 2 kg de alimentos)",
-          "descricao": "Última edición del año del Rock 80 Festival, al aire libre en la Praça do Lido, con rock en vivo, gastronomía, feria de moda y artesanía y espacio infantil. Entrada gratuita y solidaria: llevá 2 kg de alimentos no perecederos."
-        },
-        "fr": {
-          "nome": "Rock 80 Festival gratuit à la Praça do Lido, Copacabana",
-          "preco": "Gratuit (don solidaire de 2 kg de nourriture)",
-          "descricao": "Dernière édition de l'année du Rock 80 Festival, en plein air à la Praça do Lido, avec rock live, gastronomie, marché mode et artisanat et espace enfants. Entrée gratuite et solidaire : apportez 2 kg de denrées non périssables."
-        },
-        "ja": {
-          "nome": "CopacabanaのPraça do Lidoで無料Rock 80 Festival",
-          "preco": "無料（食品2kgの寄付）",
-          "descricao": "Praça do Lidoの屋外で開かれる今年最後のRock 80 Festival。ライブロック、グルメ、ファッション・手工芸フェア、子どもエリアがあります。入場無料、保存食品2kgの寄付にご協力ください。"
-        },
-        "zh": {
-          "nome": "Copacabana Praça do Lido免费Rock 80 Festival",
-          "preco": "免费（捐赠2公斤食品）",
-          "descricao": "Rock 80 Festival今年最后一场，在Praça do Lido户外举行，有现场摇滚、美食、时尚手工艺市集和儿童区。免费入场，请捐赠2公斤不易腐食品。"
-        }
-      }
-    },
-    {
-      "nome": "Roda de Ska grátis no Quiosque Ginga, Leme",
-      "data": "2026-12-27",
-      "hora": "14h30",
-      "local": "Quiosque Ginga, Posto 1, Leme",
-      "preco": "Grátis",
-      "descricao": "Roda de ska gratuita à tarde no calçadão do Leme, no Posto 1. Programa leve de domingo à beira-mar; chegue cedo para pegar lugar no quiosque.",
-      "link": "https://www.lacumbuca.com/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Free Roda de Ska at Quiosque Ginga, Leme",
-          "preco": "Free",
-          "descricao": "Free afternoon ska session on the Leme boardwalk, at Posto 1. An easy Sunday by the sea; arrive early for a spot at the kiosk."
-        },
-        "es": {
-          "nome": "Roda de Ska gratis en el Quiosque Ginga, Leme",
-          "preco": "Gratis",
-          "descricao": "Roda de ska gratuita por la tarde en la rambla de Leme, en el Posto 1. Plan tranquilo de domingo junto al mar; llegá temprano para conseguir lugar."
-        },
-        "fr": {
-          "nome": "Roda de Ska gratuit au Quiosque Ginga, Leme",
-          "preco": "Gratuit",
-          "descricao": "Session ska gratuite l'après-midi sur la promenade du Leme, au Posto 1. Dimanche tranquille face à la mer ; arrivez tôt pour une place au kiosque."
-        },
-        "ja": {
-          "nome": "LemeのQuiosque Gingaで無料Roda de Ska",
-          "preco": "無料",
-          "descricao": "Lemeの遊歩道Posto 1で午後の無料スカ・セッション。海辺でゆったりした日曜日に。席は早めに確保を。"
-        },
-        "zh": {
-          "nome": "Leme Quiosque Ginga免费Roda de Ska",
-          "preco": "免费",
-          "descricao": "下午在Leme海滨步道Posto 1的免费ska演出。海边轻松的周日；请早到占座。"
-        }
-      }
-    },
-    {
-      "nome": "Orquestra Republicana grátis no Al Farabi",
-      "data": "2026-12-27",
-      "hora": "15h",
-      "local": "Al Farabi, Rua do Mercado, 34, Praça XV, Centro",
-      "preco": "Grátis",
-      "descricao": "Show gratuito da Orquestra Republicana no Al Farabi, no Boulevard Olímpico, perto da Praça XV. Boa pedida para combinar com um passeio pelo Centro no domingo.",
-      "link": "https://www.lacumbuca.com/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Free Orquestra Republicana at Al Farabi",
-          "preco": "Free",
-          "descricao": "Free show by Orquestra Republicana at Al Farabi, on Boulevard Olímpico near Praça XV. Easy to combine with a Sunday stroll downtown."
-        },
-        "es": {
-          "nome": "Orquestra Republicana gratis en Al Farabi",
-          "preco": "Gratis",
-          "descricao": "Show gratuito de la Orquestra Republicana en Al Farabi, en el Boulevard Olímpico, cerca de Praça XV. Ideal para combinar con un paseo dominical por el Centro."
-        },
-        "fr": {
-          "nome": "Orquestra Republicana gratuit à l'Al Farabi",
-          "preco": "Gratuit",
-          "descricao": "Concert gratuit de l'Orquestra Republicana à l'Al Farabi, sur le Boulevard Olímpico près de la Praça XV. À combiner avec une balade dominicale dans le centre."
-        },
-        "ja": {
-          "nome": "Al Farabiで無料Orquestra Republicana",
-          "preco": "無料",
-          "descricao": "Praça XV近くのBoulevard OlímpicoにあるAl FarabiでOrquestra Republicanaの無料公演。日曜の中心街散策と合わせてどうぞ。"
-        },
-        "zh": {
-          "nome": "Al Farabi免费Orquestra Republicana演出",
-          "preco": "免费",
-          "descricao": "Orquestra Republicana在Praça XV附近Boulevard Olímpico的Al Farabi免费演出。适合与周日市中心散步结合。"
-        }
-      }
-    },
-    {
-      "nome": "Samba do Mercado Velho — Arlindinho na quadra do Império Serrano",
-      "data": "2026-12-27",
-      "hora": "15h às 23h",
-      "local": "Quadra do G.R.E.S. Império Serrano, Av. Ministro Edgard Romero, 114, Madureira",
-      "preco": "Preço não confirmado",
-      "descricao": "Arlindinho e Samba de Caboclo comandam o Samba do Mercado Velho na quadra do Império Serrano, em Madureira, com repertório de Arlindo Cruz. Programa para famílias e sambistas, das 15h às 23h; confirme o preço do ingresso antes de ir.",
-      "link": "https://otrotamundos.com/o-que-fazer-no-rio-26-e-27-de-dezembro/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Samba do Mercado Velho — Arlindinho at Império Serrano",
-          "preco": "Price not confirmed",
-          "descricao": "Arlindinho and Samba de Caboclo lead Samba do Mercado Velho at the Império Serrano samba school hall in Madureira, playing Arlindo Cruz’s repertoire. For families and samba fans, 3pm to 11pm; check ticket prices before going."
-        },
-        "es": {
-          "nome": "Samba do Mercado Velho — Arlindinho en la quadra de Império Serrano",
-          "preco": "Precio no confirmado",
-          "descricao": "Arlindinho y Samba de Caboclo comandan el Samba do Mercado Velho en la quadra de Império Serrano, en Madureira, con repertorio de Arlindo Cruz. Para familias y sambistas, de 15h a 23h; confirmá el precio antes de ir."
-        },
-        "fr": {
-          "nome": "Samba do Mercado Velho — Arlindinho à l’Império Serrano",
-          "preco": "Prix non confirmé",
-          "descricao": "Arlindinho et Samba de Caboclo animent le Samba do Mercado Velho dans le hall de l’école Império Serrano, à Madureira, avec le répertoire d’Arlindo Cruz. Pour familles et amateurs de samba, de 15h à 23h ; vérifiez le prix avant de partir."
-        },
-        "ja": {
-          "nome": "Samba do Mercado Velho — Arlindinho Império Serrano",
-          "preco": "料金未確認",
-          "descricao": "ArlindinhoとSamba de CabocloがマドゥレイラのImpério Serrano練習場でArlindo Cruzの曲を中心に演奏。家族連れやサンバ好き向け、15時〜23時。料金は事前にご確認を。"
-        },
-        "zh": {
-          "nome": "Samba do Mercado Velho — Arlindinho 在 Império Serrano",
-          "preco": "价格未确认",
-          "descricao": "Arlindinho 与 Samba de Caboclo 在 Madureira 的 Império Serrano 桑巴学校场地演出，以 Arlindo Cruz 曲目为主。适合家庭和桑巴爱好者，15点至23点；出发前请确认票价。"
-        }
-      }
-    },
-    {
-      "nome": "Pré do Revela — Grupo Revelação em palco 360º no Quintal da Lapa",
-      "data": "2026-12-27",
-      "hora": "15h às 2h",
-      "local": "Quintal da Lapa, Rua do Lavradio, 75, Lapa",
-      "preco": "Grátis até 17h; depois a partir de R$ 15",
-      "descricao": "Pré-Réveillon com o Grupo Revelação em palco 360º no Quintal da Lapa, com BokaLoka, Alvorada e DJ Kaslu. Entrada gratuita até as 17h; depois, ingressos colaborativos a partir de R$ 15 (meia) e R$ 20 (individual).",
-      "link": "https://otrotamundos.com/o-que-fazer-no-rio-26-e-27-de-dezembro/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Pré do Revela — Grupo Revelação on a 360° stage at Quintal da Lapa",
-          "preco": "Free until 5pm; then from R$ 15",
-          "descricao": "Pre-New Year party with Grupo Revelação on a 360° stage at Quintal da Lapa, plus BokaLoka, Alvorada and DJ Kaslu. Free entry until 5pm; then collaborative tickets from R$ 15."
-        },
-        "es": {
-          "nome": "Pré do Revela — Grupo Revelação en escenario 360º en Quintal da Lapa",
-          "preco": "Gratis hasta las 17h; después desde R$ 15",
-          "descricao": "Fiesta previa al Año Nuevo con Grupo Revelação en escenario 360º en Quintal da Lapa, con BokaLoka, Alvorada y DJ Kaslu. Entrada gratuita hasta las 17h; después, entradas colaborativas desde R$ 15."
-        },
-        "fr": {
-          "nome": "Pré do Revela — Grupo Revelação sur scène 360° au Quintal da Lapa",
-          "preco": "Gratuit jusqu’à 17h ; ensuite dès R$ 15",
-          "descricao": "Fête d’avant-Nouvel An avec Grupo Revelação sur une scène 360° au Quintal da Lapa, avec BokaLoka, Alvorada et DJ Kaslu. Entrée gratuite jusqu’à 17h ; ensuite billets collaboratifs dès R$ 15."
-        },
-        "ja": {
-          "nome": "Pré do Revela — Grupo Revelação 360°ステージ Quintal da Lapa",
-          "preco": "17時まで無料、以降15レアル〜",
-          "descricao": "Quintal da LapaでGrupo Revelaçãoが360°ステージで年越し前パーティー。BokaLoka、Alvorada、DJ Kasluも出演。17時まで入場無料、以降は15レアルから。"
-        },
-        "zh": {
-          "nome": "Pré do Revela — Grupo Revelação 360°舞台 Quintal da Lapa",
-          "preco": "17点前免费，之后15雷亚尔起",
-          "descricao": "Grupo Revelação 在 Quintal da Lapa 以360°舞台举办跨年前派对，嘉宾包括 BokaLoka、Alvorada 和 DJ Kaslu。17点前免费入场，之后合作票15雷亚尔起。"
-        }
-      }
-    },
-    {
-      "nome": "O Quebra-Nozes — Cia. de Dança Thiago Soares",
-      "data": "2026-12-27",
-      "hora": "16h e 19h",
-      "local": "Teatro Multiplan, VillageMall, Barra da Tijuca",
-      "preco": "Plateia R$ 280 (meia R$ 140); VIP R$ 360",
-      "descricao": "Versão inédita de O Quebra-Nozes criada por Thiago Soares, ex-primeiro bailarino do Royal Ballet, com sua companhia carioca. Montagem pensada para toda a família, com clima de Natal brasileiro. Duração de 1h45 com intervalo.",
-      "link": "https://bileto.sympla.com.br/event/128228",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "The Nutcracker — Thiago Soares Dance Company",
-          "preco": "From R$ 50 (popular R$ 50/R$ 25)",
-          "descricao": "A brand-new Nutcracker created by Thiago Soares, former Royal Ballet principal, with his Rio company. A staging for the whole family with a Brazilian Christmas feel. Runs 1h45 with interval."
-        },
-        "es": {
-          "nome": "El Cascanueces — Cía. de Danza Thiago Soares",
-          "preco": "Desde R$ 50 (popular R$ 50/R$ 25)",
-          "descricao": "Versión inédita de El Cascanueces creada por Thiago Soares, ex primer bailarín del Royal Ballet, con su compañía carioca. Montaje para toda la familia con clima de Navidad brasileña. Dura 1h45 con intervalo."
-        },
-        "fr": {
-          "nome": "Casse-Noisette — Compagnie de danse Thiago Soares",
-          "preco": "À partir de 50 R$ (populaire 50/25 R$)",
-          "descricao": "Un Casse-Noisette inédit créé par Thiago Soares, ex-premier danseur du Royal Ballet, avec sa compagnie carioca. Une mise en scène familiale à l’ambiance de Noël brésilien. Durée 1h45 avec entracte."
-        },
-        "ja": {
-          "nome": "くるみ割り人形 — Thiago Soaresダンスカンパニー",
-          "preco": "50レアルから（ポピュラー50/25レアル）",
-          "descricao": "元ロイヤル・バレエのプリンシパルThiago Soaresがリオのカンパニーと創る新版くるみ割り人形。ブラジルのクリスマスの雰囲気で家族全員向け。上演1時間45分、休憩あり。"
-        },
-        "zh": {
-          "nome": "胡桃夹子——Thiago Soares舞蹈团",
-          "preco": "50雷亚尔起（大众票50/25雷亚尔）",
-          "descricao": "前皇家芭蕾舞团首席Thiago Soares与他的里约舞团打造的全新胡桃夹子。充满巴西圣诞气息，适合全家。时长1小时45分，含中场休息。"
-        }
-      }
-    },
-    {
-      "nome": "Encontro com personagens do Mundo Bita no Bangu Shopping — último dia",
-      "data": "2026-12-27",
-      "hora": "16h às 19h",
-      "local": "Bangu Shopping, Rua Fonseca, 240, Bangu",
-      "preco": "Grátis",
-      "descricao": "Encontros gratuitos para fotos com os personagens do Mundo Bita no Bangu Shopping, em sessões de 30 minutos, sem necessidade de inscrição.",
-      "link": "https://pequenosnorio.com.br/programacao-infantil-de-dezembro-de-2026-no-rio-de-janeiro/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Meet Mundo Bita characters at Bangu Shopping",
-          "preco": "Free",
-          "descricao": "Free photo meetings with Mundo Bita characters in 30-minute sessions, no booking needed."
-        },
-        "es": {
-          "nome": "Encuentro con personajes de Mundo Bita en Bangu Shopping",
-          "preco": "Gratis",
-          "descricao": "Encuentros gratuitos para fotos con los personajes de Mundo Bita, en sesiones de 30 minutos, sin inscripción."
-        },
-        "fr": {
-          "nome": "Rencontre avec les personnages de Mundo Bita au Bangu Shopping",
-          "preco": "Gratuit",
-          "descricao": "Rencontres photo gratuites avec les personnages de Mundo Bita, sessions de 30 minutes, sans inscription."
-        },
-        "ja": {
-          "nome": "Bangu ShoppingでMundo Bitaのキャラクターと会おう",
-          "preco": "無料",
-          "descricao": "30分セッションの無料写真撮影会。予約不要。"
-        },
-        "zh": {
-          "nome": "在Bangu Shopping与Mundo Bita角色见面",
-          "preco": "免费",
-          "descricao": "免费合影活动，每场30分钟，无需报名。"
-        }
-      }
-    },
-    {
-      "nome": "O Povo Canta Rei — tributo a Reinaldo no Quintal da Clementina",
-      "data": "2026-12-27",
-      "hora": "16h às 23h59",
-      "local": "Quintal da Clementina, Rua do Senado, 20, Centro",
-      "preco": "Preço não confirmado (Sympla)",
-      "descricao": "Roda de samba em homenagem a Reinaldo, o Príncipe do Pagode, comandada por Bruno Sales, sobrinho do cantor. Fecha o fim de semana de Natal da casa, perto da Lapa; ingressos pelo Sympla.",
-      "link": "https://www.sympla.com.br/evento/o-povo-canta-rei-no-quintal-da-clementina/3681619",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "O Povo Canta Rei — tribute to Reinaldo at Quintal da Clementina",
-          "preco": "Price not confirmed",
-          "descricao": "Samba circle honoring Reinaldo, the Prince of Pagode, led by his nephew Bruno Sales. Closes the venue's Christmas weekend near Lapa; tickets on Sympla."
-        },
-        "es": {
-          "nome": "O Povo Canta Rei — homenaje a Reinaldo en el Quintal da Clementina",
-          "preco": "Precio no confirmado",
-          "descricao": "Roda de samba en homenaje a Reinaldo, el Príncipe del Pagode, comandada por su sobrino Bruno Sales. Cierra el fin de semana navideño de la casa, cerca de Lapa; entradas por Sympla."
-        },
-        "fr": {
-          "nome": "O Povo Canta Rei — hommage à Reinaldo au Quintal da Clementina",
-          "preco": "Prix non confirmé",
-          "descricao": "Roda de samba en hommage à Reinaldo, le Prince du Pagode, menée par son neveu Bruno Sales. Clôture le week-end de Noël près de Lapa ; billets sur Sympla."
-        },
-        "ja": {
-          "nome": "Quintal da ClementinaでReinaldo追悼「O Povo Canta Rei」",
-          "preco": "料金未確認",
-          "descricao": "パゴージの王子Reinaldoを偲ぶサンバの輪。甥のBruno Salesが率います。Lapa近くの会場のクリスマス週末を締めくくります。チケットはSymplaで。"
-        },
-        "zh": {
-          "nome": "O Povo Canta Rei——在Quintal da Clementina致敬Reinaldo",
-          "preco": "价格未确认",
-          "descricao": "向“Pagode王子”Reinaldo致敬的桑巴圈，由其侄子Bruno Sales领衔。为该场地在Lapa附近的圣诞周末收官；门票在Sympla。"
-        }
-      }
-    },
-    {
-      "nome": "O Quebra-Nozes — balé no Theatro Municipal",
-      "data": "2026-12-27",
-      "hora": "17h",
-      "local": "Theatro Municipal, Cinelândia, Centro",
-      "preco": "R$ 20 a R$ 100 (por setor)",
-      "descricao": "O balé de Natal de Tchaikovsky com o corpo de baile e a orquestra do Theatro Municipal, na Cinelândia. Temporada até 27 de dezembro, com projeções gratuitas na fachada todas as noites. Ingressos a partir de R$ 20.",
-      "link": "https://theatromunicipal.rj.gov.br/2026/12/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "The Nutcracker — ballet at Theatro Municipal",
-          "preco": "From R$ 20",
-          "descricao": "Tchaikovsky’s Christmas ballet with Theatro Municipal’s own company and orchestra in Cinelândia. Season until 27 December, with free façade projections every evening. Tickets from R$ 20."
-        },
-        "es": {
-          "nome": "El Cascanueces — ballet en el Theatro Municipal",
-          "preco": "Desde R$ 20",
-          "descricao": "El ballet navideño de Tchaikovsky con la compañía y la orquesta del Theatro Municipal, en Cinelândia. Temporada hasta el 27 de diciembre, con proyecciones gratuitas en la fachada cada noche. Entradas desde R$ 20."
-        },
-        "fr": {
-          "nome": "Casse-Noisette — ballet au Theatro Municipal",
-          "preco": "À partir de 20 R$",
-          "descricao": "Le ballet de Noël de Tchaïkovski avec la compagnie et l’orchestre du Theatro Municipal, à Cinelândia. Saison jusqu’au 27 décembre, projections gratuites sur la façade chaque soir. Billets dès 20 R$."
-        },
-        "ja": {
-          "nome": "くるみ割り人形 — Theatro Municipalのバレエ",
-          "preco": "20レアルから",
-          "descricao": "シネランディアのTheatro Municipalで、同劇場のバレエ団とオーケストラによるチャイコフスキーのクリスマス・バレエ。12月27日まで、毎晩ファサードへの無料プロジェクションも。チケットは20レアルから。"
-        },
-        "zh": {
-          "nome": "胡桃夹子——Theatro Municipal芭蕾",
-          "preco": "20雷亚尔起",
-          "descricao": "柴可夫斯基圣诞芭蕾，由Theatro Municipal自己的舞团与乐团在Cinelândia演出。演至12月27日，每晚外墙有免费投影。门票20雷亚尔起。"
-        }
-      }
-    },
-    {
-      "nome": "Árvore do Rio no Lagoon — programação gratuita de férias",
-      "data": "2026-12-27",
-      "hora": "17h às 22h",
-      "local": "Lagoon, Av. Borges de Medeiros, 1424, Lagoa",
-      "preco": "Grátis",
-      "descricao": "No domingo, Macatchula faz show infantil às 17h30, a Árvore do Rio acende às 19h e a Orquestra de Ritmos Batuquebato toca às 19h30, com DJ Maurício Baía às 21h. Tem ainda feira do Sebrae, infláveis, food trucks e pedalinhos gratuitos.",
-      "link": "https://auroracultural.com/noticias/turismo-lazer/arvore-do-rio-programacao-infantil/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Árvore do Rio at Lagoon — free holiday programme",
-          "preco": "Free",
-          "descricao": "On Sunday, Macatchula plays for kids at 5.30pm, the tree lights at 7pm and Orquestra de Ritmos Batuquebato plays at 7.30pm. Plus Sebrae fair, inflatables and free pedal boats."
-        },
-        "es": {
-          "nome": "Árvore do Rio en el Lagoon — programación gratuita de vacaciones",
-          "preco": "Gratis",
-          "descricao": "Programación gratuita de vacaciones en el Lagoon por los 30 años del árbol de la Lagoa: música en vivo, feria del Sebrae, inflables, food trucks y pedalines gratuitos. El árbol se enciende a las 19h."
-        },
-        "fr": {
-          "nome": "Árvore do Rio au Lagoon — programme de vacances gratuit",
-          "preco": "Gratuit",
-          "descricao": "Programme de vacances gratuit au Lagoon pour les 30 ans du sapin de la Lagoa : musique live, foire Sebrae, gonflables, food trucks et pédalos gratuits. Allumage à 19h."
-        },
-        "ja": {
-          "nome": "LagoonのÁrvore do Rio — 無料ホリデープログラム",
-          "preco": "無料",
-          "descricao": "Lagoaツリー30周年を記念したLagoonの無料プログラム。ライブ、Sebraeフェア、遊具、フードトラック、無料ペダルボート。点灯は19時。"
-        },
-        "zh": {
-          "nome": "Lagoon的Árvore do Rio — 免费假期活动",
-          "preco": "免费",
-          "descricao": "Lagoon为Lagoa圣诞树30周年举办的免费假期活动：现场音乐、Sebrae市集、充气游乐、餐车与免费脚踏船。19时亮灯。"
-        }
-      }
-    },
-    {
-      "nome": "Samba du Black no MIS Copacabana",
-      "data": "2026-12-27",
+      "nome": "Arlindinho das Antigas no Beco do Rato",
+      "data": "2026-12-28",
       "hora": "18h",
-      "local": "MIS Copacabana (terraço), Copacabana",
-      "preco": "Grátis",
-      "descricao": "Samba du Black no terraço do MIS Copacabana, dentro da Temporada de Encontros e Memórias (TEM), com entrada gratuita a partir das 18h. Chegue cedo: o terraço tem capacidade limitada.",
-      "link": "https://auroracultural.com/noticias/cultura/tributo-aos-secos-molhados-ocupa-o-mis-em-show-gratuito/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Samba du Black at MIS Copacabana",
-          "preco": "Free",
-          "descricao": "Samba du Black on the terrace of MIS Copacabana, part of the Temporada de Encontros e Memórias (TEM), with free entry. Time still to be announced — check before going."
-        },
-        "es": {
-          "nome": "Samba du Black en el MIS Copacabana",
-          "preco": "Gratis",
-          "descricao": "Samba du Black en la terraza del MIS Copacabana, dentro de la Temporada de Encontros e Memórias (TEM), con entrada gratuita. Horario aún por definir: confirmá antes de ir."
-        },
-        "fr": {
-          "nome": "Samba du Black au MIS Copacabana",
-          "preco": "Gratuit",
-          "descricao": "Samba du Black sur la terrasse du MIS Copacabana, dans le cadre de la Temporada de Encontros e Memórias (TEM), entrée gratuite. Horaire à définir — vérifiez avant de partir."
-        },
-        "ja": {
-          "nome": "MIS CopacabanaでSamba du Black",
-          "preco": "無料",
-          "descricao": "MIS CopacabanaのテラスでSamba du Black。Temporada de Encontros e Memórias（TEM）の一環で入場無料。時間は未定のため、事前にご確認ください。"
-        },
-        "zh": {
-          "nome": "Samba du Black在MIS Copacabana演出",
-          "preco": "免费",
-          "descricao": "Samba du Black在MIS Copacabana露台演出，属于Temporada de Encontros e Memórias（TEM），免费入场。时间待定，出发前请确认。"
-        }
-      }
-    },
-    {
-      "nome": "Projeção mapeada e Vila de Natal do Theatro Municipal — último dia",
-      "data": "2026-12-27",
-      "hora": "18h45 às 21h45",
-      "local": "Fachada e boulevard do Theatro Municipal, Praça Floriano, s/nº, Cinelândia",
-      "preco": "Grátis",
-      "descricao": "Projeção mapeada inspirada em O Quebra-Nozes na fachada do Theatro Municipal, com Vila de Natal no boulevard, gratuita e para toda a família. A programação vai até 27/12; nos dias 24 e 25 a Vila pode fechar, mas a projeção segue diária segundo a SECEC-RJ.",
-      "link": "https://cultura.rj.gov.br/projecao-de-o-quebra-nozes-volta-a-iluminar-a-fachada-do-theatro-municipal-do-rio-neste-natal/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Theatro Municipal Christmas projection and village",
-          "preco": "Free",
-          "descricao": "Free projection mapping inspired by The Nutcracker on the Theatro Municipal façade, with a Christmas village on the boulevard, until 27 Dec."
-        },
-        "es": {
-          "nome": "Proyección y Villa de Navidad del Theatro Municipal",
-          "preco": "Gratis",
-          "descricao": "Proyección inspirada en El Cascanueces en la fachada del Theatro Municipal, con Villa de Navidad en el bulevar, gratis hasta el 27/12."
-        },
-        "fr": {
-          "nome": "Projection et village de Noël du Theatro Municipal",
-          "preco": "Gratuit",
-          "descricao": "Projection inspirée de Casse-Noisette sur la façade du Theatro Municipal, avec village de Noël sur le boulevard, gratuit jusqu’au 27/12."
-        },
-        "ja": {
-          "nome": "Theatro Municipalのクリスマス投影と村",
-          "preco": "無料",
-          "descricao": "くるみ割り人形をテーマにしたTheatro Municipal外壁のプロジェクションマッピングとクリスマス村。12月27日まで無料。"
-        },
-        "zh": {
-          "nome": "Theatro Municipal圣诞投影与圣诞村",
-          "preco": "免费",
-          "descricao": "以《胡桃夹子》为灵感的Theatro Municipal外墙投影，步道设有圣诞村，免费至12月27日。"
-        }
-      }
-    },
-    {
-      "nome": "Leonardo Bessa no Carioca da Gema — abertura excepcional de domingo",
-      "data": "2026-12-27",
-      "hora": "19h30",
-      "local": "Carioca da Gema, Av. Mem de Sá, 79, Lapa",
-      "preco": "A partir de R$ 50",
-      "descricao": "O Carioca da Gema, que normalmente fecha aos domingos, abre excepcionalmente no dia 27 de dezembro para receber Leonardo Bessa, dentro da programação especial de verão da casa (21/12 a 02/01; fechada em 24, 25 e 31/12). Horário e preço não confirmados na fonte consultada.",
-      "link": "https://auroracultural.com/noticias/musica/programacao-verao-carioca-da-gema-rj/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Leonardo Bessa at Carioca da Gema — special Sunday opening",
-          "preco": "From R$ 50",
-          "descricao": "Carioca da Gema, normally closed on Sundays, opens exceptionally on 27 December for Leonardo Bessa, as part of the venue's special summer programme (21 Dec–2 Jan; closed 24, 25 and 31 Dec). Time and price not confirmed in the source checked."
-        },
-        "es": {
-          "nome": "Leonardo Bessa en Carioca da Gema — apertura excepcional de domingo",
-          "preco": "From R$ 50",
-          "descricao": "Carioca da Gema, que normalmente cierra los domingos, abre excepcionalmente el 27 de diciembre para recibir a Leonardo Bessa, dentro de la programación especial de verano (21/12 a 02/01; cerrado el 24, 25 y 31/12). Horario y precio no confirmados."
-        },
-        "fr": {
-          "nome": "Leonardo Bessa au Carioca da Gema — ouverture exceptionnelle du dimanche",
-          "preco": "From R$ 50",
-          "descricao": "Le Carioca da Gema, normalement fermé le dimanche, ouvre exceptionnellement le 27 décembre pour Leonardo Bessa, dans le cadre de sa programmation d'été (21/12–02/01 ; fermé les 24, 25 et 31/12). Horaire et prix non confirmés."
-        },
-        "ja": {
-          "nome": "Carioca da GemaでLeonardo Bessa — 日曜特別営業",
-          "preco": "From R$ 50",
-          "descricao": "通常日曜休業のCarioca da Gemaが、夏の特別プログラム（12/21〜1/2、12/24・25・31休業）の一環で12月27日に特別営業し、Leonardo Bessaが出演します。時間と料金は未確認です。"
-        },
-        "zh": {
-          "nome": "Carioca da Gema 的 Leonardo Bessa — 周日特别开放",
-          "preco": "From R$ 50",
-          "descricao": "通常周日关闭的 Carioca da Gema 将于12月27日特别开放迎接 Leonardo Bessa，属于该店夏季特别节目（12月21日至1月2日；12月24、25、31日关闭）。时间和价格未确认。"
-        }
-      }
-    },
-    {
-      "nome": "Pré-Réveillon 2027 no Rio Scenarium",
-      "data": "2026-12-27",
-      "hora": "20h às 3h",
-      "local": "Rio Scenarium, Rua do Lavradio, 20, Centro",
-      "preco": "R$ 70 (antecipado R$ 55 / meia R$ 35) + taxa",
-      "descricao": "Noite do pré-Réveillon do Rio Scenarium, casarão da Rua do Lavradio: Baile do Zen e, depois da meia-noite, a Bateria do Salgueiro (0h30 à 1h30). Ingressos por noite; programação sujeita a alterações.",
-      "link": "https://bileto.sympla.com.br/event/129363",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Pre-New Year's Eve 2027 at Rio Scenarium",
-          "preco": "R$ 70 (advance R$ 55 / half R$ 35) + fee",
-          "descricao": "A pre-New Year's Eve night at Rio Scenarium, the historic house on Rua do Lavradio: Baile do Zen and, after midnight, the Salgueiro samba-school drum section (12:30–1:30am). Tickets per night; line-up subject to change."
-        },
-        "es": {
-          "nome": "Pre-Réveillon 2027 en el Rio Scenarium",
-          "preco": "R$ 70 (anticipada R$ 55 / media R$ 35) + tasa",
-          "descricao": "Noche de pre-Réveillon en el Rio Scenarium, casona de la Rua do Lavradio, con dos escenarios de samba, MPB y rock. Entradas por noche; programación sujeta a cambios."
-        },
-        "fr": {
-          "nome": "Pré-Réveillon 2027 au Rio Scenarium",
-          "preco": "70 R$ (prévente 55 R$ / tarif réduit 35 R$) + frais",
-          "descricao": "Soirée de pré-Réveillon au Rio Scenarium, demeure historique de la Rua do Lavradio, avec deux scènes de samba, MPB et rock. Billets par soirée ; programmation susceptible de changer."
-        },
-        "ja": {
-          "nome": "Rio Scenariumのプレ・レヴェイヨン2027",
-          "preco": "70レアル（前売り55／半額35）＋手数料",
-          "descricao": "Rua do Lavradioの歴史的邸宅Rio Scenariumでのプレ・レヴェイヨンの夜。サンバ、MPB、ロックの2ステージ。チケットは夜ごと、プログラムは変更の場合があります。"
-        },
-        "zh": {
-          "nome": "Rio Scenarium 2027跨年前夜派对",
-          "preco": "70雷亚尔（预售55／半价35）+手续费",
-          "descricao": "在Rua do Lavradio历史建筑Rio Scenarium举行的跨年前夜派对，两个舞台有桑巴、MPB和摇滚。按晚售票，节目可能变更。"
-        }
-      }
-    },
-    {
-      "nome": "RARA Alto Verão no Morro da Urca",
-      "data": "2026-12-27",
-      "hora": "20h às 6h",
-      "local": "Morro da Urca, Av. Pasteur, 520, Urca",
+      "local": "Beco do Rato, Rua Joaquim Silva, 11, Lapa",
       "preco": "Preço não confirmado",
-      "descricao": "Edição de alto verão da festa RARA no Morro da Urca, com Mary Olivetti, Parallelle e outros DJs, das 20h às 6h. Uma das festas eletrônicas mais disputadas do verão carioca; confirme lote e ingresso no canal oficial.",
-      "link": "https://findmuse.app/concerts/rio-de-janeiro/rara-alto-verao-morro-da-urca-2026-12-27",
+      "descricao": "Última edição de 2026 do Arlindinho das Antigas no Beco do Rato, na Lapa, com abertura de Fernanda Vasconcelos e show de Arlindinho em seguida. Confirme o ingresso antes de ir.",
+      "link": "https://beto.rio/en/events/3779b562-7d0e-4f89-b891-80aa875905bd",
       "gratis": false,
       "acessivel": false,
       "criancas": false,
@@ -731,281 +17,29 @@
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "RARA Alto Verão at Morro da Urca",
+          "nome": "Arlindinho das Antigas at Beco do Rato",
           "preco": "Price not confirmed",
-          "descricao": "High-summer edition of the RARA party at Morro da Urca, with Mary Olivetti, Parallelle and more DJs, 8pm to 6am. One of Rio summer's most sought-after electronic parties; check tickets via official channels."
+          "descricao": "Last 2026 edition of Arlindinho das Antigas at Beco do Rato, in Lapa, opening with Fernanda Vasconcelos followed by Arlindinho's show."
         },
         "es": {
-          "nome": "RARA Alto Verão en el Morro da Urca",
+          "nome": "Arlindinho das Antigas en Beco do Rato",
           "preco": "Precio no confirmado",
-          "descricao": "Edición de pleno verano de la fiesta RARA en el Morro da Urca, con Mary Olivetti, Parallelle y otros DJs, de 20h a 6h. Una de las fiestas electrónicas más buscadas del verano carioca; confirmá entradas por el canal oficial."
+          "descricao": "Última edición de 2026 de Arlindinho das Antigas en Beco do Rato, en Lapa, con apertura de Fernanda Vasconcelos y show de Arlindinho."
         },
         "fr": {
-          "nome": "RARA Alto Verão au Morro da Urca",
+          "nome": "Arlindinho das Antigas au Beco do Rato",
           "preco": "Prix non confirmé",
-          "descricao": "Édition plein été de la soirée RARA au Morro da Urca, avec Mary Olivetti, Parallelle et d'autres DJs, de 20h à 6h. L'une des soirées électroniques les plus prisées de l'été carioca ; billets via les canaux officiels."
+          "descricao": "Dernière édition 2026 d'Arlindinho das Antigas au Beco do Rato, à Lapa, avec Fernanda Vasconcelos en ouverture puis le concert d'Arlindinho."
         },
         "ja": {
-          "nome": "Morro da UrcaでRARA Alto Verão",
+          "nome": "Beco do RatoでArlindinho das Antigas",
           "preco": "料金未確認",
-          "descricao": "Morro da Urcaで開催されるRARAの真夏版。Mary Olivetti、ParallelleほかDJが出演し20時から6時まで。リオの夏で人気のエレクトロニック・パーティーです。公式でチケット確認を。"
+          "descricao": "ラパのBeco do Ratoで開催されるArlindinho das Antigasの2026年最終回。Fernanda Vasconcelosのオープニング後、Arlindinhoが登場します。"
         },
         "zh": {
-          "nome": "Morro da Urca的RARA Alto Verão",
+          "nome": "Arlindinho das Antigas在Beco do Rato",
           "preco": "价格未确认",
-          "descricao": "RARA派对盛夏版在Morro da Urca举行，Mary Olivetti、Parallelle等DJ演出，20点至次日6点。里约夏季最受欢迎的电子派对之一；请通过官方渠道确认门票。"
-        }
-      }
-    },
-    {
-      "nome": "Lá no Quintal — roda de samba grátis no Paineiras Corcovado",
-      "data": "2026-12-27",
-      "hora": "9h às 14h",
-      "local": "Bar Mirante, Centro de Visitantes Paineiras Corcovado, Estrada das Paineiras, s/nº",
-      "preco": "Grátis",
-      "descricao": "Roda de samba acústica do grupo Lá no Quintal no Bar Mirante do Paineiras Corcovado, com vista para a cidade. Entrada gratuita, sem consumo obrigatório e sem precisar do ingresso do Cristo Redentor.",
-      "link": "https://otrotamundos.com/o-que-fazer-no-rio-26-e-27-de-dezembro/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Lá no Quintal — free samba circle at Paineiras Corcovado",
-          "preco": "Free",
-          "descricao": "Acoustic samba circle by Lá no Quintal at the Bar Mirante of Paineiras Corcovado, overlooking the city. Free entry, no minimum spend and no Christ the Redeemer ticket needed."
-        },
-        "es": {
-          "nome": "Lá no Quintal — rueda de samba gratis en Paineiras Corcovado",
-          "preco": "Gratis",
-          "descricao": "Rueda de samba acústica del grupo Lá no Quintal en el Bar Mirante de Paineiras Corcovado, con vista a la ciudad. Entrada gratuita, sin consumo obligatorio y sin necesidad de entrada al Cristo Redentor."
-        },
-        "fr": {
-          "nome": "Lá no Quintal — roda de samba gratuite à Paineiras Corcovado",
-          "preco": "Gratuit",
-          "descricao": "Roda de samba acoustique du groupe Lá no Quintal au Bar Mirante de Paineiras Corcovado, avec vue sur la ville. Entrée gratuite, sans consommation obligatoire ni billet du Christ Rédempteur."
-        },
-        "ja": {
-          "nome": "Lá no Quintal — Paineiras Corcovadoで無料サンバ",
-          "preco": "無料",
-          "descricao": "Paineiras CorcovadoのBar Miranteで、街を望みながらLá no Quintalのアコースティック・サンバ。入場無料、最低消費なし、キリスト像のチケットも不要。"
-        },
-        "zh": {
-          "nome": "Lá no Quintal — Paineiras Corcovado 免费桑巴圈",
-          "preco": "免费",
-          "descricao": "Lá no Quintal 在 Paineiras Corcovado 的 Bar Mirante 举办原声桑巴圈，可俯瞰城市。免费入场，无最低消费，也无需基督像门票。"
-        }
-      }
-    },
-    {
-      "nome": "Sambinha do Mirante do Arvrão",
-      "data": "2026-12-28",
-      "hora": "16h",
-      "local": "Mirante do Arvrão, Vidigal",
-      "preco": "Preço não confirmado",
-      "descricao": "Sambinha de segunda à tarde no Mirante do Arvrão, no Vidigal, com vista para o mar. Confirme ingresso e como subir (moto-táxi ou van na entrada da comunidade).",
-      "link": "",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Sambinha do Mirante do Arvrão",
-          "preco": "Price not confirmed",
-          "descricao": "Monday-afternoon samba at Mirante do Arvrão in Vidigal, with sea views. Check tickets and how to get up (mototaxi or van at the community entrance)."
-        },
-        "es": {
-          "nome": "Sambinha do Mirante do Arvrão",
-          "preco": "Precio no confirmado",
-          "descricao": "Sambinha de lunes por la tarde en el Mirante do Arvrão, en Vidigal, con vista al mar. Confirmá entradas y cómo subir (mototaxi o van en la entrada)."
-        },
-        "fr": {
-          "nome": "Sambinha do Mirante do Arvrão",
-          "preco": "Prix non confirmé",
-          "descricao": "Samba du lundi après-midi au Mirante do Arvrão, à Vidigal, vue sur la mer. Vérifiez billets et accès (mototaxi ou van à l'entrée)."
-        },
-        "ja": {
-          "nome": "Mirante do ArvrãoのSambinha",
-          "preco": "料金未確認",
-          "descricao": "VidigalのMirante do Arvrãoで月曜午後のサンバ、海の眺め付き。チケットとアクセス（入口からモトタクシー/バン）を確認してください。"
-        },
-        "zh": {
-          "nome": "Mirante do Arvrão的Sambinha",
-          "preco": "价格未确认",
-          "descricao": "周一下午在Vidigal的Mirante do Arvrão桑巴，海景相伴。确认门票及上山方式（入口处摩的或面包车）。"
-        }
-      }
-    },
-    {
-      "nome": "O Quebra-Nozes — Cia. de Dança Thiago Soares",
-      "data": "2026-12-28",
-      "hora": "17h e 20h",
-      "local": "Teatro Multiplan, VillageMall, Barra da Tijuca",
-      "preco": "Plateia R$ 280 (meia R$ 140); VIP R$ 360",
-      "descricao": "Versão inédita de O Quebra-Nozes criada por Thiago Soares, ex-primeiro bailarino do Royal Ballet, com sua companhia carioca. Montagem pensada para toda a família, com clima de Natal brasileiro. Duração de 1h45 com intervalo.",
-      "link": "https://bileto.sympla.com.br/event/128228",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "The Nutcracker — Thiago Soares Dance Company",
-          "preco": "From R$ 50 (popular R$ 50/R$ 25)",
-          "descricao": "A brand-new Nutcracker created by Thiago Soares, former Royal Ballet principal, with his Rio company. A staging for the whole family with a Brazilian Christmas feel. Runs 1h45 with interval."
-        },
-        "es": {
-          "nome": "El Cascanueces — Cía. de Danza Thiago Soares",
-          "preco": "Desde R$ 50 (popular R$ 50/R$ 25)",
-          "descricao": "Versión inédita de El Cascanueces creada por Thiago Soares, ex primer bailarín del Royal Ballet, con su compañía carioca. Montaje para toda la familia con clima de Navidad brasileña. Dura 1h45 con intervalo."
-        },
-        "fr": {
-          "nome": "Casse-Noisette — Compagnie de danse Thiago Soares",
-          "preco": "À partir de 50 R$ (populaire 50/25 R$)",
-          "descricao": "Un Casse-Noisette inédit créé par Thiago Soares, ex-premier danseur du Royal Ballet, avec sa compagnie carioca. Une mise en scène familiale à l’ambiance de Noël brésilien. Durée 1h45 avec entracte."
-        },
-        "ja": {
-          "nome": "くるみ割り人形 — Thiago Soaresダンスカンパニー",
-          "preco": "50レアルから（ポピュラー50/25レアル）",
-          "descricao": "元ロイヤル・バレエのプリンシパルThiago Soaresがリオのカンパニーと創る新版くるみ割り人形。ブラジルのクリスマスの雰囲気で家族全員向け。上演1時間45分、休憩あり。"
-        },
-        "zh": {
-          "nome": "胡桃夹子——Thiago Soares舞蹈团",
-          "preco": "50雷亚尔起（大众票50/25雷亚尔）",
-          "descricao": "前皇家芭蕾舞团首席Thiago Soares与他的里约舞团打造的全新胡桃夹子。充满巴西圣诞气息，适合全家。时长1小时45分，含中场休息。"
-        }
-      }
-    },
-    {
-      "nome": "Samba Carioca e Rixxa no Bar Carioca da Gema",
-      "data": "2026-12-28",
-      "hora": "18h30",
-      "local": "Bar Carioca da Gema, Centro",
-      "preco": "R$ 50",
-      "descricao": "Roda de samba de segunda no Bar Carioca da Gema, no Centro, na semana do Réveillon. Confira o preço na página de ingressos.",
-      "link": "https://auroracultural.com/noticias/musica/programacao-verao-carioca-da-gema-rj/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Samba Carioca and Rixxa at Bar Carioca da Gema",
-          "preco": "Price not confirmed",
-          "descricao": "Monday samba circle at Bar Carioca da Gema, downtown, in Réveillon week. Check the price on the ticketing page."
-        },
-        "es": {
-          "nome": "Samba Carioca y Rixxa en Bar Carioca da Gema",
-          "preco": "Precio no confirmado",
-          "descricao": "Rueda de samba de lunes en Bar Carioca da Gema, en el Centro, en la semana del Réveillon. Confirma el precio en la página de entradas."
-        },
-        "fr": {
-          "nome": "Samba Carioca et Rixxa au Bar Carioca da Gema",
-          "preco": "Prix non confirmé",
-          "descricao": "Cercle de samba du lundi au Bar Carioca da Gema, dans le centre, pendant la semaine du Réveillon. Vérifiez le prix sur la page de billetterie."
-        },
-        "ja": {
-          "nome": "バル・カリオカ・ダ・ジェーマでSamba CariocaとRixxa",
-          "preco": "料金未確認",
-          "descricao": "レヴェイヨン週の月曜、セントロのBar Carioca da Gemaでのサンバの輪です。料金はチケットページで確認してください。"
-        },
-        "zh": {
-          "nome": "Bar Carioca da Gema 的 Samba Carioca 与 Rixxa",
-          "preco": "价格未确认",
-          "descricao": "跨年周的周一，市中心 Bar Carioca da Gema 的桑巴圈。价格请看售票页面。"
-        }
-      }
-    },
-    {
-      "nome": "Ivan Lins 80 Anos na Caixa Cultural",
-      "data": "2026-12-28",
-      "hora": "19h",
-      "local": "Caixa Cultural/Teatro Nelson Rodrigues, Av. República do Paraguai, 230, Centro",
-      "preco": "Plateia R$ 40 (meia R$ 20); balcão R$ 30 (meia R$ 15)",
-      "descricao": "Ivan Lins celebra 80 anos na Caixa Cultural, com interpretação em Libras e classificação de 14 anos. No mesmo dia, às 13h, o contrabaixista Nema Antunes ministra oficina musical gratuita no local.",
-      "link": "https://www.lacumbuca.com/2026/12/agenda-de-shows-em-dezembro-de-2026-no.html",
-      "gratis": false,
-      "acessivel": true,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Ivan Lins at 80 at Caixa Cultural",
-          "preco": "R$ 40 / R$ 30 (half price R$ 20 / R$ 15)",
-          "descricao": "MPB show celebrating Ivan Lins’s 80th birthday and 55-year career at Teatro Nelson Rodrigues."
-        },
-        "es": {
-          "nome": "Ivan Lins 80 Años en Caixa Cultural",
-          "preco": "R$ 40 / R$ 30 (half price R$ 20 / R$ 15)",
-          "descricao": "Show de MPB por los 80 años de Ivan Lins y sus 55 de carrera, en el Teatro Nelson Rodrigues."
-        },
-        "fr": {
-          "nome": "Ivan Lins 80 ans à la Caixa Cultural",
-          "preco": "R$ 40 / R$ 30 (half price R$ 20 / R$ 15)",
-          "descricao": "Concert de MPB pour les 80 ans d’Ivan Lins et ses 55 ans de carrière, au Teatro Nelson Rodrigues."
-        },
-        "ja": {
-          "nome": "Caixa CulturalでIvan Lins 80周年",
-          "preco": "R$ 40 / R$ 30 (half price R$ 20 / R$ 15)",
-          "descricao": "Teatro Nelson RodriguesでIvan Linsの80歳とキャリア55年を祝うMPBショー。"
-        },
-        "zh": {
-          "nome": "Ivan Lins 80岁演出在Caixa Cultural",
-          "preco": "R$ 40 / R$ 30 (half price R$ 20 / R$ 15)",
-          "descricao": "在Teatro Nelson Rodrigues庆祝Ivan Lins 80岁生日与55年音乐生涯的MPB演出。"
-        }
-      }
-    },
-    {
-      "nome": "Yayá do Cavaco no Teatro Rival Petrobras",
-      "data": "2026-12-28",
-      "hora": "19h30",
-      "local": "Teatro Rival Petrobras, Rua Álvaro Alvim, 33, Cinelândia",
-      "preco": "A partir de R$ 50 (meia)",
-      "descricao": "Show de samba e choro de Yayá do Cavaco no Teatro Rival Petrobras, na Cinelândia, na última segunda-feira do ano.",
-      "link": "https://www.lacumbuca.com/2026/12/agenda-de-shows-em-dezembro-de-2026-no.html",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Yayá do Cavaco at Teatro Rival Petrobras",
-          "preco": "From R$ 50 (half-price)",
-          "descricao": "Samba and choro show by Yayá do Cavaco at Teatro Rival Petrobras in Cinelândia."
-        },
-        "es": {
-          "nome": "Yayá do Cavaco en el Teatro Rival Petrobras",
-          "preco": "Desde R$ 50 (media entrada)",
-          "descricao": "Show de samba y choro de Yayá do Cavaco en el Teatro Rival Petrobras, Cinelândia."
-        },
-        "fr": {
-          "nome": "Yayá do Cavaco au Teatro Rival Petrobras",
-          "preco": "À partir de R$ 50 (tarif réduit)",
-          "descricao": "Concert de samba et choro de Yayá do Cavaco au Teatro Rival Petrobras, Cinelândia."
-        },
-        "ja": {
-          "nome": "Teatro Rival PetrobrasでYayá do Cavaco",
-          "preco": "R$ 50 (半額)",
-          "descricao": "CinelândiaのTeatro Rival Petrobrasでサンバとショーロのショー。"
-        },
-        "zh": {
-          "nome": "Yayá do Cavaco在Teatro Rival Petrobras",
-          "preco": "起价 R$ 50 (半价)",
-          "descricao": "在Cinelândia的Teatro Rival Petrobras演出桑巴与肖罗。"
+          "descricao": "Arlindinho das Antigas的2026年最后一场，在拉帕的Beco do Rato举行，Fernanda Vasconcelos开场，随后Arlindinho演出。"
         }
       }
     },
@@ -1052,6 +86,258 @@
       }
     },
     {
+      "nome": "From Rio com WC no Beat na Aldeia Lagoa",
+      "data": "2026-12-28",
+      "hora": "21h",
+      "local": "Aldeia Lagoa, Lagoa",
+      "preco": "Preço não confirmado",
+      "descricao": "Festa From Rio com WC no Beat na Aldeia Lagoa, espaço à beira da Lagoa Rodrigo de Freitas. A fonte consultada confirma data e local, mas indica horário a confirmar; preço também não confirmado.",
+      "link": "https://livehoje.com.br/evento/rio-de-janeiro/from-rio-com-wc-no-beat-aldeia-28-12-rio-de-janeiro-2026-12-28",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "From Rio with WC no Beat at Aldeia Lagoa",
+          "preco": "Price not confirmed",
+          "descricao": "Pre-Réveillon party with WC no Beat at Aldeia Lagoa, in Lagoa. Check price and batch on the ticketing page."
+        },
+        "es": {
+          "nome": "From Rio con WC no Beat en Aldeia Lagoa",
+          "preco": "Precio no confirmado",
+          "descricao": "Fiesta de pre-Réveillon con WC no Beat en Aldeia Lagoa, en Lagoa. Confirma precio y lote en la página de entradas."
+        },
+        "fr": {
+          "nome": "From Rio avec WC no Beat à Aldeia Lagoa",
+          "preco": "Prix non confirmé",
+          "descricao": "Fête de pré-Réveillon avec WC no Beat à Aldeia Lagoa, à Lagoa. Vérifiez le prix et le lot sur la page de billetterie."
+        },
+        "ja": {
+          "nome": "アルデイア・ラゴアでWC no Beat出演のFrom Rio",
+          "preco": "料金未確認",
+          "descricao": "ラゴアのAldeia LagoaでWC no Beatが出演するプレ・レヴェイヨン・パーティーです。料金と販売区分はチケットページで確認してください。"
+        },
+        "zh": {
+          "nome": "Aldeia Lagoa 的 From Rio，WC no Beat 出演",
+          "preco": "价格未确认",
+          "descricao": "在 Lagoa 的 Aldeia Lagoa 举办、WC no Beat 出演的跨年前派对。价格和批次请看售票页面。"
+        }
+      }
+    },
+    {
+      "nome": "Ivan Lins 80 Anos na Caixa Cultural",
+      "data": "2026-12-28",
+      "hora": "19h",
+      "local": "Caixa Cultural/Teatro Nelson Rodrigues, Av. República do Paraguai, 230, Centro",
+      "preco": "Plateia R$ 40 (meia R$ 20); balcão R$ 30 (meia R$ 15)",
+      "descricao": "Ivan Lins celebra 80 anos na Caixa Cultural, com interpretação em Libras e classificação de 14 anos. No mesmo dia, às 13h, o contrabaixista Nema Antunes ministra oficina musical gratuita no local.",
+      "link": "https://www.lacumbuca.com/2026/12/agenda-de-shows-em-dezembro-de-2026-no.html",
+      "gratis": false,
+      "acessivel": true,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Ivan Lins at 80 at Caixa Cultural",
+          "preco": "R$ 40 / R$ 30 (half price R$ 20 / R$ 15)",
+          "descricao": "MPB show celebrating Ivan Lins’s 80th birthday and 55-year career at Teatro Nelson Rodrigues."
+        },
+        "es": {
+          "nome": "Ivan Lins 80 Años en Caixa Cultural",
+          "preco": "R$ 40 / R$ 30 (half price R$ 20 / R$ 15)",
+          "descricao": "Show de MPB por los 80 años de Ivan Lins y sus 55 de carrera, en el Teatro Nelson Rodrigues."
+        },
+        "fr": {
+          "nome": "Ivan Lins 80 ans à la Caixa Cultural",
+          "preco": "R$ 40 / R$ 30 (half price R$ 20 / R$ 15)",
+          "descricao": "Concert de MPB pour les 80 ans d’Ivan Lins et ses 55 ans de carrière, au Teatro Nelson Rodrigues."
+        },
+        "ja": {
+          "nome": "Caixa CulturalでIvan Lins 80周年",
+          "preco": "R$ 40 / R$ 30 (half price R$ 20 / R$ 15)",
+          "descricao": "Teatro Nelson RodriguesでIvan Linsの80歳とキャリア55年を祝うMPBショー。"
+        },
+        "zh": {
+          "nome": "Ivan Lins 80岁演出在Caixa Cultural",
+          "preco": "R$ 40 / R$ 30 (half price R$ 20 / R$ 15)",
+          "descricao": "在Teatro Nelson Rodrigues庆祝Ivan Lins 80岁生日与55年音乐生涯的MPB演出。"
+        }
+      }
+    },
+    {
+      "nome": "Matuê e Leall — pré-Réveillon nos Jardins do MAM",
+      "data": "2026-12-28",
+      "hora": "22h às 4h",
+      "local": "Jardins do MAM, Av. Infante Dom Henrique, 85, Parque do Flamengo",
+      "preco": "Pista meia a partir de R$ 98,01 com taxa (confirmar lote)",
+      "descricao": "Show completo de Matuê nos Jardins do Museu de Arte Moderna, com Leall e DJs residentes, abrindo a semana do Réveillon no circuito do rap e do trap. Abertura às 22h e encerramento às 4h; há setores pista, premium e com consumo — confira o lote atual na plataforma de venda.",
+      "link": "https://partiupraboa.com/eventos/matue-rio",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Matuê and Leall — pre-New Year's Eve at MAM Gardens",
+          "preco": "Half-price floor from R$ 98.01 with fee (check tier)",
+          "descricao": "Full Matuê show in the gardens of the Museum of Modern Art, with Leall and resident DJs, opening New Year's week for rap and trap fans. Doors at 10pm, ends at 4am; floor, premium and consumption areas available."
+        },
+        "es": {
+          "nome": "Matuê y Leall — pre-Réveillon en los Jardines del MAM",
+          "preco": "Pista media desde R$ 98,01 con tasa (confirmar lote)",
+          "descricao": "Show completo de Matuê en los jardines del Museo de Arte Moderno, con Leall y DJs residentes, abriendo la semana de Año Nuevo en el circuito del rap y el trap. Apertura a las 22h y cierre a las 4h."
+        },
+        "fr": {
+          "nome": "Matuê et Leall — pré-Réveillon aux Jardins du MAM",
+          "preco": "Fosse demi-tarif dès 98,01 R$ avec frais (vérifier)",
+          "descricao": "Concert complet de Matuê dans les jardins du Musée d'Art Moderne, avec Leall et des DJ résidents, ouvrant la semaine du Nouvel An pour les fans de rap et de trap. Ouverture à 22h, fin à 4h."
+        },
+        "ja": {
+          "nome": "Matuê＆Leall — MAM庭園のプレ・ニューイヤー",
+          "preco": "フロア半額98.01レアルから（手数料込・要確認）",
+          "descricao": "近代美術館の庭園でMatuêのフルライブ。LeallとレジデントDJが出演し、ラップ／トラップ界のニューイヤー週間を開幕します。22時開場、4時終了。"
+        },
+        "zh": {
+          "nome": "Matuê与Leall — MAM花园跨年前派对",
+          "preco": "舞池半价98.01雷亚尔起（含费，确认批次）",
+          "descricao": "Matuê在现代艺术博物馆花园的完整演出，与Leall和驻场DJ一起开启说唱与陷阱音乐的新年周。22时开场，4时结束。"
+        }
+      }
+    },
+    {
+      "nome": "Moacyr Luz e Samba do Trabalhador — último samba do ano",
+      "data": "2026-12-28",
+      "hora": "16h30",
+      "local": "Renascença Clube, Rua Barão de São Francisco, 54, Andaraí",
+      "preco": "Preço não confirmado",
+      "descricao": "Última edição de 2026 do Samba do Trabalhador, comandado por Moacyr Luz no violão e na voz, no Renascença Clube. O espaço é coberto, então a roda acontece mesmo com chuva. Confirme o ingresso antes de ir.",
+      "link": "https://beto.rio/en/events/fc7025d9-69a5-430f-a30d-6d61a9b0a3d2",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Moacyr Luz and Samba do Trabalhador — last samba of the year",
+          "preco": "Price not confirmed",
+          "descricao": "Last 2026 edition of Samba do Trabalhador, led by Moacyr Luz on guitar and vocals, at Renascença Clube. The venue is covered, so it goes ahead even if it rains."
+        },
+        "es": {
+          "nome": "Moacyr Luz y Samba do Trabalhador — último samba del año",
+          "preco": "Precio no confirmado",
+          "descricao": "Última edición de 2026 del Samba do Trabalhador, comandado por Moacyr Luz, en el Renascença Clube. El espacio es cubierto, así que la rueda se hace aunque llueva."
+        },
+        "fr": {
+          "nome": "Moacyr Luz et Samba do Trabalhador — dernier samba de l'année",
+          "preco": "Prix non confirmé",
+          "descricao": "Dernière édition 2026 du Samba do Trabalhador, menée par Moacyr Luz, au Renascença Clube. Le lieu est couvert, la roda a lieu même sous la pluie."
+        },
+        "ja": {
+          "nome": "Moacyr Luz＆Samba do Trabalhador — 今年最後のサンバ",
+          "preco": "料金未確認",
+          "descricao": "Renascença Clubeで開催されるSamba do Trabalhadorの2026年最終回。Moacyr Luzがギターと歌を担当。屋根付き会場のため雨でも開催されます。"
+        },
+        "zh": {
+          "nome": "Moacyr Luz与Samba do Trabalhador — 年度最后一场桑巴",
+          "preco": "价格未确认",
+          "descricao": "Samba do Trabalhador的2026年最后一场，在Renascença Clube举行，由Moacyr Luz弹唱。场地有顶棚，下雨也照常举行。"
+        }
+      }
+    },
+    {
+      "nome": "O Quebra-Nozes — Cia. de Dança Thiago Soares",
+      "data": "2026-12-28",
+      "hora": "17h e 20h",
+      "local": "Teatro Multiplan, VillageMall, Barra da Tijuca",
+      "preco": "Plateia R$ 280 (meia R$ 140); VIP R$ 360",
+      "descricao": "Versão inédita de O Quebra-Nozes criada por Thiago Soares, ex-primeiro bailarino do Royal Ballet, com sua companhia carioca. Montagem pensada para toda a família, com clima de Natal brasileiro. Duração de 1h45 com intervalo.",
+      "link": "https://bileto.sympla.com.br/event/128228",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "The Nutcracker — Thiago Soares Dance Company",
+          "preco": "From R$ 50 (popular R$ 50/R$ 25)",
+          "descricao": "A brand-new Nutcracker created by Thiago Soares, former Royal Ballet principal, with his Rio company. A staging for the whole family with a Brazilian Christmas feel. Runs 1h45 with interval."
+        },
+        "es": {
+          "nome": "El Cascanueces — Cía. de Danza Thiago Soares",
+          "preco": "Desde R$ 50 (popular R$ 50/R$ 25)",
+          "descricao": "Versión inédita de El Cascanueces creada por Thiago Soares, ex primer bailarín del Royal Ballet, con su compañía carioca. Montaje para toda la familia con clima de Navidad brasileña. Dura 1h45 con intervalo."
+        },
+        "fr": {
+          "nome": "Casse-Noisette — Compagnie de danse Thiago Soares",
+          "preco": "À partir de 50 R$ (populaire 50/25 R$)",
+          "descricao": "Un Casse-Noisette inédit créé par Thiago Soares, ex-premier danseur du Royal Ballet, avec sa compagnie carioca. Une mise en scène familiale à l’ambiance de Noël brésilien. Durée 1h45 avec entracte."
+        },
+        "ja": {
+          "nome": "くるみ割り人形 — Thiago Soaresダンスカンパニー",
+          "preco": "50レアルから（ポピュラー50/25レアル）",
+          "descricao": "元ロイヤル・バレエのプリンシパルThiago Soaresがリオのカンパニーと創る新版くるみ割り人形。ブラジルのクリスマスの雰囲気で家族全員向け。上演1時間45分、休憩あり。"
+        },
+        "zh": {
+          "nome": "胡桃夹子——Thiago Soares舞蹈团",
+          "preco": "50雷亚尔起（大众票50/25雷亚尔）",
+          "descricao": "前皇家芭蕾舞团首席Thiago Soares与他的里约舞团打造的全新胡桃夹子。充满巴西圣诞气息，适合全家。时长1小时45分，含中场休息。"
+        }
+      }
+    },
+    {
+      "nome": "Pascoal Meirelles Trio convida Ilka Villardo no Vinícius Show Bar",
+      "data": "2026-12-28",
+      "hora": "20h",
+      "local": "Vinícius Show Bar, Ipanema",
+      "preco": "Preço não confirmado",
+      "descricao": "Noite de samba-jazz e bossa nova em Ipanema com o Pascoal Meirelles Trio e a cantora convidada Ilka Villardo. Confirme o ingresso antes de ir.",
+      "link": "https://rolendario.app/rio-de-janeiro/upcoming",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Pascoal Meirelles Trio with Ilka Villardo at Vinícius Show Bar",
+          "preco": "Price not confirmed",
+          "descricao": "Samba-jazz and bossa nova night in Ipanema with the Pascoal Meirelles Trio and guest singer Ilka Villardo."
+        },
+        "es": {
+          "nome": "Pascoal Meirelles Trio con Ilka Villardo en Vinícius Show Bar",
+          "preco": "Precio no confirmado",
+          "descricao": "Noche de samba-jazz y bossa nova en Ipanema con el Pascoal Meirelles Trio y la cantante invitada Ilka Villardo."
+        },
+        "fr": {
+          "nome": "Pascoal Meirelles Trio avec Ilka Villardo au Vinícius Show Bar",
+          "preco": "Prix non confirmé",
+          "descricao": "Soirée samba-jazz et bossa nova à Ipanema avec le Pascoal Meirelles Trio et la chanteuse invitée Ilka Villardo."
+        },
+        "ja": {
+          "nome": "Vinícius Show BarでPascoal Meirelles TrioとIlka Villardo",
+          "preco": "料金未確認",
+          "descricao": "イパネマでサンバ・ジャズとボサノヴァの夜。Pascoal Meirelles Trioとゲスト歌手Ilka Villardoが出演します。"
+        },
+        "zh": {
+          "nome": "Pascoal Meirelles Trio与Ilka Villardo在Vinícius Show Bar",
+          "preco": "价格未确认",
+          "descricao": "在伊帕内玛的桑巴爵士与波萨诺瓦之夜，由Pascoal Meirelles Trio和特邀歌手Ilka Villardo演出。"
+        }
+      }
+    },
+    {
       "nome": "Pré-Réveillon 2027 no Rio Scenarium",
       "data": "2026-12-28",
       "hora": "20h às 3h",
@@ -1090,6 +376,90 @@
           "nome": "Rio Scenarium 2027跨年前夜派对",
           "preco": "70雷亚尔（预售55／半价35）+手续费",
           "descricao": "在Rua do Lavradio历史建筑Rio Scenarium举行的跨年前夜派对，两个舞台有桑巴、MPB和摇滚。按晚售票，节目可能变更。"
+        }
+      }
+    },
+    {
+      "nome": "Samba Carioca e Rixxa no Bar Carioca da Gema",
+      "data": "2026-12-28",
+      "hora": "18h30",
+      "local": "Bar Carioca da Gema, Centro",
+      "preco": "R$ 50",
+      "descricao": "Roda de samba de segunda no Bar Carioca da Gema, no Centro, na semana do Réveillon. Confira o preço na página de ingressos.",
+      "link": "https://auroracultural.com/noticias/musica/programacao-verao-carioca-da-gema-rj/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Samba Carioca and Rixxa at Bar Carioca da Gema",
+          "preco": "Price not confirmed",
+          "descricao": "Monday samba circle at Bar Carioca da Gema, downtown, in Réveillon week. Check the price on the ticketing page."
+        },
+        "es": {
+          "nome": "Samba Carioca y Rixxa en Bar Carioca da Gema",
+          "preco": "Precio no confirmado",
+          "descricao": "Rueda de samba de lunes en Bar Carioca da Gema, en el Centro, en la semana del Réveillon. Confirma el precio en la página de entradas."
+        },
+        "fr": {
+          "nome": "Samba Carioca et Rixxa au Bar Carioca da Gema",
+          "preco": "Prix non confirmé",
+          "descricao": "Cercle de samba du lundi au Bar Carioca da Gema, dans le centre, pendant la semaine du Réveillon. Vérifiez le prix sur la page de billetterie."
+        },
+        "ja": {
+          "nome": "バル・カリオカ・ダ・ジェーマでSamba CariocaとRixxa",
+          "preco": "料金未確認",
+          "descricao": "レヴェイヨン週の月曜、セントロのBar Carioca da Gemaでのサンバの輪です。料金はチケットページで確認してください。"
+        },
+        "zh": {
+          "nome": "Bar Carioca da Gema 的 Samba Carioca 与 Rixxa",
+          "preco": "价格未确认",
+          "descricao": "跨年周的周一，市中心 Bar Carioca da Gema 的桑巴圈。价格请看售票页面。"
+        }
+      }
+    },
+    {
+      "nome": "Sambinha do Mirante do Arvrão",
+      "data": "2026-12-28",
+      "hora": "16h",
+      "local": "Mirante do Arvrão, Vidigal",
+      "preco": "Preço não confirmado",
+      "descricao": "Sambinha de segunda à tarde no Mirante do Arvrão, no Vidigal, com vista para o mar. Confirme ingresso e como subir (moto-táxi ou van na entrada da comunidade).",
+      "link": "",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Sambinha do Mirante do Arvrão",
+          "preco": "Price not confirmed",
+          "descricao": "Monday-afternoon samba at Mirante do Arvrão in Vidigal, with sea views. Check tickets and how to get up (mototaxi or van at the community entrance)."
+        },
+        "es": {
+          "nome": "Sambinha do Mirante do Arvrão",
+          "preco": "Precio no confirmado",
+          "descricao": "Sambinha de lunes por la tarde en el Mirante do Arvrão, en Vidigal, con vista al mar. Confirmá entradas y cómo subir (mototaxi o van en la entrada)."
+        },
+        "fr": {
+          "nome": "Sambinha do Mirante do Arvrão",
+          "preco": "Prix non confirmé",
+          "descricao": "Samba du lundi après-midi au Mirante do Arvrão, à Vidigal, vue sur la mer. Vérifiez billets et accès (mototaxi ou van à l'entrée)."
+        },
+        "ja": {
+          "nome": "Mirante do ArvrãoのSambinha",
+          "preco": "料金未確認",
+          "descricao": "VidigalのMirante do Arvrãoで月曜午後のサンバ、海の眺め付き。チケットとアクセス（入口からモトタクシー/バン）を確認してください。"
+        },
+        "zh": {
+          "nome": "Mirante do Arvrão的Sambinha",
+          "preco": "价格未确认",
+          "descricao": "周一下午在Vidigal的Mirante do Arvrão桑巴，海景相伴。确认门票及上山方式（入口处摩的或面包车）。"
         }
       }
     },
@@ -1136,48 +506,6 @@
       }
     },
     {
-      "nome": "From Rio com WC no Beat na Aldeia Lagoa",
-      "data": "2026-12-28",
-      "hora": "21h",
-      "local": "Aldeia Lagoa, Lagoa",
-      "preco": "Preço não confirmado",
-      "descricao": "Festa From Rio com WC no Beat na Aldeia Lagoa, espaço à beira da Lagoa Rodrigo de Freitas. A fonte consultada confirma data e local, mas indica horário a confirmar; preço também não confirmado.",
-      "link": "https://livehoje.com.br/evento/rio-de-janeiro/from-rio-com-wc-no-beat-aldeia-28-12-rio-de-janeiro-2026-12-28",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "From Rio with WC no Beat at Aldeia Lagoa",
-          "preco": "Price not confirmed",
-          "descricao": "Pre-Réveillon party with WC no Beat at Aldeia Lagoa, in Lagoa. Check price and batch on the ticketing page."
-        },
-        "es": {
-          "nome": "From Rio con WC no Beat en Aldeia Lagoa",
-          "preco": "Precio no confirmado",
-          "descricao": "Fiesta de pre-Réveillon con WC no Beat en Aldeia Lagoa, en Lagoa. Confirma precio y lote en la página de entradas."
-        },
-        "fr": {
-          "nome": "From Rio avec WC no Beat à Aldeia Lagoa",
-          "preco": "Prix non confirmé",
-          "descricao": "Fête de pré-Réveillon avec WC no Beat à Aldeia Lagoa, à Lagoa. Vérifiez le prix et le lot sur la page de billetterie."
-        },
-        "ja": {
-          "nome": "アルデイア・ラゴアでWC no Beat出演のFrom Rio",
-          "preco": "料金未確認",
-          "descricao": "ラゴアのAldeia LagoaでWC no Beatが出演するプレ・レヴェイヨン・パーティーです。料金と販売区分はチケットページで確認してください。"
-        },
-        "zh": {
-          "nome": "Aldeia Lagoa 的 From Rio，WC no Beat 出演",
-          "preco": "价格未确认",
-          "descricao": "在 Lagoa 的 Aldeia Lagoa 举办、WC no Beat 出演的跨年前派对。价格和批次请看售票页面。"
-        }
-      }
-    },
-    {
       "nome": "UNDR Rio — estreia da label na Marina da Glória (Cat Dealers)",
       "data": "2026-12-28",
       "hora": "a partir das 21h",
@@ -1220,54 +548,12 @@
       }
     },
     {
-      "nome": "Pedro Menezes no Carioca da Gema",
-      "data": "2026-12-29",
-      "hora": "18h30",
-      "local": "Carioca da Gema, Av. Mem de Sá, 79, Lapa",
-      "preco": "R$ 50",
-      "descricao": "Noite de samba da programação especial de verão do Carioca da Gema, na Lapa, com Pedro Menezes: casa abre às 18h30, primeiro show às 19h e show principal às 21h.",
-      "link": "https://auroracultural.com/noticias/musica/programacao-verao-carioca-da-gema-rj/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Pedro Menezes at Carioca da Gema",
-          "preco": "R$ 50",
-          "descricao": "Samba night in Carioca da Gema’s summer programme in Lapa; doors 6:30pm, main show 9pm."
-        },
-        "es": {
-          "nome": "Pedro Menezes en Carioca da Gema",
-          "preco": "R$ 50",
-          "descricao": "Noche de samba de la programación de verano del Carioca da Gema, en Lapa; apertura 18h30, show principal 21h."
-        },
-        "fr": {
-          "nome": "Pedro Menezes au Carioca da Gema",
-          "preco": "R$ 50",
-          "descricao": "Soirée samba du programme d’été du Carioca da Gema, à Lapa ; ouverture 18h30, concert principal 21h."
-        },
-        "ja": {
-          "nome": "Carioca da GemaでPedro Menezes",
-          "preco": "R$ 50",
-          "descricao": "LapaのCarioca da Gema夏プログラムのサンバナイト。18時30分開場、メインは21時。"
-        },
-        "zh": {
-          "nome": "Pedro Menezes在Carioca da Gema",
-          "preco": "R$ 50",
-          "descricao": "Lapa的Carioca da Gema夏季桑巴之夜；18时30分开门，主演出21时。"
-        }
-      }
-    },
-    {
-      "nome": "Gabriel Muzak na Audio Rebel",
-      "data": "2026-12-29",
-      "hora": "20h",
-      "local": "Audio Rebel, Rua Visconde Silva, 55, Botafogo",
-      "preco": "R$ 35 antecipado; R$ 45 na hora",
-      "descricao": "Show de Gabriel Muzak na Audio Rebel, em Botafogo, na última terça-feira do ano.",
+      "nome": "Yayá do Cavaco no Teatro Rival Petrobras",
+      "data": "2026-12-28",
+      "hora": "19h30",
+      "local": "Teatro Rival Petrobras, Rua Álvaro Alvim, 33, Cinelândia",
+      "preco": "A partir de R$ 50 (meia)",
+      "descricao": "Show de samba e choro de Yayá do Cavaco no Teatro Rival Petrobras, na Cinelândia, na última segunda-feira do ano.",
       "link": "https://www.lacumbuca.com/2026/12/agenda-de-shows-em-dezembro-de-2026-no.html",
       "gratis": false,
       "acessivel": false,
@@ -1277,113 +563,29 @@
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Gabriel Muzak at Audio Rebel",
-          "preco": "R$ 35 antecipado; R$ 45 na hora",
-          "descricao": "Gabriel Muzak show at Audio Rebel in Botafogo."
+          "nome": "Yayá do Cavaco at Teatro Rival Petrobras",
+          "preco": "From R$ 50 (half-price)",
+          "descricao": "Samba and choro show by Yayá do Cavaco at Teatro Rival Petrobras in Cinelândia."
         },
         "es": {
-          "nome": "Gabriel Muzak en Audio Rebel",
-          "preco": "R$ 35 antecipado; R$ 45 na hora",
-          "descricao": "Show de Gabriel Muzak en Audio Rebel, Botafogo."
+          "nome": "Yayá do Cavaco en el Teatro Rival Petrobras",
+          "preco": "Desde R$ 50 (media entrada)",
+          "descricao": "Show de samba y choro de Yayá do Cavaco en el Teatro Rival Petrobras, Cinelândia."
         },
         "fr": {
-          "nome": "Gabriel Muzak à l’Audio Rebel",
-          "preco": "R$ 35 antecipado; R$ 45 na hora",
-          "descricao": "Concert de Gabriel Muzak à l’Audio Rebel, Botafogo."
+          "nome": "Yayá do Cavaco au Teatro Rival Petrobras",
+          "preco": "À partir de R$ 50 (tarif réduit)",
+          "descricao": "Concert de samba et choro de Yayá do Cavaco au Teatro Rival Petrobras, Cinelândia."
         },
         "ja": {
-          "nome": "Audio RebelでGabriel Muzak",
-          "preco": "R$ 35 antecipado; R$ 45 na hora",
-          "descricao": "BotafogoのAudio RebelでGabriel Muzakのショー。"
+          "nome": "Teatro Rival PetrobrasでYayá do Cavaco",
+          "preco": "R$ 50 (半額)",
+          "descricao": "CinelândiaのTeatro Rival Petrobrasでサンバとショーロのショー。"
         },
         "zh": {
-          "nome": "Gabriel Muzak在Audio Rebel",
-          "preco": "R$ 35 antecipado; R$ 45 na hora",
-          "descricao": "Gabriel Muzak在Botafogo的Audio Rebel演出。"
-        }
-      }
-    },
-    {
-      "nome": "Pré-Réveillon 2027 no Rio Scenarium",
-      "data": "2026-12-29",
-      "hora": "20h às 3h",
-      "local": "Rio Scenarium, Rua do Lavradio, 20, Centro",
-      "preco": "R$ 70 (antecipado R$ 55 / meia R$ 35) + taxa",
-      "descricao": "Noite do pré-Réveillon do Rio Scenarium, casarão da Rua do Lavradio: Yago Costa e Enzo Belmonte e, depois da meia-noite, a Bateria da Estação Primeira de Mangueira (0h30 à 1h30). Ingressos por noite; programação sujeita a alterações.",
-      "link": "https://bileto.sympla.com.br/event/129363",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Pre-New Year's Eve 2027 at Rio Scenarium",
-          "preco": "R$ 70 (advance R$ 55 / half R$ 35) + fee",
-          "descricao": "A pre-New Year's Eve night at Rio Scenarium, the historic house on Rua do Lavradio: Yago Costa and Enzo Belmonte and, after midnight, the Mangueira samba-school drum section (12:30–1:30am). Tickets per night; line-up subject to change."
-        },
-        "es": {
-          "nome": "Pre-Réveillon 2027 en el Rio Scenarium",
-          "preco": "R$ 70 (anticipada R$ 55 / media R$ 35) + tasa",
-          "descricao": "Noche de pre-Réveillon en el Rio Scenarium, casona de la Rua do Lavradio, con dos escenarios de samba, MPB y rock. Entradas por noche; programación sujeta a cambios."
-        },
-        "fr": {
-          "nome": "Pré-Réveillon 2027 au Rio Scenarium",
-          "preco": "70 R$ (prévente 55 R$ / tarif réduit 35 R$) + frais",
-          "descricao": "Soirée de pré-Réveillon au Rio Scenarium, demeure historique de la Rua do Lavradio, avec deux scènes de samba, MPB et rock. Billets par soirée ; programmation susceptible de changer."
-        },
-        "ja": {
-          "nome": "Rio Scenariumのプレ・レヴェイヨン2027",
-          "preco": "70レアル（前売り55／半額35）＋手数料",
-          "descricao": "Rua do Lavradioの歴史的邸宅Rio Scenariumでのプレ・レヴェイヨンの夜。サンバ、MPB、ロックの2ステージ。チケットは夜ごと、プログラムは変更の場合があります。"
-        },
-        "zh": {
-          "nome": "Rio Scenarium 2027跨年前夜派对",
-          "preco": "70雷亚尔（预售55／半价35）+手续费",
-          "descricao": "在Rua do Lavradio历史建筑Rio Scenarium举行的跨年前夜派对，两个舞台有桑巴、MPB和摇滚。按晚售票，节目可能变更。"
-        }
-      }
-    },
-    {
-      "nome": "Pique Novo e Bokaloka no Mirante do Arvrão",
-      "data": "2026-12-29",
-      "hora": "21h",
-      "local": "Mirante do Arvrão, Vidigal",
-      "preco": "Preço não confirmado",
-      "descricao": "Pique Novo e Bokaloka em noite de pagode no Mirante do Arvrão, no Vidigal. Confirme ingresso e lote no canal oficial.",
-      "link": "",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Pique Novo and Bokaloka at Mirante do Arvrão",
-          "preco": "Price not confirmed",
-          "descricao": "Pique Novo and Bokaloka in a pagode night at Mirante do Arvrão, Vidigal. Check tickets via official channels."
-        },
-        "es": {
-          "nome": "Pique Novo y Bokaloka en el Mirante do Arvrão",
-          "preco": "Precio no confirmado",
-          "descricao": "Pique Novo y Bokaloka en noche de pagode en el Mirante do Arvrão, Vidigal. Confirmá entradas por el canal oficial."
-        },
-        "fr": {
-          "nome": "Pique Novo et Bokaloka au Mirante do Arvrão",
-          "preco": "Prix non confirmé",
-          "descricao": "Pique Novo et Bokaloka pour une soirée pagode au Mirante do Arvrão, Vidigal. Billets via les canaux officiels."
-        },
-        "ja": {
-          "nome": "Mirante do ArvrãoでPique NovoとBokaloka",
-          "preco": "料金未確認",
-          "descricao": "VidigalのMirante do ArvrãoでPique NovoとBokalokaのパゴージ・ナイト。公式でチケット確認を。"
-        },
-        "zh": {
-          "nome": "Mirante do Arvrão——Pique Novo与Bokaloka",
-          "preco": "价格未确认",
-          "descricao": "Pique Novo与Bokaloka在Vidigal Mirante do Arvrão的pagode之夜。请通过官方渠道确认门票。"
+          "nome": "Yayá do Cavaco在Teatro Rival Petrobras",
+          "preco": "起价 R$ 50 (半价)",
+          "descricao": "在Cinelândia的Teatro Rival Petrobras演出桑巴与肖罗。"
         }
       }
     },
@@ -1430,6 +632,258 @@
       }
     },
     {
+      "nome": "Chá da Alice 17 Anos — Melody, Lexa e Pocah",
+      "data": "2026-12-29",
+      "hora": "22h às 5h",
+      "local": "Sacadura 154, Rua Sacadura Cabral, 154, Saúde",
+      "preco": "Pista a partir de R$ 70; camarote a partir de R$ 260",
+      "descricao": "Aniversário de 17 anos do Chá da Alice no Sacadura 154, na Saúde, com shows de Melody, Lexa, Pocah e Thiago Pantaleão, em festa 18+. Uma agenda cita Pedro Sampaio no lugar de Thiago Pantaleão — confirme o line-up na Shotgun.",
+      "link": "https://abihrj.com.br/noticias/rio-cha-da-alice-17-anos-29-dezembro-2026",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Chá da Alice 17th Anniversary — Melody, Lexa and Pocah",
+          "preco": "Pista from R$ 70; camarote from R$ 260",
+          "descricao": "17th anniversary party at Sacadura 154 with Melody, Lexa, Pocah and Thiago Pantaleão, 18+."
+        },
+        "es": {
+          "nome": "Chá da Alice 17 Años — Melody, Lexa y Pocah",
+          "preco": "Pista desde R$ 70; camarote desde R$ 260",
+          "descricao": "Fiesta de 17 años en Sacadura 154 con Melody, Lexa, Pocah y Thiago Pantaleão, para mayores de 18."
+        },
+        "fr": {
+          "nome": "Chá da Alice 17 ans — Melody, Lexa et Pocah",
+          "preco": "Pista à partir de R$ 70; camarote à partir de R$ 260",
+          "descricao": "Soirée des 17 ans au Sacadura 154 avec Melody, Lexa, Pocah et Thiago Pantaleão, 18+."
+        },
+        "ja": {
+          "nome": "Chá da Alice 17周年 — Melody、Lexa、Pocah",
+          "preco": "Pista  R$ 70; camarote  R$ 260",
+          "descricao": "Sacadura 154で17周年パーティー。Melody、Lexa、Pocah、Thiago Pantaleão出演、18歳以上。"
+        },
+        "zh": {
+          "nome": "Chá da Alice 17周年——Melody、Lexa与Pocah",
+          "preco": "Pista 起价 R$ 70; camarote 起价 R$ 260",
+          "descricao": "在Sacadura 154举行17周年派对，Melody、Lexa、Pocah与Thiago Pantaleão演出，18岁以上。"
+        }
+      }
+    },
+    {
+      "nome": "Coisa Nossa com MC Koringa na Aldeia Lagoa",
+      "data": "2026-12-29",
+      "hora": "21h",
+      "local": "Aldeia Lagoa, Lagoa",
+      "preco": "Preço não confirmado",
+      "descricao": "Festa Coisa Nossa com MC Koringa na Aldeia Lagoa, na noite de terça pré-Réveillon. Confirme ingresso e lote no canal oficial.",
+      "link": "https://zig.tickets/en-US/eventos/rj",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Coisa Nossa with MC Koringa at Aldeia Lagoa",
+          "preco": "Price not confirmed",
+          "descricao": "Coisa Nossa party with MC Koringa at Aldeia Lagoa on the Tuesday before New Year's Eve. Check tickets via official channels."
+        },
+        "es": {
+          "nome": "Coisa Nossa con MC Koringa en Aldeia Lagoa",
+          "preco": "Precio no confirmado",
+          "descricao": "Fiesta Coisa Nossa con MC Koringa en Aldeia Lagoa, el martes previo a Año Nuevo. Confirmá entradas por el canal oficial."
+        },
+        "fr": {
+          "nome": "Coisa Nossa avec MC Koringa à l'Aldeia Lagoa",
+          "preco": "Prix non confirmé",
+          "descricao": "Soirée Coisa Nossa avec MC Koringa à l'Aldeia Lagoa, le mardi avant le Nouvel An. Billets via les canaux officiels."
+        },
+        "ja": {
+          "nome": "Aldeia LagoaでMC Koringa出演Coisa Nossa",
+          "preco": "料金未確認",
+          "descricao": "大晦日前の火曜、Aldeia LagoaでMC Koringa出演のCoisa Nossa。公式でチケット確認を。"
+        },
+        "zh": {
+          "nome": "Aldeia Lagoa Coisa Nossa——MC Koringa",
+          "preco": "价格未确认",
+          "descricao": "跨年前周二，Aldeia Lagoa的Coisa Nossa派对，MC Koringa演出。请通过官方渠道确认门票。"
+        }
+      }
+    },
+    {
+      "nome": "Gabriel Muzak na Audio Rebel",
+      "data": "2026-12-29",
+      "hora": "20h",
+      "local": "Audio Rebel, Rua Visconde Silva, 55, Botafogo",
+      "preco": "R$ 35 antecipado; R$ 45 na hora",
+      "descricao": "Show de Gabriel Muzak na Audio Rebel, em Botafogo, na última terça-feira do ano.",
+      "link": "https://www.lacumbuca.com/2026/12/agenda-de-shows-em-dezembro-de-2026-no.html",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Gabriel Muzak at Audio Rebel",
+          "preco": "R$ 35 antecipado; R$ 45 na hora",
+          "descricao": "Gabriel Muzak show at Audio Rebel in Botafogo."
+        },
+        "es": {
+          "nome": "Gabriel Muzak en Audio Rebel",
+          "preco": "R$ 35 antecipado; R$ 45 na hora",
+          "descricao": "Show de Gabriel Muzak en Audio Rebel, Botafogo."
+        },
+        "fr": {
+          "nome": "Gabriel Muzak à l’Audio Rebel",
+          "preco": "R$ 35 antecipado; R$ 45 na hora",
+          "descricao": "Concert de Gabriel Muzak à l’Audio Rebel, Botafogo."
+        },
+        "ja": {
+          "nome": "Audio RebelでGabriel Muzak",
+          "preco": "R$ 35 antecipado; R$ 45 na hora",
+          "descricao": "BotafogoのAudio RebelでGabriel Muzakのショー。"
+        },
+        "zh": {
+          "nome": "Gabriel Muzak在Audio Rebel",
+          "preco": "R$ 35 antecipado; R$ 45 na hora",
+          "descricao": "Gabriel Muzak在Botafogo的Audio Rebel演出。"
+        }
+      }
+    },
+    {
+      "nome": "Pedro Menezes no Carioca da Gema",
+      "data": "2026-12-29",
+      "hora": "18h30",
+      "local": "Carioca da Gema, Av. Mem de Sá, 79, Lapa",
+      "preco": "R$ 50",
+      "descricao": "Noite de samba da programação especial de verão do Carioca da Gema, na Lapa, com Pedro Menezes: casa abre às 18h30, primeiro show às 19h e show principal às 21h.",
+      "link": "https://auroracultural.com/noticias/musica/programacao-verao-carioca-da-gema-rj/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Pedro Menezes at Carioca da Gema",
+          "preco": "R$ 50",
+          "descricao": "Samba night in Carioca da Gema’s summer programme in Lapa; doors 6:30pm, main show 9pm."
+        },
+        "es": {
+          "nome": "Pedro Menezes en Carioca da Gema",
+          "preco": "R$ 50",
+          "descricao": "Noche de samba de la programación de verano del Carioca da Gema, en Lapa; apertura 18h30, show principal 21h."
+        },
+        "fr": {
+          "nome": "Pedro Menezes au Carioca da Gema",
+          "preco": "R$ 50",
+          "descricao": "Soirée samba du programme d’été du Carioca da Gema, à Lapa ; ouverture 18h30, concert principal 21h."
+        },
+        "ja": {
+          "nome": "Carioca da GemaでPedro Menezes",
+          "preco": "R$ 50",
+          "descricao": "LapaのCarioca da Gema夏プログラムのサンバナイト。18時30分開場、メインは21時。"
+        },
+        "zh": {
+          "nome": "Pedro Menezes在Carioca da Gema",
+          "preco": "R$ 50",
+          "descricao": "Lapa的Carioca da Gema夏季桑巴之夜；18时30分开门，主演出21时。"
+        }
+      }
+    },
+    {
+      "nome": "Pique Novo e Bokaloka no Mirante do Arvrão",
+      "data": "2026-12-29",
+      "hora": "21h",
+      "local": "Mirante do Arvrão, Vidigal",
+      "preco": "Preço não confirmado",
+      "descricao": "Pique Novo e Bokaloka em noite de pagode no Mirante do Arvrão, no Vidigal. Confirme ingresso e lote no canal oficial.",
+      "link": "",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Pique Novo and Bokaloka at Mirante do Arvrão",
+          "preco": "Price not confirmed",
+          "descricao": "Pique Novo and Bokaloka in a pagode night at Mirante do Arvrão, Vidigal. Check tickets via official channels."
+        },
+        "es": {
+          "nome": "Pique Novo y Bokaloka en el Mirante do Arvrão",
+          "preco": "Precio no confirmado",
+          "descricao": "Pique Novo y Bokaloka en noche de pagode en el Mirante do Arvrão, Vidigal. Confirmá entradas por el canal oficial."
+        },
+        "fr": {
+          "nome": "Pique Novo et Bokaloka au Mirante do Arvrão",
+          "preco": "Prix non confirmé",
+          "descricao": "Pique Novo et Bokaloka pour une soirée pagode au Mirante do Arvrão, Vidigal. Billets via les canaux officiels."
+        },
+        "ja": {
+          "nome": "Mirante do ArvrãoでPique NovoとBokaloka",
+          "preco": "料金未確認",
+          "descricao": "VidigalのMirante do ArvrãoでPique NovoとBokalokaのパゴージ・ナイト。公式でチケット確認を。"
+        },
+        "zh": {
+          "nome": "Mirante do Arvrão——Pique Novo与Bokaloka",
+          "preco": "价格未确认",
+          "descricao": "Pique Novo与Bokaloka在Vidigal Mirante do Arvrão的pagode之夜。请通过官方渠道确认门票。"
+        }
+      }
+    },
+    {
+      "nome": "Pré-Réveillon 2027 no Rio Scenarium",
+      "data": "2026-12-29",
+      "hora": "20h às 3h",
+      "local": "Rio Scenarium, Rua do Lavradio, 20, Centro",
+      "preco": "R$ 70 (antecipado R$ 55 / meia R$ 35) + taxa",
+      "descricao": "Noite do pré-Réveillon do Rio Scenarium, casarão da Rua do Lavradio: Yago Costa e Enzo Belmonte e, depois da meia-noite, a Bateria da Estação Primeira de Mangueira (0h30 à 1h30). Ingressos por noite; programação sujeita a alterações.",
+      "link": "https://bileto.sympla.com.br/event/129363",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Pre-New Year's Eve 2027 at Rio Scenarium",
+          "preco": "R$ 70 (advance R$ 55 / half R$ 35) + fee",
+          "descricao": "A pre-New Year's Eve night at Rio Scenarium, the historic house on Rua do Lavradio: Yago Costa and Enzo Belmonte and, after midnight, the Mangueira samba-school drum section (12:30–1:30am). Tickets per night; line-up subject to change."
+        },
+        "es": {
+          "nome": "Pre-Réveillon 2027 en el Rio Scenarium",
+          "preco": "R$ 70 (anticipada R$ 55 / media R$ 35) + tasa",
+          "descricao": "Noche de pre-Réveillon en el Rio Scenarium, casona de la Rua do Lavradio, con dos escenarios de samba, MPB y rock. Entradas por noche; programación sujeta a cambios."
+        },
+        "fr": {
+          "nome": "Pré-Réveillon 2027 au Rio Scenarium",
+          "preco": "70 R$ (prévente 55 R$ / tarif réduit 35 R$) + frais",
+          "descricao": "Soirée de pré-Réveillon au Rio Scenarium, demeure historique de la Rua do Lavradio, avec deux scènes de samba, MPB et rock. Billets par soirée ; programmation susceptible de changer."
+        },
+        "ja": {
+          "nome": "Rio Scenariumのプレ・レヴェイヨン2027",
+          "preco": "70レアル（前売り55／半額35）＋手数料",
+          "descricao": "Rua do Lavradioの歴史的邸宅Rio Scenariumでのプレ・レヴェイヨンの夜。サンバ、MPB、ロックの2ステージ。チケットは夜ごと、プログラムは変更の場合があります。"
+        },
+        "zh": {
+          "nome": "Rio Scenarium 2027跨年前夜派对",
+          "preco": "70雷亚尔（预售55／半价35）+手续费",
+          "descricao": "在Rua do Lavradio历史建筑Rio Scenarium举行的跨年前夜派对，两个舞台有桑巴、MPB和摇滚。按晚售票，节目可能变更。"
+        }
+      }
+    },
+    {
       "nome": "SOME Festival — pré-Réveillon com ARTBAT no MAM",
       "data": "2026-12-29",
       "hora": "23h às 6h",
@@ -1468,6 +922,90 @@
           "nome": "SOME Festival — ARTBAT在MAM的跨年前派对",
           "preco": "前排半价299雷亚尔起+手续费（确认批次）",
           "descricao": "SOME Festival跨年前特别版在MAM花园举行，乌克兰双人组ARTBAT领衔，CARMEE、Departamento、Kevin Brauer和Zac同台。23时至次日6时，18岁以上。"
+        }
+      }
+    },
+    {
+      "nome": "Alok — Rave The World no Museu do Amanhã",
+      "data": "2026-12-30",
+      "hora": "21h às 7h",
+      "local": "Museu do Amanhã (área externa), Praça Mauá, 1, Centro",
+      "preco": "Preço atual não confirmado (Q2 Ingressos)",
+      "descricao": "Alok abre o Festival de Verão do Rio com o espetáculo Rave The World na área externa do Museu do Amanhã: dez horas de música eletrônica, das 21h às 7h. Os preços de referência são de novembro — confira o lote atual na Q2 Ingressos. Classificação 18 anos.",
+      "link": "https://revistamanchete.com.br/blog/2026/12/10/alok-leva-espetaculo-rave-the-world-ao-museu-do-amanha/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "museu-do-amanha",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Alok — Rave The World at Museu do Amanhã",
+          "preco": "From BRL 420 (half-price floor) + fees — check Q2 Ingressos",
+          "descricao": "Alok opens Festival de Verão do Rio with Rave The World in the outdoor area of Museu do Amanhã from 9pm, with ten hours of electronic music and more DJs to be announced. Tickets via Q2 Ingressos; 18+."
+        },
+        "es": {
+          "nome": "Alok — Rave The World en el Museu do Amanhã",
+          "preco": "Desde R$ 420 (media pista) + tasas — confirmar en Q2 Ingressos",
+          "descricao": "Alok abre el Festival de Verão do Rio con Rave The World en el área externa del Museu do Amanhã desde las 21h, con diez horas de música electrónica y otros DJs por anunciar. Entradas por Q2 Ingressos; mayores de 18."
+        },
+        "fr": {
+          "nome": "Alok — Rave The World au Museu do Amanhã",
+          "preco": "À partir de 420 R$ (demi-tarif fosse) + frais — vérifier sur Q2 Ingressos",
+          "descricao": "Alok ouvre le Festival de Verão do Rio avec Rave The World dans l’espace extérieur du Museu do Amanhã dès 21h, dix heures de musique électronique et d’autres DJs à annoncer. Billets via Q2 Ingressos ; 18+."
+        },
+        "ja": {
+          "nome": "Alok — Museu do AmanhãでRave The World",
+          "preco": "420レアル〜（フロア半額）＋手数料 — Q2 Ingressosで確認",
+          "descricao": "AlokがMuseu do Amanhã屋外エリアで21時からFestival de Verão do Rioを開幕。10時間のエレクトロニックミュージックで、他のDJは後日発表。チケットはQ2 Ingressos、18歳以上。"
+        },
+        "zh": {
+          "nome": "Alok — Museu do Amanhã的Rave The World",
+          "preco": "420雷亚尔起（舞池半价）+费用 — 请在Q2 Ingressos确认",
+          "descricao": "Alok在Museu do Amanhã户外区域21时起以Rave The World开启Festival de Verão do Rio，十小时电子音乐，其他DJ待公布。门票经Q2 Ingressos，限18岁以上。"
+        }
+      }
+    },
+    {
+      "nome": "Body & Soul Transcend — último nascer do sol no Morro da Urca",
+      "data": "2026-12-30",
+      "hora": "a partir das 21h",
+      "local": "SkyPark Morro da Urca, Av. Pasteur, 520, Urca",
+      "preco": "A partir de R$ 280 (confirmar lote)",
+      "descricao": "Quarta edição do Transcend Sky Festival no alto do Morro da Urca, a partir das 21h, celebrando o último nascer do sol do ano na véspera do Réveillon. Festa de música eletrônica com público internacional; preço não confirmado.",
+      "link": "https://www.ticketmaster.com.br/event/body-soul-transcend",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "pao-de-acucar",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Body & Soul Transcend — last sunrise at Morro da Urca",
+          "preco": "Price not confirmed",
+          "descricao": "Fourth edition of Transcend Sky Festival atop Morro da Urca from 9pm, celebrating the last sunrise of the year on New Year’s Eve eve. Electronic music party with an international crowd; price not confirmed."
+        },
+        "es": {
+          "nome": "Body & Soul Transcend — último amanecer en el Morro da Urca",
+          "preco": "Precio no confirmado",
+          "descricao": "Cuarta edición del Transcend Sky Festival en lo alto del Morro da Urca desde las 21h, celebrando el último amanecer del año en la víspera de Año Nuevo. Fiesta electrónica con público internacional; precio no confirmado."
+        },
+        "fr": {
+          "nome": "Body & Soul Transcend — dernier lever de soleil au Morro da Urca",
+          "preco": "Prix non confirmé",
+          "descricao": "Quatrième édition du Transcend Sky Festival au sommet du Morro da Urca dès 21h, pour le dernier lever de soleil de l’année, la veille du Réveillon. Fête électro au public international ; prix non confirmé."
+        },
+        "ja": {
+          "nome": "Body & Soul Transcend — Morro da Urcaで最後の日の出",
+          "preco": "価格未確認",
+          "descricao": "Morro da Urca山頂で21時から、年内最後の日の出を祝うTranscend Sky Festival第4回。国際的な観客が集まるエレクトロニックパーティーで、価格は未確認です。"
+        },
+        "zh": {
+          "nome": "Body & Soul Transcend — Morro da Urca最后的日出",
+          "preco": "价格未确认",
+          "descricao": "Transcend Sky Festival第四届，21时起在Morro da Urca山顶庆祝今年最后的日出。国际观众的电子音乐派对；价格未确认。"
         }
       }
     },
@@ -1556,132 +1094,6 @@
       }
     },
     {
-      "nome": "Alok — Rave The World no Museu do Amanhã",
-      "data": "2026-12-30",
-      "hora": "21h às 7h",
-      "local": "Museu do Amanhã (área externa), Praça Mauá, 1, Centro",
-      "preco": "Preço atual não confirmado (Q2 Ingressos)",
-      "descricao": "Alok abre o Festival de Verão do Rio com o espetáculo Rave The World na área externa do Museu do Amanhã: dez horas de música eletrônica, das 21h às 7h. Os preços de referência são de novembro — confira o lote atual na Q2 Ingressos. Classificação 18 anos.",
-      "link": "https://revistamanchete.com.br/blog/2026/12/10/alok-leva-espetaculo-rave-the-world-ao-museu-do-amanha/",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Alok — Rave The World at Museu do Amanhã",
-          "preco": "From BRL 420 (half-price floor) + fees — check Q2 Ingressos",
-          "descricao": "Alok opens Festival de Verão do Rio with Rave The World in the outdoor area of Museu do Amanhã from 9pm, with ten hours of electronic music and more DJs to be announced. Tickets via Q2 Ingressos; 18+."
-        },
-        "es": {
-          "nome": "Alok — Rave The World en el Museu do Amanhã",
-          "preco": "Desde R$ 420 (media pista) + tasas — confirmar en Q2 Ingressos",
-          "descricao": "Alok abre el Festival de Verão do Rio con Rave The World en el área externa del Museu do Amanhã desde las 21h, con diez horas de música electrónica y otros DJs por anunciar. Entradas por Q2 Ingressos; mayores de 18."
-        },
-        "fr": {
-          "nome": "Alok — Rave The World au Museu do Amanhã",
-          "preco": "À partir de 420 R$ (demi-tarif fosse) + frais — vérifier sur Q2 Ingressos",
-          "descricao": "Alok ouvre le Festival de Verão do Rio avec Rave The World dans l’espace extérieur du Museu do Amanhã dès 21h, dix heures de musique électronique et d’autres DJs à annoncer. Billets via Q2 Ingressos ; 18+."
-        },
-        "ja": {
-          "nome": "Alok — Museu do AmanhãでRave The World",
-          "preco": "420レアル〜（フロア半額）＋手数料 — Q2 Ingressosで確認",
-          "descricao": "AlokがMuseu do Amanhã屋外エリアで21時からFestival de Verão do Rioを開幕。10時間のエレクトロニックミュージックで、他のDJは後日発表。チケットはQ2 Ingressos、18歳以上。"
-        },
-        "zh": {
-          "nome": "Alok — Museu do Amanhã的Rave The World",
-          "preco": "420雷亚尔起（舞池半价）+费用 — 请在Q2 Ingressos确认",
-          "descricao": "Alok在Museu do Amanhã户外区域21时起以Rave The World开启Festival de Verão do Rio，十小时电子音乐，其他DJ待公布。门票经Q2 Ingressos，限18岁以上。"
-        }
-      }
-    },
-    {
-      "nome": "Body & Soul Transcend — último nascer do sol no Morro da Urca",
-      "data": "2026-12-30",
-      "hora": "a partir das 21h",
-      "local": "SkyPark Morro da Urca, Av. Pasteur, 520, Urca",
-      "preco": "A partir de R$ 280 (confirmar lote)",
-      "descricao": "Quarta edição do Transcend Sky Festival no alto do Morro da Urca, a partir das 21h, celebrando o último nascer do sol do ano na véspera do Réveillon. Festa de música eletrônica com público internacional; preço não confirmado.",
-      "link": "https://www.ticketmaster.com.br/event/body-soul-transcend",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Body & Soul Transcend — last sunrise at Morro da Urca",
-          "preco": "Price not confirmed",
-          "descricao": "Fourth edition of Transcend Sky Festival atop Morro da Urca from 9pm, celebrating the last sunrise of the year on New Year’s Eve eve. Electronic music party with an international crowd; price not confirmed."
-        },
-        "es": {
-          "nome": "Body & Soul Transcend — último amanecer en el Morro da Urca",
-          "preco": "Precio no confirmado",
-          "descricao": "Cuarta edición del Transcend Sky Festival en lo alto del Morro da Urca desde las 21h, celebrando el último amanecer del año en la víspera de Año Nuevo. Fiesta electrónica con público internacional; precio no confirmado."
-        },
-        "fr": {
-          "nome": "Body & Soul Transcend — dernier lever de soleil au Morro da Urca",
-          "preco": "Prix non confirmé",
-          "descricao": "Quatrième édition du Transcend Sky Festival au sommet du Morro da Urca dès 21h, pour le dernier lever de soleil de l’année, la veille du Réveillon. Fête électro au public international ; prix non confirmé."
-        },
-        "ja": {
-          "nome": "Body & Soul Transcend — Morro da Urcaで最後の日の出",
-          "preco": "価格未確認",
-          "descricao": "Morro da Urca山頂で21時から、年内最後の日の出を祝うTranscend Sky Festival第4回。国際的な観客が集まるエレクトロニックパーティーで、価格は未確認です。"
-        },
-        "zh": {
-          "nome": "Body & Soul Transcend — Morro da Urca最后的日出",
-          "preco": "价格未确认",
-          "descricao": "Transcend Sky Festival第四届，21时起在Morro da Urca山顶庆祝今年最后的日出。国际观众的电子音乐派对；价格未确认。"
-        }
-      }
-    },
-    {
-      "nome": "Réveillon do Morro 2027 — ESPETACUL.AR no Parque Bondinho",
-      "data": "2026-12-31",
-      "hora": "22h às 7h",
-      "local": "SkyPark, Parque Bondinho Pão de Açúcar, Av. Pasteur, 520, Urca",
-      "preco": "A partir de R$ 840 + taxa (confirmar lote)",
-      "descricao": "Festa de virada all inclusive no Morro da Urca, celebrando três décadas do Réveillon do Morro, com ceia, open bar, shows e café da manhã ao nascer do sol. Há categorias Morro da Urca, Mirante VIP (com acesso ao Pão de Açúcar das 22h30 à 1h30) e Gourmet Experience; confira o lote atual na Ticketmaster.",
-      "link": "https://www.ticketmaster.com.br/event/espetacular-reveillon-do-morro-2027",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Réveillon do Morro 2027 — ESPETACUL.AR at Parque Bondinho",
-          "preco": "From R$ 840 + fee (check tier)",
-          "descricao": "All-inclusive New Year's Eve party on Morro da Urca, celebrating three decades of Réveillon do Morro, with dinner, open bar, shows and sunrise breakfast. Categories include Morro da Urca, Mirante VIP (with Sugarloaf access 10:30pm–1:30am) and Gourmet Experience."
-        },
-        "es": {
-          "nome": "Réveillon do Morro 2027 — ESPETACUL.AR en el Parque Bondinho",
-          "preco": "Desde R$ 840 + tasa (confirmar lote)",
-          "descricao": "Fiesta de Año Nuevo all inclusive en el Morro da Urca, celebrando tres décadas del Réveillon do Morro, con cena, open bar, shows y desayuno al amanecer. Categorías Morro da Urca, Mirante VIP y Gourmet Experience."
-        },
-        "fr": {
-          "nome": "Réveillon do Morro 2027 — ESPETACUL.AR au Parque Bondinho",
-          "preco": "Dès 840 R$ + frais (vérifier)",
-          "descricao": "Fête du Nouvel An tout inclus au Morro da Urca, célébrant trois décennies du Réveillon do Morro, avec dîner, open bar, spectacles et petit-déjeuner au lever du soleil. Catégories Morro da Urca, Mirante VIP et Gourmet Experience."
-        },
-        "ja": {
-          "nome": "Réveillon do Morro 2027 — Parque BondinhoのESPETACUL.AR",
-          "preco": "840レアルから＋手数料（要確認）",
-          "descricao": "Morro da Urcaで開かれるオールインクルーシブのニューイヤーパーティー。30周年を迎え、ディナー、オープンバー、ショー、日の出の朝食付き。Morro da Urca、Mirante VIP、Gourmet Experienceの各カテゴリーあり。"
-        },
-        "zh": {
-          "nome": "Réveillon do Morro 2027 — Parque Bondinho的ESPETACUL.AR",
-          "preco": "840雷亚尔起+手续费（确认批次）",
-          "descricao": "在Morro da Urca举行的全包跨年派对，庆祝Réveillon do Morro三十周年，含晚宴、畅饮、演出和日出早餐。设有Morro da Urca、Mirante VIP和Gourmet Experience等类别。"
-        }
-      }
-    },
-    {
       "nome": "Corrida de Vera Cruz — 7,5 km e 15 km",
       "data": "2026-12-31",
       "hora": "6h (15 km) e 7h (7,5 km)",
@@ -1724,128 +1136,44 @@
       }
     },
     {
-      "nome": "Réveillon do Rio 2027 nos outros bairros — 10 palcos gratuitos",
+      "nome": "Réveillon Cheers 2027 — Pabllo Vittar e Gloria Groove no Museu do Amanhã",
       "data": "2026-12-31",
-      "hora": "A partir das 18h",
-      "local": "Flamengo, Paquetá, Ilha do Governador, Ramos, Penha, Madureira, Realengo, Inhoaíba, Pedra de Guaratiba e Sepetiba",
-      "preco": "Grátis",
-      "descricao": "Além dos 3 palcos de Copacabana/Leme, são 10 palcos gratuitos pela cidade, todos a partir das 18h, com mais de 70 atrações no total. Há fogos também no Flamengo, na Penha, no Parque Oeste (Inhoaíba) e no Parque Realengo. Confira a programação do seu bairro na Riotur.",
-      "link": "https://www.riotur.rio/en/news/prefeitura-do-rio-presents-operational-planning-for-the-christmas-meeting",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Rio New Year 2027 in other neighbourhoods — 10 free stages",
-          "preco": "Free",
-          "descricao": "Besides Copacabana/Leme, 10 free stages across the city from 6pm, with over 70 acts in total. Fireworks also in Flamengo, Penha, Parque Oeste and Parque Realengo."
-        },
-        "es": {
-          "nome": "Año Nuevo de Río 2027 en otros barrios — 10 escenarios gratuitos",
-          "preco": "Gratis",
-          "descricao": "Además de Copacabana/Leme, 10 escenarios gratuitos por la ciudad desde las 18h, con más de 70 atracciones. Fuegos también en Flamengo, Penha, Parque Oeste y Parque Realengo."
-        },
-        "fr": {
-          "nome": "Nouvel An de Rio 2027 dans les autres quartiers — 10 scènes gratuites",
-          "preco": "Gratuit",
-          "descricao": "Outre Copacabana/Leme, 10 scènes gratuites dans la ville dès 18h, plus de 70 artistes au total. Feux aussi à Flamengo, Penha, Parque Oeste et Parque Realengo."
-        },
-        "ja": {
-          "nome": "Rio大晦日2027 その他地区 — 無料ステージ10か所",
-          "preco": "無料",
-          "descricao": "Copacabana/Leme以外に市内10か所で18時から無料ステージ、全体で70組以上。Flamengo、Penha、Parque Oeste、Parque Realengoでも花火。"
-        },
-        "zh": {
-          "nome": "里约2027跨年其他街区 — 10个免费舞台",
-          "preco": "免费",
-          "descricao": "除Copacabana/Leme外，全市10个免费舞台18时起演出，总计70多组艺人。Flamengo、Penha、Parque Oeste与Parque Realengo也有烟花。"
-        }
-      }
-    },
-    {
-      "nome": "Réveillon do Rio 2027 em Copacabana — Djavan, Simone Mendes, Pedro Sampaio e mais",
-      "data": "2026-12-31",
-      "hora": "A partir das 18h (fogos à meia-noite)",
-      "local": "Praia de Copacabana (Palco Rio, Palco Amstel Brasilidades e Palco Leme)",
-      "preco": "Grátis",
-      "descricao": "Réveillon gratuito em Copacabana com 13 palcos pela cidade e mais de 70 atrações. Palco Rio (frente ao Copacabana Palace): 18h DJ JP, 20h Djavan, 22h09 Simone Mendes, 0h16 Xande de Pilares e Revelação com Ferrugem, 1h55 Pedro Sampaio e 3h22 Unidos do Viradouro; fogos de 12 minutos à meia-noite, de 19 balsas. Metrô só com passaporte especial (R$ 15,80 ida e volta) das 19h às 5h; horários sujeitos a alteração.",
-      "link": "https://www.riotur.rio/en/news/reveillon-of-rio-2027-will-have-djavan-simone-mendes-xande-de-pilares-revelation",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "reveillon-de-copacabana",
-      "destaque": false,
-      "manual": true,
-      "traducoes": {
-        "en": {
-          "nome": "Rio New Year's Eve 2027 in Copacabana — Djavan, Simone Mendes, Pedro Sampaio and more",
-          "preco": "Free",
-          "descricao": "Palco Rio from 6pm with DJ JP, Djavan, Simone Mendes, Xande de Pilares with Revelação and a surprise guest, Pedro Sampaio and Unidos do Viradouro. Palco Amstel Brasilidades: Monobloco with Orquestra Petrobras Sinfônica, Gilsons, BK, Yan and Beija-Flor; gospel Palco Leme to be confirmed. At midnight, 12 minutes of fireworks from 19 barges and a drone show inspired by Harry Potter and the Philosopher’s Stone."
-        },
-        "es": {
-          "nome": "Réveillon de Río 2027 en Copacabana — Djavan, Simone Mendes, Pedro Sampaio y más",
-          "preco": "Gratis",
-          "descricao": "Palco Rio desde las 18h con DJ JP, Djavan, Simone Mendes, Xande de Pilares con Revelação e invitado sorpresa, Pedro Sampaio y Unidos do Viradouro. Palco Amstel Brasilidades: Monobloco con Orquestra Petrobras Sinfônica, Gilsons, BK, Yan y Beija-Flor; Palco Leme gospel por confirmar. A medianoche, 12 minutos de fuegos desde 19 barcazas y espectáculo de drones inspirado en Harry Potter y la piedra filosofal."
-        },
-        "fr": {
-          "nome": "Réveillon de Rio 2027 à Copacabana — Djavan, Simone Mendes, Pedro Sampaio et plus",
-          "preco": "Gratuit",
-          "descricao": "Palco Rio dès 18h avec DJ JP, Djavan, Simone Mendes, Xande de Pilares avec Revelação et invité surprise, Pedro Sampaio et Unidos do Viradouro. Palco Amstel Brasilidades : Monobloco avec Orquestra Petrobras Sinfônica, Gilsons, BK, Yan et Beija-Flor ; Palco Leme gospel à confirmer. À minuit, 12 minutes de feux depuis 19 barges et spectacle de drones inspiré de Harry Potter à l’école des sorciers."
-        },
-        "ja": {
-          "nome": "リオ・レヴェイヨン2027 コパカバーナ — Djavan、Simone Mendes、Pedro Sampaioほか",
-          "preco": "無料",
-          "descricao": "Palco Rioは18時からDJ JP、Djavan、Simone Mendes、Xande de PilaresとRevelação＋サプライズゲスト、Pedro Sampaio、Unidos do Viradouro。Palco Amstel BrasilidadesはMonoblocoとOrquestra Petrobras Sinfônica、Gilsons、BK、Yan、Beija-Flor。真夜中に19隻の台船から12分間の花火と、ハリー・ポッターと賢者の石に着想したドローンショー。"
-        },
-        "zh": {
-          "nome": "2027里约跨年在Copacabana — Djavan、Simone Mendes、Pedro Sampaio等",
-          "preco": "免费",
-          "descricao": "Palco Rio 18时起：DJ JP、Djavan、Simone Mendes、Xande de Pilares与Revelação及神秘嘉宾、Pedro Sampaio和Unidos do Viradouro。Palco Amstel Brasilidades：Monobloco与Orquestra Petrobras Sinfônica、Gilsons、BK、Yan和Beija-Flor。午夜19艘驳船燃放12分钟烟花，并有受《哈利·波特与魔法石》启发的无人机表演。"
-        }
-      }
-    },
-    {
-      "nome": "Réveillon Tropical 2027 — João Gomes na Brava Arena Jockey",
-      "data": "2026-12-31",
-      "hora": "A partir das 20h",
-      "local": "Brava Arena Jockey, Praça Santos Dumont, 31, Gávea",
-      "preco": "A partir de R$ 790 (all inclusive)",
-      "descricao": "Réveillon all inclusive na Brava Arena Jockey, na Gávea, com João Gomes, Valesca Popozuda, Rennan da Penha, Arca de Noé DJ Set, Sambinha do Bosque, Edmilson dos Teclados e DJ Tucho, em três setores. Preços de referência do 4º lote — confirme o lote atual antes de comprar.",
-      "link": "https://riotur.rio/editorial/guia-festas-reveillon-rio-2027/",
+      "hora": "21h às 7h",
+      "local": "Museu do Amanhã (área externa), Praça Mauá, 1, Centro",
+      "preco": "A partir de R$ 920 (confirmar lote)",
+      "descricao": "Festa de virada do Festival de Verão do Rio com Pabllo Vittar e Gloria Groove, dois palcos e 13 atrações, das 21h às 7h. Ingressos open bar e all inclusive, só para maiores de 18 anos; preços por lote na Q2 Ingressos.",
+      "link": "https://www.riotur.rio/noticias/guia-festas-reveillon-rio-2027",
       "gratis": false,
       "acessivel": false,
       "criancas": false,
-      "guia": "",
+      "guia": "museu-do-amanha",
       "destaque": false,
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Réveillon Tropical 2027 — João Gomes at Brava Arena Jockey",
-          "preco": "From R$ 790 (all inclusive)",
-          "descricao": "All-inclusive New Year party headlined by João Gomes, plus Arca de Noé DJ Set, Sambinha do Bosque, Edmilson dos Teclados and DJ Tucho. Open bar and open food in all sectors; tickets from R$ 790 in the batch announced by Riotur — check the current batch before buying."
+          "nome": "Réveillon Cheers 2027 — Pabllo Vittar and Gloria Groove at Museu do Amanhã",
+          "preco": "From R$920 (social half-price, open bar)",
+          "descricao": "New Year's Eve party of the Festival de Verão do Rio with Pabllo Vittar and Gloria Groove, two stages and 13 acts, from 9pm to 7am. Open bar and all-inclusive tickets, 18+ only; prices by batch on Q2 Ingressos."
         },
         "es": {
-          "nome": "Réveillon Tropical 2027 — João Gomes en Brava Arena Jockey",
-          "preco": "Desde R$ 790 (todo incluido)",
-          "descricao": "Fiesta de Año Nuevo todo incluido con João Gomes como atracción principal, más Arca de Noé DJ Set, Sambinha do Bosque, Edmilson dos Teclados y DJ Tucho. Barra y comida libres en todos los sectores; entradas desde R$ 790 en el lote divulgado por Riotur."
+          "nome": "Réveillon Cheers 2027 — Pabllo Vittar y Gloria Groove en el Museu do Amanhã",
+          "preco": "Desde R$ 920 (media social, barra libre)",
+          "descricao": "Fiesta de Año Nuevo del Festival de Verão do Rio con Pabllo Vittar y Gloria Groove, dos escenarios y 13 atracciones, de 21h a 7h. Entradas con barra libre y all inclusive, solo mayores de 18 años; precios por lote en Q2 Ingressos."
         },
         "fr": {
-          "nome": "Réveillon Tropical 2027 — João Gomes à Brava Arena Jockey",
-          "preco": "À partir de R$ 790 (tout inclus)",
-          "descricao": "Fête du Nouvel An tout inclus avec João Gomes en tête d’affiche, plus Arca de Noé DJ Set, Sambinha do Bosque, Edmilson dos Teclados et DJ Tucho. Bar et restauration libres dans tous les secteurs ; billets dès R$ 790 dans le lot annoncé par Riotur."
+          "nome": "Réveillon Cheers 2027 — Pabllo Vittar et Gloria Groove au Museu do Amanhã",
+          "preco": "À partir de 920 R$ (demi-tarif social, open bar)",
+          "descricao": "Soirée du Nouvel An du Festival de Verão do Rio avec Pabllo Vittar et Gloria Groove, deux scènes et 13 artistes, de 21h à 7h. Billets open bar et tout inclus, réservé aux 18 ans et plus ; prix par lot sur Q2 Ingressos."
         },
         "ja": {
-          "nome": "Réveillon Tropical 2027 — Brava Arena JockeyでJoão Gomes",
-          "preco": "R$ 790〜（オールインクルーシブ）",
-          "descricao": "João Gomesをメインとするオールインクルーシブ年越しパーティー。Arca de Noé DJ Set、Sambinha do Bosque、Edmilson dos Teclados、DJ Tuchoも出演。全セクターで飲み放題・食べ放題。Riotur発表ロットではR$ 790〜。"
+          "nome": "Réveillon Cheers 2027 — パブロ・ヴィッタールとグロリア・グルーヴ（明日博物館）",
+          "preco": "920レアルから（ソーシャル半額・飲み放題）",
+          "descricao": "Festival de Verão do Rioの大晦日パーティー。パブロ・ヴィッタールとグロリア・グルーヴ、2ステージ13組、21時～翌7時。飲み放題／オールインクルーシブ、18歳以上限定。料金はQ2 Ingressosで。"
         },
         "zh": {
-          "nome": "Réveillon Tropical 2027 — João Gomes在Brava Arena Jockey",
-          "preco": "R$ 790起（全包）",
-          "descricao": "以João Gomes为主打的全包跨年派对，还有Arca de Noé DJ Set、Sambinha do Bosque、Edmilson dos Teclados和DJ Tucho。所有区域畅饮畅食；Riotur公布批次票价R$ 790起。"
+          "nome": "Réveillon Cheers 2027 — Pabllo Vittar 与 Gloria Groove（明日博物馆）",
+          "preco": "920雷亚尔起（社交半价，畅饮）",
+          "descricao": "Festival de Verão do Rio 的跨年派对，Pabllo Vittar 与 Gloria Groove 登台，两个舞台共13组艺人，21点至次日7点。畅饮和全包票，仅限18岁以上；价格按批次在 Q2 Ingressos 查询。"
         }
       }
     },
@@ -1892,6 +1220,174 @@
       }
     },
     {
+      "nome": "Réveillon Tropical 2027 — João Gomes na Brava Arena Jockey",
+      "data": "2026-12-31",
+      "hora": "A partir das 20h",
+      "local": "Brava Arena Jockey, Praça Santos Dumont, 31, Gávea",
+      "preco": "A partir de R$ 790 (all inclusive)",
+      "descricao": "Réveillon all inclusive na Brava Arena Jockey, na Gávea, com João Gomes, Valesca Popozuda, Rennan da Penha, Arca de Noé DJ Set, Sambinha do Bosque, Edmilson dos Teclados e DJ Tucho, em três setores. Preços de referência do 4º lote — confirme o lote atual antes de comprar.",
+      "link": "https://riotur.rio/editorial/guia-festas-reveillon-rio-2027/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Réveillon Tropical 2027 — João Gomes at Brava Arena Jockey",
+          "preco": "From R$ 790 (all inclusive)",
+          "descricao": "All-inclusive New Year party headlined by João Gomes, plus Arca de Noé DJ Set, Sambinha do Bosque, Edmilson dos Teclados and DJ Tucho. Open bar and open food in all sectors; tickets from R$ 790 in the batch announced by Riotur — check the current batch before buying."
+        },
+        "es": {
+          "nome": "Réveillon Tropical 2027 — João Gomes en Brava Arena Jockey",
+          "preco": "Desde R$ 790 (todo incluido)",
+          "descricao": "Fiesta de Año Nuevo todo incluido con João Gomes como atracción principal, más Arca de Noé DJ Set, Sambinha do Bosque, Edmilson dos Teclados y DJ Tucho. Barra y comida libres en todos los sectores; entradas desde R$ 790 en el lote divulgado por Riotur."
+        },
+        "fr": {
+          "nome": "Réveillon Tropical 2027 — João Gomes à Brava Arena Jockey",
+          "preco": "À partir de R$ 790 (tout inclus)",
+          "descricao": "Fête du Nouvel An tout inclus avec João Gomes en tête d’affiche, plus Arca de Noé DJ Set, Sambinha do Bosque, Edmilson dos Teclados et DJ Tucho. Bar et restauration libres dans tous les secteurs ; billets dès R$ 790 dans le lot annoncé par Riotur."
+        },
+        "ja": {
+          "nome": "Réveillon Tropical 2027 — Brava Arena JockeyでJoão Gomes",
+          "preco": "R$ 790〜（オールインクルーシブ）",
+          "descricao": "João Gomesをメインとするオールインクルーシブ年越しパーティー。Arca de Noé DJ Set、Sambinha do Bosque、Edmilson dos Teclados、DJ Tuchoも出演。全セクターで飲み放題・食べ放題。Riotur発表ロットではR$ 790〜。"
+        },
+        "zh": {
+          "nome": "Réveillon Tropical 2027 — João Gomes在Brava Arena Jockey",
+          "preco": "R$ 790起（全包）",
+          "descricao": "以João Gomes为主打的全包跨年派对，还有Arca de Noé DJ Set、Sambinha do Bosque、Edmilson dos Teclados和DJ Tucho。所有区域畅饮畅食；Riotur公布批次票价R$ 790起。"
+        }
+      }
+    },
+    {
+      "nome": "Réveillon do Morro 2027 — ESPETACUL.AR no Parque Bondinho",
+      "data": "2026-12-31",
+      "hora": "22h às 7h",
+      "local": "SkyPark, Parque Bondinho Pão de Açúcar, Av. Pasteur, 520, Urca",
+      "preco": "A partir de R$ 840 + taxa (confirmar lote)",
+      "descricao": "Festa de virada all inclusive no Morro da Urca, celebrando três décadas do Réveillon do Morro, com ceia, open bar, shows e café da manhã ao nascer do sol. Há categorias Morro da Urca, Mirante VIP (com acesso ao Pão de Açúcar das 22h30 à 1h30) e Gourmet Experience; confira o lote atual na Ticketmaster.",
+      "link": "https://www.ticketmaster.com.br/event/espetacular-reveillon-do-morro-2027",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "pao-de-acucar",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Réveillon do Morro 2027 — ESPETACUL.AR at Parque Bondinho",
+          "preco": "From R$ 840 + fee (check tier)",
+          "descricao": "All-inclusive New Year's Eve party on Morro da Urca, celebrating three decades of Réveillon do Morro, with dinner, open bar, shows and sunrise breakfast. Categories include Morro da Urca, Mirante VIP (with Sugarloaf access 10:30pm–1:30am) and Gourmet Experience."
+        },
+        "es": {
+          "nome": "Réveillon do Morro 2027 — ESPETACUL.AR en el Parque Bondinho",
+          "preco": "Desde R$ 840 + tasa (confirmar lote)",
+          "descricao": "Fiesta de Año Nuevo all inclusive en el Morro da Urca, celebrando tres décadas del Réveillon do Morro, con cena, open bar, shows y desayuno al amanecer. Categorías Morro da Urca, Mirante VIP y Gourmet Experience."
+        },
+        "fr": {
+          "nome": "Réveillon do Morro 2027 — ESPETACUL.AR au Parque Bondinho",
+          "preco": "Dès 840 R$ + frais (vérifier)",
+          "descricao": "Fête du Nouvel An tout inclus au Morro da Urca, célébrant trois décennies du Réveillon do Morro, avec dîner, open bar, spectacles et petit-déjeuner au lever du soleil. Catégories Morro da Urca, Mirante VIP et Gourmet Experience."
+        },
+        "ja": {
+          "nome": "Réveillon do Morro 2027 — Parque BondinhoのESPETACUL.AR",
+          "preco": "840レアルから＋手数料（要確認）",
+          "descricao": "Morro da Urcaで開かれるオールインクルーシブのニューイヤーパーティー。30周年を迎え、ディナー、オープンバー、ショー、日の出の朝食付き。Morro da Urca、Mirante VIP、Gourmet Experienceの各カテゴリーあり。"
+        },
+        "zh": {
+          "nome": "Réveillon do Morro 2027 — Parque Bondinho的ESPETACUL.AR",
+          "preco": "840雷亚尔起+手续费（确认批次）",
+          "descricao": "在Morro da Urca举行的全包跨年派对，庆祝Réveillon do Morro三十周年，含晚宴、畅饮、演出和日出早餐。设有Morro da Urca、Mirante VIP和Gourmet Experience等类别。"
+        }
+      }
+    },
+    {
+      "nome": "Réveillon do Rio 2027 em Copacabana — Djavan, Simone Mendes, Pedro Sampaio e mais",
+      "data": "2026-12-31",
+      "hora": "A partir das 18h (fogos à meia-noite)",
+      "local": "Praia de Copacabana (Palco Rio, Palco Amstel Brasilidades e Palco Leme)",
+      "preco": "Grátis",
+      "descricao": "Réveillon gratuito em Copacabana com 13 palcos pela cidade e mais de 70 atrações. Palco Rio (frente ao Copacabana Palace): 18h DJ JP, 20h Djavan, 22h09 Simone Mendes, 0h16 Xande de Pilares e Revelação com Ferrugem, 1h55 Pedro Sampaio e 3h22 Unidos do Viradouro; fogos de 12 minutos à meia-noite, de 19 balsas. Metrô só com passaporte especial (R$ 15,80 ida e volta) das 19h às 5h; horários sujeitos a alteração.",
+      "link": "https://www.riotur.rio/en/news/reveillon-of-rio-2027-will-have-djavan-simone-mendes-xande-de-pilares-revelation",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "reveillon-de-copacabana",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Rio New Year's Eve 2027 in Copacabana — Djavan, Simone Mendes, Pedro Sampaio and more",
+          "preco": "Free",
+          "descricao": "Palco Rio from 6pm with DJ JP, Djavan, Simone Mendes, Xande de Pilares with Revelação and a surprise guest, Pedro Sampaio and Unidos do Viradouro. Palco Amstel Brasilidades: Monobloco with Orquestra Petrobras Sinfônica, Gilsons, BK, Yan and Beija-Flor; gospel Palco Leme to be confirmed. At midnight, 12 minutes of fireworks from 19 barges and a drone show inspired by Harry Potter and the Philosopher’s Stone."
+        },
+        "es": {
+          "nome": "Réveillon de Río 2027 en Copacabana — Djavan, Simone Mendes, Pedro Sampaio y más",
+          "preco": "Gratis",
+          "descricao": "Palco Rio desde las 18h con DJ JP, Djavan, Simone Mendes, Xande de Pilares con Revelação e invitado sorpresa, Pedro Sampaio y Unidos do Viradouro. Palco Amstel Brasilidades: Monobloco con Orquestra Petrobras Sinfônica, Gilsons, BK, Yan y Beija-Flor; Palco Leme gospel por confirmar. A medianoche, 12 minutos de fuegos desde 19 barcazas y espectáculo de drones inspirado en Harry Potter y la piedra filosofal."
+        },
+        "fr": {
+          "nome": "Réveillon de Rio 2027 à Copacabana — Djavan, Simone Mendes, Pedro Sampaio et plus",
+          "preco": "Gratuit",
+          "descricao": "Palco Rio dès 18h avec DJ JP, Djavan, Simone Mendes, Xande de Pilares avec Revelação et invité surprise, Pedro Sampaio et Unidos do Viradouro. Palco Amstel Brasilidades : Monobloco avec Orquestra Petrobras Sinfônica, Gilsons, BK, Yan et Beija-Flor ; Palco Leme gospel à confirmer. À minuit, 12 minutes de feux depuis 19 barges et spectacle de drones inspiré de Harry Potter à l’école des sorciers."
+        },
+        "ja": {
+          "nome": "リオ・レヴェイヨン2027 コパカバーナ — Djavan、Simone Mendes、Pedro Sampaioほか",
+          "preco": "無料",
+          "descricao": "Palco Rioは18時からDJ JP、Djavan、Simone Mendes、Xande de PilaresとRevelação＋サプライズゲスト、Pedro Sampaio、Unidos do Viradouro。Palco Amstel BrasilidadesはMonoblocoとOrquestra Petrobras Sinfônica、Gilsons、BK、Yan、Beija-Flor。真夜中に19隻の台船から12分間の花火と、ハリー・ポッターと賢者の石に着想したドローンショー。"
+        },
+        "zh": {
+          "nome": "2027里约跨年在Copacabana — Djavan、Simone Mendes、Pedro Sampaio等",
+          "preco": "免费",
+          "descricao": "Palco Rio 18时起：DJ JP、Djavan、Simone Mendes、Xande de Pilares与Revelação及神秘嘉宾、Pedro Sampaio和Unidos do Viradouro。Palco Amstel Brasilidades：Monobloco与Orquestra Petrobras Sinfônica、Gilsons、BK、Yan和Beija-Flor。午夜19艘驳船燃放12分钟烟花，并有受《哈利·波特与魔法石》启发的无人机表演。"
+        }
+      }
+    },
+    {
+      "nome": "Réveillon do Rio 2027 nos outros bairros — 10 palcos gratuitos",
+      "data": "2026-12-31",
+      "hora": "A partir das 18h",
+      "local": "Flamengo, Paquetá, Ilha do Governador, Ramos, Penha, Madureira, Realengo, Inhoaíba, Pedra de Guaratiba e Sepetiba",
+      "preco": "Grátis",
+      "descricao": "Além dos 3 palcos de Copacabana/Leme, são 10 palcos gratuitos pela cidade, todos a partir das 18h, com mais de 70 atrações no total. Há fogos também no Flamengo, na Penha, no Parque Oeste (Inhoaíba) e no Parque Realengo. Confira a programação do seu bairro na Riotur.",
+      "link": "https://www.riotur.rio/en/news/prefeitura-do-rio-presents-operational-planning-for-the-christmas-meeting",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "reveillon-alem-de-copacabana",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Rio New Year 2027 in other neighbourhoods — 10 free stages",
+          "preco": "Free",
+          "descricao": "Besides Copacabana/Leme, 10 free stages across the city from 6pm, with over 70 acts in total. Fireworks also in Flamengo, Penha, Parque Oeste and Parque Realengo."
+        },
+        "es": {
+          "nome": "Año Nuevo de Río 2027 en otros barrios — 10 escenarios gratuitos",
+          "preco": "Gratis",
+          "descricao": "Además de Copacabana/Leme, 10 escenarios gratuitos por la ciudad desde las 18h, con más de 70 atracciones. Fuegos también en Flamengo, Penha, Parque Oeste y Parque Realengo."
+        },
+        "fr": {
+          "nome": "Nouvel An de Rio 2027 dans les autres quartiers — 10 scènes gratuites",
+          "preco": "Gratuit",
+          "descricao": "Outre Copacabana/Leme, 10 scènes gratuites dans la ville dès 18h, plus de 70 artistes au total. Feux aussi à Flamengo, Penha, Parque Oeste et Parque Realengo."
+        },
+        "ja": {
+          "nome": "Rio大晦日2027 その他地区 — 無料ステージ10か所",
+          "preco": "無料",
+          "descricao": "Copacabana/Leme以外に市内10か所で18時から無料ステージ、全体で70組以上。Flamengo、Penha、Parque Oeste、Parque Realengoでも花火。"
+        },
+        "zh": {
+          "nome": "里约2027跨年其他街区 — 10个免费舞台",
+          "preco": "免费",
+          "descricao": "除Copacabana/Leme外，全市10个免费舞台18时起演出，总计70多组艺人。Flamengo、Penha、Parque Oeste与Parque Realengo也有烟花。"
+        }
+      }
+    },
+    {
       "nome": "BioParque do Rio no dia 1º de janeiro — horário especial",
       "data": "2027-01-01",
       "hora": "12h às 17h",
@@ -1902,7 +1398,7 @@
       "gratis": false,
       "acessivel": false,
       "criancas": true,
-      "guia": "",
+      "guia": "quinta-da-boa-vista",
       "destaque": false,
       "manual": false,
       "traducoes": {
@@ -1930,48 +1426,6 @@
           "nome": "1月1日的 BioParque do Rio — 特别时间",
           "preco": "付费门票（见官网）",
           "descricao": "1月1日中午开园，参观至17点，园内圣诞装饰保留至1月3日。12月31日8点至13点，12月24、25日关闭。门票见官网。"
-        }
-      }
-    },
-    {
-      "nome": "Welcome Rio 2027 no MAM",
-      "data": "2027-01-01",
-      "hora": "16h às 6h",
-      "local": "Museu de Arte Moderna (MAM), Av. Infante Dom Henrique, 85, Parque do Flamengo",
-      "preco": "R$ 320 (não confirmado)",
-      "descricao": "Festa de Ano Novo no MAM, no Parque do Flamengo, das 16h de 1º de janeiro às 6h do dia 2. Line-up com Erik Vilar, Karol Figueiredo, Las Bibas From Vizcaya, Tomer Maizner e outros DJs.",
-      "link": "https://hype.waaz.com.br/evento/welcome-rio-2027-museu-arte-moderna-ano-novo-rio-de-janeiro-2027-01-01",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Welcome Rio 2027 at MAM",
-          "preco": "R$320",
-          "descricao": "A New Year party at MAM in Parque do Flamengo, from 4pm on 1 January to 6am on 2 January. Line-up with Erik Vilar, Karol Figueiredo, Las Bibas From Vizcaya, Tomer Maizner and other DJs."
-        },
-        "es": {
-          "nome": "Welcome Rio 2027 en el MAM",
-          "preco": "R$ 320",
-          "descricao": "Fiesta de Año Nuevo en el MAM, en el Parque do Flamengo, de las 16h del 1 de enero a las 6h del día 2. Line-up con Erik Vilar, Karol Figueiredo, Las Bibas From Vizcaya, Tomer Maizner y otros DJs."
-        },
-        "fr": {
-          "nome": "Welcome Rio 2027 au MAM",
-          "preco": "320 R$",
-          "descricao": "Soirée du Nouvel An au MAM, dans le Parque do Flamengo, de 16h le 1er janvier à 6h le 2. Line-up avec Erik Vilar, Karol Figueiredo, Las Bibas From Vizcaya, Tomer Maizner et d'autres DJs."
-        },
-        "ja": {
-          "nome": "Welcome Rio 2027（MAM近代美術館）",
-          "preco": "320レアル",
-          "descricao": "フラメンゴ公園のMAMで開かれる新年パーティー、1月1日16時～2日6時。エリク・ヴィラール、カロル・フィゲイレード、ラス・ビバス・フロム・ビスカヤ、トメル・マイズネルらが出演。"
-        },
-        "zh": {
-          "nome": "Welcome Rio 2027 — MAM 现代艺术博物馆",
-          "preco": "320雷亚尔",
-          "descricao": "在弗拉门戈公园 MAM 举行的新年派对，1月1日16点至2日6点。阵容包括 Erik Vilar、Karol Figueiredo、Las Bibas From Vizcaya、Tomer Maizner 等 DJ。"
         }
       }
     },
@@ -2028,7 +1482,7 @@
       "gratis": false,
       "acessivel": false,
       "criancas": false,
-      "guia": "",
+      "guia": "museu-do-amanha",
       "destaque": false,
       "manual": false,
       "traducoes": {
@@ -2060,44 +1514,44 @@
       }
     },
     {
-      "nome": "Minions em Férias — espetáculo infantil no Teatro dos Quatro",
-      "data": "2027-01-02",
-      "hora": "16h",
-      "local": "Teatro dos Quatro, Shopping da Gávea",
-      "preco": "Preço não confirmado",
-      "descricao": "Espetáculo infantil Minions em Férias no Teatro dos Quatro, no Shopping da Gávea, sábado às 16h (repete domingo às 15h). Programa de férias para crianças; confirme ingresso na bilheteria.",
-      "link": "https://www.eventim.com.br/en/city/rio-de-janeiro-1672/next-month/",
+      "nome": "Welcome Rio 2027 no MAM",
+      "data": "2027-01-01",
+      "hora": "16h às 6h",
+      "local": "Museu de Arte Moderna (MAM), Av. Infante Dom Henrique, 85, Parque do Flamengo",
+      "preco": "R$ 320 (não confirmado)",
+      "descricao": "Festa de Ano Novo no MAM, no Parque do Flamengo, das 16h de 1º de janeiro às 6h do dia 2. Line-up com Erik Vilar, Karol Figueiredo, Las Bibas From Vizcaya, Tomer Maizner e outros DJs.",
+      "link": "https://hype.waaz.com.br/evento/welcome-rio-2027-museu-arte-moderna-ano-novo-rio-de-janeiro-2027-01-01",
       "gratis": false,
       "acessivel": false,
-      "criancas": true,
+      "criancas": false,
       "guia": "",
       "destaque": false,
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Minions em Férias — kids' show at Teatro dos Quatro",
-          "preco": "Price not confirmed",
-          "descricao": "Kids' show Minions em Férias at Teatro dos Quatro, Shopping da Gávea, Saturday 4pm (again Sunday 3pm). A holiday pick for children; check tickets at the box office."
+          "nome": "Welcome Rio 2027 at MAM",
+          "preco": "R$320",
+          "descricao": "A New Year party at MAM in Parque do Flamengo, from 4pm on 1 January to 6am on 2 January. Line-up with Erik Vilar, Karol Figueiredo, Las Bibas From Vizcaya, Tomer Maizner and other DJs."
         },
         "es": {
-          "nome": "Minions em Férias — espectáculo infantil en el Teatro dos Quatro",
-          "preco": "Precio no confirmado",
-          "descricao": "Espectáculo infantil Minions em Férias en el Teatro dos Quatro, Shopping da Gávea, sábado 16h (repite domingo 15h). Plan de vacaciones para chicos; confirmá entradas en boletería."
+          "nome": "Welcome Rio 2027 en el MAM",
+          "preco": "R$ 320",
+          "descricao": "Fiesta de Año Nuevo en el MAM, en el Parque do Flamengo, de las 16h del 1 de enero a las 6h del día 2. Line-up con Erik Vilar, Karol Figueiredo, Las Bibas From Vizcaya, Tomer Maizner y otros DJs."
         },
         "fr": {
-          "nome": "Minions em Férias — spectacle enfants au Teatro dos Quatro",
-          "preco": "Prix non confirmé",
-          "descricao": "Spectacle enfants Minions em Férias au Teatro dos Quatro, Shopping da Gávea, samedi 16h (reprise dimanche 15h). Idée vacances pour les enfants ; billets à la billetterie."
+          "nome": "Welcome Rio 2027 au MAM",
+          "preco": "320 R$",
+          "descricao": "Soirée du Nouvel An au MAM, dans le Parque do Flamengo, de 16h le 1er janvier à 6h le 2. Line-up avec Erik Vilar, Karol Figueiredo, Las Bibas From Vizcaya, Tomer Maizner et d'autres DJs."
         },
         "ja": {
-          "nome": "Teatro dos Quatroで子ども向け「Minions em Férias」",
-          "preco": "料金未確認",
-          "descricao": "Shopping da GáveaのTeatro dos Quatroで子ども向けMinions em Férias。土曜16時（日曜15時も）。休暇中の子連れにおすすめ。チケットは窓口で確認を。"
+          "nome": "Welcome Rio 2027（MAM近代美術館）",
+          "preco": "320レアル",
+          "descricao": "フラメンゴ公園のMAMで開かれる新年パーティー、1月1日16時～2日6時。エリク・ヴィラール、カロル・フィゲイレード、ラス・ビバス・フロム・ビスカヤ、トメル・マイズネルらが出演。"
         },
         "zh": {
-          "nome": "Teatro dos Quatro儿童剧Minions em Férias",
-          "preco": "价格未确认",
-          "descricao": "儿童剧Minions em Férias在Shopping da Gávea的Teatro dos Quatro，周六16点（周日15点加演）。假期亲子之选；门票请在票房确认。"
+          "nome": "Welcome Rio 2027 — MAM 现代艺术博物馆",
+          "preco": "320雷亚尔",
+          "descricao": "在弗拉门戈公园 MAM 举行的新年派对，1月1日16点至2日6点。阵容包括 Erik Vilar、Karol Figueiredo、Las Bibas From Vizcaya、Tomer Maizner 等 DJ。"
         }
       }
     },
@@ -2144,44 +1598,44 @@
       }
     },
     {
-      "nome": "Rio Folia — Ivete Sangalo e Babado Novo no Museu do Amanhã",
+      "nome": "Minions em Férias — espetáculo infantil no Teatro dos Quatro",
       "data": "2027-01-02",
-      "hora": "19h às 7h",
-      "local": "Museu do Amanhã (área externa), Praça Mauá, 1, Centro",
-      "preco": "A partir de R$ 380 (não confirmado)",
-      "descricao": "O Festival de Verão do Rio recebe Ivete Sangalo na área externa do Museu do Amanhã, com Babado Novo, KVSH, Pontifexx, Clementaum, Luan Poffo e Vini Santiago no palco Rio Folia e DJs no palco Pulsar, das 19h às 7h. Preço de referência de agregadores — confirme na Q2 Ingressos.",
-      "link": "https://ffentretenimento.com/festivaldeveraodorio/",
+      "hora": "16h",
+      "local": "Teatro dos Quatro, Shopping da Gávea",
+      "preco": "Preço não confirmado",
+      "descricao": "Espetáculo infantil Minions em Férias no Teatro dos Quatro, no Shopping da Gávea, sábado às 16h (repete domingo às 15h). Programa de férias para crianças; confirme ingresso na bilheteria.",
+      "link": "https://www.eventim.com.br/en/city/rio-de-janeiro-1672/next-month/",
       "gratis": false,
       "acessivel": false,
-      "criancas": false,
+      "criancas": true,
       "guia": "",
       "destaque": false,
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Rio Folia — Ivete Sangalo at Museu do Amanhã",
+          "nome": "Minions em Férias — kids' show at Teatro dos Quatro",
           "preco": "Price not confirmed",
-          "descricao": "The Festival de Verão do Rio's axé and pre-Carnaval night, with Ivete Sangalo, Babado Novo, KVSH, Pontifexx and Clementaum, from 7pm to 7am. Separate ticket for the night on Q2 Ingressos; check the current batch price."
+          "descricao": "Kids' show Minions em Férias at Teatro dos Quatro, Shopping da Gávea, Saturday 4pm (again Sunday 3pm). A holiday pick for children; check tickets at the box office."
         },
         "es": {
-          "nome": "Rio Folia — Ivete Sangalo en el Museu do Amanhã",
+          "nome": "Minions em Férias — espectáculo infantil en el Teatro dos Quatro",
           "preco": "Precio no confirmado",
-          "descricao": "Noche de axé y pre-Carnaval del Festival de Verão do Rio, con Ivete Sangalo, Babado Novo, KVSH, Pontifexx y Clementaum, de 19h a 7h. Entrada propia de la noche en Q2 Ingressos; consulta el precio del lote actual."
+          "descricao": "Espectáculo infantil Minions em Férias en el Teatro dos Quatro, Shopping da Gávea, sábado 16h (repite domingo 15h). Plan de vacaciones para chicos; confirmá entradas en boletería."
         },
         "fr": {
-          "nome": "Rio Folia — Ivete Sangalo au Museu do Amanhã",
+          "nome": "Minions em Férias — spectacle enfants au Teatro dos Quatro",
           "preco": "Prix non confirmé",
-          "descricao": "Soirée axé et pré-Carnaval du Festival de Verão do Rio, avec Ivete Sangalo, Babado Novo, KVSH, Pontifexx et Clementaum, de 19h à 7h. Billet propre à la soirée sur Q2 Ingressos ; vérifiez le prix du lot actuel."
+          "descricao": "Spectacle enfants Minions em Férias au Teatro dos Quatro, Shopping da Gávea, samedi 16h (reprise dimanche 15h). Idée vacances pour les enfants ; billets à la billetterie."
         },
         "ja": {
-          "nome": "Rio Folia — イヴェチ・サンガーロ（明日博物館）",
+          "nome": "Teatro dos Quatroで子ども向け「Minions em Férias」",
           "preco": "料金未確認",
-          "descricao": "Festival de Verão do Rioのアシェー＆プレ・カーニバルの夜。イヴェチ・サンガーロ、ババード・ノーヴォ、KVSH、ポンティフェックス、クレメンタウン出演、19時～翌7時。チケットはQ2 Ingressosで。"
+          "descricao": "Shopping da GáveaのTeatro dos Quatroで子ども向けMinions em Férias。土曜16時（日曜15時も）。休暇中の子連れにおすすめ。チケットは窓口で確認を。"
         },
         "zh": {
-          "nome": "Rio Folia — Ivete Sangalo（明日博物馆）",
+          "nome": "Teatro dos Quatro儿童剧Minions em Férias",
           "preco": "价格未确认",
-          "descricao": "Festival de Verão do Rio 的 axé 与狂欢节前夜派对，Ivete Sangalo、Babado Novo、KVSH、Pontifexx 和 Clementaum 登台，19点至次日7点。当晚单独售票，在 Q2 Ingressos 查询当前批次价格。"
+          "descricao": "儿童剧Minions em Férias在Shopping da Gávea的Teatro dos Quatro，周六16点（周日15点加演）。假期亲子之选；门票请在票房确认。"
         }
       }
     },
@@ -2224,6 +1678,90 @@
           "nome": "SIBC de Sábado — Fundição Progresso",
           "preco": "价格未确认",
           "descricao": "Samba Independente dos Bons Costumes（SIBC）在拉帕的 Fundição Progresso 开年演出，为里约狂欢节预热。时间和价格尚未确认，请查询剧场售票处。"
+        }
+      }
+    },
+    {
+      "nome": "Encontro de DJs grátis no MIS Copacabana",
+      "data": "2027-01-03",
+      "hora": "19h",
+      "local": "MIS Copacabana (terraço), Av. Atlântica, 3432, Copacabana",
+      "preco": "Grátis (sujeito à lotação)",
+      "descricao": "DJ Tetty, DJ Poly e DJ Fran em encontro dedicado à música e à cultura das pistas, no terraço do MIS Copacabana, de graça. Chegue cedo: entrada sujeita à lotação.",
+      "link": "https://ncnews.com.br/2026/12/26/mis-copacabana-programacao-gratuita-janeiro-2027/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Free DJ gathering at MIS Copacabana",
+          "preco": "Free (subject to capacity)",
+          "descricao": "DJ Tetty, DJ Poly and DJ Fran in a gathering dedicated to dancefloor music and culture, on the MIS Copacabana terrace, free of charge. Arrive early: entry subject to capacity."
+        },
+        "es": {
+          "nome": "Encuentro de DJs gratis en el MIS Copacabana",
+          "preco": "Gratis (sujeto a capacidad)",
+          "descricao": "DJ Tetty, DJ Poly y DJ Fran en un encuentro dedicado a la música y la cultura de las pistas, en la terraza del MIS Copacabana, gratis. Llegá temprano: ingreso sujeto a capacidad."
+        },
+        "fr": {
+          "nome": "Rencontre de DJs gratuite au MIS Copacabana",
+          "preco": "Gratuit (selon capacité)",
+          "descricao": "DJ Tetty, DJ Poly et DJ Fran pour une rencontre dédiée à la musique et à la culture des pistes, sur la terrasse du MIS Copacabana, gratuitement. Arrivez tôt : entrée selon capacité."
+        },
+        "ja": {
+          "nome": "MIS Copacabanaで無料DJイベント",
+          "preco": "無料（定員制）",
+          "descricao": "MIS CopacabanaテラスでDJ Tetty、DJ Poly、DJ Franによるダンスフロア文化の無料イベント。定員制のため早めにどうぞ。"
+        },
+        "zh": {
+          "nome": "MIS Copacabana免费DJ聚会",
+          "preco": "免费（名额有限）",
+          "descricao": "DJ Tetty、DJ Poly与DJ Fran在MIS Copacabana露台带来舞池音乐文化免费聚会。名额有限，请早到。"
+        }
+      }
+    },
+    {
+      "nome": "Ensaio de rua da Mangueira — volta da pausa de fim de ano",
+      "data": "2027-01-03",
+      "hora": "17h",
+      "local": "Rua Visconde de Niterói, altura da estação Maracanã",
+      "preco": "Grátis",
+      "descricao": "A Estação Primeira de Mangueira retoma os ensaios de rua no domingo, às 17h, na Rua Visconde de Niterói, perto da estação Maracanã. Ensaio gratuito, com bateria, baianas e passistas; confirme no perfil oficial da escola.",
+      "link": "https://carnavalrio.eu/en/news/ensaios-2027/",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Mangueira street rehearsal — back after the holiday break",
+          "preco": "Free",
+          "descricao": "Estação Primeira de Mangueira resumes its street rehearsals on Sunday at 5pm on Rua Visconde de Niterói, near Maracanã station. Free rehearsal with bateria, baianas and passistas; check the school's official profile."
+        },
+        "es": {
+          "nome": "Ensayo de calle de Mangueira — vuelta tras la pausa de fin de año",
+          "preco": "Gratis",
+          "descricao": "La Estação Primeira de Mangueira retoma los ensayos de calle el domingo a las 17h en la Rua Visconde de Niterói, cerca de la estación Maracanã. Ensayo gratuito con batería, baianas y pasistas; confirmá en el perfil oficial."
+        },
+        "fr": {
+          "nome": "Répétition de rue de Mangueira — reprise après la pause",
+          "preco": "Gratuit",
+          "descricao": "L'Estação Primeira de Mangueira reprend ses répétitions de rue dimanche à 17h, Rua Visconde de Niterói, près de la gare Maracanã. Répétition gratuite avec bateria, baianas et passistas ; vérifiez le profil officiel."
+        },
+        "ja": {
+          "nome": "Mangueira路上リハーサル再開",
+          "preco": "無料",
+          "descricao": "Estação Primeira de Mangueiraが日曜17時、Maracanã駅近くのRua Visconde de Niteróiで路上リハーサルを再開。バテリア、バイアーナス、パシスタス出演の無料リハーサル。公式プロフィールで確認を。"
+        },
+        "zh": {
+          "nome": "Mangueira街头排练——假期后回归",
+          "preco": "免费",
+          "descricao": "Estação Primeira de Mangueira周日17点在Maracanã站附近Rua Visconde de Niterói恢复街头排练。免费排练，有鼓队、baianas与passistas；请查看学校官方账号确认。"
         }
       }
     },
@@ -2280,7 +1818,7 @@
       "gratis": false,
       "acessivel": false,
       "criancas": false,
-      "guia": "",
+      "guia": "museu-do-amanha",
       "destaque": false,
       "manual": false,
       "traducoes": {
@@ -2312,90 +1850,6 @@
       }
     },
     {
-      "nome": "Ensaio de rua da Mangueira — volta da pausa de fim de ano",
-      "data": "2027-01-03",
-      "hora": "17h",
-      "local": "Rua Visconde de Niterói, altura da estação Maracanã",
-      "preco": "Grátis",
-      "descricao": "A Estação Primeira de Mangueira retoma os ensaios de rua no domingo, às 17h, na Rua Visconde de Niterói, perto da estação Maracanã. Ensaio gratuito, com bateria, baianas e passistas; confirme no perfil oficial da escola.",
-      "link": "https://carnavalrio.eu/en/news/ensaios-2027/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Mangueira street rehearsal — back after the holiday break",
-          "preco": "Free",
-          "descricao": "Estação Primeira de Mangueira resumes its street rehearsals on Sunday at 5pm on Rua Visconde de Niterói, near Maracanã station. Free rehearsal with bateria, baianas and passistas; check the school's official profile."
-        },
-        "es": {
-          "nome": "Ensayo de calle de Mangueira — vuelta tras la pausa de fin de año",
-          "preco": "Gratis",
-          "descricao": "La Estação Primeira de Mangueira retoma los ensayos de calle el domingo a las 17h en la Rua Visconde de Niterói, cerca de la estación Maracanã. Ensayo gratuito con batería, baianas y pasistas; confirmá en el perfil oficial."
-        },
-        "fr": {
-          "nome": "Répétition de rue de Mangueira — reprise après la pause",
-          "preco": "Gratuit",
-          "descricao": "L'Estação Primeira de Mangueira reprend ses répétitions de rue dimanche à 17h, Rua Visconde de Niterói, près de la gare Maracanã. Répétition gratuite avec bateria, baianas et passistas ; vérifiez le profil officiel."
-        },
-        "ja": {
-          "nome": "Mangueira路上リハーサル再開",
-          "preco": "無料",
-          "descricao": "Estação Primeira de Mangueiraが日曜17時、Maracanã駅近くのRua Visconde de Niteróiで路上リハーサルを再開。バテリア、バイアーナス、パシスタス出演の無料リハーサル。公式プロフィールで確認を。"
-        },
-        "zh": {
-          "nome": "Mangueira街头排练——假期后回归",
-          "preco": "免费",
-          "descricao": "Estação Primeira de Mangueira周日17点在Maracanã站附近Rua Visconde de Niterói恢复街头排练。免费排练，有鼓队、baianas与passistas；请查看学校官方账号确认。"
-        }
-      }
-    },
-    {
-      "nome": "Encontro de DJs grátis no MIS Copacabana",
-      "data": "2027-01-03",
-      "hora": "19h",
-      "local": "MIS Copacabana (terraço), Av. Atlântica, 3432, Copacabana",
-      "preco": "Grátis (sujeito à lotação)",
-      "descricao": "DJ Tetty, DJ Poly e DJ Fran em encontro dedicado à música e à cultura das pistas, no terraço do MIS Copacabana, de graça. Chegue cedo: entrada sujeita à lotação.",
-      "link": "https://ncnews.com.br/2026/12/26/mis-copacabana-programacao-gratuita-janeiro-2027/",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Free DJ gathering at MIS Copacabana",
-          "preco": "Free (subject to capacity)",
-          "descricao": "DJ Tetty, DJ Poly and DJ Fran in a gathering dedicated to dancefloor music and culture, on the MIS Copacabana terrace, free of charge. Arrive early: entry subject to capacity."
-        },
-        "es": {
-          "nome": "Encuentro de DJs gratis en el MIS Copacabana",
-          "preco": "Gratis (sujeto a capacidad)",
-          "descricao": "DJ Tetty, DJ Poly y DJ Fran en un encuentro dedicado a la música y la cultura de las pistas, en la terraza del MIS Copacabana, gratis. Llegá temprano: ingreso sujeto a capacidad."
-        },
-        "fr": {
-          "nome": "Rencontre de DJs gratuite au MIS Copacabana",
-          "preco": "Gratuit (selon capacité)",
-          "descricao": "DJ Tetty, DJ Poly et DJ Fran pour une rencontre dédiée à la musique et à la culture des pistes, sur la terrasse du MIS Copacabana, gratuitement. Arrivez tôt : entrée selon capacité."
-        },
-        "ja": {
-          "nome": "MIS Copacabanaで無料DJイベント",
-          "preco": "無料（定員制）",
-          "descricao": "MIS CopacabanaテラスでDJ Tetty、DJ Poly、DJ Franによるダンスフロア文化の無料イベント。定員制のため早めにどうぞ。"
-        },
-        "zh": {
-          "nome": "MIS Copacabana免费DJ聚会",
-          "preco": "免费（名额有限）",
-          "descricao": "DJ Tetty、DJ Poly与DJ Fran在MIS Copacabana露台带来舞池音乐文化免费聚会。名额有限，请早到。"
-        }
-      }
-    },
-    {
       "nome": "Yokai Parade no CCBB — último dia",
       "data": "2027-01-03",
       "hora": "9h às 20h",
@@ -2406,7 +1860,7 @@
       "gratis": true,
       "acessivel": false,
       "criancas": true,
-      "guia": "",
+      "guia": "ccbb-rio",
       "destaque": false,
       "manual": false,
       "traducoes": {
@@ -2438,86 +1892,44 @@
       }
     },
     {
-      "nome": "Yuri Marçal em Macumbeiro — stand-up",
+      "nome": "Augusto Martins no Carioca da Gema",
       "data": "2027-01-04",
-      "hora": "19h30",
-      "local": "Teatro Rival Petrobras, Rua Álvaro Alvim, 33, Cinelândia",
+      "hora": "Horário não confirmado",
+      "local": "Carioca da Gema, Av. Mem de Sá, 79, Lapa",
       "preco": "Preço não confirmado",
-      "descricao": "Quinto solo de stand-up de Yuri Marçal, Macumbeiro, comemorando dez anos de carreira, no Teatro Rival Petrobras (abertura às 18h30; também em cartaz em 11/01). Classificação 18 anos; a página oficial orienta a compra para cadeirantes e PCD pelos canais do teatro.",
-      "link": "https://bileto.sympla.com.br/event/131072",
+      "descricao": "Noite de samba na tradicional casa da Lapa com Augusto Martins, abrindo a primeira semana completa de 2027 do Carioca da Gema. Confirme horário e ingresso no site da casa.",
+      "link": "https://guestlistticket.com/events/samba-carioca-e-rixxa-52e62f2f",
       "gratis": false,
-      "acessivel": true,
+      "acessivel": false,
       "criancas": false,
       "guia": "",
       "destaque": false,
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Yuri Marçal in Macumbeiro — stand-up",
-          "preco": "Preço not confirmed",
-          "descricao": "Yuri Marçal’s fifth stand-up solo celebrating ten years of career at Teatro Rival Petrobras, 18+."
+          "nome": "Augusto Martins at Carioca da Gema",
+          "preco": "Price not confirmed",
+          "descricao": "Samba night at the traditional Lapa house with Augusto Martins, opening Carioca da Gema's first full week of 2027."
         },
         "es": {
-          "nome": "Yuri Marçal en Macumbeiro — stand-up",
-          "preco": "Preço no confirmado",
-          "descricao": "Quinto solo de stand-up de Yuri Marçal, celebrando diez años de carrera, en el Teatro Rival Petrobras, para mayores de 18."
+          "nome": "Augusto Martins en Carioca da Gema",
+          "preco": "Precio no confirmado",
+          "descricao": "Noche de samba en la tradicional casa de Lapa con Augusto Martins, abriendo la primera semana completa de 2027 del Carioca da Gema."
         },
         "fr": {
-          "nome": "Yuri Marçal dans Macumbeiro — stand-up",
-          "preco": "Preço non confirmé",
-          "descricao": "Cinquième solo de stand-up de Yuri Marçal, dix ans de carrière, au Teatro Rival Petrobras, 18+."
+          "nome": "Augusto Martins au Carioca da Gema",
+          "preco": "Prix non confirmé",
+          "descricao": "Soirée samba dans la maison traditionnelle de Lapa avec Augusto Martins, pour ouvrir la première semaine complète de 2027 du Carioca da Gema."
         },
         "ja": {
-          "nome": "Yuri Marçal「Macumbeiro」スタンドアップ",
-          "preco": "Preço 未確認",
-          "descricao": "キャリア10周年を祝う5作目のソロ公演。Teatro Rival Petrobras、18歳以上。"
+          "nome": "Carioca da GemaでAugusto Martins",
+          "preco": "料金未確認",
+          "descricao": "ラパの老舗サンバハウスでAugusto Martinsの夜。Carioca da Gemaの2027年最初の本格的な週の幕開けです。"
         },
         "zh": {
-          "nome": "Yuri Marçal《Macumbeiro》单口喜剧",
-          "preco": "Preço 未确认",
-          "descricao": "Yuri Marçal第五个单口专场，庆祝出道十周年，在Teatro Rival Petrobras，18岁以上。"
-        }
-      }
-    },
-    {
-      "nome": "Árvore de Natal da Enseada de Botafogo — último dia",
-      "data": "2027-01-06",
-      "hora": "18h às 23h",
-      "local": "Enseada de Botafogo, Praia de Botafogo",
-      "preco": "Grátis",
-      "descricao": "Último dia da árvore de 80 metros da Enseada de Botafogo, com mais de 2,3 milhões de luzes de LED e palco na base. Programação a partir das 18h e acendimento às 19h, com entrada gratuita, segundo a Riotur.",
-      "link": "https://www.riotur.rio/noticias/natal-no-rio-programacoes-imperdiveis-para-toda-a-familia",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Botafogo Cove Christmas tree — last day",
-          "preco": "Free",
-          "descricao": "Last day of the 80-metre tree at Botafogo Cove, with over 2.3 million LED lights and a stage at its base. Programme from 6 pm and switch-on at 7 pm, free entry, according to Riotur."
-        },
-        "es": {
-          "nome": "Árbol de Navidad de la Enseada de Botafogo — último día",
-          "preco": "Gratis",
-          "descricao": "Último día del árbol de 80 metros de la Enseada de Botafogo, con más de 2,3 millones de luces LED y escenario en la base. Programación desde las 18h y encendido a las 19h, entrada gratuita, según Riotur."
-        },
-        "fr": {
-          "nome": "Sapin de Noël de l'Enseada de Botafogo — dernier jour",
-          "preco": "Gratuit",
-          "descricao": "Dernier jour du sapin de 80 mètres de l'Enseada de Botafogo, avec plus de 2,3 millions de LED et une scène à sa base. Programme dès 18h, allumage à 19h, entrée gratuite, selon Riotur."
-        },
-        "ja": {
-          "nome": "ボタフォゴ湾のクリスマスツリー — 最終日",
-          "preco": "無料",
-          "descricao": "230万個以上のLEDと基部のステージを持つ、ボタフォゴ湾の高さ80メートルのツリーの最終日。18時からプログラム、19時点灯、入場無料（Riotur）。"
-        },
-        "zh": {
-          "nome": "博塔弗戈湾圣诞树 — 最后一天",
-          "preco": "免费",
-          "descricao": "博塔弗戈湾80米高圣诞树的最后一天，拥有230多万盏LED灯，底部设有舞台。18点开始节目，19点亮灯，免费入场（Riotur）。"
+          "nome": "Augusto Martins在Carioca da Gema",
+          "preco": "价格未确认",
+          "descricao": "在拉帕传统桑巴屋的桑巴之夜，由Augusto Martins演出，开启Carioca da Gema在2027年的第一个完整周。"
         }
       }
     },
@@ -2560,48 +1972,6 @@
           "nome": "Maria Ribeiro《Aurora》首演",
           "preco": "R$60（半价R$30）",
           "descricao": "Maria Ribeiro独角戏首演，灵感来自Marcela Ceribelli的书，探讨女性疲惫，每场有特别嘉宾。演至1月31日，时长60分钟。"
-        }
-      }
-    },
-    {
-      "nome": "Árvore do Rio na Lagoa — último dia (Dia de Reis)",
-      "data": "2027-01-06",
-      "hora": "19h à 0h",
-      "local": "Lagoa Rodrigo de Freitas (complexo Lagoon, Av. Borges de Medeiros, 1.424)",
-      "preco": "Grátis",
-      "descricao": "Último dia da Árvore do Rio, a árvore flutuante de 60 metros da Lagoa, que em 2026 celebra 30 anos. Iluminação das 19h à meia-noite, grátis para ver da orla. A programação do complexo Lagoon (feira, gastronomia e shows) vai só até 3 de janeiro, nos fins de semana.",
-      "link": "https://www.riotur.rio/noticias/natal-no-rio-programacoes-imperdiveis-para-toda-a-familia",
-      "gratis": true,
-      "acessivel": false,
-      "criancas": true,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Árvore do Rio on the Lagoa — last day (Epiphany)",
-          "preco": "Free",
-          "descricao": "Last day of the Árvore do Rio, the 60-metre floating tree on the Lagoa, celebrating 30 years in 2026. Lit from 7 pm to midnight, free to see from the waterfront. The Lagoon complex programme (fair, food and shows) runs only until 3 January, on weekends."
-        },
-        "es": {
-          "nome": "Árvore do Rio en la Lagoa — último día (Día de Reyes)",
-          "preco": "Gratis",
-          "descricao": "Último día del Árvore do Rio, el árbol flotante de 60 metros de la Lagoa, que en 2026 cumple 30 años. Iluminación de 19h a medianoche, gratis desde la orilla. La programación del complejo Lagoon va solo hasta el 3 de enero, los fines de semana."
-        },
-        "fr": {
-          "nome": "Árvore do Rio sur la Lagoa — dernier jour (Épiphanie)",
-          "preco": "Gratuit",
-          "descricao": "Dernier jour de l'Árvore do Rio, le sapin flottant de 60 mètres de la Lagoa, qui fête ses 30 ans en 2026. Illumination de 19h à minuit, gratuit depuis les berges. Le programme du complexe Lagoon ne va que jusqu'au 3 janvier, les week-ends."
-        },
-        "ja": {
-          "nome": "ラゴアのÁrvore do Rio — 最終日（公現祭）",
-          "preco": "無料",
-          "descricao": "2026年に30周年を迎える、ラゴアに浮かぶ60メートルのツリーÁrvore do Rioの最終日。19時から深夜0時まで点灯し、湖畔から無料で見られます。Lagoon複合施設のプログラムは1月3日までの週末のみ。"
-        },
-        "zh": {
-          "nome": "湖上的 Árvore do Rio — 最后一天（主显节）",
-          "preco": "免费",
-          "descricao": "Árvore do Rio 的最后一天：这棵60米高的漂浮圣诞树2026年迎来30周年。19点至午夜亮灯，可在湖边免费观看。Lagoon 综合体的节目仅至1月3日的周末。"
         }
       }
     },
@@ -2690,6 +2060,90 @@
       }
     },
     {
+      "nome": "Árvore de Natal da Enseada de Botafogo — último dia",
+      "data": "2027-01-06",
+      "hora": "18h às 23h",
+      "local": "Enseada de Botafogo, Praia de Botafogo",
+      "preco": "Grátis",
+      "descricao": "Último dia da árvore de 80 metros da Enseada de Botafogo, com mais de 2,3 milhões de luzes de LED e palco na base. Programação a partir das 18h e acendimento às 19h, com entrada gratuita, segundo a Riotur.",
+      "link": "https://www.riotur.rio/noticias/natal-no-rio-programacoes-imperdiveis-para-toda-a-familia",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "arvore-de-natal-enseada-de-botafogo-2026",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Botafogo Cove Christmas tree — last day",
+          "preco": "Free",
+          "descricao": "Last day of the 80-metre tree at Botafogo Cove, with over 2.3 million LED lights and a stage at its base. Programme from 6 pm and switch-on at 7 pm, free entry, according to Riotur."
+        },
+        "es": {
+          "nome": "Árbol de Navidad de la Enseada de Botafogo — último día",
+          "preco": "Gratis",
+          "descricao": "Último día del árbol de 80 metros de la Enseada de Botafogo, con más de 2,3 millones de luces LED y escenario en la base. Programación desde las 18h y encendido a las 19h, entrada gratuita, según Riotur."
+        },
+        "fr": {
+          "nome": "Sapin de Noël de l'Enseada de Botafogo — dernier jour",
+          "preco": "Gratuit",
+          "descricao": "Dernier jour du sapin de 80 mètres de l'Enseada de Botafogo, avec plus de 2,3 millions de LED et une scène à sa base. Programme dès 18h, allumage à 19h, entrée gratuite, selon Riotur."
+        },
+        "ja": {
+          "nome": "ボタフォゴ湾のクリスマスツリー — 最終日",
+          "preco": "無料",
+          "descricao": "230万個以上のLEDと基部のステージを持つ、ボタフォゴ湾の高さ80メートルのツリーの最終日。18時からプログラム、19時点灯、入場無料（Riotur）。"
+        },
+        "zh": {
+          "nome": "博塔弗戈湾圣诞树 — 最后一天",
+          "preco": "免费",
+          "descricao": "博塔弗戈湾80米高圣诞树的最后一天，拥有230多万盏LED灯，底部设有舞台。18点开始节目，19点亮灯，免费入场（Riotur）。"
+        }
+      }
+    },
+    {
+      "nome": "Árvore do Rio na Lagoa — último dia (Dia de Reis)",
+      "data": "2027-01-06",
+      "hora": "19h à 0h",
+      "local": "Lagoa Rodrigo de Freitas (complexo Lagoon, Av. Borges de Medeiros, 1.424)",
+      "preco": "Grátis",
+      "descricao": "Último dia da Árvore do Rio, a árvore flutuante de 60 metros da Lagoa, que em 2026 celebra 30 anos. Iluminação das 19h à meia-noite, grátis para ver da orla. A programação do complexo Lagoon (feira, gastronomia e shows) vai só até 3 de janeiro, nos fins de semana.",
+      "link": "https://www.riotur.rio/noticias/natal-no-rio-programacoes-imperdiveis-para-toda-a-familia",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "arvore-de-natal-lagoa-rodrigo-de-freitas-2026",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Árvore do Rio on the Lagoa — last day (Epiphany)",
+          "preco": "Free",
+          "descricao": "Last day of the Árvore do Rio, the 60-metre floating tree on the Lagoa, celebrating 30 years in 2026. Lit from 7 pm to midnight, free to see from the waterfront. The Lagoon complex programme (fair, food and shows) runs only until 3 January, on weekends."
+        },
+        "es": {
+          "nome": "Árvore do Rio en la Lagoa — último día (Día de Reyes)",
+          "preco": "Gratis",
+          "descricao": "Último día del Árvore do Rio, el árbol flotante de 60 metros de la Lagoa, que en 2026 cumple 30 años. Iluminación de 19h a medianoche, gratis desde la orilla. La programación del complejo Lagoon va solo hasta el 3 de enero, los fines de semana."
+        },
+        "fr": {
+          "nome": "Árvore do Rio sur la Lagoa — dernier jour (Épiphanie)",
+          "preco": "Gratuit",
+          "descricao": "Dernier jour de l'Árvore do Rio, le sapin flottant de 60 mètres de la Lagoa, qui fête ses 30 ans en 2026. Illumination de 19h à minuit, gratuit depuis les berges. Le programme du complexe Lagoon ne va que jusqu'au 3 janvier, les week-ends."
+        },
+        "ja": {
+          "nome": "ラゴアのÁrvore do Rio — 最終日（公現祭）",
+          "preco": "無料",
+          "descricao": "2026年に30周年を迎える、ラゴアに浮かぶ60メートルのツリーÁrvore do Rioの最終日。19時から深夜0時まで点灯し、湖畔から無料で見られます。Lagoon複合施設のプログラムは1月3日までの週末のみ。"
+        },
+        "zh": {
+          "nome": "湖上的 Árvore do Rio — 最后一天（主显节）",
+          "preco": "免费",
+          "descricao": "Árvore do Rio 的最后一天：这棵60米高的漂浮圣诞树2026年迎来30周年。19点至午夜亮灯，可在湖边免费观看。Lagoon 综合体的节目仅至1月3日的周末。"
+        }
+      }
+    },
+    {
       "nome": "ABBA Alive — tributo ao ABBA no Teatro Fashion Mall",
       "data": "2027-01-07",
       "hora": "20h",
@@ -2770,6 +2224,48 @@
           "nome": "《Adulto》在Espaço Cultural Sérgio Porto首演",
           "preco": "R$80（半价R$40）",
           "descricao": "Fran Ferraretto编剧、Lavínia Pannunzio导演的作品在圣保罗演出后首次来到里约。演至1月31日，14岁以上。"
+        }
+      }
+    },
+    {
+      "nome": "Ainda dá Tempo — estreia do monólogo de Ingrid Guimarães",
+      "data": "2027-01-07",
+      "hora": "20h",
+      "local": "Teatro AXIA Casa Grande, Av. Afrânio de Melo Franco, 290, Leblon",
+      "preco": "R$ 160 a R$ 240",
+      "descricao": "Primeiro monólogo de Ingrid Guimarães, com texto próprio e direção de Guilherme Piva, estreia no Teatro AXIA Casa Grande, no Leblon. Temporada até 7 de março de 2027, de quinta a sábado às 20h e domingo às 19h; ingressos de R$ 160 a R$ 240.",
+      "link": "https://auroracultural.com/noticias/cultura/ingrid-guimaraes-ainda-da-tempo-rio/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Ainda dá Tempo — Ingrid Guimarães monologue (premiere)",
+          "preco": "R$ 160 to R$ 240",
+          "descricao": "Ingrid Guimarães’ first solo show, written with Guilherme Piva, opens in Leblon with open rehearsals on 7 and 8 January. Until 7 March; tickets on Eventim."
+        },
+        "es": {
+          "nome": "Ainda dá Tempo — monólogo de Ingrid Guimarães (estreno)",
+          "preco": "R$ 160 a R$ 240",
+          "descricao": "Primer monólogo de Ingrid Guimarães, escrito con Guilherme Piva, se estrena en Leblon con ensayos abiertos el 7 y 8 de enero. Hasta el 7 de marzo; entradas en Eventim."
+        },
+        "fr": {
+          "nome": "Ainda dá Tempo — monologue d’Ingrid Guimarães (première)",
+          "preco": "R$ 160 à R$ 240",
+          "descricao": "Premier solo d’Ingrid Guimarães, écrit avec Guilherme Piva, créé à Leblon avec répétitions ouvertes les 7 et 8 janvier. Jusqu’au 7 mars ; billets sur Eventim."
+        },
+        "ja": {
+          "nome": "Ainda dá Tempo — イングリッド・ギマランイスの一人芝居（初日）",
+          "preco": "160〜240レアル",
+          "descricao": "Guilherme Pivaと書いたIngrid Guimarães初のソロ公演がLeblonで開幕。1月7・8日は公開リハーサル。3月7日まで、チケットはEventim。"
+        },
+        "zh": {
+          "nome": "Ainda dá Tempo — Ingrid Guimarães 独角戏（首演）",
+          "preco": "160至240雷亚尔",
+          "descricao": "Ingrid Guimarães与Guilherme Piva合写的首部独角戏在Leblon开演，1月7、8日为公开排练。演至3月7日，Eventim售票。"
         }
       }
     },
@@ -2858,13 +2354,13 @@
       }
     },
     {
-      "nome": "Inter Alia — estreia no Teatro Clara Nunes",
+      "nome": "A Gente Mira no Amor e Acerta na Solidão — estreia com Johnny Massaro",
       "data": "2027-01-08",
       "hora": "20h",
-      "local": "Teatro Clara Nunes, Shopping da Gávea",
-      "preco": "Preço não confirmado",
-      "descricao": "Estreia da temporada de Inter Alia no Teatro Clara Nunes, no Shopping da Gávea, com sessões às sextas e sábados às 20h e domingos às 19h, até 31 de janeiro. Preço ainda não confirmado nas fontes consultadas; confira na bilheteria do teatro.",
-      "link": "",
+      "local": "Teatro TotalEnergies – Sala Adolpho Bloch, Rua do Russel, 804, Glória",
+      "preco": "R$ 100 (meia R$ 50)",
+      "descricao": "Estreia carioca do primeiro monólogo de Johnny Massaro, inspirado no best-seller da psicanalista Ana Suy, após temporada esgotada em São Paulo. Temporada de 8 a 31 de janeiro, qui a sáb às 20h e dom às 18h; 60 minutos, classificação 12 anos.",
+      "link": "https://jportal.com.br/apos-sucesso-em-sao-paulo-johnny-massaro-estreia-a-gente-mira-no-amor-e-acerta-na-solidao-no-teatro-totalenergies/",
       "gratis": false,
       "acessivel": false,
       "criancas": false,
@@ -2873,29 +2369,71 @@
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Inter Alia — opening at Teatro Clara Nunes",
-          "preco": "Price not confirmed",
-          "descricao": "Inter Alia opens at Teatro Clara Nunes, Shopping da Gávea, Fridays and Saturdays at 8pm and Sundays at 7pm until 31 January. Price not yet confirmed."
+          "nome": "A Gente Mira no Amor e Acerta na Solidão — premiere with Johnny Massaro",
+          "preco": "R$ 100 (half R$ 50)",
+          "descricao": "Rio premiere of Johnny Massaro's first solo show, inspired by psychoanalyst Ana Suy's bestseller, after a sold-out São Paulo run. 8–31 January, Thu–Sat 8pm, Sun 6pm; 60 minutes, ages 12+."
         },
         "es": {
-          "nome": "Inter Alia — estreno en el Teatro Clara Nunes",
-          "preco": "Precio no confirmado",
-          "descricao": "Estreno de Inter Alia en el Teatro Clara Nunes, Shopping da Gávea, viernes y sábados a las 20h y domingos a las 19h hasta el 31 de enero."
+          "nome": "A Gente Mira no Amor e Acerta na Solidão — estreno con Johnny Massaro",
+          "preco": "R$ 100 (media R$ 50)",
+          "descricao": "Estreno en Río del primer monólogo de Johnny Massaro, inspirado en el bestseller de la psicoanalista Ana Suy. Del 8 al 31 de enero, jue a sáb 20h y dom 18h; 60 minutos, desde 12 años."
         },
         "fr": {
-          "nome": "Inter Alia — première au Teatro Clara Nunes",
-          "preco": "Prix non confirmé",
-          "descricao": "Première d'Inter Alia au Teatro Clara Nunes, Shopping da Gávea, vendredis et samedis à 20h et dimanches à 19h jusqu'au 31 janvier."
+          "nome": "A Gente Mira no Amor e Acerta na Solidão — première avec Johnny Massaro",
+          "preco": "100 R$ (demi-tarif 50 R$)",
+          "descricao": "Première à Rio du premier seul-en-scène de Johnny Massaro, inspiré du best-seller de la psychanalyste Ana Suy. Du 8 au 31 janvier, jeu–sam 20h, dim 18h ; 60 minutes, dès 12 ans."
         },
         "ja": {
-          "nome": "Inter Alia — Teatro Clara Nunes初日",
-          "preco": "料金未確認",
-          "descricao": "Shopping da Gávea内のTeatro Clara Nunesで開幕。1月31日まで金・土20時、日19時公演。"
+          "nome": "A Gente Mira no Amor e Acerta na Solidão — Johnny Massaro主演・初日",
+          "preco": "100レアル（半額50レアル）",
+          "descricao": "精神分析家Ana Suyのベストセラーに着想を得たJohnny Massaro初のソロ公演のリオ初日。1月8〜31日、木〜土20時、日18時。60分、12歳以上。"
         },
         "zh": {
-          "nome": "Inter Alia — Teatro Clara Nunes首演",
+          "nome": "A Gente Mira no Amor e Acerta na Solidão — Johnny Massaro首演",
+          "preco": "100雷亚尔（半价50雷亚尔）",
+          "descricao": "Johnny Massaro首部独角戏在里约首演，灵感来自精神分析师Ana Suy的畅销书。1月8日至31日，周四至周六20时、周日18时；60分钟，12岁以上。"
+        }
+      }
+    },
+    {
+      "nome": "Bailão da Mart’nália no Circo Voador",
+      "data": "2027-01-08",
+      "hora": "20h",
+      "local": "Circo Voador, Rua dos Arcos, s/nº, Lapa",
+      "preco": "Preço não confirmado",
+      "descricao": "Mart’nália comanda o Bailão no Circo Voador, na Lapa, em show de abertura do calendário de verão da casa. Começa às 20h; confirme o preço e o lote na Eventim.",
+      "link": "https://www.eventim.com.br/en/city/rio-de-janeiro-1672/next-month/",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Bailão da Mart’nália at Circo Voador",
+          "preco": "Price not confirmed",
+          "descricao": "Mart’nália hosts her Bailão dance party show at Circo Voador, in Lapa, opening the venue’s summer calendar. Starts 8pm; check prices on Eventim."
+        },
+        "es": {
+          "nome": "Bailão da Mart’nália en Circo Voador",
+          "preco": "Precio no confirmado",
+          "descricao": "Mart’nália comanda el Bailão en Circo Voador, en Lapa, abriendo el calendario de verano de la casa. Empieza a las 20h; confirmá el precio en Eventim."
+        },
+        "fr": {
+          "nome": "Bailão da Mart’nália au Circo Voador",
+          "preco": "Prix non confirmé",
+          "descricao": "Mart’nália anime son Bailão au Circo Voador, à Lapa, en ouverture du calendrier d’été de la salle. Début à 20h ; vérifiez les prix sur Eventim."
+        },
+        "ja": {
+          "nome": "Bailão da Mart’nália Circo Voador公演",
+          "preco": "料金未確認",
+          "descricao": "Mart’náliaがラパのCirco Voadorでダンスパーティー形式の「Bailão」を開催、夏シーズンの幕開け。20時開演、料金はEventimでご確認を。"
+        },
+        "zh": {
+          "nome": "Bailão da Mart’nália Circo Voador 演出",
           "preco": "价格未确认",
-          "descricao": "在Shopping da Gávea的Teatro Clara Nunes首演，至1月31日，周五周六20点、周日19点。"
+          "descricao": "Mart’nália 在拉帕的 Circo Voador 举办 Bailão 舞会式演出，开启场馆夏季日程。20点开演，票价请在 Eventim 查询。"
         }
       }
     },
@@ -2942,6 +2480,48 @@
       }
     },
     {
+      "nome": "Inter Alia — estreia no Teatro Clara Nunes",
+      "data": "2027-01-08",
+      "hora": "20h",
+      "local": "Teatro Clara Nunes, Shopping da Gávea",
+      "preco": "Preço não confirmado",
+      "descricao": "Estreia da temporada de Inter Alia no Teatro Clara Nunes, no Shopping da Gávea, com sessões às sextas e sábados às 20h e domingos às 19h, até 31 de janeiro. Preço ainda não confirmado nas fontes consultadas; confira na bilheteria do teatro.",
+      "link": "",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Inter Alia — opening at Teatro Clara Nunes",
+          "preco": "Price not confirmed",
+          "descricao": "Inter Alia opens at Teatro Clara Nunes, Shopping da Gávea, Fridays and Saturdays at 8pm and Sundays at 7pm until 31 January. Price not yet confirmed."
+        },
+        "es": {
+          "nome": "Inter Alia — estreno en el Teatro Clara Nunes",
+          "preco": "Precio no confirmado",
+          "descricao": "Estreno de Inter Alia en el Teatro Clara Nunes, Shopping da Gávea, viernes y sábados a las 20h y domingos a las 19h hasta el 31 de enero."
+        },
+        "fr": {
+          "nome": "Inter Alia — première au Teatro Clara Nunes",
+          "preco": "Prix non confirmé",
+          "descricao": "Première d'Inter Alia au Teatro Clara Nunes, Shopping da Gávea, vendredis et samedis à 20h et dimanches à 19h jusqu'au 31 janvier."
+        },
+        "ja": {
+          "nome": "Inter Alia — Teatro Clara Nunes初日",
+          "preco": "料金未確認",
+          "descricao": "Shopping da Gávea内のTeatro Clara Nunesで開幕。1月31日まで金・土20時、日19時公演。"
+        },
+        "zh": {
+          "nome": "Inter Alia — Teatro Clara Nunes首演",
+          "preco": "价格未确认",
+          "descricao": "在Shopping da Gávea的Teatro Clara Nunes首演，至1月31日，周五周六20点、周日19点。"
+        }
+      }
+    },
+    {
       "nome": "Altay Veloso grátis no MIS Copacabana",
       "data": "2027-01-09",
       "hora": "19h",
@@ -2980,48 +2560,6 @@
           "nome": "MIS Copacabana Altay Veloso免费演出",
           "preco": "免费（名额有限）",
           "descricao": "Altay Veloso在MIS Copacabana露台免费演出，属于Temporada de Encontros e Memórias。名额有限，请早到。"
-        }
-      }
-    },
-    {
-      "nome": "Violeta de Outono — 40 anos do disco de estreia no Circo Voador",
-      "data": "2027-01-09",
-      "hora": "20h (abertura dos portões)",
-      "local": "Circo Voador, Rua dos Arcos, s/n, Lapa",
-      "preco": "A partir de R$ 80 (meia/solidária, 1º lote)",
-      "descricao": "O Violeta de Outono celebra os 40 anos do álbum de estreia, de 1987, com a formação original — Fabio Golfetti, Claudio Souza e Angelo Pastorello — executando o disco na íntegra, com músicas como Dia Eterno e Outono. A abertura é o encontro de Edgard Scandurra, do Ira!, com o trio Ema Stoned; portões às 20h e ingressos na Eventim.",
-      "link": "https://abihrj.com.br/noticias/violeta-de-outono-40-anos-disco-estreia-circo-voador-9-janeiro-2027",
-      "gratis": false,
-      "acessivel": false,
-      "criancas": false,
-      "guia": "",
-      "destaque": false,
-      "manual": false,
-      "traducoes": {
-        "en": {
-          "nome": "Violeta de Outono — 40 years of the debut album at Circo Voador",
-          "preco": "From R$80 (half/charity, first batch)",
-          "descricao": "Violeta de Outono celebrates 40 years of its 1987 debut album with the original line-up, playing the record in full. Edgard Scandurra with Ema Stoned opens; doors 8pm."
-        },
-        "es": {
-          "nome": "Violeta de Outono — 40 años del disco debut en Circo Voador",
-          "preco": "Desde R$ 80 (media/solidaria, 1er lote)",
-          "descricao": "Violeta de Outono celebra 40 años de su disco debut de 1987 con la formación original, tocándolo íntegro. Apertura con Edgard Scandurra y Ema Stoned; puertas 20h."
-        },
-        "fr": {
-          "nome": "Violeta de Outono — 40 ans du premier album au Circo Voador",
-          "preco": "À partir de 80 R$ (réduit/solidaire, 1er lot)",
-          "descricao": "Violeta de Outono célèbre les 40 ans de son premier album de 1987 avec la formation originale, joué en intégralité. Ouverture des portes à 20h."
-        },
-        "ja": {
-          "nome": "Violeta de Outono — デビュー40周年 Circo Voador",
-          "preco": "R$80から（半額／寄付付き）",
-          "descricao": "1987年のデビューアルバム40周年をオリジナル編成で全曲演奏。20時開場。"
-        },
-        "zh": {
-          "nome": "Violeta de Outono — 首张专辑40周年 Circo Voador",
-          "preco": "R$80起（半价/公益票）",
-          "descricao": "以原班阵容完整演奏1987年首张专辑，庆祝40周年。20点开门。"
         }
       }
     },
@@ -3068,6 +2606,90 @@
       }
     },
     {
+      "nome": "CarnaRock (Rock 80 Festival) no Aterro do Flamengo",
+      "data": "2027-01-09",
+      "hora": "Horário não confirmado",
+      "local": "Aterro do Flamengo (Posto 3), Flamengo",
+      "preco": "Grátis (confirmar doação solidária)",
+      "descricao": "Edição de pré-Carnaval do Rock 80 Festival no Aterro do Flamengo, com blocos e bandas de rock ao ar livre. Nas edições anteriores a entrada foi gratuita e solidária, com doação de 2 kg de alimento — confirme horário e condições nos canais oficiais.",
+      "link": "https://rock80festival.com.br/novidades/passeios-gratuitos-rio-fim-de-ano-roteiro-copacabana-leme-rock-80-26-27-dezembro",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "CarnaRock (Rock 80 Festival) at Aterro do Flamengo",
+          "preco": "Free (confirm food donation)",
+          "descricao": "Pre-Carnival edition of Rock 80 Festival at Aterro do Flamengo, with blocos and rock bands outdoors. Previous editions were free with a 2 kg food donation — confirm time and conditions officially."
+        },
+        "es": {
+          "nome": "CarnaRock (Rock 80 Festival) en el Aterro do Flamengo",
+          "preco": "Gratis (confirmar donación)",
+          "descricao": "Edición de pre-Carnaval del Rock 80 Festival en el Aterro do Flamengo, con blocos y bandas de rock al aire libre. En ediciones anteriores la entrada fue gratuita y solidaria, con donación de 2 kg de alimento."
+        },
+        "fr": {
+          "nome": "CarnaRock (Rock 80 Festival) à l'Aterro do Flamengo",
+          "preco": "Gratuit (confirmer le don)",
+          "descricao": "Édition pré-Carnaval du Rock 80 Festival à l'Aterro do Flamengo, avec blocos et groupes de rock en plein air. Les éditions précédentes étaient gratuites avec un don de 2 kg de nourriture."
+        },
+        "ja": {
+          "nome": "Aterro do FlamengoでCarnaRock（Rock 80 Festival）",
+          "preco": "無料（食品寄付を要確認）",
+          "descricao": "Aterro do Flamengoで開かれるRock 80 Festivalのプレ・カーニバル版。ブロコとロックバンドが野外で演奏。過去の回は食品2kgの寄付で無料でした。"
+        },
+        "zh": {
+          "nome": "CarnaRock（Rock 80 Festival）在Aterro do Flamengo",
+          "preco": "免费（确认食物捐赠）",
+          "descricao": "Rock 80 Festival的狂欢节前特别版，在Aterro do Flamengo举行，有街区乐队和摇滚乐队户外演出。往届为免费入场并捐赠2公斤食物。"
+        }
+      }
+    },
+    {
+      "nome": "Violeta de Outono — 40 anos do disco de estreia no Circo Voador",
+      "data": "2027-01-09",
+      "hora": "20h (abertura dos portões)",
+      "local": "Circo Voador, Rua dos Arcos, s/n, Lapa",
+      "preco": "A partir de R$ 80 (meia/solidária, 1º lote)",
+      "descricao": "O Violeta de Outono celebra os 40 anos do álbum de estreia, de 1987, com a formação original — Fabio Golfetti, Claudio Souza e Angelo Pastorello — executando o disco na íntegra, com músicas como Dia Eterno e Outono. A abertura é o encontro de Edgard Scandurra, do Ira!, com o trio Ema Stoned; portões às 20h e ingressos na Eventim.",
+      "link": "https://abihrj.com.br/noticias/violeta-de-outono-40-anos-disco-estreia-circo-voador-9-janeiro-2027",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Violeta de Outono — 40 years of the debut album at Circo Voador",
+          "preco": "From R$80 (half/charity, first batch)",
+          "descricao": "Violeta de Outono celebrates 40 years of its 1987 debut album with the original line-up, playing the record in full. Edgard Scandurra with Ema Stoned opens; doors 8pm."
+        },
+        "es": {
+          "nome": "Violeta de Outono — 40 años del disco debut en Circo Voador",
+          "preco": "Desde R$ 80 (media/solidaria, 1er lote)",
+          "descricao": "Violeta de Outono celebra 40 años de su disco debut de 1987 con la formación original, tocándolo íntegro. Apertura con Edgard Scandurra y Ema Stoned; puertas 20h."
+        },
+        "fr": {
+          "nome": "Violeta de Outono — 40 ans du premier album au Circo Voador",
+          "preco": "À partir de 80 R$ (réduit/solidaire, 1er lot)",
+          "descricao": "Violeta de Outono célèbre les 40 ans de son premier album de 1987 avec la formation originale, joué en intégralité. Ouverture des portes à 20h."
+        },
+        "ja": {
+          "nome": "Violeta de Outono — デビュー40周年 Circo Voador",
+          "preco": "R$80から（半額／寄付付き）",
+          "descricao": "1987年のデビューアルバム40周年をオリジナル編成で全曲演奏。20時開場。"
+        },
+        "zh": {
+          "nome": "Violeta de Outono — 首张专辑40周年 Circo Voador",
+          "preco": "R$80起（半价/公益票）",
+          "descricao": "以原班阵容完整演奏1987年首张专辑，庆祝40周年。20点开门。"
+        }
+      }
+    },
+    {
       "nome": "Bloco Orquestra Voadora — ensaio aberto na Fundição Progresso",
       "data": "2027-01-10",
       "hora": "16h",
@@ -3106,6 +2728,90 @@
           "nome": "Fundição Progresso Bloco Orquestra Voadora公开排练",
           "preco": "R$ 30",
           "descricao": "Bloco Orquestra Voadora在Fundição Progresso公开排练，为2027狂欢节热身。门票R$ 30，官方渠道购买。"
+        }
+      }
+    },
+    {
+      "nome": "CarnaRock (Rock 80 Festival) no Aterro do Flamengo",
+      "data": "2027-01-10",
+      "hora": "Horário não confirmado",
+      "local": "Aterro do Flamengo (Posto 3), Flamengo",
+      "preco": "Grátis (confirmar doação solidária)",
+      "descricao": "Segundo dia da edição de pré-Carnaval do Rock 80 Festival no Aterro do Flamengo, com blocos e bandas de rock ao ar livre. Nas edições anteriores a entrada foi gratuita e solidária, com doação de 2 kg de alimento — confirme horário e condições nos canais oficiais.",
+      "link": "https://rock80festival.com.br/novidades/passeios-gratuitos-rio-fim-de-ano-roteiro-copacabana-leme-rock-80-26-27-dezembro",
+      "gratis": true,
+      "acessivel": false,
+      "criancas": true,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "CarnaRock (Rock 80 Festival) at Aterro do Flamengo",
+          "preco": "Free (confirm food donation)",
+          "descricao": "Second day of Rock 80 Festival's pre-Carnival edition at Aterro do Flamengo, with blocos and rock bands outdoors. Previous editions were free with a 2 kg food donation — confirm officially."
+        },
+        "es": {
+          "nome": "CarnaRock (Rock 80 Festival) en el Aterro do Flamengo",
+          "preco": "Gratis (confirmar donación)",
+          "descricao": "Segundo día de la edición de pre-Carnaval del Rock 80 Festival en el Aterro do Flamengo, con blocos y bandas de rock al aire libre. En ediciones anteriores la entrada fue gratuita y solidaria."
+        },
+        "fr": {
+          "nome": "CarnaRock (Rock 80 Festival) à l'Aterro do Flamengo",
+          "preco": "Gratuit (confirmer le don)",
+          "descricao": "Deuxième jour de l'édition pré-Carnaval du Rock 80 Festival à l'Aterro do Flamengo, avec blocos et groupes de rock en plein air. Éditions précédentes gratuites avec don de nourriture."
+        },
+        "ja": {
+          "nome": "Aterro do FlamengoでCarnaRock（Rock 80 Festival）",
+          "preco": "無料（食品寄付を要確認）",
+          "descricao": "Aterro do Flamengoで開かれるRock 80 Festivalプレ・カーニバル版の2日目。ブロコとロックバンドが野外で演奏します。"
+        },
+        "zh": {
+          "nome": "CarnaRock（Rock 80 Festival）在Aterro do Flamengo",
+          "preco": "免费（确认食物捐赠）",
+          "descricao": "Rock 80 Festival狂欢节前特别版第二天，在Aterro do Flamengo举行，有街区乐队和摇滚乐队户外演出。"
+        }
+      }
+    },
+    {
+      "nome": "Céu na Terra — ensaio aberto na Fundição Progresso",
+      "data": "2027-01-10",
+      "hora": "Horário não confirmado",
+      "local": "Fundição Progresso, Rua dos Arcos, 24, Lapa",
+      "preco": "Preço não confirmado",
+      "descricao": "Ensaio aberto do bloco Céu na Terra na Fundição Progresso; neste ano o cortejo celebra Tim Maia, com marchinhas, frevos e sambas. Confirme horário e ingresso no site da Fundição.",
+      "link": "https://www.glartent.com/BR/Rio-de-Janeiro/218321728200629/Fundi%C3%A7%C3%A3o-Progresso",
+      "gratis": false,
+      "acessivel": false,
+      "criancas": false,
+      "guia": "",
+      "destaque": false,
+      "manual": false,
+      "traducoes": {
+        "en": {
+          "nome": "Céu na Terra — open rehearsal at Fundição Progresso",
+          "preco": "Price not confirmed",
+          "descricao": "Open rehearsal of bloco Céu na Terra at Fundição Progresso; this year the parade celebrates Tim Maia, with marchinhas, frevos and sambas. Check time and tickets on the Fundição website."
+        },
+        "es": {
+          "nome": "Céu na Terra — ensayo abierto en la Fundição Progresso",
+          "preco": "Precio no confirmado",
+          "descricao": "Ensayo abierto del bloco Céu na Terra en la Fundição Progresso; este año el cortejo celebra a Tim Maia, con marchinhas, frevos y sambas. Confirmá horario y entradas en el sitio de la Fundição."
+        },
+        "fr": {
+          "nome": "Céu na Terra — répétition ouverte à la Fundição Progresso",
+          "preco": "Prix non confirmé",
+          "descricao": "Répétition ouverte du bloco Céu na Terra à la Fundição Progresso ; cette année le cortège célèbre Tim Maia, avec marchinhas, frevos et sambas. Vérifiez horaire et billets sur le site de la Fundição."
+        },
+        "ja": {
+          "nome": "Fundição ProgressoでCéu na Terra公開リハーサル",
+          "preco": "料金未確認",
+          "descricao": "Fundição ProgressoでブロコCéu na Terraの公開リハーサル。今年はTim Maiaを祝い、マルシーニャ、フレヴォ、サンバを演奏。時間とチケットはFundição公式で確認を。"
+        },
+        "zh": {
+          "nome": "Fundição Progresso Céu na Terra公开排练",
+          "preco": "价格未确认",
+          "descricao": "Céu na Terra在Fundição Progresso公开排练；今年巡游致敬Tim Maia，含marchinhas、frevos与桑巴。时间和门票请查Fundição官网。"
         }
       }
     },
@@ -3152,13 +2858,13 @@
       }
     },
     {
-      "nome": "Céu na Terra — ensaio aberto na Fundição Progresso",
-      "data": "2027-01-10",
-      "hora": "Horário não confirmado",
-      "local": "Fundição Progresso, Rua dos Arcos, 24, Lapa",
-      "preco": "Preço não confirmado",
-      "descricao": "Ensaio aberto do bloco Céu na Terra na Fundição Progresso; neste ano o cortejo celebra Tim Maia, com marchinhas, frevos e sambas. Confirme horário e ingresso no site da Fundição.",
-      "link": "https://www.glartent.com/BR/Rio-de-Janeiro/218321728200629/Fundi%C3%A7%C3%A3o-Progresso",
+      "nome": "Ensaios Pré-Carnavalescos do Cordão do Boitatá no Circo Voador",
+      "data": "2027-01-11",
+      "hora": "19h às 23h59",
+      "local": "Circo Voador, Rua dos Arcos, s/nº, Lapa",
+      "preco": "Meia/solidária a partir de R$ 60 (Eventim)",
+      "descricao": "Primeira das três segundas de ensaio do Cordão do Boitatá no Circo Voador (11, 18 e 25 de janeiro), com as Orquestras do Baile Multicultural e de Rua e convidados como Spok e Teresa Cristina. A renda financia o desfile do bloco; classificação 18 anos.",
+      "link": "https://www.riotur.rio/eventos/ensaios-pre-carnavalescos-do-cordao-do-boitata-no-circo-voador-2027",
       "gratis": false,
       "acessivel": false,
       "criancas": false,
@@ -3167,29 +2873,29 @@
       "manual": false,
       "traducoes": {
         "en": {
-          "nome": "Céu na Terra — open rehearsal at Fundição Progresso",
-          "preco": "Price not confirmed",
-          "descricao": "Open rehearsal of bloco Céu na Terra at Fundição Progresso; this year the parade celebrates Tim Maia, with marchinhas, frevos and sambas. Check time and tickets on the Fundição website."
+          "nome": "Cordão do Boitatá Pre-Carnival Rehearsals at Circo Voador",
+          "preco": "Half/solidarity from R$ 60 (Eventim)",
+          "descricao": "First of three Monday rehearsals by Cordão do Boitatá at Circo Voador (11, 18 and 25 January), with the Baile Multicultural and Street orchestras and guests such as Spok and Teresa Cristina. Proceeds fund the bloco parade; ages 18+."
         },
         "es": {
-          "nome": "Céu na Terra — ensayo abierto en la Fundição Progresso",
-          "preco": "Precio no confirmado",
-          "descricao": "Ensayo abierto del bloco Céu na Terra en la Fundição Progresso; este año el cortejo celebra a Tim Maia, con marchinhas, frevos y sambas. Confirmá horario y entradas en el sitio de la Fundição."
+          "nome": "Ensayos Pre-Carnaval del Cordão do Boitatá en Circo Voador",
+          "preco": "Media/solidaria desde R$ 60 (Eventim)",
+          "descricao": "Primero de los tres lunes de ensayo del Cordão do Boitatá en Circo Voador (11, 18 y 25 de enero), con las orquestas Baile Multicultural y de Rua e invitados como Spok y Teresa Cristina. La recaudación financia el desfile; desde 18 años."
         },
         "fr": {
-          "nome": "Céu na Terra — répétition ouverte à la Fundição Progresso",
-          "preco": "Prix non confirmé",
-          "descricao": "Répétition ouverte du bloco Céu na Terra à la Fundição Progresso ; cette année le cortège célèbre Tim Maia, avec marchinhas, frevos et sambas. Vérifiez horaire et billets sur le site de la Fundição."
+          "nome": "Répétitions pré-Carnaval du Cordão do Boitatá au Circo Voador",
+          "preco": "Demi-tarif/solidaire dès 60 R$ (Eventim)",
+          "descricao": "Premier des trois lundis de répétition du Cordão do Boitatá au Circo Voador (11, 18 et 25 janvier), avec les orchestres Baile Multicultural et de Rua et des invités comme Spok et Teresa Cristina. Recettes pour le défilé du bloco ; dès 18 ans."
         },
         "ja": {
-          "nome": "Fundição ProgressoでCéu na Terra公開リハーサル",
-          "preco": "料金未確認",
-          "descricao": "Fundição ProgressoでブロコCéu na Terraの公開リハーサル。今年はTim Maiaを祝い、マルシーニャ、フレヴォ、サンバを演奏。時間とチケットはFundição公式で確認を。"
+          "nome": "Circo VoadorでCordão do Boitatáのプレ・カーニバル練習",
+          "preco": "半額／寄付付き60レアルから（Eventim）",
+          "descricao": "Circo VoadorでのCordão do Boitatá月曜練習（1月11・18・25日）の初回。Baile MulticulturalとRuaのオーケストラ、SpokやTeresa Cristinaらゲストが出演。収益はブロコのパレード費用に充てられます。18歳以上。"
         },
         "zh": {
-          "nome": "Fundição Progresso Céu na Terra公开排练",
-          "preco": "价格未确认",
-          "descricao": "Céu na Terra在Fundição Progresso公开排练；今年巡游致敬Tim Maia，含marchinhas、frevos与桑巴。时间和门票请查Fundição官网。"
+          "nome": "Cordão do Boitatá狂欢节前排练在Circo Voador",
+          "preco": "半价/公益票60雷亚尔起（Eventim）",
+          "descricao": "Cordão do Boitatá在Circo Voador的三个周一排练（1月11、18、25日）首场，有Baile Multicultural和Rua乐团及Spok、Teresa Cristina等嘉宾。收入用于资助街区游行；18岁以上。"
         }
       }
     }
