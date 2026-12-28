@@ -78,5 +78,29 @@
     "fr": "confeitaria-colombo-rio-de-janeiro",
     "ja": "confeitaria-colombo-rio-de-janeiro",
     "zh": "confeitaria-colombo-rio-de-janeiro"
+  },
+  "lapa-rio": {
+    "pt": "lapa-rio",
+    "en": "lapa-rio-nightlife",
+    "es": "lapa-rio-vida-nocturna",
+    "fr": "lapa-rio-vie-nocturne",
+    "ja": "lapa-rio-nightlife",
+    "zh": "lapa-rio-nightlife"
+  },
+  "carnaval-2027-rio-de-janeiro": {
+    "pt": "carnaval-2027-rio-de-janeiro",
+    "en": "rio-carnival-2027",
+    "es": "carnaval-rio-de-janeiro-2027",
+    "fr": "carnaval-rio-2027",
+    "ja": "rio-carnival-2027",
+    "zh": "rio-carnival-2027"
+  },
+  "forte-de-copacabana": {
+    "pt": "forte-de-copacabana",
+    "en": "copacabana-fort-rio",
+    "es": "fuerte-de-copacabana-rio",
+    "fr": "fort-de-copacabana-rio",
+    "ja": "copacabana-fort-rio",
+    "zh": "copacabana-fort-rio"
   }
 }
