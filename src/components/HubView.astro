@@ -39,11 +39,20 @@ const guias = slugs
         if (filtro === 'criancas') return dica.data.comCriancas;
         return true;
       })
-      .sort(
-        (a, b) =>
-          (b.data.updatedDate ?? b.data.pubDate).valueOf() -
-          (a.data.updatedDate ?? a.data.pubDate).valueOf(),
-      );
+      .sort((a, b) => {
+        // Hub grátis curado: clássicos mais buscados primeiro; os demais
+        // seguem automáticos por atualização, sem duplicar nem congelar a lista.
+        if (filtro === 'gratuito') {
+          const prioridade = ['selaron','arpoador','mureta','copacabana','ipanema','parque-lage','lagoa','real-gabinete','ccbb','floresta','tijuca','quinta','ruinas','praia-vermelha','red-beach','claudio-coutinho','biblioteca-nacional','national-library','belas-artes','fine-arts','lapa','barra','quebra-mar'];
+          const pos = (dica: any) => {
+            const i = prioridade.findIndex((termo) => termo === 'copacabana' ? /\/copacabana(\.mdx)?$/.test(dica.id) : termo === 'lagoa' ? dica.id.includes('lagoa-rodrigo') || dica.id.includes('rodrigo-freitas-lagoon') : dica.id.includes(termo));
+            return i === -1 ? prioridade.length : i;
+          };
+          const diferenca = pos(a) - pos(b);
+          if (diferenca !== 0) return diferenca;
+        }
+        return (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf();
+      });
 
 const slugDoGuia = (id: string) =>
   id.replace(new RegExp(`^${lang}/`), '').replace(/\.mdx?$/, '');
