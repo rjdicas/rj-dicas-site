@@ -95,6 +95,15 @@ const rotulosAria: Record<Lang, { principal: string; atalhos: string; menu: stri
   zh: { principal: '主菜单', atalhos: '快捷入口', menu: '菜单', rodape: '页脚链接', novaGuia: '在新标签页打开', rede: (n) => `Dicas Rio 的 ${n}` },
 };
 const aria = rotulosAria[lang];
+const rotulosVoltarTopo: Record<Lang, string> = {
+  pt: 'Voltar ao topo',
+  en: 'Back to top',
+  es: 'Volver arriba',
+  fr: 'Retour en haut',
+  ja: 'トップへ戻る',
+  zh: '回到顶部',
+};
+const rotuloVoltarTopo = rotulosVoltarTopo[lang];
 
 
 // Nome de cada idioma no próprio idioma, para o menu suspenso
@@ -486,6 +495,21 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
       </div>
     </footer>
 
+    <!-- Voltar ao topo: aparece depois de rolar, útil nas páginas longas -->
+    <button
+      id="voltar-ao-topo"
+      type="button"
+      aria-label={rotuloVoltarTopo}
+      title={rotuloVoltarTopo}
+      aria-hidden="true"
+      tabindex="-1"
+      class="pointer-events-none fixed right-4 z-40 flex h-11 w-11 translate-y-2 items-center justify-center rounded-full border border-amber-400 bg-blue-950 text-amber-400 opacity-0 shadow-lg transition duration-300 hover:bg-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 sm:right-6 sm:h-12 sm:w-12"
+      style="bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem)"
+    >
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5" /><path d="m5 12 7-7 7 7" /></svg>
+      <span class="sr-only">{rotuloVoltarTopo}</span>
+    </button>
+
     <!-- Aviso de cookies -->
     <div
       id="aviso-cookies"
@@ -663,6 +687,42 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
               faixa.remove();
             }
           });
+      })();
+    </script>
+    <script>
+      // Botão "voltar ao topo": surge após rolar 600px, some perto
+      // do topo e sobe acima do aviso de cookies enquanto ele estiver
+      // visível, para não cobrir os botões no celular.
+      (function () {
+        var botao = document.getElementById('voltar-ao-topo');
+        if (!botao) return;
+        var aviso = document.getElementById('aviso-cookies');
+        function ajustarPosicao() {
+          var base = 16;
+          if (aviso && !aviso.classList.contains('hidden')) {
+            base = aviso.offsetHeight + 12;
+          }
+          botao.style.bottom = 'calc(env(safe-area-inset-bottom, 0px) + ' + base + 'px)';
+        }
+        function atualizar() {
+          var mostrar = window.scrollY > 600;
+          botao.classList.toggle('opacity-0', !mostrar);
+          botao.classList.toggle('pointer-events-none', !mostrar);
+          botao.classList.toggle('translate-y-2', !mostrar);
+          botao.setAttribute('aria-hidden', String(!mostrar));
+          botao.tabIndex = mostrar ? 0 : -1;
+          ajustarPosicao();
+        }
+        botao.addEventListener('click', function () {
+          var reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduzirMovimento ? 'auto' : 'smooth' });
+        });
+        window.addEventListener('scroll', atualizar, { passive: true });
+        window.addEventListener('resize', atualizar);
+        if (aviso) {
+          new MutationObserver(atualizar).observe(aviso, { attributes: true, attributeFilter: ['class'] });
+        }
+        atualizar();
       })();
     </script>
   </body>
