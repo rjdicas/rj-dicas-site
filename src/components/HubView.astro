@@ -101,10 +101,21 @@ const ROTULOS_HUBS: Record<string, string[]> = {
   ]
 };
 const rotulos = ROTULOS_HUBS[lang] ?? ROTULOS_HUBS.pt;
+const SLUGS_HUBS_SAZONAIS: Record<string, [string, string, string, string]> = {
+  pt: ['reveillon-no-rio', 'Réveillon no Rio', 'carnaval-no-rio', 'Carnaval no Rio'],
+  en: ['new-years-eve-rio', "New Year's Eve in Rio", 'rio-carnival', 'Rio Carnival'],
+  es: ['ano-nuevo-en-rio', 'Año Nuevo en Río', 'carnaval-en-rio', 'Carnaval en Río'],
+  fr: ['nouvel-an-a-rio', 'Nouvel An à Rio', 'carnaval-a-rio', 'Carnaval à Rio'],
+  ja: ['rio-new-year', 'リオの年越し', 'rio-carnival-guide', 'リオのカーニバル'],
+  zh: ['liyue-xinnian', '里约跨年', 'liyue-kuanghuanjie', '里约狂欢节'],
+};
+const sazonal = SLUGS_HUBS_SAZONAIS[lang] ?? SLUGS_HUBS_SAZONAIS.pt;
 const outrosHubs = [
   { href: `${prefixo}/o-que-fazer-no-rio/`, rotulo: rotulos[0] },
   { href: `${prefixo}/passeios-gratis-no-rio/`, rotulo: rotulos[1] },
   { href: `${prefixo}/rio-com-criancas/`, rotulo: rotulos[2] },
+  { href: `${prefixo}/${sazonal[0]}/`, rotulo: sazonal[1] },
+  { href: `${prefixo}/${sazonal[2]}/`, rotulo: sazonal[3] },
 ];
 ---
 
