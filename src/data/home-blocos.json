@@ -64,6 +64,17 @@
       }
     },
     {
+      "slug": "copacabana",
+      "linhas": {
+        "pt": "Grátis · calçadão, Forte e pôr do sol no Arpoador",
+        "en": "Free · boardwalk, Fort and sunset at Arpoador",
+        "es": "Gratis · paseo marítimo, Fuerte y atardecer en Arpoador",
+        "fr": "Gratuit · promenade, Fort et coucher de soleil à Arpoador",
+        "ja": "無料 · 遊歩道、要塞、アルポアドルでの夕日",
+        "zh": "免费 · 海滨步道、堡垒与阿波阿多日落"
+      }
+    },
+    {
       "slug": "escadaria-selaron",
       "linhas": {
         "pt": "Grátis · vá cedo para fotos sem fila",
@@ -72,6 +83,17 @@
         "fr": "Gratuit · allez-y tôt pour des photos sans foule",
         "ja": "無料 · 人混みを避けるなら朝早く",
         "zh": "免费 · 早去拍照不用排队"
+      }
+    },
+    {
+      "slug": "jardim-botanico-rio-de-janeiro",
+      "linhas": {
+        "pt": "Alameda das palmeiras e orquidário",
+        "en": "Palm avenue and orchid house",
+        "es": "Avenida de palmeras y orquideario",
+        "fr": "Allée des palmiers et serre aux orchidées",
+        "ja": "ヤシ並木とラン温室",
+        "zh": "棕榈大道与兰花温室"
       }
     },
     {
@@ -86,14 +108,14 @@
       }
     },
     {
-      "slug": "copacabana",
+      "slug": "arpoador-rio-por-do-sol",
       "linhas": {
-        "pt": "Grátis · calçadão, Forte e pôr do sol no Arpoador",
-        "en": "Free · boardwalk, Fort and sunset at Arpoador",
-        "es": "Gratis · paseo marítimo, Fuerte y atardecer en Arpoador",
-        "fr": "Gratuit · promenade, Fort et coucher de soleil à Arpoador",
-        "ja": "無料 · 遊歩道、要塞、アルポアドルでの夕日",
-        "zh": "免费 · 海滨步道、堡垒与阿波阿多日落"
+        "pt": "Grátis · pôr do sol entre Ipanema e Copacabana",
+        "en": "Free · sunset between Ipanema and Copacabana",
+        "es": "Gratis · atardecer entre Ipanema y Copacabana",
+        "fr": "Gratuit · coucher de soleil entre Ipanema et Copacabana",
+        "ja": "無料 · イパネマとコパカバーナの間で夕日",
+        "zh": "免费 · 伊帕内玛与科帕卡巴纳之间的日落"
       }
     },
     {
