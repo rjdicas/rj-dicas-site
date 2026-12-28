@@ -101,13 +101,13 @@ const ROTULOS_HUBS: Record<string, string[]> = {
   ]
 };
 const rotulos = ROTULOS_HUBS[lang] ?? ROTULOS_HUBS.pt;
-const SLUGS_HUBS_SAZONAIS: Record<string, [string, string, string, string]> = {
-  pt: ['reveillon-no-rio', 'Réveillon no Rio', 'carnaval-no-rio', 'Carnaval no Rio'],
-  en: ['new-years-eve-rio', "New Year's Eve in Rio", 'rio-carnival', 'Rio Carnival'],
-  es: ['ano-nuevo-en-rio', 'Año Nuevo en Río', 'carnaval-en-rio', 'Carnaval en Río'],
-  fr: ['nouvel-an-a-rio', 'Nouvel An à Rio', 'carnaval-a-rio', 'Carnaval à Rio'],
-  ja: ['rio-new-year', 'リオの年越し', 'rio-carnival-guide', 'リオのカーニバル'],
-  zh: ['liyue-xinnian', '里约跨年', 'liyue-kuanghuanjie', '里约狂欢节'],
+const SLUGS_HUBS_SAZONAIS: Record<string, [string, string, string, string, string, string]> = {
+  pt: ['reveillon-no-rio', 'Réveillon no Rio', 'carnaval-no-rio', 'Carnaval no Rio', 'praias-do-rio', 'Praias do Rio'],
+  en: ['new-years-eve-rio', "New Year's Eve in Rio", 'rio-carnival', 'Rio Carnival', 'rio-beaches', 'Rio Beaches'],
+  es: ['ano-nuevo-en-rio', 'Año Nuevo en Río', 'carnaval-en-rio', 'Carnaval en Río', 'playas-de-rio', 'Playas de Río'],
+  fr: ['nouvel-an-a-rio', 'Nouvel An à Rio', 'carnaval-a-rio', 'Carnaval à Rio', 'plages-de-rio', 'Plages de Rio'],
+  ja: ['rio-new-year', 'リオの年越し', 'rio-carnival-guide', 'リオのカーニバル', 'rio-beaches-guide', 'リオのビーチ'],
+  zh: ['liyue-xinnian', '里约跨年', 'liyue-kuanghuanjie', '里约狂欢节', 'liyue-haitan', '里约海滩'],
 };
 const sazonal = SLUGS_HUBS_SAZONAIS[lang] ?? SLUGS_HUBS_SAZONAIS.pt;
 const outrosHubs = [
@@ -116,6 +116,7 @@ const outrosHubs = [
   { href: `${prefixo}/rio-com-criancas/`, rotulo: rotulos[2] },
   { href: `${prefixo}/${sazonal[0]}/`, rotulo: sazonal[1] },
   { href: `${prefixo}/${sazonal[2]}/`, rotulo: sazonal[3] },
+  { href: `${prefixo}/${sazonal[4]}/`, rotulo: sazonal[5] },
 ];
 ---
 
