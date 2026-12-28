@@ -15,6 +15,7 @@ interface Props {
   diaDeChuva?: boolean;
   comCriancas?: boolean;
   porDoSol?: boolean;
+  estilos?: string[];
   cover?: ImageMetadata;
   coverAlt?: string;
   lang?: Lang;
@@ -31,12 +32,19 @@ const {
   diaDeChuva = false,
   comCriancas = false,
   porDoSol = false,
+  estilos = [],
   cover,
   coverAlt,
   lang = DEFAULT_LANG,
 } = Astro.props;
 
 const t = UI[lang].badges;
+const selosEstilo = [
+  { id: 'praia', label: t.praia, classe: 'bg-cyan-100 text-cyan-900' },
+  { id: 'noite', label: t.noite, classe: 'bg-indigo-100 text-indigo-900' },
+  { id: 'cultura', label: t.cultura, classe: 'bg-rose-100 text-rose-900' },
+  { id: 'natureza', label: t.natureza, classe: 'bg-lime-100 text-lime-900' },
+].filter((selo) => estilos.includes(selo.id));
 const href = getLocalizedPath(`/${slug}`, lang);
 ---
 
@@ -48,6 +56,7 @@ const href = getLocalizedPath(`/${slug}`, lang);
   data-chuva={diaDeChuva ? 'true' : 'false'}
   data-criancas={comCriancas ? 'true' : 'false'}
   data-pordosol={porDoSol ? 'true' : 'false'}
+  data-estilos={estilos.join(',')}
   data-texto={`${title} ${bairro} ${description}`.toLowerCase()}
   class="group relative h-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-amber-400 hover:shadow-md"
 >
@@ -92,6 +101,11 @@ const href = getLocalizedPath(`/${slug}`, lang);
             {t.sunset}
           </span>
         )}
+        {selosEstilo.map((selo) => (
+          <span class={`rounded-full px-2.5 py-0.5 ${selo.classe}`}>
+            {selo.label}
+          </span>
+        ))}
       </div>
 
       <h2 class="line-clamp-3 min-h-[5.25rem] text-lg font-extrabold leading-snug text-slate-900 transition group-hover:text-blue-900">
