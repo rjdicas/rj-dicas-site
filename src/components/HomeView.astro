@@ -451,7 +451,7 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
     <span aria-hidden="true">⭐</span> {rd.classicos}
   </h2>
 
-  <section class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+  <section class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
     {classicos.map(({ slug, guia, href, linha }) => (
       <div class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
       <a href={href} class="block h-full">
