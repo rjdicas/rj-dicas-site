@@ -31,7 +31,7 @@ const grade =
     >
       <img
         src={card.imagem}
-        alt={card.imagemContida ? card.selo : card.titulo[lang]}
+        alt={card.titulo[lang]}
         loading="lazy"
         class={`${compacto ? 'h-28' : 'h-36'} w-full rounded-2xl ${card.imagemContida ? 'bg-white object-contain p-4' : 'object-cover'}`}
       />
