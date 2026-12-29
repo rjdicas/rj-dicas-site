@@ -187,7 +187,7 @@ const coords = [
   ['-22.96923392,-43.22191389','-22.961121,-43.21271309','-22.9872713,-43.22116474','-22.99006002,-43.22746669'],
   ['-22.91212837,-43.2302518','-22.9051926,-43.22178561','-22.904271,-43.228961','-22.89842216,-43.21967504'],
 ];
-const mapaDia = ['/roteiros/mapa-roteiro-dia-1.webp?v=sem-linhas1', '/roteiros/mapa-roteiro-dia-2.webp?v=sem-linhas1', '/roteiros/mapa-roteiro-dia-3.webp?v=sem-linhas1', '/roteiros/mapa-5-dias-dia-4.webp?v=roxo-dia4-1', '/roteiros/mapa-5-dias-dia-5.webp?v=roxo-dia4-1'];
+const mapaDia = ['/roteiros/mapa-roteiro-dia-1.webp?v=otim1', '/roteiros/mapa-roteiro-dia-2.webp?v=otim1', '/roteiros/mapa-roteiro-dia-3.webp?v=otim1', '/roteiros/mapa-5-dias-dia-4.webp?v=otim1', '/roteiros/mapa-5-dias-dia-5.webp?v=otim1'];
 const mapsUrl = (di: number) => `https://www.google.com/maps/dir/?api=1&origin=${coords[di][0]}&destination=${coords[di][coords[di].length - 1]}&waypoints=${coords[di].slice(1, -1).join('|')}&travelmode=transit`;
 const legMapsUrl = (di: number, pi: number) => `https://www.google.com/maps/dir/?api=1&origin=${coords[di][pi]}&destination=${coords[di][pi + 1]}&travelmode=walking`;
 // Regra de distância mínima: só oferecer carro/transporte público quando a caminhada
@@ -420,7 +420,7 @@ const schema = [
     <section class="mt-6 grid items-start gap-6 lg:grid-cols-3 lg:items-stretch">
       <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-sky-50 lg:col-span-2">
         <div class="relative">
-          <img src="/roteiros/mapa-5-dias-geral-1600.webp?v=zoom-geral2" srcset="/roteiros/mapa-5-dias-geral-800.webp?v=zoom-geral2 800w, /roteiros/mapa-5-dias-geral-1600.webp?v=zoom-geral2 1600w, /roteiros/mapa-5-dias-geral.webp?v=zoom-geral2 2400w" sizes="(max-width: 1023px) 100vw, 66vw" width="1200" height="675" loading="eager" fetchpriority="high"
+          <img src="/roteiros/mapa-5-dias-geral-1600.webp?v=otim1" srcset="/roteiros/mapa-5-dias-geral-800.webp?v=otim1 800w, /roteiros/mapa-5-dias-geral-1600.webp?v=otim1 1600w" sizes="(max-width: 1023px) 100vw, 66vw" width="1200" height="675" loading="eager" fetchpriority="high"
             alt={`${T.overviewTitle}: ${dias.map((d, i) => `${rotuloDia(i + 1)} ${d.paradas.map((p) => p.n).join(' → ')}`).join('; ')}`}
             class="aspect-video w-full object-cover" />
           {dias.map((d, di) => d.paradas.map((parada, pi) => (
@@ -485,7 +485,7 @@ const schema = [
         <div id={`dia-${di + 1}-conteudo`} data-dia-body>
         <figure class="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-sky-50">
           <div class="relative">
-            <img src={mapaDia[di]} width="1000" height="640" loading="lazy"
+            <img src={mapaDia[di]} width="1280" height="819" loading="lazy"
               alt={`${T.mapTitle} — ${rotuloDia(di + 1)}: ${d.paradas.map((parada) => parada.n).join(' → ')}. ${T.mapHint}`}
               class="w-full" />
             {d.paradas.map((parada, pi) => (
