@@ -23,7 +23,7 @@ interface Props {
 const { titulo, descricao, intro, filtro, lang = 'pt', slugs, linkExtra, alternatePaths } = Astro.props;
 // Hub Natal (slugs das árvores de Natal): og:image própria; os demais
 // hubs seguem com a og-default do BaseLayout.
-const ogImage = slugs?.some((slug) => slug.includes('arvore-de-natal'))
+const ogImage = slugs?.some((slug) => /(arvore-de-natal|christmas-tree|arbol-navidad|sapin-noel)/.test(slug))
   ? '/og-natal.jpg'
   : undefined;
 const prefixo = lang === 'pt' ? '' : `/${lang}`;

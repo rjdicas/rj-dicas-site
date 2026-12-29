@@ -1,14 +1,10 @@
-# Cloudflare Pages — colocar em public/_redirects
-# O Astro já gera o sitemap em /sitemap-index.xml.
-# Este redirect resolve quem tenta o endereço clássico /sitemap.xml
-# sem criar um arquivo manual que ficaria desatualizado.
+# Cloudflare Pages — redirects do Dicas Rio
+# ORDEM IMPORTA: regras estáticas primeiro, dinâmicas (com :placeholder) por último.
+# O parser do Cloudflare conta tudo depois da primeira regra dinâmica como dinâmico,
+# com teto de 100 — regra estática depois das de código UTM pode ser ignorada.
+
+# --- Estáticas (301) ---
 /sitemap.xml /sitemap-index.xml 301
-
-# NÃO adicionar aqui nenhuma regra /* /index.html 200
-# Essa regra é a causa do bug: qualquer URL errada devolvia a home
-# com status 200, em vez de 404.
-
-# Atalhos das bios das redes sociais (UTM escondido, GA4 identifica a origem)
 /instagram /?utm_source=instagram&utm_medium=social&utm_campaign=bio 302
 /threads /?utm_source=threads&utm_medium=social&utm_campaign=bio 302
 /tiktok /?utm_source=tiktok&utm_medium=social&utm_campaign=bio 302
@@ -16,11 +12,221 @@
 /x /?utm_source=x&utm_medium=social&utm_campaign=bio 302
 /facebook /?utm_source=facebook&utm_medium=social&utm_campaign=bio 302
 /whatsapp /?utm_source=whatsapp&utm_medium=social&utm_campaign=bio 302
+/roteiros-rio-de-janeiro /roteiros/ 301
+/en/roteiros-rio-de-janeiro /en/itineraries/ 301
+/confeitaria-colombo-rio-de-janeiro /confeitaria-colombo-rio/ 301
+/biblioteca-nacional /biblioteca-nacional-rio-visita-orientada/ 301
+/theatro-municipal /theatro-municipal-rio-visita-guiada/ 301
+/museu-nacional-de-belas-artes /museu-nacional-belas-artes-rio/ 301
+/praia-vermelha /praia-vermelha-rio-urca/ 301
+/pista-claudio-coutinho /pista-claudio-coutinho-urca/ 301
+/lagoa /lagoa-rodrigo-de-freitas/ 301
+/forte-copacabana /forte-de-copacabana/ 301
+/carnaval-2027 /carnaval-2027-rio-de-janeiro/ 301
+/primeira-vez-no-rio /primeira-vez-no-rio-aeroporto-chegada/ 301
+/fr/zh/parque-das-ruinas /zh/parque-das-ruinas/ 301
+/en/zh/mureta-da-urca /zh/mureta-da-urca/ 301
+/es/ja/mureta-da-urca /ja/mureta-da-urca/ 301
+/en/zh/parque-das-ruinas /zh/parque-das-ruinas/ 301
+/es/zh/parque-das-ruinas /zh/parque-das-ruinas/ 301
+/fr/ja/mac-niteroi /ja/mac-niteroi/ 301
+/en/ja/mac-niteroi /ja/mac-niteroi/ 301
+/en/ja/mureta-da-urca /ja/mureta-da-urca/ 301
+/fr/zh/mureta-da-urca /zh/mureta-da-urca/ 301
+/channel/ / 301
+/en/aquario-rio /en/aquario-rio-aquarium/ 301
+/en/aquario-rio/ /en/aquario-rio-aquarium/ 301
+/es/aquario-rio /es/aquario-rio-acuario/ 301
+/es/aquario-rio/ /es/aquario-rio-acuario/ 301
+/fr/aquario-rio /fr/aquario-rio-aquarium/ 301
+/fr/aquario-rio/ /fr/aquario-rio-aquarium/ 301
+/ja/aquario-rio /ja/aquario-rio-aquarium/ 301
+/ja/aquario-rio/ /ja/aquario-rio-aquarium/ 301
+/zh/aquario-rio /zh/aquario-rio-aquarium/ 301
+/zh/aquario-rio/ /zh/aquario-rio-aquarium/ 301
+/en/arvore-de-natal-enseada-de-botafogo-2026 /en/botafogo-christmas-tree-2026/ 301
+/en/arvore-de-natal-enseada-de-botafogo-2026/ /en/botafogo-christmas-tree-2026/ 301
+/es/arvore-de-natal-enseada-de-botafogo-2026 /es/arbol-navidad-botafogo-2026/ 301
+/es/arvore-de-natal-enseada-de-botafogo-2026/ /es/arbol-navidad-botafogo-2026/ 301
+/fr/arvore-de-natal-enseada-de-botafogo-2026 /fr/sapin-noel-botafogo-2026/ 301
+/fr/arvore-de-natal-enseada-de-botafogo-2026/ /fr/sapin-noel-botafogo-2026/ 301
+/ja/arvore-de-natal-enseada-de-botafogo-2026 /ja/botafogo-christmas-tree-2026/ 301
+/ja/arvore-de-natal-enseada-de-botafogo-2026/ /ja/botafogo-christmas-tree-2026/ 301
+/zh/arvore-de-natal-enseada-de-botafogo-2026 /zh/botafogo-christmas-tree-2026/ 301
+/zh/arvore-de-natal-enseada-de-botafogo-2026/ /zh/botafogo-christmas-tree-2026/ 301
+/en/arvore-de-natal-lagoa-rodrigo-de-freitas-2026 /en/lagoa-christmas-tree-rio-2026/ 301
+/en/arvore-de-natal-lagoa-rodrigo-de-freitas-2026/ /en/lagoa-christmas-tree-rio-2026/ 301
+/es/arvore-de-natal-lagoa-rodrigo-de-freitas-2026 /es/arbol-navidad-lagoa-rio-2026/ 301
+/es/arvore-de-natal-lagoa-rodrigo-de-freitas-2026/ /es/arbol-navidad-lagoa-rio-2026/ 301
+/fr/arvore-de-natal-lagoa-rodrigo-de-freitas-2026 /fr/sapin-noel-lagoa-rio-2026/ 301
+/fr/arvore-de-natal-lagoa-rodrigo-de-freitas-2026/ /fr/sapin-noel-lagoa-rio-2026/ 301
+/ja/arvore-de-natal-lagoa-rodrigo-de-freitas-2026 /ja/lagoa-christmas-tree-rio-2026/ 301
+/ja/arvore-de-natal-lagoa-rodrigo-de-freitas-2026/ /ja/lagoa-christmas-tree-rio-2026/ 301
+/zh/arvore-de-natal-lagoa-rodrigo-de-freitas-2026 /zh/lagoa-christmas-tree-rio-2026/ 301
+/zh/arvore-de-natal-lagoa-rodrigo-de-freitas-2026/ /zh/lagoa-christmas-tree-rio-2026/ 301
+/en/barra-da-tijuca-em-1-dia /en/barra-da-tijuca-one-day-rio/ 301
+/en/barra-da-tijuca-em-1-dia/ /en/barra-da-tijuca-one-day-rio/ 301
+/es/barra-da-tijuca-em-1-dia /es/barra-da-tijuca-en-1-dia-rio/ 301
+/es/barra-da-tijuca-em-1-dia/ /es/barra-da-tijuca-en-1-dia-rio/ 301
+/fr/barra-da-tijuca-em-1-dia /fr/barra-da-tijuca-en-1-jour-rio/ 301
+/fr/barra-da-tijuca-em-1-dia/ /fr/barra-da-tijuca-en-1-jour-rio/ 301
+/ja/barra-da-tijuca-em-1-dia /ja/barra-da-tijuca-one-day-rio/ 301
+/ja/barra-da-tijuca-em-1-dia/ /ja/barra-da-tijuca-one-day-rio/ 301
+/zh/barra-da-tijuca-em-1-dia /zh/barra-da-tijuca-one-day-rio/ 301
+/zh/barra-da-tijuca-em-1-dia/ /zh/barra-da-tijuca-one-day-rio/ 301
+/en/buzios-2-ou-3-dias /en/buzios-2-or-3-days-rio/ 301
+/en/buzios-2-ou-3-dias/ /en/buzios-2-or-3-days-rio/ 301
+/es/buzios-2-ou-3-dias /es/buzios-2-o-3-dias/ 301
+/es/buzios-2-ou-3-dias/ /es/buzios-2-o-3-dias/ 301
+/fr/buzios-2-ou-3-dias /fr/buzios-2-ou-3-jours/ 301
+/fr/buzios-2-ou-3-dias/ /fr/buzios-2-ou-3-jours/ 301
+/ja/buzios-2-ou-3-dias /ja/buzios-2-or-3-days-rio/ 301
+/ja/buzios-2-ou-3-dias/ /ja/buzios-2-or-3-days-rio/ 301
+/zh/buzios-2-ou-3-dias /zh/buzios-2-or-3-days-rio/ 301
+/zh/buzios-2-ou-3-dias/ /zh/buzios-2-or-3-days-rio/ 301
+/en/cristo-redentor /en/christ-the-redeemer-rio/ 301
+/en/cristo-redentor/ /en/christ-the-redeemer-rio/ 301
+/es/cristo-redentor /es/cristo-redentor-rio/ 301
+/es/cristo-redentor/ /es/cristo-redentor-rio/ 301
+/fr/cristo-redentor /fr/christ-redempteur-rio/ 301
+/fr/cristo-redentor/ /fr/christ-redempteur-rio/ 301
+/ja/cristo-redentor /ja/christ-the-redeemer-rio/ 301
+/ja/cristo-redentor/ /ja/christ-the-redeemer-rio/ 301
+/zh/cristo-redentor /zh/christ-the-redeemer-rio/ 301
+/zh/cristo-redentor/ /zh/christ-the-redeemer-rio/ 301
+/en/floresta-da-tijuca /en/tijuca-forest-rio/ 301
+/en/floresta-da-tijuca/ /en/tijuca-forest-rio/ 301
+/es/floresta-da-tijuca /es/bosque-de-tijuca-rio/ 301
+/es/floresta-da-tijuca/ /es/bosque-de-tijuca-rio/ 301
+/fr/floresta-da-tijuca /fr/foret-de-tijuca-rio/ 301
+/fr/floresta-da-tijuca/ /fr/foret-de-tijuca-rio/ 301
+/ja/floresta-da-tijuca /ja/tijuca-forest-rio/ 301
+/ja/floresta-da-tijuca/ /ja/tijuca-forest-rio/ 301
+/zh/floresta-da-tijuca /zh/tijuca-forest-rio/ 301
+/zh/floresta-da-tijuca/ /zh/tijuca-forest-rio/ 301
+/en/lugares-gratis-aniversariante-rio-de-janeiro /en/free-birthday-rio-de-janeiro/ 301
+/en/lugares-gratis-aniversariante-rio-de-janeiro/ /en/free-birthday-rio-de-janeiro/ 301
+/es/lugares-gratis-aniversariante-rio-de-janeiro /es/gratis-cumpleanos-rio-de-janeiro/ 301
+/es/lugares-gratis-aniversariante-rio-de-janeiro/ /es/gratis-cumpleanos-rio-de-janeiro/ 301
+/fr/lugares-gratis-aniversariante-rio-de-janeiro /fr/gratuit-anniversaire-rio/ 301
+/fr/lugares-gratis-aniversariante-rio-de-janeiro/ /fr/gratuit-anniversaire-rio/ 301
+/ja/lugares-gratis-aniversariante-rio-de-janeiro /ja/free-birthday-rio-de-janeiro/ 301
+/ja/lugares-gratis-aniversariante-rio-de-janeiro/ /ja/free-birthday-rio-de-janeiro/ 301
+/zh/lugares-gratis-aniversariante-rio-de-janeiro /zh/free-birthday-rio-de-janeiro/ 301
+/zh/lugares-gratis-aniversariante-rio-de-janeiro/ /zh/free-birthday-rio-de-janeiro/ 301
+/en/miguel-pereira-fim-de-semana /en/miguel-pereira-weekend-rio/ 301
+/en/miguel-pereira-fim-de-semana/ /en/miguel-pereira-weekend-rio/ 301
+/es/miguel-pereira-fim-de-semana /es/miguel-pereira-fin-de-semana/ 301
+/es/miguel-pereira-fim-de-semana/ /es/miguel-pereira-fin-de-semana/ 301
+/fr/miguel-pereira-fim-de-semana /fr/miguel-pereira-week-end/ 301
+/fr/miguel-pereira-fim-de-semana/ /fr/miguel-pereira-week-end/ 301
+/ja/miguel-pereira-fim-de-semana /ja/miguel-pereira-weekend-rio/ 301
+/ja/miguel-pereira-fim-de-semana/ /ja/miguel-pereira-weekend-rio/ 301
+/zh/miguel-pereira-fim-de-semana /zh/miguel-pereira-weekend-rio/ 301
+/zh/miguel-pereira-fim-de-semana/ /zh/miguel-pereira-weekend-rio/ 301
+/en/museu-do-amanha /en/museum-of-tomorrow-rio/ 301
+/en/museu-do-amanha/ /en/museum-of-tomorrow-rio/ 301
+/es/museu-do-amanha /es/museo-del-manana-rio/ 301
+/es/museu-do-amanha/ /es/museo-del-manana-rio/ 301
+/fr/museu-do-amanha /fr/musee-de-demain-rio/ 301
+/fr/museu-do-amanha/ /fr/musee-de-demain-rio/ 301
+/ja/museu-do-amanha /ja/museum-of-tomorrow-rio/ 301
+/ja/museu-do-amanha/ /ja/museum-of-tomorrow-rio/ 301
+/zh/museu-do-amanha /zh/museum-of-tomorrow-rio/ 301
+/zh/museu-do-amanha/ /zh/museum-of-tomorrow-rio/ 301
+/en/natal-nas-cidades-do-rio /en/christmas-cities-rio-state-2026/ 301
+/en/natal-nas-cidades-do-rio/ /en/christmas-cities-rio-state-2026/ 301
+/es/natal-nas-cidades-do-rio /es/navidad-ciudades-estado-rio-2026/ 301
+/es/natal-nas-cidades-do-rio/ /es/navidad-ciudades-estado-rio-2026/ 301
+/fr/natal-nas-cidades-do-rio /fr/noel-villes-etat-rio-2026/ 301
+/fr/natal-nas-cidades-do-rio/ /fr/noel-villes-etat-rio-2026/ 301
+/ja/natal-nas-cidades-do-rio /ja/christmas-cities-rio-state-2026/ 301
+/ja/natal-nas-cidades-do-rio/ /ja/christmas-cities-rio-state-2026/ 301
+/zh/natal-nas-cidades-do-rio /zh/christmas-cities-rio-state-2026/ 301
+/zh/natal-nas-cidades-do-rio/ /zh/christmas-cities-rio-state-2026/ 301
+/en/o-que-fazer-no-rio-com-chuva /en/what-to-do-rio-rain/ 301
+/en/o-que-fazer-no-rio-com-chuva/ /en/what-to-do-rio-rain/ 301
+/es/o-que-fazer-no-rio-com-chuva /es/que-hacer-rio-lluvia/ 301
+/es/o-que-fazer-no-rio-com-chuva/ /es/que-hacer-rio-lluvia/ 301
+/fr/o-que-fazer-no-rio-com-chuva /fr/que-faire-rio-pluie/ 301
+/fr/o-que-fazer-no-rio-com-chuva/ /fr/que-faire-rio-pluie/ 301
+/ja/o-que-fazer-no-rio-com-chuva /ja/what-to-do-rio-rain/ 301
+/ja/o-que-fazer-no-rio-com-chuva/ /ja/what-to-do-rio-rain/ 301
+/zh/o-que-fazer-no-rio-com-chuva /zh/what-to-do-rio-rain/ 301
+/zh/o-que-fazer-no-rio-com-chuva/ /zh/what-to-do-rio-rain/ 301
+/en/onde-ficar-no-rio-de-janeiro /en/where-to-stay-rio-de-janeiro/ 301
+/en/onde-ficar-no-rio-de-janeiro/ /en/where-to-stay-rio-de-janeiro/ 301
+/es/onde-ficar-no-rio-de-janeiro /es/donde-alojarse-rio-de-janeiro/ 301
+/es/onde-ficar-no-rio-de-janeiro/ /es/donde-alojarse-rio-de-janeiro/ 301
+/fr/onde-ficar-no-rio-de-janeiro /fr/ou-se-loger-rio/ 301
+/fr/onde-ficar-no-rio-de-janeiro/ /fr/ou-se-loger-rio/ 301
+/ja/onde-ficar-no-rio-de-janeiro /ja/where-to-stay-rio-de-janeiro/ 301
+/ja/onde-ficar-no-rio-de-janeiro/ /ja/where-to-stay-rio-de-janeiro/ 301
+/zh/onde-ficar-no-rio-de-janeiro /zh/where-to-stay-rio-de-janeiro/ 301
+/zh/onde-ficar-no-rio-de-janeiro/ /zh/where-to-stay-rio-de-janeiro/ 301
+/en/pao-de-acucar /en/sugarloaf-mountain-rio/ 301
+/en/pao-de-acucar/ /en/sugarloaf-mountain-rio/ 301
+/es/pao-de-acucar /es/pan-de-azucar-rio/ 301
+/es/pao-de-acucar/ /es/pan-de-azucar-rio/ 301
+/fr/pao-de-acucar /fr/pain-de-sucre-rio/ 301
+/fr/pao-de-acucar/ /fr/pain-de-sucre-rio/ 301
+/ja/pao-de-acucar /ja/sugarloaf-mountain-rio/ 301
+/ja/pao-de-acucar/ /ja/sugarloaf-mountain-rio/ 301
+/zh/pao-de-acucar /zh/sugarloaf-mountain-rio/ 301
+/zh/pao-de-acucar/ /zh/sugarloaf-mountain-rio/ 301
+/en/parque-natural-nova-iguacu /en/nova-iguacu-natural-park-rio/ 301
+/en/parque-natural-nova-iguacu/ /en/nova-iguacu-natural-park-rio/ 301
+/es/parque-natural-nova-iguacu /es/parque-natural-nova-iguacu-rio/ 301
+/es/parque-natural-nova-iguacu/ /es/parque-natural-nova-iguacu-rio/ 301
+/fr/parque-natural-nova-iguacu /fr/parc-naturel-nova-iguacu-rio/ 301
+/fr/parque-natural-nova-iguacu/ /fr/parc-naturel-nova-iguacu-rio/ 301
+/ja/parque-natural-nova-iguacu /ja/nova-iguacu-natural-park-rio/ 301
+/ja/parque-natural-nova-iguacu/ /ja/nova-iguacu-natural-park-rio/ 301
+/zh/parque-natural-nova-iguacu /zh/nova-iguacu-natural-park-rio/ 301
+/zh/parque-natural-nova-iguacu/ /zh/nova-iguacu-natural-park-rio/ 301
+/en/passeios-fora-do-obvio-no-rio /en/rio-off-the-beaten-path/ 301
+/en/passeios-fora-do-obvio-no-rio/ /en/rio-off-the-beaten-path/ 301
+/es/passeios-fora-do-obvio-no-rio /es/rio-fuera-de-lo-obvio/ 301
+/es/passeios-fora-do-obvio-no-rio/ /es/rio-fuera-de-lo-obvio/ 301
+/fr/passeios-fora-do-obvio-no-rio /fr/rio-hors-des-sentiers-battus/ 301
+/fr/passeios-fora-do-obvio-no-rio/ /fr/rio-hors-des-sentiers-battus/ 301
+/ja/passeios-fora-do-obvio-no-rio /ja/rio-off-the-beaten-path/ 301
+/ja/passeios-fora-do-obvio-no-rio/ /ja/rio-off-the-beaten-path/ 301
+/zh/passeios-fora-do-obvio-no-rio /zh/rio-off-the-beaten-path/ 301
+/zh/passeios-fora-do-obvio-no-rio/ /zh/rio-off-the-beaten-path/ 301
+/en/reveillon-alem-de-copacabana /en/rio-new-years-eve-beyond-copacabana/ 301
+/en/reveillon-alem-de-copacabana/ /en/rio-new-years-eve-beyond-copacabana/ 301
+/es/reveillon-alem-de-copacabana /es/ano-nuevo-rio-mas-alla-copacabana/ 301
+/es/reveillon-alem-de-copacabana/ /es/ano-nuevo-rio-mas-alla-copacabana/ 301
+/fr/reveillon-alem-de-copacabana /fr/nouvel-an-rio-au-dela-copacabana/ 301
+/fr/reveillon-alem-de-copacabana/ /fr/nouvel-an-rio-au-dela-copacabana/ 301
+/ja/reveillon-alem-de-copacabana /ja/rio-new-years-eve-beyond-copacabana/ 301
+/ja/reveillon-alem-de-copacabana/ /ja/rio-new-years-eve-beyond-copacabana/ 301
+/zh/reveillon-alem-de-copacabana /zh/rio-new-years-eve-beyond-copacabana/ 301
+/zh/reveillon-alem-de-copacabana/ /zh/rio-new-years-eve-beyond-copacabana/ 301
+/en/reveillon-de-copacabana /en/copacabana-new-years-eve-rio/ 301
+/en/reveillon-de-copacabana/ /en/copacabana-new-years-eve-rio/ 301
+/es/reveillon-de-copacabana /es/ano-nuevo-copacabana-rio/ 301
+/es/reveillon-de-copacabana/ /es/ano-nuevo-copacabana-rio/ 301
+/fr/reveillon-de-copacabana /fr/nouvel-an-copacabana-rio/ 301
+/fr/reveillon-de-copacabana/ /fr/nouvel-an-copacabana-rio/ 301
+/ja/reveillon-de-copacabana /ja/copacabana-new-years-eve-rio/ 301
+/ja/reveillon-de-copacabana/ /ja/copacabana-new-years-eve-rio/ 301
+/zh/reveillon-de-copacabana /zh/copacabana-new-years-eve-rio/ 301
+/zh/reveillon-de-copacabana/ /zh/copacabana-new-years-eve-rio/ 301
+/en/xerem-cachoeira-zeca-pagodinho /en/xerem-waterfall-zeca-pagodinho-rio/ 301
+/en/xerem-cachoeira-zeca-pagodinho/ /en/xerem-waterfall-zeca-pagodinho-rio/ 301
+/es/xerem-cachoeira-zeca-pagodinho /es/xerem-cascada-zeca-pagodinho/ 301
+/es/xerem-cachoeira-zeca-pagodinho/ /es/xerem-cascada-zeca-pagodinho/ 301
+/fr/xerem-cachoeira-zeca-pagodinho /fr/xerem-cascade-zeca-pagodinho/ 301
+/fr/xerem-cachoeira-zeca-pagodinho/ /fr/xerem-cascade-zeca-pagodinho/ 301
+/ja/xerem-cachoeira-zeca-pagodinho /ja/xerem-waterfall-zeca-pagodinho-rio/ 301
+/ja/xerem-cachoeira-zeca-pagodinho/ /ja/xerem-waterfall-zeca-pagodinho-rio/ 301
+/zh/xerem-cachoeira-zeca-pagodinho /zh/xerem-waterfall-zeca-pagodinho-rio/ 301
+/zh/xerem-cachoeira-zeca-pagodinho/ /zh/xerem-waterfall-zeca-pagodinho-rio/ 301
 
-# Link de guia por rede (código): ig=Instagram th=Threads x=X tt=TikTok yt=YouTube fb=Facebook wa=WhatsApp
-# Postar dicasrio.com.br/<codigo>/<slug-do-guia>, ex.: /ig/forte-de-copacabana
-# e o visitante cai no guia já com UTM (campaign=post).
-# Roteiros primeiro (caminho com pasta), depois guia simples.
+# --- Dinâmicas: link de guia por rede (código UTM) ---
+# ig=Instagram th=Threads x=X tt=TikTok yt=YouTube fb=Facebook wa=WhatsApp
 /ig/roteiros/:slug /roteiros/:slug/?utm_source=instagram&utm_medium=social&utm_campaign=post 302
 /th/roteiros/:slug /roteiros/:slug/?utm_source=threads&utm_medium=social&utm_campaign=post 302
 /x/roteiros/:slug /roteiros/:slug/?utm_source=x&utm_medium=social&utm_campaign=post 302
@@ -35,32 +241,3 @@
 /yt/:slug /:slug/?utm_source=youtube&utm_medium=social&utm_campaign=post 302
 /fb/:slug /:slug/?utm_source=facebook&utm_medium=social&utm_campaign=post 302
 /wa/:slug /:slug/?utm_source=whatsapp&utm_medium=social&utm_campaign=post 302
-
-# URLs antigas/curtas prováveis (404 no Search Console) -> guia atual
-/roteiros-rio-de-janeiro /roteiros/ 301
-/en/roteiros-rio-de-janeiro /en/itineraries/ 301
-/confeitaria-colombo-rio-de-janeiro /confeitaria-colombo-rio/ 301
-/biblioteca-nacional /biblioteca-nacional-rio-visita-orientada/ 301
-/theatro-municipal /theatro-municipal-rio-visita-guiada/ 301
-/museu-nacional-de-belas-artes /museu-nacional-belas-artes-rio/ 301
-/praia-vermelha /praia-vermelha-rio-urca/ 301
-/pista-claudio-coutinho /pista-claudio-coutinho-urca/ 301
-/lagoa /lagoa-rodrigo-de-freitas/ 301
-/forte-copacabana /forte-de-copacabana/ 301
-/carnaval-2027 /carnaval-2027-rio-de-janeiro/ 301
-/primeira-vez-no-rio /primeira-vez-no-rio-aeroporto-chegada/ 301
-
-# 404 exatos do Search Console (relatório atualizado em 24/12/2026, lido em 29/12/2026)
-# Prefixo de idioma duplicado -> guia no último idioma da URL (slug igual nos idiomas nestes guias antigos)
-/fr/zh/parque-das-ruinas /zh/parque-das-ruinas/ 301
-/en/zh/mureta-da-urca /zh/mureta-da-urca/ 301
-/es/ja/mureta-da-urca /ja/mureta-da-urca/ 301
-/en/zh/parque-das-ruinas /zh/parque-das-ruinas/ 301
-/es/zh/parque-das-ruinas /zh/parque-das-ruinas/ 301
-/fr/ja/mac-niteroi /ja/mac-niteroi/ 301
-/en/ja/mac-niteroi /ja/mac-niteroi/ 301
-/en/ja/mureta-da-urca /ja/mureta-da-urca/ 301
-/fr/zh/mureta-da-urca /zh/mureta-da-urca/ 301
-/channel/ / 301
-# Sem redirect de propósito: /api/fale-conosco é endpoint do formulário e
-# /cdn-cgi/l/email-protection é rota interna da Cloudflare; redirecionar seria enganoso.

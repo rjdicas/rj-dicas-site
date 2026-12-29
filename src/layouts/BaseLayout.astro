@@ -9,6 +9,7 @@ import {
   type Lang,
 } from '../i18n/ui';
 import faixaSazonal from '../data/faixa-sazonal.json';
+import slugsPorIdioma from '../data/slugs-por-idioma.json';
 
 interface Props {
   title: string;
@@ -127,6 +128,10 @@ const rotulosWhatsapp: Record<Lang, string> = {
 };
 const rotuloWhatsapp = rotulosWhatsapp[lang];
 const prefixoLang = lang === 'pt' ? '' : `/${lang}`;
+// Guias do menu com slug próprio por idioma: resolve pelo mapa
+// (slug canônico PT -> slug do idioma atual).
+const slugGuiaMenu = (slugPt: string) =>
+  (slugsPorIdioma as Record<string, Record<string, string>>)[slugPt]?.[lang] ?? slugPt;
 // Roteiros nos 6 idiomas: link do menu em todos.
 // nesses idiomas, para não mandar ninguém a um 404.
 const hrefRoteiros = lang === 'pt' ? '/roteiros/' : lang === 'en' ? '/en/itineraries/' : lang === 'es' ? '/es/itinerarios/' : lang === 'fr' ? '/fr/itineraires/' : lang === 'ja' ? '/ja/itineraries/' : '/zh/itineraries/';
@@ -417,8 +422,8 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
           <a href={`${prefixoLang}/todos-os-guias/`} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.guias}</a>
           {hrefRoteiros && <a href={hrefRoteiros} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.roteiros}</a>}
           <a href={`${prefixoLang}/natal-no-rio/`} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.natal}</a>
-          <a href={`${prefixoLang}/reveillon-de-copacabana/`} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.reveillon}</a>
-          <a href={`${prefixoLang}/onde-ficar-no-rio-de-janeiro/`} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.ondeFicar}</a>
+          <a href={`${prefixoLang}/${slugGuiaMenu('reveillon-de-copacabana')}/`} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.reveillon}</a>
+          <a href={`${prefixoLang}/${slugGuiaMenu('onde-ficar-no-rio-de-janeiro')}/`} class="border-b border-blue-900 py-3 text-base font-bold text-white transition hover:text-amber-400">{menu.ondeFicar}</a>
           <p class="pt-3 text-base font-bold text-white">{t.navPartnerships}</p>
           <a href={getLocalizedPath('/midia-kit', lang)} class="pt-2 pb-3 pl-4 text-base font-semibold text-blue-100 transition hover:text-amber-400">{t.navMediaKit}</a>
         </nav>
