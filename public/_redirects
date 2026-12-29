@@ -1,14 +1,10 @@
-# Cloudflare Pages — colocar em public/_redirects
-# O Astro já gera o sitemap em /sitemap-index.xml.
-# Este redirect resolve quem tenta o endereço clássico /sitemap.xml
-# sem criar um arquivo manual que ficaria desatualizado.
+# Cloudflare Pages — redirects do Dicas Rio
+# ORDEM IMPORTA: regras estáticas primeiro, dinâmicas (com :placeholder) por último.
+# O parser do Cloudflare conta tudo depois da primeira regra dinâmica como dinâmico,
+# com teto de 100 — regra estática depois das de código UTM pode ser ignorada.
+
+# --- Estáticas (301) ---
 /sitemap.xml /sitemap-index.xml 301
-
-# NÃO adicionar aqui nenhuma regra /* /index.html 200
-# Essa regra é a causa do bug: qualquer URL errada devolvia a home
-# com status 200, em vez de 404.
-
-# Atalhos das bios das redes sociais (UTM escondido, GA4 identifica a origem)
 /instagram /?utm_source=instagram&utm_medium=social&utm_campaign=bio 302
 /threads /?utm_source=threads&utm_medium=social&utm_campaign=bio 302
 /tiktok /?utm_source=tiktok&utm_medium=social&utm_campaign=bio 302
@@ -16,27 +12,6 @@
 /x /?utm_source=x&utm_medium=social&utm_campaign=bio 302
 /facebook /?utm_source=facebook&utm_medium=social&utm_campaign=bio 302
 /whatsapp /?utm_source=whatsapp&utm_medium=social&utm_campaign=bio 302
-
-# Link de guia por rede (código): ig=Instagram th=Threads x=X tt=TikTok yt=YouTube fb=Facebook wa=WhatsApp
-# Postar dicasrio.com.br/<codigo>/<slug-do-guia>, ex.: /ig/forte-de-copacabana
-# e o visitante cai no guia já com UTM (campaign=post).
-# Roteiros primeiro (caminho com pasta), depois guia simples.
-/ig/roteiros/:slug /roteiros/:slug/?utm_source=instagram&utm_medium=social&utm_campaign=post 302
-/th/roteiros/:slug /roteiros/:slug/?utm_source=threads&utm_medium=social&utm_campaign=post 302
-/x/roteiros/:slug /roteiros/:slug/?utm_source=x&utm_medium=social&utm_campaign=post 302
-/tt/roteiros/:slug /roteiros/:slug/?utm_source=tiktok&utm_medium=social&utm_campaign=post 302
-/yt/roteiros/:slug /roteiros/:slug/?utm_source=youtube&utm_medium=social&utm_campaign=post 302
-/fb/roteiros/:slug /roteiros/:slug/?utm_source=facebook&utm_medium=social&utm_campaign=post 302
-/wa/roteiros/:slug /roteiros/:slug/?utm_source=whatsapp&utm_medium=social&utm_campaign=post 302
-/ig/:slug /:slug/?utm_source=instagram&utm_medium=social&utm_campaign=post 302
-/th/:slug /:slug/?utm_source=threads&utm_medium=social&utm_campaign=post 302
-/x/:slug /:slug/?utm_source=x&utm_medium=social&utm_campaign=post 302
-/tt/:slug /:slug/?utm_source=tiktok&utm_medium=social&utm_campaign=post 302
-/yt/:slug /:slug/?utm_source=youtube&utm_medium=social&utm_campaign=post 302
-/fb/:slug /:slug/?utm_source=facebook&utm_medium=social&utm_campaign=post 302
-/wa/:slug /:slug/?utm_source=whatsapp&utm_medium=social&utm_campaign=post 302
-
-# URLs antigas/curtas prováveis (404 no Search Console) -> guia atual
 /roteiros-rio-de-janeiro /roteiros/ 301
 /en/roteiros-rio-de-janeiro /en/itineraries/ 301
 /confeitaria-colombo-rio-de-janeiro /confeitaria-colombo-rio/ 301
@@ -49,9 +24,6 @@
 /forte-copacabana /forte-de-copacabana/ 301
 /carnaval-2027 /carnaval-2027-rio-de-janeiro/ 301
 /primeira-vez-no-rio /primeira-vez-no-rio-aeroporto-chegada/ 301
-
-# 404 exatos do Search Console (relatório atualizado em 24/12/2026, lido em 29/12/2026)
-# Prefixo de idioma duplicado -> guia no último idioma da URL (slug igual nos idiomas nestes guias antigos)
 /fr/zh/parque-das-ruinas /zh/parque-das-ruinas/ 301
 /en/zh/mureta-da-urca /zh/mureta-da-urca/ 301
 /es/ja/mureta-da-urca /ja/mureta-da-urca/ 301
@@ -62,10 +34,6 @@
 /en/ja/mureta-da-urca /ja/mureta-da-urca/ 301
 /fr/zh/mureta-da-urca /zh/mureta-da-urca/ 301
 /channel/ / 301
-# Sem redirect de propósito: /api/fale-conosco é endpoint do formulário e
-# /cdn-cgi/l/email-protection é rota interna da Cloudflare; redirecionar seria enganoso.
-
-# Slugs antigos por idioma -> slug traduzido (lote 29/12/2026).
 /en/aquario-rio /en/aquario-rio-aquarium/ 301
 /en/aquario-rio/ /en/aquario-rio-aquarium/ 301
 /es/aquario-rio /es/aquario-rio-acuario/ 301
@@ -256,3 +224,20 @@
 /ja/xerem-cachoeira-zeca-pagodinho/ /ja/xerem-waterfall-zeca-pagodinho-rio/ 301
 /zh/xerem-cachoeira-zeca-pagodinho /zh/xerem-waterfall-zeca-pagodinho-rio/ 301
 /zh/xerem-cachoeira-zeca-pagodinho/ /zh/xerem-waterfall-zeca-pagodinho-rio/ 301
+
+# --- Dinâmicas: link de guia por rede (código UTM) ---
+# ig=Instagram th=Threads x=X tt=TikTok yt=YouTube fb=Facebook wa=WhatsApp
+/ig/roteiros/:slug /roteiros/:slug/?utm_source=instagram&utm_medium=social&utm_campaign=post 302
+/th/roteiros/:slug /roteiros/:slug/?utm_source=threads&utm_medium=social&utm_campaign=post 302
+/x/roteiros/:slug /roteiros/:slug/?utm_source=x&utm_medium=social&utm_campaign=post 302
+/tt/roteiros/:slug /roteiros/:slug/?utm_source=tiktok&utm_medium=social&utm_campaign=post 302
+/yt/roteiros/:slug /roteiros/:slug/?utm_source=youtube&utm_medium=social&utm_campaign=post 302
+/fb/roteiros/:slug /roteiros/:slug/?utm_source=facebook&utm_medium=social&utm_campaign=post 302
+/wa/roteiros/:slug /roteiros/:slug/?utm_source=whatsapp&utm_medium=social&utm_campaign=post 302
+/ig/:slug /:slug/?utm_source=instagram&utm_medium=social&utm_campaign=post 302
+/th/:slug /:slug/?utm_source=threads&utm_medium=social&utm_campaign=post 302
+/x/:slug /:slug/?utm_source=x&utm_medium=social&utm_campaign=post 302
+/tt/:slug /:slug/?utm_source=tiktok&utm_medium=social&utm_campaign=post 302
+/yt/:slug /:slug/?utm_source=youtube&utm_medium=social&utm_campaign=post 302
+/fb/:slug /:slug/?utm_source=facebook&utm_medium=social&utm_campaign=post 302
+/wa/:slug /:slug/?utm_source=whatsapp&utm_medium=social&utm_campaign=post 302
