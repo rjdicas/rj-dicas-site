@@ -1,12 +1,13 @@
 ---
-// Faixa fina rotativa de passeios GetYourGuide da home (após os
-// Clássicos), aprovada pelo Leko em 29/12/2026 no mockup fino:
-// ~80px no desktop e ~76px no celular, miniatura clicável, título
-// em uma linha, botão discreto e pontos mínimos.
+// Faixa fina dividida da home (após os Clássicos), aprovada pelo
+// Leko em 29/12/2026: no desktop, esquerda passeio GetYourGuide
+// rotativo e direita Trivago "Onde se hospedar" rotacionando
+// bairros, ~80px de altura; no celular, rotação passeio↔hotel na
+// mesma faixa de ~76px, sem empilhar. Rotações dessincronizadas.
 // Não é o widget oficial (o código dele é gerado logado na conta
 // de parceiro): são cards próprios no visual do site, reaproveitando
 // links, imagens e títulos já existentes nos guias (catálogo em
-// src/data/parceiros.ts, partner_id GNC9WBP). Nenhum link inventado.
+// src/data/parceiros.ts). Nenhum link inventado.
 import { CATALOGO, type LangParceiro } from '../data/parceiros';
 
 interface Props {
@@ -15,126 +16,271 @@ interface Props {
 const { lang } = Astro.props;
 
 // Passeios rotacionados: clássicos com card traduzido nos 6 idiomas.
-const CHAVES = ['cristo', 'pao', 'santa-bonde', 'aquario'];
-const passeios = CHAVES.map((chave) => CATALOGO[chave]).filter(
-  (card) => card && card.parceiro === 'getyourguide',
-);
+const passeios = ['cristo', 'pao', 'santa-bonde', 'aquario']
+  .map((chave) => CATALOGO[chave])
+  .filter((card) => card && card.parceiro === 'getyourguide');
+// Bairros do Trivago: só destinos com link já presente no site.
+const hoteis = ['trivago-copa', 'trivago-ipanema', 'trivago-lapa', 'trivago-centro']
+  .map((chave) => CATALOGO[chave])
+  .filter((card) => card && card.parceiro === 'awin');
 
-const ROTULOS: Record<LangParceiro, { selo: string; botao: string; regiao: string; mostrar: (titulo: string) => string }> = {
-  pt: { selo: 'Passeio reservável · GetYourGuide', botao: 'Ver passeio', regiao: 'Passeios reserváveis na GetYourGuide', mostrar: (t) => `Mostrar passeio: ${t}` },
-  en: { selo: 'Bookable tour · GetYourGuide', botao: 'View tour', regiao: 'Bookable tours on GetYourGuide', mostrar: (t) => `Show tour: ${t}` },
-  es: { selo: 'Paseo reservable · GetYourGuide', botao: 'Ver paseo', regiao: 'Paseos reservables en GetYourGuide', mostrar: (t) => `Mostrar paseo: ${t}` },
-  fr: { selo: 'Visite réservable · GetYourGuide', botao: 'Voir la visite', regiao: 'Visites réservables sur GetYourGuide', mostrar: (t) => `Afficher la visite : ${t}` },
-  ja: { selo: '予約できるツアー · GetYourGuide', botao: 'ツアーを見る', regiao: 'GetYourGuideで予約できるツアー', mostrar: (t) => `ツアーを表示：${t}` },
-  zh: { selo: '可预订行程 · GetYourGuide', botao: '查看行程', regiao: 'GetYourGuide 可预订行程', mostrar: (t) => `显示行程：${t}` },
+const ROTULOS: Record<
+  LangParceiro,
+  {
+    seloPasseio: string;
+    botaoPasseio: string;
+    regiaoPasseio: string;
+    mostrarPasseio: (titulo: string) => string;
+    seloHotel: string;
+    botaoHotel: string;
+    regiaoHotel: string;
+    mostrarHotel: (titulo: string) => string;
+    regiao: string;
+  }
+> = {
+  pt: {
+    seloPasseio: 'Passeio reservável · GetYourGuide', botaoPasseio: 'Ver passeio',
+    regiaoPasseio: 'Passeios reserváveis na GetYourGuide', mostrarPasseio: (t) => `Mostrar passeio: ${t}`,
+    seloHotel: 'Onde se hospedar · Trivago', botaoHotel: 'Ver hotéis',
+    regiaoHotel: 'Onde se hospedar no Trivago', mostrarHotel: (t) => `Mostrar hotéis: ${t}`,
+    regiao: 'Passeios reserváveis e onde se hospedar',
+  },
+  en: {
+    seloPasseio: 'Bookable tour · GetYourGuide', botaoPasseio: 'View tour',
+    regiaoPasseio: 'Bookable tours on GetYourGuide', mostrarPasseio: (t) => `Show tour: ${t}`,
+    seloHotel: 'Where to stay · Trivago', botaoHotel: 'View hotels',
+    regiaoHotel: 'Where to stay on Trivago', mostrarHotel: (t) => `Show hotels: ${t}`,
+    regiao: 'Bookable tours and where to stay',
+  },
+  es: {
+    seloPasseio: 'Paseo reservable · GetYourGuide', botaoPasseio: 'Ver paseo',
+    regiaoPasseio: 'Paseos reservables en GetYourGuide', mostrarPasseio: (t) => `Mostrar paseo: ${t}`,
+    seloHotel: 'Dónde hospedarse · Trivago', botaoHotel: 'Ver hoteles',
+    regiaoHotel: 'Dónde hospedarse en Trivago', mostrarHotel: (t) => `Mostrar hoteles: ${t}`,
+    regiao: 'Paseos reservables y dónde hospedarse',
+  },
+  fr: {
+    seloPasseio: 'Visite réservable · GetYourGuide', botaoPasseio: 'Voir la visite',
+    regiaoPasseio: 'Visites réservables sur GetYourGuide', mostrarPasseio: (t) => `Afficher la visite : ${t}`,
+    seloHotel: 'Où séjourner · Trivago', botaoHotel: 'Voir les hôtels',
+    regiaoHotel: 'Où séjourner sur Trivago', mostrarHotel: (t) => `Afficher les hôtels : ${t}`,
+    regiao: 'Visites réservables et où séjourner',
+  },
+  ja: {
+    seloPasseio: '予約できるツアー · GetYourGuide', botaoPasseio: 'ツアーを見る',
+    regiaoPasseio: 'GetYourGuideで予約できるツアー', mostrarPasseio: (t) => `ツアーを表示：${t}`,
+    seloHotel: 'どこに泊まる · Trivago', botaoHotel: 'ホテルを見る',
+    regiaoHotel: 'Trivagoで泊まる場所', mostrarHotel: (t) => `ホテルを表示：${t}`,
+    regiao: '予約できるツアーと宿泊先',
+  },
+  zh: {
+    seloPasseio: '可预订行程 · GetYourGuide', botaoPasseio: '查看行程',
+    regiaoPasseio: 'GetYourGuide 可预订行程', mostrarPasseio: (t) => `显示行程：${t}`,
+    seloHotel: '住哪里 · Trivago', botaoHotel: '查看酒店',
+    regiaoHotel: '在 Trivago 找住宿', mostrarHotel: (t) => `显示酒店：${t}`,
+    regiao: '可预订行程与住宿',
+  },
 };
 const r = ROTULOS[lang];
+
+const grupos = [
+  { id: 'passeio', cards: passeios, selo: r.seloPasseio, botao: r.botaoPasseio, regiao: r.regiaoPasseio, mostrar: r.mostrarPasseio, intervalo: 5000, atraso: 0 },
+  { id: 'hotel', cards: hoteis, selo: r.seloHotel, botao: r.botaoHotel, regiao: r.regiaoHotel, mostrar: r.mostrarHotel, intervalo: 7000, atraso: 2500 },
+];
 ---
 <section
-  class="faixa-gyg relative mt-6 h-[76px] overflow-hidden rounded-2xl border border-amber-300 bg-amber-50 shadow-sm sm:h-20"
+  class="faixa-parceiros relative mt-6 h-[76px] overflow-hidden rounded-2xl border border-amber-300 bg-amber-50 shadow-sm sm:h-20"
   aria-label={r.regiao}
-  data-faixa-gyg
+  data-faixa-parceiros
 >
-  {passeios.map((card, i) => (
-    <a
-      href={card.url}
-      target="_blank"
-      rel="noopener sponsored"
-      data-afiliado
-      data-parceiro={card.parceiro}
-      data-item={card.titulo[lang]}
-      data-faixa-gyg-slide
-      aria-hidden={i === 0 ? undefined : 'true'}
-      tabindex={i === 0 ? undefined : -1}
-      class={`absolute inset-0 flex items-stretch transition-opacity duration-500 ${i === 0 ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+  {grupos.map((grupo, g) => (
+    <div
+      class={`faixa-painel transition-opacity duration-500 ${g === 0 ? 'faixa-ativo' : 'faixa-painel-hotel'}`}
+      data-faixa-grupo={grupo.id}
+      data-intervalo={grupo.intervalo}
+      data-atraso={grupo.atraso}
+      role="group"
+      aria-label={grupo.regiao}
     >
-      <img
-        src={card.imagem}
-        alt=""
-        width="112"
-        height="80"
-        loading="lazy"
-        decoding="async"
-        class={`h-full w-[88px] shrink-0 sm:w-28 ${card.imagemContida ? 'bg-white object-contain p-2' : 'object-cover'}`}
-      />
-      <span class="flex min-w-0 flex-1 flex-col justify-center px-3 pb-3 sm:px-4">
-        <span class="truncate text-[10px] font-extrabold uppercase tracking-wide text-amber-700">{r.selo}</span>
-        <strong class="truncate text-sm font-extrabold leading-snug text-blue-950 sm:text-base">{card.titulo[lang]}</strong>
-      </span>
-      <span class="flex shrink-0 items-center pr-3 sm:pr-4">
-        <span class="whitespace-nowrap rounded-full bg-amber-400 px-3 py-1.5 text-xs font-extrabold text-blue-950 sm:text-sm">{r.botao} ›</span>
-      </span>
-    </a>
+      {grupo.cards.map((card, i) => (
+        <a
+          href={card.url}
+          target="_blank"
+          rel="noopener sponsored"
+          data-afiliado
+          data-parceiro={card.parceiro}
+          data-item={card.titulo[lang]}
+          data-faixa-slide
+          aria-hidden={i === 0 ? undefined : 'true'}
+          tabindex={i === 0 ? undefined : -1}
+          class={`absolute inset-0 flex items-stretch transition-opacity duration-500 ${i === 0 ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        >
+          <img
+            src={card.imagem}
+            alt=""
+            width="112"
+            height="80"
+            loading="lazy"
+            decoding="async"
+            class={`h-full w-[88px] shrink-0 sm:w-24 ${card.imagemContida ? 'bg-white object-contain p-2' : 'object-cover'}`}
+          />
+          <span class="flex min-w-0 flex-1 flex-col justify-center px-3 pb-3 sm:px-3">
+            <span class="truncate text-[10px] font-extrabold uppercase tracking-wide text-amber-700">{grupo.selo}</span>
+            <strong class="truncate text-sm font-extrabold leading-snug text-blue-950 sm:text-[15px]">{card.titulo[lang]}</strong>
+          </span>
+          <span class="flex shrink-0 items-center pr-3 sm:pr-3">
+            <span class="whitespace-nowrap rounded-full bg-amber-400 px-3 py-1.5 text-xs font-extrabold text-blue-950">{grupo.botao} ›</span>
+          </span>
+        </a>
+      ))}
+      <div class="absolute bottom-0.5 left-1/2 z-10 flex -translate-x-1/2" role="group" aria-label={grupo.regiao}>
+        {grupo.cards.map((card, i) => (
+          <button
+            type="button"
+            data-faixa-ponto
+            aria-label={grupo.mostrar(card.titulo[lang])}
+            aria-current={i === 0 ? 'true' : undefined}
+            class="flex h-5 w-5 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-950"
+          >
+            <span class={`block h-1.5 w-1.5 rounded-full transition ${i === 0 ? 'bg-blue-950' : 'bg-blue-950/30'}`}></span>
+          </button>
+        ))}
+      </div>
+    </div>
   ))}
-  <div class="absolute bottom-0.5 left-1/2 flex -translate-x-1/2" role="group" aria-label={r.regiao}>
-    {passeios.map((card, i) => (
-      <button
-        type="button"
-        data-faixa-gyg-ponto
-        aria-label={r.mostrar(card.titulo[lang])}
-        aria-current={i === 0 ? 'true' : undefined}
-        class="flex h-5 w-5 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-950"
-      >
-        <span class={`block h-1.5 w-1.5 rounded-full transition ${i === 0 ? 'bg-blue-950' : 'bg-blue-950/30'}`}></span>
-      </button>
-    ))}
-  </div>
 </section>
 
-<script>
-  // Rotação da faixa GetYourGuide: troca a cada 5s, pausa com mouse,
-  // foco do teclado ou toque, e não gira para quem prefere menos
-  // movimento. Sem JavaScript, o primeiro passeio fica visível e
-  // clicável. Altura fixa no HTML: sem layout shift.
-  document.querySelectorAll('[data-faixa-gyg]').forEach((faixa) => {
-    const slides = Array.from(faixa.querySelectorAll('[data-faixa-gyg-slide]'));
-    const pontos = Array.from(faixa.querySelectorAll('[data-faixa-gyg-ponto]'));
-    if (slides.length < 2) return;
-    let atual = 0;
-    let timer = null;
-    const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+<style>
+  /* Desktop: dois painéis lado a lado. Celular: painéis sobrepostos
+     na mesma faixa, alternando passeio↔hotel via classe no script. */
+  .faixa-painel {
+    position: absolute;
+    inset: 0;
+  }
+  @media (min-width: 640px) {
+    .faixa-painel {
+      position: relative;
+      inset: auto;
+    }
+    .faixa-parceiros {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .faixa-painel-hotel {
+      border-left: 1px solid rgb(252 211 77);
+    }
+  }
+  @media (max-width: 639px) {
+    .faixa-painel {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .faixa-painel.faixa-ativo {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+</style>
 
-    const mostrar = (indice) => {
-      atual = (indice + slides.length) % slides.length;
-      slides.forEach((slide, i) => {
-        const ativo = i === atual;
-        slide.classList.toggle('opacity-100', ativo);
-        slide.classList.toggle('opacity-0', !ativo);
-        slide.classList.toggle('pointer-events-none', !ativo);
-        if (ativo) {
-          slide.removeAttribute('aria-hidden');
-          slide.removeAttribute('tabindex');
-        } else {
-          slide.setAttribute('aria-hidden', 'true');
-          slide.setAttribute('tabindex', '-1');
-        }
-      });
-      pontos.forEach((ponto, i) => {
-        const ativo = i === atual;
-        if (ativo) ponto.setAttribute('aria-current', 'true');
-        else ponto.removeAttribute('aria-current');
-        const bolinha = ponto.firstElementChild;
-        if (bolinha) {
-          bolinha.classList.toggle('bg-blue-950', ativo);
-          bolinha.classList.toggle('bg-blue-950/30', !ativo);
-        }
+<script>
+  // Rotações da faixa dividida: passeio a cada 5s, hotel a cada 7s
+  // com atraso inicial de 2,5s (dessincronizadas, nunca trocam os
+  // dois lados juntos). No celular os painéis se alternam a cada 6s
+  // na mesma faixa. Pausa com mouse, foco ou toque; não gira para
+  // quem prefere menos movimento (pontos continuam clicáveis; no
+  // celular sem movimento, o painel de passeio fica visível).
+  // Sem JavaScript: desktop mostra os dois lados, celular o passeio.
+  document.querySelectorAll('[data-faixa-parceiros]').forEach((faixa) => {
+    const paineis = Array.from(faixa.querySelectorAll('[data-faixa-grupo]'));
+    const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const celular = window.matchMedia('(max-width: 639px)');
+    let timers = [];
+    let painelAtual = 0;
+
+    const rotadores = paineis.map((painel) => {
+      const slides = Array.from(painel.querySelectorAll('[data-faixa-slide]'));
+      const pontos = Array.from(painel.querySelectorAll('[data-faixa-ponto]'));
+      let atual = 0;
+      const mostrar = (indice) => {
+        atual = (indice + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const ativo = i === atual;
+          slide.classList.toggle('opacity-100', ativo);
+          slide.classList.toggle('opacity-0', !ativo);
+          slide.classList.toggle('pointer-events-none', !ativo);
+          if (ativo) {
+            slide.removeAttribute('aria-hidden');
+            slide.removeAttribute('tabindex');
+          } else {
+            slide.setAttribute('aria-hidden', 'true');
+            slide.setAttribute('tabindex', '-1');
+          }
+        });
+        pontos.forEach((ponto, i) => {
+          const ativo = i === atual;
+          if (ativo) ponto.setAttribute('aria-current', 'true');
+          else ponto.removeAttribute('aria-current');
+          const bolinha = ponto.firstElementChild;
+          if (bolinha) {
+            bolinha.classList.toggle('bg-blue-950', ativo);
+            bolinha.classList.toggle('bg-blue-950/30', !ativo);
+          }
+        });
+      };
+      pontos.forEach((ponto, i) =>
+        ponto.addEventListener('click', () => {
+          mostrar(i);
+          reiniciar();
+        }),
+      );
+      return {
+        avancar: () => mostrar(atual + 1),
+        intervalo: Number(painel.dataset.intervalo) || 5000,
+        atraso: Number(painel.dataset.atraso) || 0,
+        total: slides.length,
+      };
+    });
+
+    const mostrarPainel = (indice) => {
+      painelAtual = (indice + paineis.length) % paineis.length;
+      paineis.forEach((painel, i) => {
+        const ativo = !celular.matches || i === painelAtual;
+        painel.classList.toggle('faixa-ativo', ativo);
+        if (ativo) painel.removeAttribute('aria-hidden');
+        else painel.setAttribute('aria-hidden', 'true');
+        painel.querySelectorAll('a, button').forEach((el) => {
+          if (!ativo) el.setAttribute('tabindex', '-1');
+          else if (el.hasAttribute('data-faixa-ponto') || el.classList.contains('opacity-100')) el.removeAttribute('tabindex');
+        });
       });
     };
+
     const parar = () => {
-      if (timer !== null) window.clearInterval(timer);
-      timer = null;
+      timers.forEach((t) => window.clearTimeout(t));
+      timers = [];
+    };
+    const agendar = (fn, ms) => {
+      const id = window.setTimeout(() => {
+        fn();
+        agendar(fn, ms);
+      }, ms);
+      timers.push(id);
     };
     const girar = () => {
       parar();
+      mostrarPainel(painelAtual);
       if (menosMovimento.matches || document.hidden) return;
-      timer = window.setInterval(() => mostrar(atual + 1), 5000);
+      rotadores.forEach((rot) => {
+        if (rot.total < 2) return;
+        const inicio = window.setTimeout(() => agendar(rot.avancar, rot.intervalo), rot.atraso + rot.intervalo);
+        timers.push(inicio);
+      });
+      if (celular.matches && paineis.length > 1) {
+        agendar(() => mostrarPainel(painelAtual + 1), 6000);
+      }
     };
-    pontos.forEach((ponto, i) =>
-      ponto.addEventListener('click', () => {
-        mostrar(i);
-        girar();
-      }),
-    );
+    const reiniciar = () => girar();
+
     faixa.addEventListener('mouseenter', parar);
     faixa.addEventListener('mouseleave', girar);
     faixa.addEventListener('focusin', parar);
@@ -143,6 +289,7 @@ const r = ROTULOS[lang];
     faixa.addEventListener('touchend', girar, { passive: true });
     document.addEventListener('visibilitychange', girar);
     menosMovimento.addEventListener?.('change', girar);
+    celular.addEventListener?.('change', girar);
     girar();
   });
 </script>
