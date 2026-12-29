@@ -1,0 +1,16 @@
+---
+import HubView from '../../components/HubView.astro';
+---
+
+<HubView
+  titulo="Rio accessible : visites en fauteuil roulant et plus"
+  descricao="Rio de Janeiro accessible : visites en fauteuil roulant, toilettes accessibles, bandes podotactiles, langue des signes et tarifs réduits vérifiés."
+  filtro="acessivel"
+  lang="fr"
+  alternatePaths={{ pt: '/rio-acessivel/', en: '/en/accessible-rio/', es: '/es/rio-accesible/', fr: '/fr/rio-accessible/', ja: '/ja/rio-accessible-guide/', zh: '/zh/liyue-wuzhangai/' }}
+  linkExtra={{ href: '/fr/calendario-de-eventos/', rotulo: "📅 Calendrier des événements" }}
+  intro={[
+    "Des lieux à Rio dont l'accessibilité est confirmée par la source officielle, réunis en une seule liste.",
+    "Chaque guide de cette liste n'est marqué qu'avec des informations d'accessibilité confirmées par la source officielle : accès en fauteuil roulant, toilettes accessibles, bandes podotactiles, langue des signes ou tarif réduit et gratuité pour les personnes handicapées. Ouvrez chaque guide pour voir les équipements de chaque lieu, avec prix, horaires et comment y aller — et confirmez avant de partir, car travaux et maintenance peuvent modifier l'accès. Les nouveaux guides avec ce marquage rejoignent la liste automatiquement.",
+  ]}
+/>
