@@ -49,3 +49,18 @@
 /forte-copacabana /forte-de-copacabana/ 301
 /carnaval-2027 /carnaval-2027-rio-de-janeiro/ 301
 /primeira-vez-no-rio /primeira-vez-no-rio-aeroporto-chegada/ 301
+
+# 404 exatos do Search Console (relatório atualizado em 24/12/2026, lido em 29/12/2026)
+# Prefixo de idioma duplicado -> guia no último idioma da URL (slug igual nos idiomas nestes guias antigos)
+/fr/zh/parque-das-ruinas /zh/parque-das-ruinas/ 301
+/en/zh/mureta-da-urca /zh/mureta-da-urca/ 301
+/es/ja/mureta-da-urca /ja/mureta-da-urca/ 301
+/en/zh/parque-das-ruinas /zh/parque-das-ruinas/ 301
+/es/zh/parque-das-ruinas /zh/parque-das-ruinas/ 301
+/fr/ja/mac-niteroi /ja/mac-niteroi/ 301
+/en/ja/mac-niteroi /ja/mac-niteroi/ 301
+/en/ja/mureta-da-urca /ja/mureta-da-urca/ 301
+/fr/zh/mureta-da-urca /zh/mureta-da-urca/ 301
+/channel/ / 301
+# Sem redirect de propósito: /api/fale-conosco é endpoint do formulário e
+# /cdn-cgi/l/email-protection é rota interna da Cloudflare; redirecionar seria enganoso.
