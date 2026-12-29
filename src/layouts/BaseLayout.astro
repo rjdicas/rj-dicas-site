@@ -127,9 +127,9 @@ const rotulosWhatsapp: Record<Lang, string> = {
 };
 const rotuloWhatsapp = rotulosWhatsapp[lang];
 const prefixoLang = lang === 'pt' ? '' : `/${lang}`;
-// Roteiros existem em PT/EN/ES: o link do menu só aparece
+// Roteiros nos 6 idiomas: link do menu em todos.
 // nesses idiomas, para não mandar ninguém a um 404.
-const hrefRoteiros = lang === 'pt' ? '/roteiros/' : lang === 'en' ? '/en/itineraries/' : lang === 'es' ? '/es/itinerarios/' : null;
+const hrefRoteiros = lang === 'pt' ? '/roteiros/' : lang === 'en' ? '/en/itineraries/' : lang === 'es' ? '/es/itinerarios/' : lang === 'fr' ? '/fr/itineraires/' : lang === 'ja' ? '/ja/itineraries/' : '/zh/itineraries/';
 
 const rotulosCookies: Record<Lang, { texto: string; saibaMais: string; recusar: string; aceitar: string }> = {
   pt: { texto: 'Usamos cookies do Google Analytics para saber quais guias são mais lidos e melhorar o site. São dados agregados, que não identificam você.', saibaMais: 'Saiba mais', recusar: 'Recusar', aceitar: 'Aceitar' },
@@ -487,8 +487,6 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
           <a href={`${prefixoLang}/politica-de-privacidade/`} class="transition hover:text-amber-500 hover:underline">{r.privacidade}</a>
           <a href={`${prefixoLang}/termos-de-uso/`} class="transition hover:text-amber-500 hover:underline">{r.termos}</a>
           <a href={`${prefixoLang}/natal-no-rio/`} class="transition hover:text-amber-500 hover:underline">{r.natal}</a>
-          <a href={`${prefixoLang}/passeios-gratis-no-rio/`} class="transition hover:text-amber-500 hover:underline">{menu.gratis}</a>
-          <a href={`${prefixoLang}/rio-com-criancas/`} class="transition hover:text-amber-500 hover:underline">{menu.criancas}</a>
         </nav>
 
         <p class="mt-6 text-xs font-medium text-slate-600">© {new Date().getFullYear()} Dicas Rio — {r.direitos}</p>

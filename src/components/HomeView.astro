@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { Image } from 'astro:assets';
 import { UI, DEFAULT_LANG, getLocalizedPath, type Lang } from '../i18n/ui';
 import blocosHome from '../data/home-blocos.json';
+import slugsPorIdioma from '../data/slugs-por-idioma.json';
 import dadosEventos from '../data/eventos.json';
 import BotaoCurtir from './BotaoCurtir.astro';
 import faixaDeslizante from '../data/faixa-deslizante.json';
@@ -29,59 +30,70 @@ const dicasDoIdioma = todasAsDicas
   );
 
 // Rótulos da seção de destaques por idioma.
-const rotulosDestaque: Record<Lang, { emAlta: string; classicos: string; bateVolta: string; verTodos: (n: number) => string; buscar: string; hoje: string; gratis: string; chuva: string; criancas: string }> = {
-  pt: { emAlta: 'Em alta agora', classicos: 'Clássicos do Rio', bateVolta: 'Bate e volta saindo do Rio', verTodos: (n) => `Ver todos os ${n} guias`, buscar: 'Buscar', hoje: 'Hoje', gratis: 'Grátis', chuva: 'Dia de chuva', criancas: 'Com crianças' },
-  en: { emAlta: 'Trending now', classicos: 'Rio classics', bateVolta: 'Day trips from Rio', verTodos: (n) => `See all ${n} guides`, buscar: 'Search', hoje: 'Today', gratis: 'Free', chuva: 'Rainy day', criancas: 'With kids' },
-  es: { emAlta: 'En tendencia', classicos: 'Clásicos de Río', bateVolta: 'Excursiones de un día desde Río', verTodos: (n) => `Ver las ${n} guías`, buscar: 'Buscar', hoje: 'Hoy', gratis: 'Gratis', chuva: 'Día de lluvia', criancas: 'Con niños' },
-  fr: { emAlta: 'En ce moment', classicos: 'Les classiques de Rio', bateVolta: 'Excursions à la journée depuis Rio', verTodos: (n) => `Voir les ${n} guides`, buscar: 'Rechercher', hoje: "Aujourd'hui", gratis: 'Gratuit', chuva: 'Jour de pluie', criancas: 'En famille' },
-  ja: { emAlta: '今が旬', classicos: 'リオの定番', bateVolta: 'リオ発の日帰り旅行', verTodos: (n) => `全${n}ガイドを見る`, buscar: '検索', hoje: '今日', gratis: '無料', chuva: '雨の日', criancas: '子連れ' },
-  zh: { emAlta: '当下热门', classicos: '里约经典', bateVolta: '里约出发一日游', verTodos: (n) => `查看全部 ${n} 篇指南`, buscar: '搜索', hoje: '今天', gratis: '免费', chuva: '雨天', criancas: '亲子' },
+const rotulosDestaque: Record<Lang, { emAlta: string; classicos: string; verTodos: (n: number) => string; buscar: string; hoje: string; gratis: string; chuva: string; criancas: string }> = {
+  pt: { emAlta: 'Em alta agora', classicos: 'Clássicos do Rio', verTodos: (n) => `Ver todos os ${n} guias`, buscar: 'Buscar', hoje: 'Hoje', gratis: 'Grátis', chuva: 'Dia de chuva', criancas: 'Com crianças' },
+  en: { emAlta: 'Trending now', classicos: 'Rio classics', verTodos: (n) => `See all ${n} guides`, buscar: 'Search', hoje: 'Today', gratis: 'Free', chuva: 'Rainy day', criancas: 'With kids' },
+  es: { emAlta: 'En tendencia', classicos: 'Clásicos de Río', verTodos: (n) => `Ver las ${n} guías`, buscar: 'Buscar', hoje: 'Hoy', gratis: 'Gratis', chuva: 'Día de lluvia', criancas: 'Con niños' },
+  fr: { emAlta: 'En ce moment', classicos: 'Les classiques de Rio', verTodos: (n) => `Voir les ${n} guides`, buscar: 'Rechercher', hoje: "Aujourd'hui", gratis: 'Gratuit', chuva: 'Jour de pluie', criancas: 'En famille' },
+  ja: { emAlta: '今が旬', classicos: 'リオの定番', verTodos: (n) => `全${n}ガイドを見る`, buscar: '検索', hoje: '今日', gratis: '無料', chuva: '雨の日', criancas: '子連れ' },
+  zh: { emAlta: '当下热门', classicos: '里约经典', verTodos: (n) => `查看全部 ${n} 篇指南`, buscar: '搜索', hoje: '今天', gratis: '免费', chuva: '雨天', criancas: '亲子' },
 };
 
 const rd = rotulosDestaque[lang];
 
-// Blocos curados da home (Em alta agora, Clássicos e Bate e
-// volta): slugs e linhas úteis editáveis em
+// Blocos curados da home (Em alta agora e Clássicos): slugs e linhas úteis editáveis em
 // src/data/home-blocos.json. Título e capa vêm do guia no idioma.
 const slugDoGuia = (id: string) =>
   id.replace(/^[a-z]{2}\//, '').replace(/\.mdx$/, '');
+const slugNoIdioma = (slug: string) =>
+  (slugsPorIdioma as Record<string, Record<string, string>>)[slug]?.[lang] ?? slug;
 const guiaPorSlug = (slug: string) =>
-  dicasDoIdioma.find((dica) => slugDoGuia(dica.id) === slug);
+  dicasDoIdioma.find((dica) => slugDoGuia(dica.id) === slugNoIdioma(slug));
 interface BlocoHome { slug: string; href?: string; titulos?: Record<string, string>; linhas: Record<string, string> }
 const montarBlocos = (lista: BlocoHome[]) =>
   lista
     .map((item) => ({ item, guia: guiaPorSlug(item.slug) }))
     .filter((bloco) => bloco.guia)
     .map(({ item, guia }) => ({
-      slug: item.slug,
+      slug: slugNoIdioma(item.slug),
       guia: guia!,
-      href: getLocalizedPath(item.href ?? `/${item.slug}`, lang),
+      href: getLocalizedPath(item.href ?? `/${slugNoIdioma(item.slug)}`, lang),
       titulo: item.titulos?.[lang] ?? item.titulos?.pt ?? guia!.data.title,
       linha: item.linhas[lang] ?? item.linhas.pt,
     }));
 const emAlta = montarBlocos(blocosHome.emAlta as BlocoHome[]);
 const classicos = montarBlocos(blocosHome.classicos as BlocoHome[]);
-const bateVolta = (blocosHome.bateVolta as { slug: string; nomes: Record<string, string> }[])
-  .filter((item) => guiaPorSlug(item.slug))
-  .map((item) => ({
-    nome: item.nomes[lang] ?? item.nomes.pt,
-    href: getLocalizedPath(`/${item.slug}`, lang),
-  }));
 const hrefTodosGuias = getLocalizedPath('/todos-os-guias', lang);
+
+// Links simples para os hubs no rodapé da home, no lugar do
+// antigo bloco de pílulas. Mesmos rótulos/slugs da navegação
+// dos hubs (HubView), para não divergir por idioma.
+const HUBS_RODAPE: Record<Lang, { rotuloLista: string; hubs: [string, string][] }> = {
+  pt: { rotuloLista: 'Outras listas de guias', hubs: [['O que fazer no Rio', 'o-que-fazer-no-rio'], ['Passeios grátis', 'passeios-gratis-no-rio'], ['Rio com crianças', 'rio-com-criancas'], ['Réveillon no Rio', 'reveillon-no-rio'], ['Carnaval no Rio', 'carnaval-no-rio'], ['Praias do Rio', 'praias-do-rio']] },
+  en: { rotuloLista: 'More guide lists', hubs: [['What to do in Rio', 'o-que-fazer-no-rio'], ['Free things to do', 'passeios-gratis-no-rio'], ['Rio with kids', 'rio-com-criancas'], ["New Year's Eve in Rio", 'new-years-eve-rio'], ['Rio Carnival', 'rio-carnival'], ['Rio Beaches', 'rio-beaches']] },
+  es: { rotuloLista: 'Otras listas de guías', hubs: [['Qué hacer en Río', 'o-que-fazer-no-rio'], ['Paseos gratis', 'passeios-gratis-no-rio'], ['Río con niños', 'rio-com-criancas'], ['Año Nuevo en Río', 'ano-nuevo-en-rio'], ['Carnaval en Río', 'carnaval-en-rio'], ['Playas de Río', 'playas-de-rio']] },
+  fr: { rotuloLista: 'Autres listes de guides', hubs: [['Que faire à Rio', 'o-que-fazer-no-rio'], ['Sorties gratuites', 'passeios-gratis-no-rio'], ['Rio avec enfants', 'rio-com-criancas'], ['Nouvel An à Rio', 'nouvel-an-a-rio'], ['Carnaval à Rio', 'carnaval-a-rio'], ['Plages de Rio', 'plages-de-rio']] },
+  ja: { rotuloLista: '他のガイド一覧', hubs: [['リオで何をする？', 'o-que-fazer-no-rio'], ['無料スポット', 'passeios-gratis-no-rio'], ['子ども連れのリオ', 'rio-com-criancas'], ['リオの年越し', 'rio-new-year'], ['リオのカーニバル', 'rio-carnival-guide'], ['リオのビーチ', 'rio-beaches-guide']] },
+  zh: { rotuloLista: '其他指南列表', hubs: [['里约玩什么', 'o-que-fazer-no-rio'], ['免费景点', 'passeios-gratis-no-rio'], ['亲子里约', 'rio-com-criancas'], ['里约跨年', 'liyue-xinnian'], ['里约狂欢节', 'liyue-kuanghuanjie'], ['里约海滩', 'liyue-haitan']] },
+};
+const hubsRodape = HUBS_RODAPE[lang];
+const prefixoHubs = lang === 'pt' ? '' : `/${lang}`;
 
 // Bloco de roteiros da home ("Quantos dias você tem no Rio?"):
 // cards da fonte única compartilhada com o hub
 // (src/data/roteiros-cards.ts), sem lista de dias no card.
-// Roteiros só existem em PT/EN/ES; em FR/JA/ZH o bloco não
-// aparece (mesma regra do link Roteiros no menu), para não
+// Roteiros nos 6 idiomas; bloco aparece em todos.
 // mandar o visitante para uma página em outro idioma.
 const rotulosRoteiros = {
   pt: { titulo: 'Quantos dias você tem no Rio?', sub: 'Roteiros prontos com mapa, horários e noite para fechar cada dia — escolha pelo tempo que você tem.', verTodos: 'Ver todos os roteiros', pill: 'Roteiros', hrefHub: '/roteiros/' },
   en: { titulo: 'How many days do you have in Rio?', sub: 'Ready-made itineraries with maps, times and a night out to close each day — pick by how much time you have.', verTodos: 'See all itineraries', pill: 'Itineraries', hrefHub: '/en/itineraries/' },
   es: { titulo: '¿Cuántos días tienes en Río?', sub: 'Itinerarios listos con mapa, horarios y noche para cerrar cada día: elige según el tiempo que tengas.', verTodos: 'Ver todos los itinerarios', pill: 'Itinerarios', hrefHub: '/es/itinerarios/' },
+  fr: { titulo: 'Combien de jours avez-vous à Rio ?', sub: 'Itinéraires prêts avec carte, horaires et soirée pour terminer chaque journée — choisissez selon votre temps.', verTodos: 'Voir tous les itinéraires', pill: 'Itinéraires', hrefHub: '/fr/itineraires/' },
+  ja: { titulo: 'リオには何日滞在しますか？', sub: '地図、時間、夜の締めまで入ったモデルコース。滞在日数に合わせて選んでください。', verTodos: 'すべてのコースを見る', pill: 'モデルコース', hrefHub: '/ja/itineraries/' },
+  zh: { titulo: '你在里约待几天？', sub: '现成行程含地图、时间和每晚收尾，按你的时间选择。', verTodos: '查看全部行程', pill: '行程路线', hrefHub: '/zh/itineraries/' },
 } as const;
-const rr = lang === 'pt' || lang === 'en' || lang === 'es' ? rotulosRoteiros[lang] : null;
-const roteirosHome = rr ? cardsRoteiros(lang as 'pt' | 'en' | 'es') : [];
+const rr = rotulosRoteiros[lang as keyof typeof rotulosRoteiros] ?? null;
+const roteirosHome = rr ? cardsRoteiros(lang as 'pt' | 'en' | 'es' | 'fr' | 'ja' | 'zh') : [];
 const atalhosRapidos = [
   { rotulo: rd.hoje, href: '#hoje-no-rio', destaque: true },
   ...(rr ? [{ rotulo: rr.pill, href: '#roteiros-home', destaque: false }] : []),
@@ -451,7 +463,7 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
     <span aria-hidden="true">⭐</span> {rd.classicos}
   </h2>
 
-  <section class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+  <section class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
     {classicos.map(({ slug, guia, href, linha }) => (
       <div class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
       <a href={href} class="block h-full">
@@ -483,23 +495,23 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
     </a>
   </div>
 
-  {bateVolta.length > 0 && (
-    <section class="mt-8">
-      <h2 class="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-tight text-blue-950 sm:text-xl">
-        <span aria-hidden="true">🚌</span> {rd.bateVolta}
-      </h2>
-      <div class="flex flex-wrap gap-2">
-        {bateVolta.map((destino) => (
+  <nav
+    class="mt-10 border-t border-slate-200 pt-5 text-center"
+    aria-label={hubsRodape.rotuloLista}
+  >
+    <ul class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+      {hubsRodape.hubs.map(([rotulo, slug]) => (
+        <li>
           <a
-            href={destino.href}
-            class="rounded-full border-2 border-amber-400 bg-amber-50 px-4 py-1.5 text-sm font-extrabold text-blue-950 shadow-sm transition hover:bg-amber-400"
+            href={`${prefixoHubs}/${slug}/`}
+            class="text-sm font-bold text-blue-950 underline decoration-amber-400 decoration-2 underline-offset-4 transition hover:text-blue-700"
           >
-            {destino.nome}
+            {rotulo}
           </a>
-        ))}
-      </div>
-    </section>
-  )}
+        </li>
+      ))}
+    </ul>
+  </nav>
 
   <style>
     /* Faixa deslizante: o trilho tem 4 cópias idênticas do texto e

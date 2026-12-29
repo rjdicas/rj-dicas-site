@@ -266,6 +266,10 @@ import '../styles/global.css';
             <label class="flex items-center gap-1.5"><input id="c-chuva" type="checkbox" /> Dia de Chuva</label>
             <label class="flex items-center gap-1.5"><input id="c-criancas" type="checkbox" /> Com Crianças</label>
             <label class="flex items-center gap-1.5"><input id="c-pordosol" type="checkbox" /> Pôr do Sol</label>
+            <label class="flex items-center gap-1.5"><input type="checkbox" data-estilo="praia" /> Praia</label>
+            <label class="flex items-center gap-1.5"><input type="checkbox" data-estilo="noite" /> Noite</label>
+            <label class="flex items-center gap-1.5"><input type="checkbox" data-estilo="cultura" /> Cultura</label>
+            <label class="flex items-center gap-1.5"><input type="checkbox" data-estilo="natureza" /> Natureza</label>
           </div>
 
           <!-- Acessibilidade do lugar (só marcar o que estiver confirmado) -->
@@ -1287,6 +1291,10 @@ import '../styles/global.css';
             const valor = (caixa as HTMLInputElement).dataset.acessibilidade || '';
             (caixa as HTMLInputElement).checked = bloco.includes('- "' + valor + '"');
           });
+          document.querySelectorAll('[data-estilo]').forEach((caixa) => {
+            const valor = (caixa as HTMLInputElement).dataset.estilo || '';
+            (caixa as HTMLInputElement).checked = bloco.includes('- "' + valor + '"');
+          });
           setCheck('c-pordosol', lerCampo(bloco, 'porDoSol') === 'true');
           setCheck('c-destaque', lerCampo(bloco, 'destaque') === 'true');
 
@@ -1842,6 +1850,11 @@ import '../styles/global.css';
             const valor = (caixa as HTMLInputElement).dataset.acessibilidade || '';
             (caixa as HTMLInputElement).checked =
               Array.isArray(dados.acessibilidade) && dados.acessibilidade.includes(valor);
+          });
+          document.querySelectorAll('[data-estilo]').forEach((caixa) => {
+            const valor = (caixa as HTMLInputElement).dataset.estilo || '';
+            (caixa as HTMLInputElement).checked =
+              Array.isArray(dados.estilos) && dados.estilos.includes(valor);
           });
           setCheck('c-pordosol', Boolean(dados.porDoSol));
           setCheck('c-destaque', Boolean(dados.destaque));
@@ -2464,6 +2477,9 @@ import '../styles/global.css';
             acessibilidade: Array.from(
               document.querySelectorAll('[data-acessibilidade]:checked')
             ).map((caixa) => (caixa as HTMLInputElement).dataset.acessibilidade),
+            estilos: Array.from(
+              document.querySelectorAll('[data-estilo]:checked')
+            ).map((caixa) => (caixa as HTMLInputElement).dataset.estilo),
             porDoSol: getCheck('c-pordosol'),
             destaque: getCheck('c-destaque'),
             endereco: getVal('f-endereco').trim(),

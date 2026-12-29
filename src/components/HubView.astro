@@ -39,11 +39,20 @@ const guias = slugs
         if (filtro === 'criancas') return dica.data.comCriancas;
         return true;
       })
-      .sort(
-        (a, b) =>
-          (b.data.updatedDate ?? b.data.pubDate).valueOf() -
-          (a.data.updatedDate ?? a.data.pubDate).valueOf(),
-      );
+      .sort((a, b) => {
+        // Hub grátis curado: clássicos mais buscados primeiro; os demais
+        // seguem automáticos por atualização, sem duplicar nem congelar a lista.
+        if (filtro === 'gratuito') {
+          const prioridade = ['selaron','arpoador','mureta','copacabana','ipanema','parque-lage','lagoa','real-gabinete','ccbb','floresta','tijuca','quinta','ruinas','praia-vermelha','red-beach','claudio-coutinho','biblioteca-nacional','national-library','belas-artes','fine-arts','lapa','barra','quebra-mar'];
+          const pos = (dica: any) => {
+            const i = prioridade.findIndex((termo) => termo === 'copacabana' ? /\/copacabana(\.mdx)?$/.test(dica.id) : termo === 'lagoa' ? dica.id.includes('lagoa-rodrigo') || dica.id.includes('rodrigo-freitas-lagoon') : dica.id.includes(termo));
+            return i === -1 ? prioridade.length : i;
+          };
+          const diferenca = pos(a) - pos(b);
+          if (diferenca !== 0) return diferenca;
+        }
+        return (b.data.updatedDate ?? b.data.pubDate).valueOf() - (a.data.updatedDate ?? a.data.pubDate).valueOf();
+      });
 
 const slugDoGuia = (id: string) =>
   id.replace(new RegExp(`^${lang}/`), '').replace(/\.mdx?$/, '');
@@ -101,10 +110,22 @@ const ROTULOS_HUBS: Record<string, string[]> = {
   ]
 };
 const rotulos = ROTULOS_HUBS[lang] ?? ROTULOS_HUBS.pt;
+const SLUGS_HUBS_SAZONAIS: Record<string, [string, string, string, string, string, string]> = {
+  pt: ['reveillon-no-rio', 'Réveillon no Rio', 'carnaval-no-rio', 'Carnaval no Rio', 'praias-do-rio', 'Praias do Rio'],
+  en: ['new-years-eve-rio', "New Year's Eve in Rio", 'rio-carnival', 'Rio Carnival', 'rio-beaches', 'Rio Beaches'],
+  es: ['ano-nuevo-en-rio', 'Año Nuevo en Río', 'carnaval-en-rio', 'Carnaval en Río', 'playas-de-rio', 'Playas de Río'],
+  fr: ['nouvel-an-a-rio', 'Nouvel An à Rio', 'carnaval-a-rio', 'Carnaval à Rio', 'plages-de-rio', 'Plages de Rio'],
+  ja: ['rio-new-year', 'リオの年越し', 'rio-carnival-guide', 'リオのカーニバル', 'rio-beaches-guide', 'リオのビーチ'],
+  zh: ['liyue-xinnian', '里约跨年', 'liyue-kuanghuanjie', '里约狂欢节', 'liyue-haitan', '里约海滩'],
+};
+const sazonal = SLUGS_HUBS_SAZONAIS[lang] ?? SLUGS_HUBS_SAZONAIS.pt;
 const outrosHubs = [
   { href: `${prefixo}/o-que-fazer-no-rio/`, rotulo: rotulos[0] },
   { href: `${prefixo}/passeios-gratis-no-rio/`, rotulo: rotulos[1] },
   { href: `${prefixo}/rio-com-criancas/`, rotulo: rotulos[2] },
+  { href: `${prefixo}/${sazonal[0]}/`, rotulo: sazonal[1] },
+  { href: `${prefixo}/${sazonal[2]}/`, rotulo: sazonal[3] },
+  { href: `${prefixo}/${sazonal[4]}/`, rotulo: sazonal[5] },
 ];
 ---
 
@@ -136,7 +157,7 @@ const outrosHubs = [
     )}
   </nav>
 
-  <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+  <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
     {guias.map((dica) => (
       <CardDica
         slug={slugDoGuia(dica.id)}
@@ -150,6 +171,7 @@ const outrosHubs = [
         diaDeChuva={dica.data.diaDeChuva}
         comCriancas={dica.data.comCriancas}
         porDoSol={dica.data.porDoSol}
+        estilos={dica.data.estilos}
         cover={dica.data.cover}
         coverAlt={dica.data.coverAlt}
       />

@@ -56,6 +56,11 @@ const dicas = defineCollection({
       diaDeChuva: z.boolean().default(false),
       comCriancas: z.boolean().default(false),
       porDoSol: z.boolean().default(false),
+      // Categorias de estilo do filtro (opcional, múltipla):
+      // marcadas no /publicar e iguais nos 6 idiomas.
+      estilos: z
+        .array(z.enum(['praia', 'noite', 'cultura', 'natureza']))
+        .default([]),
       // Acessibilidade do lugar (opcional, múltipla): marcada no
       // /publicar só com informação confirmada na fonte oficial.
       acessibilidade: z

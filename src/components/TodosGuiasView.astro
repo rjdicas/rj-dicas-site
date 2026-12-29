@@ -116,6 +116,10 @@ const filtrosPrograma = [
   { id: 'chuva', label: t.filters.chuva },
   { id: 'criancas', label: t.filters.criancas },
   { id: 'pordosol', label: t.filters.pordosol },
+  { id: 'praia', label: t.filters.praia },
+  { id: 'noite', label: t.filters.noite },
+  { id: 'cultura', label: t.filters.cultura },
+  { id: 'natureza', label: t.filters.natureza },
 ];
 const rotulosAcessibilidadeFiltro: Record<string, { grupo: string; itens: Record<string, string> }> = {
   pt: { grupo: 'Acessibilidade', itens: { cadeirantes: 'Acesso para cadeirantes', banheiro: 'Banheiro acessível', 'piso-tatil': 'Piso tátil / pessoa cega', libras: 'Libras / pessoa surda', 'meia-pcd': 'Meia/gratuidade PCD' } },
@@ -207,7 +211,7 @@ const listaSchema = {
     ))}
   </div>
 
-  <section id="lista-dicas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+  <section id="lista-dicas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
     {dicasDoIdioma.map((dica) => {
       const slugLimpo = dica.id.replace(`${lang}/`, '').replace(/\.mdx?$/, '');
       return (
@@ -221,6 +225,7 @@ const listaSchema = {
           data-chuva={String(dica.data.diaDeChuva)}
           data-criancas={String(dica.data.comCriancas)}
           data-pordosol={String(dica.data.porDoSol)}
+          data-estilos={(dica.data.estilos ?? []).join(',')}
           data-acessibilidade={(dica.data.acessibilidade ?? []).join(',')}
         >
         <CardDica
@@ -235,6 +240,7 @@ const listaSchema = {
           diaDeChuva={dica.data.diaDeChuva}
           comCriancas={dica.data.comCriancas}
           porDoSol={dica.data.porDoSol}
+          estilos={dica.data.estilos}
           cover={dica.data.cover}
           coverAlt={dica.data.coverAlt}
         />
@@ -317,12 +323,17 @@ const listaSchema = {
       const texto = card.dataset.texto || '';
       const regiao = (card.dataset.regiao || '').split(',').filter(Boolean);
       const acessibilidade = (card.dataset.acessibilidade || '').split(',').filter(Boolean);
+      const estilos = (card.dataset.estilos || '').split(',').filter(Boolean);
       const selos: Record<string, boolean> = {
         gratis: card.dataset.gratuito === 'true',
         metro: card.dataset.metro === 'true',
         chuva: card.dataset.chuva === 'true',
         criancas: card.dataset.criancas === 'true',
         pordosol: card.dataset.pordosol === 'true',
+        praia: estilos.includes('praia'),
+        noite: estilos.includes('noite'),
+        cultura: estilos.includes('cultura'),
+        natureza: estilos.includes('natureza'),
       };
       const bate =
         (!termo || texto.includes(termo)) &&
