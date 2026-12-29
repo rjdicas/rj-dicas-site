@@ -5,8 +5,17 @@
 // GetYourGuide: partner_id GNC9WBP. Trivago: via Awin (awin/tidd.ly
 // já usados no site). Mercado Livre: somente em português, como no
 // resto do site (nunca renderizar card mercadolivre fora do PT).
-// Imagem: foto local /afiliados/*.webp quando já existe; sem foto
-// local, logo do parceiro (padrão dos cards dos guias).
+// Imagem: sempre foto do lugar/produto (regra do Leko, 29/12/2026):
+// foto local /afiliados/*.webp ou capa do guia correspondente em
+// src/assets/dicas, creditada no guia de origem. Nunca logo do parceiro.
+import fotoLagoa from '../assets/dicas/lagoa-rodrigo-de-freitas.webp';
+import fotoCopacabana from '../assets/dicas/copacabana.webp';
+import fotoMureta from '../assets/dicas/mureta-da-urca.webp';
+import fotoSantaTeresa from '../assets/dicas/santa-teresa.webp';
+import fotoAquaRio from '../assets/dicas/aquario-rio.webp';
+import fotoMaracana from '../assets/dicas/maracana.webp';
+import fotoJardimBotanico from '../assets/dicas/jardim-botanico-rio-de-janeiro.webp';
+import fotoIpanema from '../assets/dicas/ipanema.webp';
 export type LangParceiro = 'pt' | 'en' | 'es' | 'fr' | 'ja' | 'zh';
 export interface CardParceiro {
   parceiro: string;
@@ -68,8 +77,8 @@ export const CATALOGO: Record<string, CardParceiro> = {
     "parceiro": "getyourguide",
     "selo": "GetYourGuide",
     "url": "https://www.getyourguide.com/rio-de-janeiro-l9/rio-de-janeiro-passeio-de-bicicleta-por-copacabana-ipanema-e-lagoa-t1402502/?partner_id=GNC9WBP&utm_medium=online_publisher",
-    "imagem": "/afiliados/logo-getyourguide.svg",
-    "imagemContida": true,
+    "imagem": fotoLagoa.src,
+    "imagemContida": false,
     "titulo": {
       "pt": "Passeio de bicicleta por Copacabana, Ipanema e Lagoa (3h)",
       "en": "Bike tour through Copacabana, Ipanema and Lagoa (3h)",
@@ -91,8 +100,8 @@ export const CATALOGO: Record<string, CardParceiro> = {
     "parceiro": "getyourguide",
     "selo": "GetYourGuide",
     "url": "https://www.getyourguide.com/rio-de-janeiro-l9/rio-de-janeiro-roxy-dinner-show-dinner-show-t865772/?partner_id=GNC9WBP&utm_medium=online_publisher",
-    "imagem": "/afiliados/logo-getyourguide.svg",
-    "imagemContida": true,
+    "imagem": fotoCopacabana.src,
+    "imagemContida": false,
     "titulo": {
       "pt": "Roxy Dinner Show em Copacabana: jantar e show brasileiro",
       "en": "Roxy Dinner Show in Copacabana: dinner and Brazilian show",
@@ -114,8 +123,8 @@ export const CATALOGO: Record<string, CardParceiro> = {
     "parceiro": "getyourguide",
     "selo": "GetYourGuide",
     "url": "https://www.getyourguide.com/rio-de-janeiro-l9/rio-de-janeiro-passeio-de-catamara-pela-baia-de-guanabara-t1143436/?partner_id=GNC9WBP&utm_medium=online_publisher",
-    "imagem": "/afiliados/logo-getyourguide.svg",
-    "imagemContida": true,
+    "imagem": fotoMureta.src,
+    "imagemContida": false,
     "titulo": {
       "pt": "Passeio de catamarã pela Baía de Guanabara",
       "en": "Catamaran cruise on Guanabara Bay",
@@ -137,8 +146,8 @@ export const CATALOGO: Record<string, CardParceiro> = {
     "parceiro": "getyourguide",
     "selo": "GetYourGuide",
     "url": "https://www.getyourguide.com/rio-de-janeiro-l9/santa-teresa-lapa-with-tram-ride-and-selaron-steps-t180335/?partner_id=GNC9WBP&utm_medium=online_publisher",
-    "imagem": "/afiliados/logo-getyourguide.svg",
-    "imagemContida": true,
+    "imagem": fotoSantaTeresa.src,
+    "imagemContida": false,
     "titulo": {
       "pt": "Bonde de Santa Teresa, Selarón e Lapa",
       "en": "Santa Teresa tram, Selarón Steps and Lapa",
@@ -160,8 +169,8 @@ export const CATALOGO: Record<string, CardParceiro> = {
     "parceiro": "getyourguide",
     "selo": "GetYourGuide",
     "url": "https://www.getyourguide.com/rio-de-janeiro-l9/rio-de-janeiro-aquarium-aquario-entrance-ticket-t169837/?partner_id=GNC9WBP&utm_medium=online_publisher",
-    "imagem": "/afiliados/logo-getyourguide.svg",
-    "imagemContida": true,
+    "imagem": fotoAquaRio.src,
+    "imagemContida": false,
     "titulo": {
       "pt": "Ingresso para o AquaRio (entrada oficial)",
       "en": "AquaRio ticket (official entry)",
@@ -183,8 +192,8 @@ export const CATALOGO: Record<string, CardParceiro> = {
     "parceiro": "getyourguide",
     "selo": "GetYourGuide",
     "url": "https://www.getyourguide.com/estadio-do-maracana-l3786/rio-tour-oficial-pelo-estadio-do-maracana-t318718/?partner_id=GNC9WBP&utm_medium=online_publisher",
-    "imagem": "/afiliados/logo-getyourguide.svg",
-    "imagemContida": true,
+    "imagem": fotoMaracana.src,
+    "imagemContida": false,
     "titulo": {
       "pt": "Ingresso para o tour do Maracanã (visita no seu ritmo)",
       "en": "Maracanã tour ticket (visit at your own pace)",
@@ -206,8 +215,8 @@ export const CATALOGO: Record<string, CardParceiro> = {
     "parceiro": "getyourguide",
     "selo": "GetYourGuide",
     "url": "https://www.getyourguide.com/rio-de-janeiro-l9/nature-and-culture-botanical-garden-and-lage-park-in-rio-t847459/?partner_id=GNC9WBP&utm_medium=online_publisher",
-    "imagem": "/afiliados/logo-getyourguide.svg",
-    "imagemContida": true,
+    "imagem": fotoJardimBotanico.src,
+    "imagemContida": false,
     "titulo": {
       "pt": "Jardim Botânico e Parque Lage com guia (meio dia)",
       "en": "Botanical Garden and Parque Lage with a guide (half day)",
@@ -229,8 +238,8 @@ export const CATALOGO: Record<string, CardParceiro> = {
     "parceiro": "getyourguide",
     "selo": "GetYourGuide",
     "url": "https://www.getyourguide.com/rio-de-janeiro-l9/arte-no-rio-excursao-a-pe-em-santa-teresa-e-oficina-de-arte-gratuita-t1142238/?ranking_uuid=67bc84fd-f430-4d54-acf0-c214bd520f57&q=Santa+Teresa%2C+Rio+de+Janeiro&adults=1&partner_id=GNC9WBP&utm_medium=online_publisher",
-    "imagem": "/afiliados/logo-getyourguide.svg",
-    "imagemContida": true,
+    "imagem": fotoSantaTeresa.src,
+    "imagemContida": false,
     "titulo": {
       "pt": "Arte no Rio: Excursão a Pé em Santa Teresa e Oficina de Arte Gratuita",
       "en": "Art in Rio: Santa Teresa Walking Tour and Free Art Workshop",
@@ -298,8 +307,8 @@ export const CATALOGO: Record<string, CardParceiro> = {
     "parceiro": "awin",
     "selo": "Trivago",
     "url": "https://www.awin1.com/cread.php?awinmid=105937&awinaffid=1949675&ued=https%3A%2F%2Fwww.trivago.com.br%2Fpt-BR%2Flm%2Fhot%C3%A9is-perto-de-praia-de-ipanema%3Fsearch%3D500-86623%3Bdrs-3%3Bso-5",
-    "imagem": "/afiliados/logo-trivago.svg",
-    "imagemContida": true,
+    "imagem": fotoIpanema.src,
+    "imagemContida": false,
     "titulo": {
       "pt": "Onde se hospedar em Ipanema",
       "en": "Where to stay in Ipanema",
