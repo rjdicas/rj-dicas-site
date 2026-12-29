@@ -599,9 +599,15 @@ const SIMBOLOS_ACESSIBILIDADE: Record<string, string> = {
             <Image
               src={dica.data.cover}
               alt={dica.data.coverAlt || dica.data.title}
+              widths={[480, 720, 900]}
+              sizes="(max-width: 1024px) 100vw, 760px"
               width={900}
               height={506}
+              format="webp"
+              quality={74}
               loading="eager"
+              fetchpriority="high"
+              decoding="async"
               class="aspect-video w-full object-cover"
             />
             {dica.data.coverCredit && (
@@ -660,7 +666,9 @@ const SIMBOLOS_ACESSIBILIDADE: Record<string, string> = {
                         : item.parceiro === 'amazon'
                           ? '/afiliados/logo-amazon.svg'
                           : '/logo.png';
-                const imagemCartao = item.imagem || logoParceiro;
+                // Card exibe ~180px: pede a miniatura de 400px da Wikimedia
+                // em vez da de 800px gravada no frontmatter.
+                const imagemCartao = (item.imagem || logoParceiro).replace(/([?&]width=)\d+/, '$1400');
                 return (
                 <article class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                   <a
@@ -675,7 +683,10 @@ const SIMBOLOS_ACESSIBILIDADE: Record<string, string> = {
                     <img
                       src={imagemCartao}
                       alt={item.imagem ? item.texto : nomeParceiro || item.texto}
+                      width="400"
+                      height="224"
                       loading="lazy"
+                      decoding="async"
                       class="h-28 w-full object-contain"
                       onerror={`this.onerror=null;if(!this.src.endsWith('${logoParceiro}'))this.src='${logoParceiro}'`}
                     />
