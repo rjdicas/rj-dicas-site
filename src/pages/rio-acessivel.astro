@@ -1,0 +1,16 @@
+---
+import HubView from '../components/HubView.astro';
+---
+
+<HubView
+  titulo="Rio acessível: passeios com acesso para cadeirantes e mais"
+  descricao="Rio de Janeiro acessível: passeios com acesso para cadeirantes, banheiro acessível, piso tátil, Libras e meia para PCD, conferidos na fonte oficial."
+  filtro="acessivel"
+  lang="pt"
+  alternatePaths={{ pt: '/rio-acessivel/', en: '/en/accessible-rio/', es: '/es/rio-accesible/', fr: '/fr/rio-accessible/', ja: '/ja/rio-accessible-guide/', zh: '/zh/liyue-wuzhangai/' }}
+  linkExtra={{ href: '/calendario-de-eventos/', rotulo: "📅 Calendário de eventos" }}
+  intro={[
+    "Passeios no Rio com recursos de acessibilidade confirmados na fonte oficial, reunidos num lugar só.",
+    "Cada guia desta lista tem a acessibilidade marcada só com informação confirmada na fonte oficial: acesso para cadeirantes, banheiro acessível, piso tátil, Libras ou meia-entrada e gratuidade para PCD. Abra o guia para ver quais recursos cada lugar oferece, com preço, horário e como chegar — e confirme antes de ir, porque obra e manutenção podem mudar o acesso. Guia novo com essa marcação entra aqui automaticamente.",
+  ]}
+/>
