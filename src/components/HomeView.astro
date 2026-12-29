@@ -390,8 +390,14 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
               <Image
                 src={guia.data.cover}
                 alt={guia.data.coverAlt || guia.data.title}
+                widths={[480, 720, 900]}
+                sizes="(max-width: 640px) 100vw, 580px"
                 width={900}
                 height={506}
+                format="webp"
+                quality={74}
+                loading="lazy"
+                decoding="async"
                 class="aspect-[16/9] w-full object-cover transition duration-300 group-hover:scale-105"
               />
             )}
@@ -431,8 +437,9 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
               <img
                 src={c.img}
                 alt={c.alt}
-                width="1200"
-                height="630"
+                width="640"
+                height="360"
+                decoding="async"
                 loading="lazy"
                 class="aspect-video w-full object-cover transition duration-300 group-hover:scale-105"
               />
@@ -472,8 +479,14 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
           <Image
             src={guia.data.cover}
             alt={guia.data.coverAlt || guia.data.title}
+            widths={[320, 480, 600]}
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
             width={600}
             height={338}
+            format="webp"
+            quality={72}
+            loading="lazy"
+            decoding="async"
             class="aspect-[16/9] w-full object-cover transition duration-300 group-hover:scale-105"
           />
         )}

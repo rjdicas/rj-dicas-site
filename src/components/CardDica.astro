@@ -66,8 +66,14 @@ const href = getLocalizedPath(`/${slug}`, lang);
         <Image
           src={cover}
           alt={coverAlt || title}
+          widths={[320, 480, 600]}
+          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 240px"
           width={600}
           height={338}
+          format="webp"
+          quality={72}
+          loading="lazy"
+          decoding="async"
           class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
         />
       </div>
