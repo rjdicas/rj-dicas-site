@@ -32,7 +32,10 @@ const grade =
       <img
         src={card.imagem}
         alt={card.titulo[lang]}
+        width="640"
+        height="288"
         loading="lazy"
+        decoding="async"
         class={`${compacto ? 'h-28' : 'h-36'} w-full rounded-2xl ${card.imagemContida ? 'bg-white object-contain p-4' : 'object-cover'}`}
       />
       <strong class={`mt-3 block leading-snug text-blue-950 ${compacto ? 'text-sm' : ''}`}>{card.titulo[lang]}</strong>
