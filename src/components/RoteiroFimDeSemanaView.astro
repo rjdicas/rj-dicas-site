@@ -304,7 +304,7 @@ const schema = [
     <section class="mt-6 grid items-start gap-6 lg:grid-cols-3 lg:items-stretch">
       <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-sky-50 lg:col-span-2">
         <div class="relative">
-          <img src="/roteiros/mapa-fim-de-semana-geral.webp?v=sem-linhas1" sizes="(max-width: 1023px) 100vw, 66vw" width="2400" height="1350" loading="eager" fetchpriority="high"
+          <img src="/roteiros/mapa-fim-de-semana-geral-800.webp?v=otim1" srcset="/roteiros/mapa-fim-de-semana-geral-800.webp?v=otim1 800w, /roteiros/mapa-fim-de-semana-geral.webp?v=otim1 1280w" sizes="(max-width: 1023px) 100vw, 66vw" width="1280" height="720" loading="eager" fetchpriority="high"
             alt={`${T.overviewTitle}: ${dias.map((d, i) => `${rotuloDia(i + 1)} ${d.paradas.map((p) => p.n).join(' → ')}`).join('; ')}`}
             class="aspect-video w-full object-cover" />
           {dias.map((d, di) => d.paradas.map((parada, pi) => (
@@ -369,7 +369,7 @@ const schema = [
         <div id={`dia-${di + 1}-conteudo`} data-dia-body>
         <figure class="mt-4 overflow-hidden rounded-3xl border border-slate-200 bg-sky-50">
           <div class="relative">
-            <img src={`/roteiros/mapa-fim-de-semana-dia-${di + 1}.webp?v=sem-linhas1`} width="2000" height="1280" loading="lazy"
+            <img src={`/roteiros/mapa-fim-de-semana-dia-${di + 1}.webp?v=sem-linhas1`} width="1280" height="819" loading="lazy"
               alt={`${T.mapTitle} — ${rotuloDia(di + 1)}: ${d.paradas.map((parada) => parada.n).join(' → ')}. ${T.mapHint}`}
               class="w-full" />
             {d.paradas.map((parada, pi) => (
