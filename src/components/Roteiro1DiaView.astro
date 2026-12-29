@@ -245,7 +245,7 @@ const custos = es ? [
 ];
 const schema = [
   { '@context': 'https://schema.org', '@type': 'TouristTrip', name: T.h1, description: T.desc, url: canonicalUrl, mainEntityOfPage: canonicalUrl,
-    image: `https://dicasrio.com.br/roteiros/${fr ? 'capa-roteiro-1-dia-fr.jpg' : ja ? 'capa-roteiro-1-dia-ja.jpg' : zh ? 'capa-roteiro-1-dia-zh.jpg' : 'og-roteiro-1-dia.jpg'}`, inLanguage: es ? 'es' : en ? 'en' : fr ? 'fr' : ja ? 'ja' : zh ? 'zh-CN' : 'pt-BR',
+    image: `https://dicasrio.com.br/roteiros/${en ? 'capa-roteiro-1-dia-en.jpg' : es ? 'capa-roteiro-1-dia-es.jpg' : fr ? 'capa-roteiro-1-dia-fr.jpg?v=placa1' : ja ? 'capa-roteiro-1-dia-ja.jpg?v=placa1' : zh ? 'capa-roteiro-1-dia-zh.jpg?v=placa1' : 'og-roteiro-1-dia.jpg'}`, inLanguage: es ? 'es' : en ? 'en' : fr ? 'fr' : ja ? 'ja' : zh ? 'zh-CN' : 'pt-BR',
     author: { '@type': 'Person', name: 'Leko Castro' },
     publisher: { '@type': 'Organization', name: 'Dicas Rio', url: 'https://dicasrio.com.br/', logo: 'https://dicasrio.com.br/logo.png' },
     datePublished: '2026-12-26', dateModified: '2026-12-26',
@@ -253,7 +253,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
-<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} semFaixa image={fr ? "/roteiros/capa-roteiro-1-dia-fr.jpg" : ja ? "/roteiros/capa-roteiro-1-dia-ja.jpg" : zh ? "/roteiros/capa-roteiro-1-dia-zh.jpg" : "/roteiros/og-roteiro-1-dia.jpg"} ogType="article" articlePublishedTime="2026-12-26T00:00:00-03:00" articleModifiedTime="2026-12-26T00:00:00-03:00">
+<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} semFaixa image={en ? "/roteiros/capa-roteiro-1-dia-en.jpg?v=placa1" : es ? "/roteiros/capa-roteiro-1-dia-es.jpg?v=placa1" : fr ? "/roteiros/capa-roteiro-1-dia-fr.jpg?v=placa1" : ja ? "/roteiros/capa-roteiro-1-dia-ja.jpg?v=placa1" : zh ? "/roteiros/capa-roteiro-1-dia-zh.jpg?v=placa1" : "/roteiros/og-roteiro-1-dia.jpg"} ogType="article" articlePublishedTime="2026-12-26T00:00:00-03:00" articleModifiedTime="2026-12-26T00:00:00-03:00">
   <article class="mx-auto w-full max-w-6xl px-4 pb-16">
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <Breadcrumb lang={lang} meio={T.section} meioHref={es ? '/es/itinerarios/' : en ? '/en/itineraries/' : fr ? '/fr/itineraires/' : ja ? '/ja/itineraries/' : zh ? '/zh/itineraries/' : '/roteiros/'} atual={T.crumb} />
