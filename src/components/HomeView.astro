@@ -82,16 +82,18 @@ const prefixoHubs = lang === 'pt' ? '' : `/${lang}`;
 // Bloco de roteiros da home ("Quantos dias você tem no Rio?"):
 // cards da fonte única compartilhada com o hub
 // (src/data/roteiros-cards.ts), sem lista de dias no card.
-// Roteiros só existem em PT/EN/ES; em FR/JA/ZH o bloco não
-// aparece (mesma regra do link Roteiros no menu), para não
+// Roteiros nos 6 idiomas; bloco aparece em todos.
 // mandar o visitante para uma página em outro idioma.
 const rotulosRoteiros = {
   pt: { titulo: 'Quantos dias você tem no Rio?', sub: 'Roteiros prontos com mapa, horários e noite para fechar cada dia — escolha pelo tempo que você tem.', verTodos: 'Ver todos os roteiros', pill: 'Roteiros', hrefHub: '/roteiros/' },
   en: { titulo: 'How many days do you have in Rio?', sub: 'Ready-made itineraries with maps, times and a night out to close each day — pick by how much time you have.', verTodos: 'See all itineraries', pill: 'Itineraries', hrefHub: '/en/itineraries/' },
   es: { titulo: '¿Cuántos días tienes en Río?', sub: 'Itinerarios listos con mapa, horarios y noche para cerrar cada día: elige según el tiempo que tengas.', verTodos: 'Ver todos los itinerarios', pill: 'Itinerarios', hrefHub: '/es/itinerarios/' },
+  fr: { titulo: 'Combien de jours avez-vous à Rio ?', sub: 'Itinéraires prêts avec carte, horaires et soirée pour terminer chaque journée — choisissez selon votre temps.', verTodos: 'Voir tous les itinéraires', pill: 'Itinéraires', hrefHub: '/fr/itineraires/' },
+  ja: { titulo: 'リオには何日滞在しますか？', sub: '地図、時間、夜の締めまで入ったモデルコース。滞在日数に合わせて選んでください。', verTodos: 'すべてのコースを見る', pill: 'モデルコース', hrefHub: '/ja/itineraries/' },
+  zh: { titulo: '你在里约待几天？', sub: '现成行程含地图、时间和每晚收尾，按你的时间选择。', verTodos: '查看全部行程', pill: '行程路线', hrefHub: '/zh/itineraries/' },
 } as const;
-const rr = lang === 'pt' || lang === 'en' || lang === 'es' ? rotulosRoteiros[lang] : null;
-const roteirosHome = rr ? cardsRoteiros(lang as 'pt' | 'en' | 'es') : [];
+const rr = rotulosRoteiros[lang as keyof typeof rotulosRoteiros] ?? null;
+const roteirosHome = rr ? cardsRoteiros(lang as 'pt' | 'en' | 'es' | 'fr' | 'ja' | 'zh') : [];
 const atalhosRapidos = [
   { rotulo: rd.hoje, href: '#hoje-no-rio', destaque: true },
   ...(rr ? [{ rotulo: rr.pill, href: '#roteiros-home', destaque: false }] : []),
