@@ -2,8 +2,8 @@
 // Faixa fina dividida da home (após os Clássicos), aprovada pelo
 // Leko em 29/12/2026: no desktop, esquerda passeio GetYourGuide
 // rotativo e direita Trivago "Onde se hospedar" rotacionando
-// bairros, ~80px de altura; no celular, rotação passeio↔hotel na
-// mesma faixa de ~76px, sem empilhar. Rotações dessincronizadas.
+// bairros, ~80px de altura; no celular, só GetYourGuide na faixa
+// de ~76px (sem Trivago). Rotações dessincronizadas no desktop.
 // Não é o widget oficial (o código dele é gerado logado na conta
 // de parceiro): são cards próprios no visual do site, reaproveitando
 // links, imagens e títulos já existentes nos guias (catálogo em
@@ -151,8 +151,8 @@ const grupos = [
 </section>
 
 <style>
-  /* Desktop: dois painéis lado a lado. Celular: painéis sobrepostos
-     na mesma faixa, alternando passeio↔hotel via classe no script. */
+  /* Desktop: dois painéis lado a lado. Celular: só o painel de
+     passeio; o de hotel some (decisão do Leko em 29/12/2026). */
   .faixa-painel {
     position: absolute;
     inset: 0;
@@ -171,13 +171,8 @@ const grupos = [
     }
   }
   @media (max-width: 639px) {
-    .faixa-painel {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .faixa-painel.faixa-ativo {
-      opacity: 1;
-      pointer-events: auto;
+    .faixa-painel-hotel {
+      display: none;
     }
   }
 </style>
@@ -185,10 +180,9 @@ const grupos = [
 <script>
   // Rotações da faixa dividida: passeio a cada 5s, hotel a cada 7s
   // com atraso inicial de 2,5s (dessincronizadas, nunca trocam os
-  // dois lados juntos). No celular os painéis se alternam a cada 6s
-  // na mesma faixa. Pausa com mouse, foco ou toque; não gira para
-  // quem prefere menos movimento (pontos continuam clicáveis; no
-  // celular sem movimento, o painel de passeio fica visível).
+  // dois lados juntos). No celular só o passeio aparece e rotaciona.
+  // Pausa com mouse, foco ou toque; não gira para quem prefere
+  // menos movimento (pontos continuam clicáveis).
   // Sem JavaScript: desktop mostra os dois lados, celular o passeio.
   document.querySelectorAll('[data-faixa-parceiros]').forEach((faixa) => {
     const paineis = Array.from(faixa.querySelectorAll('[data-faixa-grupo]'));
@@ -244,7 +238,7 @@ const grupos = [
     const mostrarPainel = (indice) => {
       painelAtual = (indice + paineis.length) % paineis.length;
       paineis.forEach((painel, i) => {
-        const ativo = !celular.matches || i === painelAtual;
+        const ativo = !celular.matches || i === 0;
         painel.classList.toggle('faixa-ativo', ativo);
         if (ativo) painel.removeAttribute('aria-hidden');
         else painel.setAttribute('aria-hidden', 'true');
@@ -270,14 +264,12 @@ const grupos = [
       parar();
       mostrarPainel(painelAtual);
       if (menosMovimento.matches || document.hidden) return;
-      rotadores.forEach((rot) => {
+      rotadores.forEach((rot, i) => {
         if (rot.total < 2) return;
+        if (celular.matches && i > 0) return;
         const inicio = window.setTimeout(() => agendar(rot.avancar, rot.intervalo), rot.atraso + rot.intervalo);
         timers.push(inicio);
       });
-      if (celular.matches && paineis.length > 1) {
-        agendar(() => mostrarPainel(painelAtual + 1), 6000);
-      }
     };
     const reiniciar = () => girar();
 
