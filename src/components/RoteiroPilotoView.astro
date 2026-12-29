@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import slugsPorIdioma from '../data/slugs-por-idioma.json';
 import Breadcrumb from './Breadcrumb.astro';
+import ParceirosCards from './ParceirosCards.astro';
 interface Props { lang: 'pt' | 'en' | 'es' | 'fr' | 'ja' | 'zh' }
 const { lang } = Astro.props;
 const en = lang === 'en';
@@ -550,25 +551,7 @@ const schema = [
     <section class="mt-10 print:hidden">
       <h2 class="text-xl font-extrabold text-blue-950">{T.partners}</h2>
       <p class="text-sm text-slate-600">{T.partnerNote}</p>
-      <div class="mt-4 grid gap-4 md:grid-cols-3">
-        <a href="https://www.getyourguide.com/rio-de-janeiro-l9/christ-the-redeemer-cog-train-ticket-t161850/?partner_id=GNC9WBP&utm_medium=online_publisher" target="_blank" rel="noopener sponsored" data-afiliado data-parceiro="getyourguide" data-item={es ? 'Entrada del Cristo Redentor con el Trem do Corcovado' : en ? 'Christ the Redeemer cog train ticket' : fr ? 'Billet du Christ Rédempteur avec le Trem do Corcovado' : ja ? 'コルコバード登山列車つきキリスト像チケット' : zh ? '救世基督像门票（含科尔科瓦多小火车）' : 'Ingresso do Cristo Redentor com Trem do Corcovado'} class="rounded-3xl border border-slate-200 p-4">
-          <img src="/afiliados/cristo-redentor-1.webp" alt="" class="h-36 w-full rounded-2xl object-cover" />
-          <strong class="mt-3 block">{es ? 'Entrada del Cristo Redentor con el Trem do Corcovado' : en ? 'Christ the Redeemer cog train ticket' : fr ? 'Billet du Christ Rédempteur avec le Trem do Corcovado' : ja ? 'コルコバード登山列車つきキリスト像チケット' : zh ? '救世基督像门票（含科尔科瓦多小火车）' : 'Ingresso do Cristo Redentor com Trem do Corcovado'}</strong>
-          <span class="mt-2 inline-block rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-blue-950">GetYourGuide</span>
-        </a>
-        <a href="https://www.getyourguide.com/rio-de-janeiro-l9/rio-de-janeiro-teleferico-do-pao-de-acucar-t289500/?partner_id=GNC9WBP&utm_medium=online_publisher" target="_blank" rel="noopener sponsored" data-afiliado data-parceiro="getyourguide" data-item={es ? 'Entrada del teleférico del Pan de Azúcar' : en ? 'Sugarloaf cable car ticket' : fr ? 'Billet du téléphérique du Pain de Sucre' : ja ? 'ポン・ジ・アスーカル・ロープウェイのチケット' : zh ? '面包山缆车票' : 'Ingresso do bondinho do Pão de Açúcar'} class="rounded-3xl border border-slate-200 p-4">
-          <img src="/afiliados/pao-de-acucar-1.webp" alt="" class="h-36 w-full rounded-2xl object-cover" />
-          <strong class="mt-3 block">{es ? 'Entrada del teleférico del Pan de Azúcar' : en ? 'Sugarloaf cable car ticket' : fr ? 'Billet du téléphérique du Pain de Sucre' : ja ? 'ポン・ジ・アスーカル・ロープウェイのチケット' : zh ? '面包山缆车票' : 'Ingresso do bondinho do Pão de Açúcar'}</strong>
-          <span class="mt-2 inline-block rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-blue-950">GetYourGuide</span>
-        </a>
-        {lang === 'pt' && (
-          <a href="https://meli.la/31H24iD" target="_blank" rel="noopener sponsored" data-afiliado data-parceiro="mercadolivre" data-item="Power Bank 20000mAh carga rápida 22.5W" class="rounded-3xl border border-slate-200 p-4">
-            <img src="/afiliados/power-bank-20000mah.webp" alt="" class="h-36 w-full rounded-2xl bg-white object-contain" />
-            <strong class="mt-3 block">Power Bank 20000mAh carga rápida 22.5W</strong>
-            <span class="mt-2 inline-block rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-blue-950">Mercado Livre</span>
-          </a>
-        )}
-      </div>
+      <ParceirosCards lang={lang} itens={lang === 'pt' ? ['cristo', 'pao', 'santa-bonde', 'aquario', 'trivago-copa', 'power'] : ['cristo', 'pao', 'santa-bonde', 'aquario', 'trivago-copa', 'trivago-ipanema']} />
     </section>
 
     <section class="mt-10">

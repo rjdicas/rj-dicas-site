@@ -1,0 +1,43 @@
+---
+import { CATALOGO, type LangParceiro } from '../data/parceiros';
+type Lang = LangParceiro;
+interface Props {
+  lang: Lang;
+  itens: string[];
+  compacto?: boolean;
+}
+const { lang, itens, compacto = false } = Astro.props;
+const cards = itens
+  .map((chave) => CATALOGO[chave])
+  .filter((card) => card && (lang === 'pt' || card.parceiro !== 'mercadolivre'));
+// Grade fechada, sem buracos: 6 cards = 3x2, 4 cards = 2x2, 3 = 1x3.
+const grade =
+  cards.length === 4
+    ? 'md:grid-cols-2'
+    : cards.length === 3
+      ? 'sm:grid-cols-3'
+      : 'md:grid-cols-3';
+---
+<div class={`mt-4 grid gap-4 ${grade}`}>
+  {cards.map((card) => (
+    <a
+      href={card.url}
+      target="_blank"
+      rel="noopener sponsored"
+      data-afiliado
+      data-parceiro={card.parceiro}
+      data-item={card.titulo[lang]}
+      class={`rounded-3xl border border-slate-200 bg-white transition hover:border-amber-400 hover:shadow-md ${compacto ? 'p-3' : 'p-4'}`}
+    >
+      <img
+        src={card.imagem}
+        alt={card.titulo[lang]}
+        loading="lazy"
+        class={`${compacto ? 'h-28' : 'h-36'} w-full rounded-2xl ${card.imagemContida ? 'bg-white object-contain p-4' : 'object-cover'}`}
+      />
+      <strong class={`mt-3 block leading-snug text-blue-950 ${compacto ? 'text-sm' : ''}`}>{card.titulo[lang]}</strong>
+      <span class={`mt-1 block text-slate-600 ${compacto ? 'line-clamp-2 text-xs' : 'text-sm'}`}>{card.descricao[lang]}</span>
+      <span class="mt-2 inline-block rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-blue-950">{card.selo}</span>
+    </a>
+  ))}
+</div>

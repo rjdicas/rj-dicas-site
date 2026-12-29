@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import slugsPorIdioma from '../data/slugs-por-idioma.json';
 import Breadcrumb from './Breadcrumb.astro';
+import ParceirosCards from './ParceirosCards.astro';
 interface Props { lang: 'pt' | 'en' | 'es' | 'fr' | 'ja' | 'zh' }
 const { lang } = Astro.props;
 const en = lang === 'en';
@@ -419,21 +420,7 @@ const schema = [
     <section class="mt-10 print:hidden">
       <h2 class="text-xl font-extrabold text-blue-950">{T.partners}</h2>
       <p class="text-sm text-slate-600">{T.partnerNote}</p>
-      <div class="mt-4 grid gap-4 md:grid-cols-3">
-        <a href="https://tidd.ly/3XzH15Z" target="_blank" rel="noopener sponsored" data-afiliado data-parceiro="awin" data-item={es ? 'Hoteles en Lapa (Trivago vía Awin)' : en ? 'Hotels in Lapa (Trivago via Awin)' : fr ? 'Hôtels à Lapa (Trivago via Awin)' : ja ? 'ラパのホテル（Awin経由のTrivago）' : zh ? '拉帕的酒店（通过Awin的Trivago）' : 'Hotéis na Lapa (Trivago via Awin)'} class="rounded-3xl border border-slate-200 p-4">
-          <img src="/afiliados/onde-ficar-no-rio-de-janeiro-3.webp" alt="" class="h-36 w-full rounded-2xl object-cover" />
-          <strong class="mt-3 block">{es ? 'Dónde alojarse: hoteles en Lapa' : en ? 'Where to stay: hotels in Lapa' : fr ? 'Où loger : hôtels à Lapa' : ja ? '宿泊先：ラパのホテル' : zh ? '住哪里：拉帕的酒店' : 'Onde se hospedar: hotéis na Lapa'}</strong>
-          <span class="mt-2 block text-sm text-slate-600">{es ? 'Alojamiento fuera de los R$ 100: base cerca del metro para este día.' : en ? 'Lodging outside the R$ 100: a base near the metro for this day.' : fr ? 'Hébergement hors des 100 R$ : une base près du métro pour cette journée.' : ja ? '宿泊は100レアルの予算外です。この日は地下鉄近くの拠点がおすすめです。' : zh ? '住宿在100雷亚尔预算之外：这一天选地铁附近的落脚点。' : 'Hospedagem fora dos R$ 100: base perto do metrô para este dia.'}</span>
-          <span class="mt-2 inline-block rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-blue-950">Trivago</span>
-        </a>
-        {lang === 'pt' && (
-          <a href="https://meli.la/31H24iD" target="_blank" rel="noopener sponsored" data-afiliado data-parceiro="mercadolivre" data-item="Power Bank 20000mAh carga rápida 22.5W" class="rounded-3xl border border-slate-200 p-4">
-            <img src="/afiliados/power-bank-20000mah.webp" alt="" class="h-36 w-full rounded-2xl bg-white object-contain" />
-            <strong class="mt-3 block">Power Bank 20000mAh carga rápida 22.5W</strong>
-            <span class="mt-2 inline-block rounded-full bg-amber-400 px-3 py-1 text-sm font-extrabold text-blue-950">Mercado Livre</span>
-          </a>
-        )}
-      </div>
+      <ParceirosCards lang={lang} itens={lang === 'pt' ? ['trivago-lapa', 'trivago-centro', 'santa-arte', 'power', 'bolsa', 'guarda-chuva'] : ['trivago-lapa', 'trivago-centro', 'santa-arte', 'trivago-copa']} />
     </section>
 
     <section class="mt-10">
