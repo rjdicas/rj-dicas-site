@@ -3,11 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import { cardsRoteiros } from '../data/roteiros-cards';
 
-interface Props { lang: 'pt' | 'en' | 'es' }
+interface Props { lang: 'pt' | 'en' | 'es' | 'fr' | 'ja' | 'zh' }
 const { lang } = Astro.props;
 const en = lang === 'en';
 const es = lang === 'es';
-const alt = { pt: '/roteiros/', en: '/en/itineraries/', es: '/es/itinerarios/' };
+const fr = lang === 'fr';
+const ja = lang === 'ja';
+const zh = lang === 'zh';
+const alt = { pt: '/roteiros/', en: '/en/itineraries/', es: '/es/itinerarios/', fr: '/fr/itineraires/', ja: '/ja/itineraries/', zh: '/zh/itineraries/' };
 // Cards vindos da fonte única (src/data/roteiros-cards.ts),
 // compartilhada com o bloco de roteiros da home.
 const cards = cardsRoteiros(lang);
@@ -25,6 +28,27 @@ const T = es ? {
   h1: 'The best itineraries to enjoy Rio de Janeiro',
   intro: 'Guides tell you what each place is; itineraries show how to put them together in a day that works — short hops, the right time for each viewpoint, lunch in the route and a finish after dark. Pick by how much time you have: shortest first.',
   search: 'Search itineraries…', counter: 'itineraries · shortest first', searchLabel: 'Search itineraries', noResults: 'No itinerary found for that search.', tryTitle: 'Try the most popular:', byArea: 'Or browse guides by neighbourhood →', guidesHref: '/en/todos-os-guias/', soon: 'New itineraries will join this page as they are published — themed routes are on the way.',
+} : fr ? {
+  title: 'Itinéraires à Rio de Janeiro : parcours prêts par jour | Dicas Rio',
+  desc: 'Itinéraires prêts à Rio de Janeiro avec carte, horaires, trajets et guide de chaque étape — 1 jour avec les lieux les plus célèbres, week-end en 2 jours, 3 ou 5 jours pour une première visite.',
+  section: 'Itinéraires',
+  h1: 'Les meilleurs itinéraires pour profiter de Rio de Janeiro',
+  intro: 'Les guides disent ce qu’est chaque lieu ; les itinéraires montrent comment tout assembler en une journée qui fonctionne — courtes distances, le bon horaire pour chaque belvédère, déjeuner dans le parcours et soirée pour terminer. Choisissez selon votre temps : du plus court au plus long.',
+  search: 'Rechercher un itinéraire…', counter: 'itinéraires · du plus court au plus long', searchLabel: 'Rechercher un itinéraire', noResults: 'Aucun itinéraire trouvé pour cette recherche.', tryTitle: 'Essayez les plus recherchés :', byArea: 'Ou voir les guides par quartier →', guidesHref: '/fr/todos-os-guias/', soon: 'De nouveaux itinéraires rejoindront cette page au fil des publications — des parcours par thème arrivent.',
+} : ja ? {
+  title: 'リオモデルコース：日数別の定番ルート | Dicas Rio',
+  desc: '地図、時間、移動、各スポットのガイド付きリオモデルコース。1日の定番、週末2日、初めての3日・5日コース。',
+  section: 'モデルコース',
+  h1: 'リオを楽しむおすすめモデルコース',
+  intro: 'ガイドは各スポットを紹介し、モデルコースはそれらを1日で無理なく回る組み立て方を示します。短い移動、展望台に合う時間、ルート内のランチ、夜の締めまで。滞在日数に合わせて、短い順にどうぞ。',
+  search: 'コースを検索…', counter: 'コース · 短い順', searchLabel: 'コースを検索', noResults: '検索に合うコースがありません。', tryTitle: '人気のコース：', byArea: 'エリア別ガイドを見る →', guidesHref: '/ja/todos-os-guias/', soon: '新しいコースは公開され次第このページに追加されます。テーマ別コースも準備中です。',
+} : zh ? {
+  title: '里约行程路线：按天数准备好的路线 | Dicas Rio',
+  desc: '里约现成行程，含地图、时间、交通和每个景点的指南——1天经典景点、周末2天、第一次来3天或5天。',
+  section: '行程路线',
+  h1: '玩转里约的最佳行程路线',
+  intro: '指南介绍每个景点是什么，行程路线则教你如何把它们拼成顺畅的一天：距离短、观景台时间对、午餐在路线内、夜晚收尾。按你的时间选，从短到长。',
+  search: '搜索行程…', counter: '条行程 · 从短到长', searchLabel: '搜索行程', noResults: '没有找到符合搜索的行程。', tryTitle: '试试最受欢迎的：', byArea: '或按街区看指南 →', guidesHref: '/zh/todos-os-guias/', soon: '新行程发布后会加入此页，主题路线正在准备中。',
 } : {
   title: 'Roteiros no Rio de Janeiro: rotas prontas por dia | Dicas Rio',
   desc: 'Roteiros prontos no Rio de Janeiro com mapa, horários, deslocamentos e guia de cada parada — 1 dia com os pontos mais famosos, fim de semana em 2 dias, 3 ou 5 dias para quem vem pela primeira vez.',
@@ -47,7 +71,7 @@ const schema = {
 };
 ---
 
-<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} image="/roteiros/og-roteiro-3-dias.jpg">
+<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} image={fr ? "/roteiros/capa-roteiro-3-dias-fr.jpg" : ja ? "/roteiros/capa-roteiro-3-dias-ja.jpg" : zh ? "/roteiros/capa-roteiro-3-dias-zh.jpg" : "/roteiros/og-roteiro-3-dias.jpg"}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <Breadcrumb lang={lang} atual={T.section} />
 
