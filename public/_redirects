@@ -15,3 +15,52 @@
 /youtube /?utm_source=youtube&utm_medium=social&utm_campaign=bio 302
 /x /?utm_source=x&utm_medium=social&utm_campaign=bio 302
 /facebook /?utm_source=facebook&utm_medium=social&utm_campaign=bio 302
+/whatsapp /?utm_source=whatsapp&utm_medium=social&utm_campaign=bio 302
+
+# Link de guia por rede (código): ig=Instagram th=Threads x=X tt=TikTok yt=YouTube fb=Facebook wa=WhatsApp
+# Postar dicasrio.com.br/<codigo>/<slug-do-guia>, ex.: /ig/forte-de-copacabana
+# e o visitante cai no guia já com UTM (campaign=post).
+# Roteiros primeiro (caminho com pasta), depois guia simples.
+/ig/roteiros/:slug /roteiros/:slug/?utm_source=instagram&utm_medium=social&utm_campaign=post 302
+/th/roteiros/:slug /roteiros/:slug/?utm_source=threads&utm_medium=social&utm_campaign=post 302
+/x/roteiros/:slug /roteiros/:slug/?utm_source=x&utm_medium=social&utm_campaign=post 302
+/tt/roteiros/:slug /roteiros/:slug/?utm_source=tiktok&utm_medium=social&utm_campaign=post 302
+/yt/roteiros/:slug /roteiros/:slug/?utm_source=youtube&utm_medium=social&utm_campaign=post 302
+/fb/roteiros/:slug /roteiros/:slug/?utm_source=facebook&utm_medium=social&utm_campaign=post 302
+/wa/roteiros/:slug /roteiros/:slug/?utm_source=whatsapp&utm_medium=social&utm_campaign=post 302
+/ig/:slug /:slug/?utm_source=instagram&utm_medium=social&utm_campaign=post 302
+/th/:slug /:slug/?utm_source=threads&utm_medium=social&utm_campaign=post 302
+/x/:slug /:slug/?utm_source=x&utm_medium=social&utm_campaign=post 302
+/tt/:slug /:slug/?utm_source=tiktok&utm_medium=social&utm_campaign=post 302
+/yt/:slug /:slug/?utm_source=youtube&utm_medium=social&utm_campaign=post 302
+/fb/:slug /:slug/?utm_source=facebook&utm_medium=social&utm_campaign=post 302
+/wa/:slug /:slug/?utm_source=whatsapp&utm_medium=social&utm_campaign=post 302
+
+# URLs antigas/curtas prováveis (404 no Search Console) -> guia atual
+/roteiros-rio-de-janeiro /roteiros/ 301
+/en/roteiros-rio-de-janeiro /en/itineraries/ 301
+/confeitaria-colombo-rio-de-janeiro /confeitaria-colombo-rio/ 301
+/biblioteca-nacional /biblioteca-nacional-rio-visita-orientada/ 301
+/theatro-municipal /theatro-municipal-rio-visita-guiada/ 301
+/museu-nacional-de-belas-artes /museu-nacional-belas-artes-rio/ 301
+/praia-vermelha /praia-vermelha-rio-urca/ 301
+/pista-claudio-coutinho /pista-claudio-coutinho-urca/ 301
+/lagoa /lagoa-rodrigo-de-freitas/ 301
+/forte-copacabana /forte-de-copacabana/ 301
+/carnaval-2027 /carnaval-2027-rio-de-janeiro/ 301
+/primeira-vez-no-rio /primeira-vez-no-rio-aeroporto-chegada/ 301
+
+# 404 exatos do Search Console (relatório atualizado em 24/12/2026, lido em 29/12/2026)
+# Prefixo de idioma duplicado -> guia no último idioma da URL (slug igual nos idiomas nestes guias antigos)
+/fr/zh/parque-das-ruinas /zh/parque-das-ruinas/ 301
+/en/zh/mureta-da-urca /zh/mureta-da-urca/ 301
+/es/ja/mureta-da-urca /ja/mureta-da-urca/ 301
+/en/zh/parque-das-ruinas /zh/parque-das-ruinas/ 301
+/es/zh/parque-das-ruinas /zh/parque-das-ruinas/ 301
+/fr/ja/mac-niteroi /ja/mac-niteroi/ 301
+/en/ja/mac-niteroi /ja/mac-niteroi/ 301
+/en/ja/mureta-da-urca /ja/mureta-da-urca/ 301
+/fr/zh/mureta-da-urca /zh/mureta-da-urca/ 301
+/channel/ / 301
+# Sem redirect de propósito: /api/fale-conosco é endpoint do formulário e
+# /cdn-cgi/l/email-protection é rota interna da Cloudflare; redirecionar seria enganoso.

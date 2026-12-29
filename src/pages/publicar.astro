@@ -285,8 +285,8 @@ import '../styles/global.css';
             </div>
           </div>
 
-          <!-- Destaque na home (carrossel) -->
-          <div class="flex items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-bold text-blue-950">
+          <!-- Destaque na home: campo mantido por compatibilidade, fora da tela (Em alta é no admin) -->
+          <div class="hidden" aria-hidden="true">
             <input id="c-destaque" type="checkbox" class="h-4 w-4 accent-amber-500" />
             <label for="c-destaque">⭐ Em destaque na home (carrossel)</label>
           </div>
@@ -450,6 +450,41 @@ import '../styles/global.css';
                 <span class="w-16 shrink-0 text-xs font-bold text-slate-600">Post</span>
                 <input id="utm-post" type="text" readonly class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
                 <button type="button" data-copiar-utm="utm-post" class="shrink-0 rounded-xl bg-blue-950 px-3 py-2 text-xs font-bold text-amber-400 hover:bg-blue-900">Copiar</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-20 shrink-0 text-xs font-bold text-slate-600">Instagram</span>
+                <input id="link-instagram" type="text" readonly class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+                <button type="button" data-copiar-utm="link-instagram" class="shrink-0 rounded-xl bg-blue-950 px-3 py-2 text-xs font-bold text-amber-400 hover:bg-blue-900">Copiar</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-20 shrink-0 text-xs font-bold text-slate-600">Threads</span>
+                <input id="link-threads" type="text" readonly class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+                <button type="button" data-copiar-utm="link-threads" class="shrink-0 rounded-xl bg-blue-950 px-3 py-2 text-xs font-bold text-amber-400 hover:bg-blue-900">Copiar</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-20 shrink-0 text-xs font-bold text-slate-600">X</span>
+                <input id="link-x" type="text" readonly class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+                <button type="button" data-copiar-utm="link-x" class="shrink-0 rounded-xl bg-blue-950 px-3 py-2 text-xs font-bold text-amber-400 hover:bg-blue-900">Copiar</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-20 shrink-0 text-xs font-bold text-slate-600">TikTok</span>
+                <input id="link-tiktok" type="text" readonly class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+                <button type="button" data-copiar-utm="link-tiktok" class="shrink-0 rounded-xl bg-blue-950 px-3 py-2 text-xs font-bold text-amber-400 hover:bg-blue-900">Copiar</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-20 shrink-0 text-xs font-bold text-slate-600">YouTube</span>
+                <input id="link-youtube" type="text" readonly class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+                <button type="button" data-copiar-utm="link-youtube" class="shrink-0 rounded-xl bg-blue-950 px-3 py-2 text-xs font-bold text-amber-400 hover:bg-blue-900">Copiar</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-20 shrink-0 text-xs font-bold text-slate-600">Facebook</span>
+                <input id="link-facebook" type="text" readonly class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+                <button type="button" data-copiar-utm="link-facebook" class="shrink-0 rounded-xl bg-blue-950 px-3 py-2 text-xs font-bold text-amber-400 hover:bg-blue-900">Copiar</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-20 shrink-0 text-xs font-bold text-slate-600">WhatsApp</span>
+                <input id="link-whatsapp" type="text" readonly class="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+                <button type="button" data-copiar-utm="link-whatsapp" class="shrink-0 rounded-xl bg-blue-950 px-3 py-2 text-xs font-bold text-amber-400 hover:bg-blue-900">Copiar</button>
               </div>
             </div>
           </div>
@@ -626,6 +661,10 @@ import '../styles/global.css';
         setVal('utm-bio', montar('bio'));
         setVal('utm-stories', montar('stories'));
         setVal('utm-post', montar('post'));
+        // Link curto por rede (código): dicasrio.com.br/ig/<slug> já cai com UTM.
+        for (const [rede, codigo] of [['instagram','ig'], ['threads','th'], ['x','x'], ['tiktok','tt'], ['youtube','yt'], ['facebook','fb'], ['whatsapp','wa']]) {
+          setVal('link-' + rede, slug ? 'https://dicasrio.com.br/' + codigo + '/' + slug : 'Preencha o slug para gerar os links');
+        }
       }
 
       document.querySelectorAll('[data-copiar-utm]').forEach((btn) => {
