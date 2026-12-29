@@ -7,6 +7,7 @@ import blocosHome from '../data/home-blocos.json';
 import slugsPorIdioma from '../data/slugs-por-idioma.json';
 import dadosEventos from '../data/eventos.json';
 import BotaoCurtir from './BotaoCurtir.astro';
+import FaixaGetYourGuide from './FaixaGetYourGuide.astro';
 import faixaDeslizante from '../data/faixa-deslizante.json';
 import { cardsRoteiros } from '../data/roteiros-cards';
 
@@ -485,6 +486,8 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
       </div>
     ))}
   </section>
+
+  <FaixaGetYourGuide lang={lang} />
 
   <div class="mt-6 text-center">
     <a
