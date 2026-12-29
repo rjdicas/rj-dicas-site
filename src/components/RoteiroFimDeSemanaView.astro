@@ -279,7 +279,7 @@ const custos = en ? [
 ];
 const schema = [
   { '@context': 'https://schema.org', '@type': 'TouristTrip', name: T.h1, description: T.desc, url: canonicalUrl, mainEntityOfPage: canonicalUrl,
-    image: `https://dicasrio.com.br/roteiros/${fr ? 'capa-roteiro-fim-de-semana-fr.jpg' : ja ? 'capa-roteiro-fim-de-semana-ja.jpg' : zh ? 'capa-roteiro-fim-de-semana-zh.jpg' : 'og-roteiro-fim-de-semana.jpg'}`, inLanguage: es ? 'es' : en ? 'en' : fr ? 'fr' : ja ? 'ja' : zh ? 'zh-CN' : 'pt-BR',
+    image: `https://dicasrio.com.br/roteiros/${en ? 'capa-roteiro-fim-de-semana-en.jpg' : es ? 'capa-roteiro-fim-de-semana-es.jpg' : fr ? 'capa-roteiro-fim-de-semana-fr.jpg?v=placa1' : ja ? 'capa-roteiro-fim-de-semana-ja.jpg?v=placa1' : zh ? 'capa-roteiro-fim-de-semana-zh.jpg?v=placa1' : 'og-roteiro-fim-de-semana.jpg'}`, inLanguage: es ? 'es' : en ? 'en' : fr ? 'fr' : ja ? 'ja' : zh ? 'zh-CN' : 'pt-BR',
     author: { '@type': 'Person', name: 'Leko Castro' },
     publisher: { '@type': 'Organization', name: 'Dicas Rio', url: 'https://dicasrio.com.br/', logo: 'https://dicasrio.com.br/logo.png' },
     datePublished: '2026-12-26', dateModified: '2026-12-26',
@@ -287,7 +287,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ];
 ---
-<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} semFaixa image={fr ? "/roteiros/capa-roteiro-fim-de-semana-fr.jpg" : ja ? "/roteiros/capa-roteiro-fim-de-semana-ja.jpg" : zh ? "/roteiros/capa-roteiro-fim-de-semana-zh.jpg" : "/roteiros/og-roteiro-fim-de-semana.jpg"} ogType="article" articlePublishedTime="2026-12-26T00:00:00-03:00" articleModifiedTime="2026-12-26T00:00:00-03:00">
+<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} semFaixa image={en ? "/roteiros/capa-roteiro-fim-de-semana-en.jpg?v=placa1" : es ? "/roteiros/capa-roteiro-fim-de-semana-es.jpg?v=placa1" : fr ? "/roteiros/capa-roteiro-fim-de-semana-fr.jpg?v=placa1" : ja ? "/roteiros/capa-roteiro-fim-de-semana-ja.jpg?v=placa1" : zh ? "/roteiros/capa-roteiro-fim-de-semana-zh.jpg?v=placa1" : "/roteiros/og-roteiro-fim-de-semana.jpg"} ogType="article" articlePublishedTime="2026-12-26T00:00:00-03:00" articleModifiedTime="2026-12-26T00:00:00-03:00">
   <article class="mx-auto w-full max-w-6xl px-4 pb-16">
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <Breadcrumb lang={lang} meio={T.section} meioHref={en ? '/en/itineraries/' : es ? '/es/itinerarios/' : fr ? '/fr/itineraires/' : ja ? '/ja/itineraries/' : zh ? '/zh/itineraries/' : '/roteiros/'} atual={T.crumb} />
