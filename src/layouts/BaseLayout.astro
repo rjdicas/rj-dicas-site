@@ -144,7 +144,7 @@ const cookies = rotulosCookies[lang];
 // Páginas que existem SÓ em português. Nelas, o seletor de idiomas
 // leva para a página inicial do idioma escolhido (em vez de uma
 // página traduzida que não existe e daria erro 404).
-const paginasSoPt = ['/publicar', '/rio-acessivel'];
+const paginasSoPt = ['/publicar'];
 const caminhoAtual = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const paginaSoPt = paginasSoPt.includes(caminhoAtual);
 // Quando alternatePaths é parcial (página só em alguns idiomas),
