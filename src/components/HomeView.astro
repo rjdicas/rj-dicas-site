@@ -7,7 +7,6 @@ import blocosHome from '../data/home-blocos.json';
 import slugsPorIdioma from '../data/slugs-por-idioma.json';
 import dadosEventos from '../data/eventos.json';
 import BotaoCurtir from './BotaoCurtir.astro';
-import ParceirosCards from './ParceirosCards.astro';
 import faixaDeslizante from '../data/faixa-deslizante.json';
 import { cardsRoteiros } from '../data/roteiros-cards';
 
@@ -41,22 +40,6 @@ const rotulosDestaque: Record<Lang, { emAlta: string; classicos: string; verTodo
 };
 
 const rd = rotulosDestaque[lang];
-
-// Bloco discreto de passeios (GetYourGuide) abaixo dos Clássicos.
-// O widget oficial da GetYourGuide exige gerar o código logado na
-// conta de parceiro (Tools) e instalar o Integration Analyzer no
-// <head> — enquanto esse código não vem da conta do Leko, o bloco
-// usa cards próprios com links GetYourGuide já existentes no site
-// (partner_id GNC9WBP), sem script de terceiros na home.
-const rotulosPasseiosHome: Record<Lang, { titulo: string; nota: string }> = {
-  pt: { titulo: 'Passeios mais reservados no Rio', nota: 'Links de parceiros: se você comprar por eles, o Dicas Rio pode receber uma comissão — sem custo extra para você.' },
-  en: { titulo: 'Most-booked tours in Rio', nota: 'Partner links: if you buy through them, Dicas Rio may earn a commission at no extra cost to you.' },
-  es: { titulo: 'Paseos más reservados en Río', nota: 'Enlaces de socios: si compras a través de ellos, Dicas Rio puede recibir una comisión, sin costo extra para ti.' },
-  fr: { titulo: 'Activités les plus réservées à Rio', nota: 'Liens partenaires : si vous achetez par leur intermédiaire, Dicas Rio peut recevoir une commission, sans coût supplémentaire pour vous.' },
-  ja: { titulo: '予約の多いリオのツアー', nota: 'パートナーリンク：これらを通じて購入すると、追加費用なしでDicas Rioに手数料が入る場合があります。' },
-  zh: { titulo: '里约预订最多的游览项目', nota: '合作伙伴链接：通过这些链接购买，Dicas Rio可能获得佣金，你无需支付额外费用。' },
-};
-const rpasseios = rotulosPasseiosHome[lang];
 
 // Blocos curados da home (Em alta agora e Clássicos): slugs e linhas úteis editáveis em
 // src/data/home-blocos.json. Título e capa vêm do guia no idioma.
@@ -511,14 +494,6 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
       {rd.verTodos(dicasDoIdioma.length)} →
     </a>
   </div>
-
-  <section class="mt-10" aria-label={rpasseios.titulo}>
-    <h2 class="flex items-center gap-2 text-lg font-extrabold tracking-tight text-blue-950 sm:text-xl">
-      <span aria-hidden="true">🎟️</span> {rpasseios.titulo}
-    </h2>
-    <p class="mt-1 text-xs text-slate-500">{rpasseios.nota}</p>
-    <ParceirosCards lang={lang} itens={['cristo', 'pao', 'santa-bonde']} compacto />
-  </section>
 
   <nav
     class="mt-10 border-t border-slate-200 pt-5 text-center"
