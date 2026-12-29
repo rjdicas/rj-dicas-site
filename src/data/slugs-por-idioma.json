@@ -110,5 +110,157 @@
     "fr": "premiere-fois-a-rio-arrivee-aeroport",
     "ja": "first-time-in-rio-airport-arrival-guide",
     "zh": "first-time-in-rio-airport-arrival-guide"
+  },
+  "aquario-rio": {
+    "pt": "aquario-rio",
+    "en": "aquario-rio-aquarium",
+    "es": "aquario-rio-acuario",
+    "fr": "aquario-rio-aquarium",
+    "ja": "aquario-rio-aquarium",
+    "zh": "aquario-rio-aquarium"
+  },
+  "arvore-de-natal-enseada-de-botafogo-2026": {
+    "pt": "arvore-de-natal-enseada-de-botafogo-2026",
+    "en": "botafogo-christmas-tree-2026",
+    "es": "arbol-navidad-botafogo-2026",
+    "fr": "sapin-noel-botafogo-2026",
+    "ja": "botafogo-christmas-tree-2026",
+    "zh": "botafogo-christmas-tree-2026"
+  },
+  "arvore-de-natal-lagoa-rodrigo-de-freitas-2026": {
+    "pt": "arvore-de-natal-lagoa-rodrigo-de-freitas-2026",
+    "en": "lagoa-christmas-tree-rio-2026",
+    "es": "arbol-navidad-lagoa-rio-2026",
+    "fr": "sapin-noel-lagoa-rio-2026",
+    "ja": "lagoa-christmas-tree-rio-2026",
+    "zh": "lagoa-christmas-tree-rio-2026"
+  },
+  "barra-da-tijuca-em-1-dia": {
+    "pt": "barra-da-tijuca-em-1-dia",
+    "en": "barra-da-tijuca-one-day-rio",
+    "es": "barra-da-tijuca-en-1-dia-rio",
+    "fr": "barra-da-tijuca-en-1-jour-rio",
+    "ja": "barra-da-tijuca-one-day-rio",
+    "zh": "barra-da-tijuca-one-day-rio"
+  },
+  "buzios-2-ou-3-dias": {
+    "pt": "buzios-2-ou-3-dias",
+    "en": "buzios-2-or-3-days-rio",
+    "es": "buzios-2-o-3-dias",
+    "fr": "buzios-2-ou-3-jours",
+    "ja": "buzios-2-or-3-days-rio",
+    "zh": "buzios-2-or-3-days-rio"
+  },
+  "cristo-redentor": {
+    "pt": "cristo-redentor",
+    "en": "christ-the-redeemer-rio",
+    "es": "cristo-redentor-rio",
+    "fr": "christ-redempteur-rio",
+    "ja": "christ-the-redeemer-rio",
+    "zh": "christ-the-redeemer-rio"
+  },
+  "floresta-da-tijuca": {
+    "pt": "floresta-da-tijuca",
+    "en": "tijuca-forest-rio",
+    "es": "bosque-de-tijuca-rio",
+    "fr": "foret-de-tijuca-rio",
+    "ja": "tijuca-forest-rio",
+    "zh": "tijuca-forest-rio"
+  },
+  "lugares-gratis-aniversariante-rio-de-janeiro": {
+    "pt": "lugares-gratis-aniversariante-rio-de-janeiro",
+    "en": "free-birthday-rio-de-janeiro",
+    "es": "gratis-cumpleanos-rio-de-janeiro",
+    "fr": "gratuit-anniversaire-rio",
+    "ja": "free-birthday-rio-de-janeiro",
+    "zh": "free-birthday-rio-de-janeiro"
+  },
+  "miguel-pereira-fim-de-semana": {
+    "pt": "miguel-pereira-fim-de-semana",
+    "en": "miguel-pereira-weekend-rio",
+    "es": "miguel-pereira-fin-de-semana",
+    "fr": "miguel-pereira-week-end",
+    "ja": "miguel-pereira-weekend-rio",
+    "zh": "miguel-pereira-weekend-rio"
+  },
+  "museu-do-amanha": {
+    "pt": "museu-do-amanha",
+    "en": "museum-of-tomorrow-rio",
+    "es": "museo-del-manana-rio",
+    "fr": "musee-de-demain-rio",
+    "ja": "museum-of-tomorrow-rio",
+    "zh": "museum-of-tomorrow-rio"
+  },
+  "natal-nas-cidades-do-rio": {
+    "pt": "natal-nas-cidades-do-rio",
+    "en": "christmas-cities-rio-state-2026",
+    "es": "navidad-ciudades-estado-rio-2026",
+    "fr": "noel-villes-etat-rio-2026",
+    "ja": "christmas-cities-rio-state-2026",
+    "zh": "christmas-cities-rio-state-2026"
+  },
+  "o-que-fazer-no-rio-com-chuva": {
+    "pt": "o-que-fazer-no-rio-com-chuva",
+    "en": "what-to-do-rio-rain",
+    "es": "que-hacer-rio-lluvia",
+    "fr": "que-faire-rio-pluie",
+    "ja": "what-to-do-rio-rain",
+    "zh": "what-to-do-rio-rain"
+  },
+  "onde-ficar-no-rio-de-janeiro": {
+    "pt": "onde-ficar-no-rio-de-janeiro",
+    "en": "where-to-stay-rio-de-janeiro",
+    "es": "donde-alojarse-rio-de-janeiro",
+    "fr": "ou-se-loger-rio",
+    "ja": "where-to-stay-rio-de-janeiro",
+    "zh": "where-to-stay-rio-de-janeiro"
+  },
+  "pao-de-acucar": {
+    "pt": "pao-de-acucar",
+    "en": "sugarloaf-mountain-rio",
+    "es": "pan-de-azucar-rio",
+    "fr": "pain-de-sucre-rio",
+    "ja": "sugarloaf-mountain-rio",
+    "zh": "sugarloaf-mountain-rio"
+  },
+  "parque-natural-nova-iguacu": {
+    "pt": "parque-natural-nova-iguacu",
+    "en": "nova-iguacu-natural-park-rio",
+    "es": "parque-natural-nova-iguacu-rio",
+    "fr": "parc-naturel-nova-iguacu-rio",
+    "ja": "nova-iguacu-natural-park-rio",
+    "zh": "nova-iguacu-natural-park-rio"
+  },
+  "passeios-fora-do-obvio-no-rio": {
+    "pt": "passeios-fora-do-obvio-no-rio",
+    "en": "rio-off-the-beaten-path",
+    "es": "rio-fuera-de-lo-obvio",
+    "fr": "rio-hors-des-sentiers-battus",
+    "ja": "rio-off-the-beaten-path",
+    "zh": "rio-off-the-beaten-path"
+  },
+  "reveillon-alem-de-copacabana": {
+    "pt": "reveillon-alem-de-copacabana",
+    "en": "rio-new-years-eve-beyond-copacabana",
+    "es": "ano-nuevo-rio-mas-alla-copacabana",
+    "fr": "nouvel-an-rio-au-dela-copacabana",
+    "ja": "rio-new-years-eve-beyond-copacabana",
+    "zh": "rio-new-years-eve-beyond-copacabana"
+  },
+  "reveillon-de-copacabana": {
+    "pt": "reveillon-de-copacabana",
+    "en": "copacabana-new-years-eve-rio",
+    "es": "ano-nuevo-copacabana-rio",
+    "fr": "nouvel-an-copacabana-rio",
+    "ja": "copacabana-new-years-eve-rio",
+    "zh": "copacabana-new-years-eve-rio"
+  },
+  "xerem-cachoeira-zeca-pagodinho": {
+    "pt": "xerem-cachoeira-zeca-pagodinho",
+    "en": "xerem-waterfall-zeca-pagodinho-rio",
+    "es": "xerem-cascada-zeca-pagodinho",
+    "fr": "xerem-cascade-zeca-pagodinho",
+    "ja": "xerem-waterfall-zeca-pagodinho-rio",
+    "zh": "xerem-waterfall-zeca-pagodinho-rio"
   }
 }

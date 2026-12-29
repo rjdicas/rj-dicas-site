@@ -67,6 +67,30 @@ function lerDatasDosGuias() {
 
 const datasDosGuias = lerDatasDosGuias();
 
+// Guias com slug próprio por idioma: o sitemap automático só agrupa
+// hreflang quando o caminho é igual nos idiomas, então guias com
+// slug traduzido ficavam sem alternate completo. Aqui lemos o mapa
+// e montamos os links dos 6 idiomas na mão, no serialize.
+function lerMapaSlugs() {
+  try {
+    return JSON.parse(
+      readFileSync(join(process.cwd(), 'src', 'data', 'slugs-por-idioma.json'), 'utf8')
+    );
+  } catch {
+    return {};
+  }
+}
+const mapaSlugs = lerMapaSlugs();
+const hreflangPorIdioma = { pt: 'pt-BR', en: 'en-US', es: 'es-ES', fr: 'fr-FR', ja: 'ja-JP', zh: 'zh-CN' };
+// caminho -> entrada do mapa (todos os idiomas do mesmo guia)
+const guiaPorCaminho = new Map();
+for (const entrada of Object.values(mapaSlugs)) {
+  for (const [idioma, slug] of Object.entries(entrada)) {
+    const caminho = idioma === 'pt' ? `/${slug}/` : `/${idioma}/${slug}/`;
+    guiaPorCaminho.set(caminho, entrada);
+  }
+}
+
 // Páginas de listagem (home, hubs, Natal e calendário) mudam quando um
 // guia novo entra ou é atualizado, então o lastmod delas é a data do
 // guia mais recente. As páginas institucionais (sobre, contato etc.)
@@ -149,6 +173,15 @@ export default defineConfig({
           (paginasDeListagem.has(semIdioma) ? dataMaisRecente : undefined);
         if (data) {
           item.lastmod = data;
+        }
+        const entrada = guiaPorCaminho.get(caminho);
+        if (entrada) {
+          item.links = Object.entries(entrada).map(([idioma, slug]) => ({
+            lang: hreflangPorIdioma[idioma],
+            url:
+              'https://dicasrio.com.br' +
+              (idioma === 'pt' ? `/${slug}/` : `/${idioma}/${slug}/`),
+          }));
         }
         return item;
       },
