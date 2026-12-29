@@ -11,13 +11,16 @@ interface Props {
   titulo: string;
   descricao: string;
   intro: string[];
-  filtro: 'todos' | 'gratuito' | 'criancas';
+  filtro: 'todos' | 'gratuito' | 'criancas' | 'acessivel';
   lang?: string;
   slugs?: string[];
   linkExtra?: { href: string; rotulo: string };
+  // Endereços da mesma página nos outros idiomas, quando o slug
+  // muda por idioma (hubs temáticos): alimenta seletor e hreflang.
+  alternatePaths?: Record<string, string>;
 }
 
-const { titulo, descricao, intro, filtro, lang = 'pt', slugs, linkExtra } = Astro.props;
+const { titulo, descricao, intro, filtro, lang = 'pt', slugs, linkExtra, alternatePaths } = Astro.props;
 // Hub Natal (slugs das árvores de Natal): og:image própria; os demais
 // hubs seguem com a og-default do BaseLayout.
 const ogImage = slugs?.some((slug) => slug.includes('arvore-de-natal'))
@@ -37,13 +40,18 @@ const guias = slugs
       .filter((dica) => {
         if (filtro === 'gratuito') return dica.data.gratuito;
         if (filtro === 'criancas') return dica.data.comCriancas;
+        // Hub Rio acessível: só guia com recurso de acessibilidade
+        // marcado (confirmado na fonte oficial no /publicar).
+        if (filtro === 'acessivel') return (dica.data.acessibilidade?.length ?? 0) > 0;
         return true;
       })
       .sort((a, b) => {
         // Hub grátis curado: clássicos mais buscados primeiro; os demais
         // seguem automáticos por atualização, sem duplicar nem congelar a lista.
-        if (filtro === 'gratuito') {
-          const prioridade = ['selaron','arpoador','mureta','copacabana','ipanema','parque-lage','lagoa','real-gabinete','ccbb','floresta','tijuca','quinta','ruinas','praia-vermelha','red-beach','claudio-coutinho','biblioteca-nacional','national-library','belas-artes','fine-arts','lapa','barra','quebra-mar'];
+        if (filtro === 'gratuito' || filtro === 'acessivel') {
+          const prioridade = filtro === 'acessivel'
+            ? ['cristo','pao-de-acucar','museu-do-amanha','ccbb','botanico','botanical','shokubutsuen','zhiwuyuan','aquario','maracana','theatro','biblioteca','national-library','bibliotheque','mac-niteroi','ruinas','lagoa','lagoon','quinta','carnaval','carnival','reveillon','arvore']
+            : ['selaron','arpoador','mureta','copacabana','ipanema','parque-lage','lagoa','real-gabinete','ccbb','floresta','tijuca','quinta','ruinas','praia-vermelha','red-beach','claudio-coutinho','biblioteca-nacional','national-library','belas-artes','fine-arts','lapa','barra','quebra-mar'];
           const pos = (dica: any) => {
             const i = prioridade.findIndex((termo) => termo === 'copacabana' ? /\/copacabana(\.mdx)?$/.test(dica.id) : termo === 'lagoa' ? dica.id.includes('lagoa-rodrigo') || dica.id.includes('rodrigo-freitas-lagoon') : dica.id.includes(termo));
             return i === -1 ? prioridade.length : i;
@@ -76,37 +84,43 @@ const ROTULOS_HUBS: Record<string, string[]> = {
     "O que fazer no Rio",
     "Passeios grátis",
     "Rio com crianças",
-    "Outras listas de guias"
+    "Outras listas de guias",
+    "Rio acessível"
   ],
   "en": [
     "What to do in Rio",
     "Free things to do",
     "Rio with kids",
-    "More guide lists"
+    "More guide lists",
+    "Accessible Rio"
   ],
   "es": [
     "Qué hacer en Río",
     "Paseos gratis",
     "Río con niños",
-    "Otras listas de guías"
+    "Otras listas de guías",
+    "Río accesible"
   ],
   "fr": [
     "Que faire à Rio",
     "Sorties gratuites",
     "Rio avec enfants",
-    "Autres listes de guides"
+    "Autres listes de guides",
+    "Rio accessible"
   ],
   "ja": [
     "リオで何をする？",
     "無料スポット",
     "子ども連れのリオ",
-    "他のガイド一覧"
+    "他のガイド一覧",
+    "バリアフリーのリオ"
   ],
   "zh": [
     "里约玩什么",
     "免费景点",
     "亲子里约",
-    "其他指南列表"
+    "其他指南列表",
+    "无障碍里约"
   ]
 };
 const rotulos = ROTULOS_HUBS[lang] ?? ROTULOS_HUBS.pt;
@@ -119,6 +133,16 @@ const SLUGS_HUBS_SAZONAIS: Record<string, [string, string, string, string, strin
   zh: ['liyue-xinnian', '里约跨年', 'liyue-kuanghuanjie', '里约狂欢节', 'liyue-haitan', '里约海滩'],
 };
 const sazonal = SLUGS_HUBS_SAZONAIS[lang] ?? SLUGS_HUBS_SAZONAIS.pt;
+// Hub Rio acessível: slug próprio por idioma, como os sazonais.
+const SLUGS_HUB_ACESSIVEL: Record<string, string> = {
+  pt: 'rio-acessivel',
+  en: 'accessible-rio',
+  es: 'rio-accesible',
+  fr: 'rio-accessible',
+  ja: 'rio-accessible-guide',
+  zh: 'liyue-wuzhangai',
+};
+const slugAcessivel = SLUGS_HUB_ACESSIVEL[lang] ?? SLUGS_HUB_ACESSIVEL.pt;
 const outrosHubs = [
   { href: `${prefixo}/o-que-fazer-no-rio/`, rotulo: rotulos[0] },
   { href: `${prefixo}/passeios-gratis-no-rio/`, rotulo: rotulos[1] },
@@ -126,10 +150,32 @@ const outrosHubs = [
   { href: `${prefixo}/${sazonal[0]}/`, rotulo: sazonal[1] },
   { href: `${prefixo}/${sazonal[2]}/`, rotulo: sazonal[3] },
   { href: `${prefixo}/${sazonal[4]}/`, rotulo: sazonal[5] },
+  { href: `${prefixo}/${slugAcessivel}/`, rotulo: rotulos[4] },
 ];
+
+// Resumo de recursos do hub acessível: contagem real dos guias da
+// lista, por tipo de recurso marcado. Rótulos curtos nos 6 idiomas,
+// símbolo internacional junto ao termo (nunca sozinho).
+const ROTULOS_RECURSOS: Record<string, Record<string, string>> = {
+  pt: { cadeirantes: '♿ Acesso para cadeirantes', banheiro: '♿ Banheiro acessível', 'piso-tatil': '🦯 Piso tátil / pessoa cega', libras: '🧏 Libras / pessoa surda', 'meia-pcd': '✓ Meia/gratuidade PCD' },
+  en: { cadeirantes: '♿ Wheelchair access', banheiro: '♿ Accessible restroom', 'piso-tatil': '🦯 Tactile paving / blind visitors', libras: '🧏 Sign language / deaf visitors', 'meia-pcd': '✓ Discounted/free entry (disabled)' },
+  es: { cadeirantes: '♿ Acceso para silla de ruedas', banheiro: '♿ Baño accesible', 'piso-tatil': '🦯 Piso táctil / personas ciegas', libras: '🧏 Lengua de señas / personas sordas', 'meia-pcd': '✓ Entrada reducida/gratuita' },
+  fr: { cadeirantes: '♿ Accès fauteuil roulant', banheiro: '♿ Toilettes accessibles', 'piso-tatil': '🦯 Bandes podotactiles / visiteurs aveugles', libras: '🧏 Langue des signes / visiteurs sourds', 'meia-pcd': '✓ Tarif réduit/gratuit (handicap)' },
+  ja: { cadeirantes: '♿ 車椅子アクセス', banheiro: '♿ バリアフリートイレ', 'piso-tatil': '🦯 点字ブロック／視覚障害者向け', libras: '🧏 手話／聴覚障害者向け', 'meia-pcd': '✓ 障害者割引・無料' },
+  zh: { cadeirantes: '♿ 轮椅通道', banheiro: '♿ 无障碍洗手间', 'piso-tatil': '🦯 盲道/视障游客', libras: '🧏 手语/听障游客', 'meia-pcd': '✓ 残障优惠/免费' },
+};
+const rotulosRecursos = ROTULOS_RECURSOS[lang] ?? ROTULOS_RECURSOS.pt;
+const resumoRecursos = filtro === 'acessivel'
+  ? ['cadeirantes', 'banheiro', 'piso-tatil', 'libras', 'meia-pcd']
+      .map((recurso) => ({
+        rotulo: rotulosRecursos[recurso],
+        total: guias.filter((dica) => dica.data.acessibilidade?.includes(recurso as any)).length,
+      }))
+      .filter((item) => item.total > 0)
+  : [];
 ---
 
-<BaseLayout lang={lang as any} title={`${titulo} | Dicas Rio`} description={descricao} image={ogImage}>
+<BaseLayout lang={lang as any} title={`${titulo} | Dicas Rio`} description={descricao} image={ogImage} alternatePaths={alternatePaths as any}>
   <script type="application/ld+json" set:html={JSON.stringify(listaSchema)} />
   <Breadcrumb lang={lang} atual={titulo} />
 
@@ -156,6 +202,16 @@ const outrosHubs = [
       </a>
     )}
   </nav>
+
+  {resumoRecursos.length > 0 && (
+    <ul class="mb-6 flex flex-wrap gap-2" aria-label={titulo}>
+      {resumoRecursos.map((item) => (
+        <li class="rounded-full border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-bold text-blue-950">
+          {item.rotulo}: {item.total}
+        </li>
+      ))}
+    </ul>
+  )}
 
   <section class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
     {guias.map((dica) => (
