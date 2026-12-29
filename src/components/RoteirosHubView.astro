@@ -71,7 +71,7 @@ const schema = {
 };
 ---
 
-<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} image={fr ? "/roteiros/capa-roteiro-3-dias-fr.jpg" : ja ? "/roteiros/capa-roteiro-3-dias-ja.jpg" : zh ? "/roteiros/capa-roteiro-3-dias-zh.jpg" : "/roteiros/og-roteiro-3-dias.jpg"}>
+<BaseLayout title={T.title} description={T.desc} lang={lang} alternatePaths={alt} image={en ? "/roteiros/capa-roteiro-3-dias-en.jpg?v=placa1" : es ? "/roteiros/capa-roteiro-3-dias-es.jpg?v=placa1" : fr ? "/roteiros/capa-roteiro-3-dias-fr.jpg?v=placa1" : ja ? "/roteiros/capa-roteiro-3-dias-ja.jpg?v=placa1" : zh ? "/roteiros/capa-roteiro-3-dias-zh.jpg?v=placa1" : "/roteiros/og-roteiro-3-dias.jpg"}>
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <Breadcrumb lang={lang} atual={T.section} />
 
