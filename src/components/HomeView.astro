@@ -199,7 +199,7 @@ const rotuloDataEvento = (data: string) =>
         timeZone: 'UTC',
       }).format(new Date(`${data}T12:00:00Z`));
 
-// Faixa estreita deslizante (ticker) logo abaixo do módulo
+// Faixa estreita deslizante (ticker) abaixo do Em alta agora
 // "Hoje no Rio". Para trocar o aviso, basta editar
 // src/data/faixa-deslizante.json: "ativa": false esconde a faixa;
 // "validoAte" (ISO com fuso, ex.: "2027-01-01T12:00:00-03:00")
@@ -357,26 +357,6 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
     </section>
   )}
 
-  {faixaDeslizanteVisivel && (
-    <a
-      href={hrefFaixaDeslizante}
-      aria-label={textoFaixaDeslizante}
-      hidden={!!validoAteFaixaDeslizante}
-      style={validoAteFaixaDeslizante ? 'display:none' : undefined}
-      data-valido-ate={validoAteFaixaDeslizante}
-      class="faixa-deslizante mb-6 block overflow-hidden rounded-full bg-amber-400 py-1.5 text-[13px] font-extrabold text-blue-950 shadow-sm transition hover:bg-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-950 focus-visible:ring-offset-2 sm:text-sm"
-    >
-      <span class="faixa-deslizante-trilho" aria-hidden="true">
-        {[0, 1, 2, 3].map(() => (
-          <span class="faixa-deslizante-item">
-            {textoFaixaDeslizante}
-            <span class="faixa-deslizante-separador">✦</span>
-          </span>
-        ))}
-      </span>
-    </a>
-  )}
-
   {emAlta.length > 0 && (
     <section class="mb-6">
       <h2 class="mb-3 flex items-center gap-2 text-lg font-extrabold tracking-tight text-blue-950 sm:text-xl">
@@ -414,6 +394,26 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
         ))}
       </div>
     </section>
+  )}
+
+  {faixaDeslizanteVisivel && (
+    <a
+      href={hrefFaixaDeslizante}
+      aria-label={textoFaixaDeslizante}
+      hidden={!!validoAteFaixaDeslizante}
+      style={validoAteFaixaDeslizante ? 'display:none' : undefined}
+      data-valido-ate={validoAteFaixaDeslizante}
+      class="faixa-deslizante mb-6 block overflow-hidden rounded-full bg-amber-400 py-1.5 text-[13px] font-extrabold text-blue-950 shadow-sm transition hover:bg-amber-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-950 focus-visible:ring-offset-2 sm:text-sm"
+    >
+      <span class="faixa-deslizante-trilho" aria-hidden="true">
+        {[0, 1, 2, 3].map(() => (
+          <span class="faixa-deslizante-item">
+            {textoFaixaDeslizante}
+            <span class="faixa-deslizante-separador">✦</span>
+          </span>
+        ))}
+      </span>
+    </a>
   )}
 
   {rr && roteirosHome.length > 0 && (
