@@ -733,7 +733,7 @@ const SIMBOLOS_ACESSIBILIDADE: Record<string, string> = {
           "Serviço rápido" (ver lateral). */}
         <div class="lg:hidden">
           {dica.data.reelUrl ? (
-            <EmbedReel url={dica.data.reelUrl} titulo={dica.data.title} lang={lang} />
+            <EmbedReel url={dica.data.reelUrl} titulo={dica.data.title} lang={lang} capa={dica.data.cover} />
           ) : (
             <InstagramCarrossel lang={lang} />
           )}
@@ -769,7 +769,7 @@ const SIMBOLOS_ACESSIBILIDADE: Record<string, string> = {
           />
           <div class="hidden lg:block">
             {dica.data.reelUrl ? (
-              <EmbedReel url={dica.data.reelUrl} titulo={dica.data.title} lang={lang} />
+              <EmbedReel url={dica.data.reelUrl} titulo={dica.data.title} lang={lang} capa={dica.data.cover} />
             ) : (
               <InstagramCarrossel lang={lang} />
             )}
