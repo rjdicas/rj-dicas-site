@@ -1,0 +1,257 @@
+---
+import dados from '../data/eventos.json';
+import { cardsRoteiros } from '../data/roteiros-cards';
+import { DEFAULT_LANG, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = DEFAULT_LANG } = Astro.props;
+
+const rotulos: Record<
+  Lang,
+  {
+    calendario: string;
+    hoje: string;
+    amanha: string;
+    verCalendario: string;
+    semEventos: string;
+    roteiros: string;
+    verRoteiros: string;
+    whatsappTitulo: string;
+    whatsappTexto: string;
+    whatsappBotao: string;
+    curtos: [string, string, string];
+    descricoes: [string, string, string];
+  }
+> = {
+  pt: {
+    calendario: 'Hoje e amanhã no Rio',
+    hoje: 'Hoje',
+    amanha: 'Amanhã',
+    verCalendario: 'Ver calendário completo',
+    semEventos: 'Veja o que está rolando nos próximos dias.',
+    roteiros: 'Roteiros para aproveitar',
+    verRoteiros: 'Ver todos os roteiros',
+    whatsappTitulo: 'Receba as dicas',
+    whatsappTexto: 'Canal do WhatsApp com alertas de última hora e guias novos.',
+    whatsappBotao: 'Entrar no canal',
+    curtos: ['Rio em 3 dias', 'Fim de semana no Rio', '1 dia por R$ 100 para 2'],
+    descricoes: ['Clássicos sem correria', 'Dois dias bem montados', 'Econômico e completo'],
+  },
+  en: {
+    calendario: 'Today and tomorrow in Rio',
+    hoje: 'Today',
+    amanha: 'Tomorrow',
+    verCalendario: 'See the full calendar',
+    semEventos: 'See what is on over the next few days.',
+    roteiros: 'Itineraries to make the most of Rio',
+    verRoteiros: 'See all itineraries',
+    whatsappTitulo: 'Get the tips',
+    whatsappTexto: 'WhatsApp channel with last-minute alerts and new guides.',
+    whatsappBotao: 'Join the channel',
+    curtos: ['Rio in 3 days', 'Weekend in Rio', '1 day on R$ 100 for 2'],
+    descricoes: ['The classics, unhurried', 'Two well-planned days', 'Budget-friendly and complete'],
+  },
+  es: {
+    calendario: 'Hoy y mañana en Río',
+    hoje: 'Hoy',
+    amanha: 'Mañana',
+    verCalendario: 'Ver el calendario completo',
+    semEventos: 'Mira qué hay en los próximos días.',
+    roteiros: 'Itinerarios para aprovechar Río',
+    verRoteiros: 'Ver todos los itinerarios',
+    whatsappTitulo: 'Recibe los consejos',
+    whatsappTexto: 'Canal de WhatsApp con avisos de última hora y guías nuevas.',
+    whatsappBotao: 'Entrar al canal',
+    curtos: ['Río en 3 días', 'Fin de semana en Río', '1 día con R$ 100 para 2'],
+    descricoes: ['Los clásicos sin prisa', 'Dos días bien armados', 'Económico y completo'],
+  },
+  fr: {
+    calendario: "Aujourd'hui et demain à Rio",
+    hoje: "Aujourd'hui",
+    amanha: 'Demain',
+    verCalendario: 'Voir le calendrier complet',
+    semEventos: 'Voyez ce qui se passe ces prochains jours.',
+    roteiros: 'Itinéraires pour profiter de Rio',
+    verRoteiros: 'Voir tous les itinéraires',
+    whatsappTitulo: 'Recevez les conseils',
+    whatsappTexto: 'Chaîne WhatsApp avec alertes de dernière minute et nouveaux guides.',
+    whatsappBotao: 'Rejoindre la chaîne',
+    curtos: ['Rio en 3 jours', 'Week-end à Rio', '1 jour avec 100 R$ pour 2'],
+    descricoes: ['Les classiques sans se presser', 'Deux journées bien pensées', 'Économique et complet'],
+  },
+  ja: {
+    calendario: '今日と明日のリオ',
+    hoje: '今日',
+    amanha: '明日',
+    verCalendario: 'カレンダー全体を見る',
+    semEventos: '今後数日間のイベントをご覧ください。',
+    roteiros: 'リオを楽しむモデルコース',
+    verRoteiros: 'コースをすべて見る',
+    whatsappTitulo: '最新情報を受け取る',
+    whatsappTexto: '直前のお知らせと新しいガイドをお届けするWhatsAppチャンネル。',
+    whatsappBotao: 'チャンネルに参加',
+    curtos: ['リオ3日コース', 'リオ週末コース', '2人で100レアルの1日'],
+    descricoes: ['定番をゆったり', 'よく練られた2日間', 'お得で充実'],
+  },
+  zh: {
+    calendario: '今天和明天的里约',
+    hoje: '今天',
+    amanha: '明天',
+    verCalendario: '查看完整日历',
+    semEventos: '看看未来几天的活动。',
+    roteiros: '畅游里约的行程',
+    verRoteiros: '查看全部行程',
+    whatsappTitulo: '获取最新贴士',
+    whatsappTexto: 'WhatsApp频道，推送临时提醒和新指南。',
+    whatsappBotao: '加入频道',
+    curtos: ['里约3天行程', '里约周末行程', '2人100雷亚尔玩1天'],
+    descricoes: ['经典景点慢慢玩', '安排周到的两天', '经济又完整'],
+  },
+};
+const r = rotulos[lang];
+const prefixo = lang === 'pt' ? '' : `/${lang}`;
+const hrefCalendario = `${prefixo}/calendario-de-eventos/`;
+
+// Roteiros do mockup aprovado: 3 dias, fim de semana e R$ 100,
+// reaproveitando título completo, capa e link da fonte única de cards.
+const todos = cardsRoteiros(lang);
+const escolhidos = [
+  todos.find((c) => c.duracao === 3),
+  todos.find((c) => c.duracao === 2),
+  todos.find((c) => c.href.includes('100')),
+].filter(Boolean);
+const hrefRoteiros = escolhidos[0]
+  ? escolhidos[0].href.replace(/[^/]+\/$/, '')
+  : `${prefixo}/roteiros/`;
+
+// Eventos de hoje/amanhã: a página é estática, então embutimos os
+// próximos dias (nome, data e hora) e o script abaixo escolhe, no
+// fuso do Rio, o que é hoje e o que é amanhã na hora da visita.
+type Evento = {
+  nome: string;
+  data: string;
+  hora?: string;
+  gratis?: boolean;
+  destaque?: boolean;
+  traducoes?: Record<string, { nome?: string }>;
+};
+const hojeBuild = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Sao_Paulo',
+}).format(new Date());
+const somaDias = (iso: string, dias: number) => {
+  const d = new Date(`${iso}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + dias);
+  return d.toISOString().slice(0, 10);
+};
+const eventos = (dados.eventos as Evento[])
+  .filter((e) => e.data >= somaDias(hojeBuild, -1) && e.data <= somaDias(hojeBuild, 16))
+  .sort((a, b) =>
+    `${a.data}${a.destaque ? '0' : '1'}${a.hora || ''}`.localeCompare(
+      `${b.data}${b.destaque ? '0' : '1'}${b.hora || ''}`,
+    ),
+  )
+  .map((e) => ({
+    nome: e.traducoes?.[lang]?.nome || e.nome,
+    data: e.data,
+    hora: e.hora || '',
+  }));
+---
+
+<div class="mx-auto w-full max-w-[340px] space-y-4" data-lateral-extra>
+  <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <h2 class="text-base font-extrabold text-blue-950">{r.calendario}</h2>
+    <ul class="mt-2 space-y-2 text-sm text-slate-700">
+      {eventos.map((e) => (
+        <li hidden data-evento-lateral data-data={e.data}>
+          <span class="font-extrabold text-sky-800" data-dia-lateral></span>
+          {' '}{e.nome}
+          {e.hora && <span class="text-slate-500"> · {e.hora}</span>}
+        </li>
+      ))}
+      <li hidden data-sem-eventos-lateral>{r.semEventos}</li>
+    </ul>
+    <a
+      href={hrefCalendario}
+      class="mt-3 inline-block text-sm font-extrabold text-sky-800 underline decoration-amber-500 decoration-[3px] underline-offset-4 transition hover:text-blue-950"
+    >
+      {r.verCalendario} →
+    </a>
+  </section>
+
+  <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <h2 class="text-base font-extrabold text-blue-950">{r.roteiros}</h2>
+    <div class="mt-1 divide-y divide-slate-100">
+      {escolhidos.map((card, i) => (
+        <a href={card!.href} class="flex items-center gap-3 py-2.5 transition hover:opacity-90">
+          <img
+            src={card!.img}
+            alt={card!.alt}
+            width="74"
+            height="58"
+            loading="lazy"
+            decoding="async"
+            class="h-[58px] w-[74px] flex-none rounded-[10px] object-cover"
+          />
+          <span>
+            <span class="block text-sm font-extrabold leading-snug text-blue-950">{r.curtos[i]}</span>
+            <span class="block text-xs text-slate-500">{r.descricoes[i]}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+    <a
+      href={hrefRoteiros}
+      class="mt-2 inline-block text-sm font-extrabold text-sky-800 underline decoration-amber-500 decoration-[3px] underline-offset-4 transition hover:text-blue-950"
+    >
+      {r.verRoteiros} →
+    </a>
+  </section>
+
+  <section class="rounded-2xl bg-blue-950 p-4 shadow-sm">
+    <h2 class="text-base font-extrabold text-white">{r.whatsappTitulo}</h2>
+    <p class="mt-1 text-sm leading-relaxed text-slate-200">{r.whatsappTexto}</p>
+    <a
+      href="https://whatsapp.com/channel/0029Vb6DkcRChq6SuMH5tu2y"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="mt-3 inline-block text-sm font-extrabold text-amber-400 underline decoration-amber-500 decoration-[3px] underline-offset-4 transition hover:text-amber-300"
+    >
+      {r.whatsappBotao} →
+    </a>
+  </section>
+
+  <script is:inline define:vars={{ rotuloHoje: r.hoje, rotuloAmanha: r.amanha }}>
+    // Mostra até 2 eventos de hoje e 2 de amanhã (fuso do Rio).
+    (function () {
+      var raiz = document.querySelector('[data-lateral-extra]');
+      if (!raiz) return;
+      function isoRio(deslocamento) {
+        var agora = new Date(Date.now() + deslocamento * 86400000);
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'America/Sao_Paulo',
+        }).format(agora);
+      }
+      var hoje = isoRio(0);
+      var amanha = isoRio(1);
+      var contagem = {};
+      var algum = false;
+      raiz.querySelectorAll('[data-evento-lateral]').forEach(function (item) {
+        var data = item.getAttribute('data-data');
+        if (data !== hoje && data !== amanha) return;
+        contagem[data] = (contagem[data] || 0) + 1;
+        if (contagem[data] > 2) return;
+        var rotulo = item.querySelector('[data-dia-lateral]');
+        if (rotulo) rotulo.textContent = (data === hoje ? rotuloHoje : rotuloAmanha) + ':';
+        item.hidden = false;
+        algum = true;
+      });
+      if (!algum) {
+        var vazio = raiz.querySelector('[data-sem-eventos-lateral]');
+        if (vazio) vazio.hidden = false;
+      }
+    })();
+  </script>
+</div>
