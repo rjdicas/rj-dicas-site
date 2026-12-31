@@ -418,12 +418,96 @@ function booleano(value, nome) {
   return value;
 }
 
+function converterAncorasSegurasParaMarkdown(texto) {
+  // Pacotes antigos traziam link de afiliado inline como HTML:
+  // <a href="..." data-afiliado data-parceiro="..." ...>texto</a>
+  // Isso é convertido para Markdown puro com metadado no título:
+  // [texto](url "dicasrio-afiliado|parceiro|inline|item")
+  // O site (rehypeLinksAfiliados no astro.config) restaura
+  // rel="sponsored", target e data-* na renderização. Só âncora
+  // estrita entra: href https ou interno, atributos da lista abaixo,
+  // sem evento, sem estilo, sem aninhamento. Qualquer outra HTML
+  // continua proibida na validação seguinte.
+  const atributosPermitidos = new Set([
+    'href',
+    'target',
+    'rel',
+    'data-afiliado',
+    'data-parceiro',
+    'data-posicao',
+    'data-item',
+  ]);
+
+  return texto.replace(
+    /<a\s+([^<>]+)>([^<>]+)<\/a>/gi,
+    (original, atributosTexto, rotulo) => {
+      const atributos = {};
+      const resto = atributosTexto.replace(
+        /([a-zA-Z-]+)(?:\s*=\s*"([^"]*)")?/g,
+        (_trecho, nome, valor) => {
+          atributos[nome.toLowerCase()] = valor ?? '';
+          return '';
+        }
+      );
+
+      if (
+        resto.trim() ||
+        Object.keys(atributos).some(
+          (nome) => !atributosPermitidos.has(nome)
+        ) ||
+        !atributos.href ||
+        /[\s()[\]{}<>"]/.test(atributos.href) ||
+        /[[\]{}<>]/.test(rotulo)
+      ) {
+        return original;
+      }
+
+      const href = atributos.href;
+      const interno = href.startsWith('/') && !href.startsWith('//');
+      let externoSeguro = false;
+      try {
+        externoSeguro = new URL(href).protocol === 'https:';
+      } catch {}
+
+      if (!interno && !externoSeguro) return original;
+
+      const textoLink = rotulo.trim();
+      if (!textoLink) return original;
+
+      if ('data-afiliado' in atributos) {
+        const parceiro = atributos['data-parceiro'] || '';
+        const posicao = atributos['data-posicao'] || 'inline';
+        const item = (atributos['data-item'] || '')
+          .replace(/[|"{}\\]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 100);
+
+        if (
+          interno ||
+          !PARCEIROS.has(parceiro) ||
+          !/^[a-z-]+$/.test(posicao)
+        ) {
+          return original;
+        }
+
+        return `[${textoLink}](${href} "dicasrio-afiliado|${parceiro}|${posicao}|${item}")`;
+      }
+
+      // Âncora comum segura vira link Markdown simples.
+      return `[${textoLink}](${href})`;
+    }
+  );
+}
+
 function validarMarkdownSeguro(markdown, idioma) {
-  const texto = textoObrigatorio(
+  const textoOriginal = textoObrigatorio(
     markdown,
     `Artigo (${idioma})`,
     50000
   );
+
+  const texto = converterAncorasSegurasParaMarkdown(textoOriginal);
 
   // MDX permite executar código e incorporar componentes.
   // O publicador aceita Markdown editorial, não código executável.
