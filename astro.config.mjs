@@ -125,6 +125,58 @@ const datasDosRoteiros = new Map([
 ]);
 
 
+// Links de afiliado no corpo do guia são gravados em Markdown puro,
+// porque o /publicar bloqueia HTML/JSX no artigo. O metadado viaja no
+// título do link Markdown:
+// [texto](url "dicasrio-afiliado|parceiro|inline|item")
+// Aqui ele volta a ser atributo HTML de verdade: rel sponsored,
+// nova guia e data-* para o GA4 medir affiliate_click com placement.
+// Como rede de segurança, URL conhecida de afiliado sem título também
+// recebe sponsored/data-*, para uma edição/retradução não apagar a marca.
+function rehypeLinksAfiliados() {
+  const parceiros = new Set(['getyourguide', 'awin', 'mercadolivre', 'amazon', 'outro']);
+  const inferirParceiro = (href) => {
+    try {
+      const url = new URL(href);
+      const host = url.hostname.toLowerCase();
+      if (host.endsWith('getyourguide.com') && url.searchParams.has('partner_id')) return 'getyourguide';
+      if (host === 'awin1.com' && url.searchParams.has('awinaffid')) return 'awin';
+      if (host === 'meli.la' || host.endsWith('mercadolivre.com.br')) return 'mercadolivre';
+      if ((host === 'amazon.com.br' || host === 'amazon.com') && url.searchParams.has('tag')) return 'amazon';
+    } catch {}
+    return '';
+  };
+  const visitar = (node) => {
+    if (!node || typeof node !== 'object') return;
+    if (node.type === 'element' && node.tagName === 'a') {
+      node.properties ||= {};
+      const titulo = String(node.properties.title || '');
+      let parceiro = '';
+      let posicao = 'inline';
+      let item = '';
+      if (titulo.startsWith('dicasrio-afiliado|')) {
+        const partes = titulo.split('|');
+        parceiro = parceiros.has(partes[1]) ? partes[1] : 'outro';
+        posicao = /^[a-z-]+$/.test(partes[2] || '') ? partes[2] : 'inline';
+        item = partes.slice(3).join(' ').slice(0, 100);
+        delete node.properties.title;
+      } else {
+        parceiro = inferirParceiro(String(node.properties.href || ''));
+      }
+      if (parceiro) {
+        node.properties.target = '_blank';
+        node.properties.rel = ['noopener', 'noreferrer', 'sponsored'];
+        node.properties['data-afiliado'] = true;
+        node.properties['data-parceiro'] = parceiro;
+        node.properties['data-posicao'] = posicao;
+        if (item) node.properties['data-item'] = item;
+      }
+    }
+    for (const filho of node.children || []) visitar(filho);
+  };
+  return (tree) => visitar(tree);
+}
+
 export default defineConfig({
   site: 'https://dicasrio.com.br',
   i18n: {
@@ -153,6 +205,9 @@ export default defineConfig({
     '/fr/arpoador-rio-por-do-sol': '/fr/arpoador-rio-coucher-soleil/',
     '/ja/arpoador-rio-por-do-sol': '/ja/arpoador-rio-sunset/',
     '/zh/arpoador-rio-por-do-sol': '/zh/arpoador-rio-sunset/',
+  },
+  markdown: {
+    rehypePlugins: [rehypeLinksAfiliados],
   },
   vite: {
     plugins: [tailwindcss()],
