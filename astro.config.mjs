@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
+import { satteri } from '@astrojs/markdown-satteri';
 
 // Sitemap datado: lê a data de cada guia direto dos arquivos .mdx
 // (updatedDate, ou pubDate quando nunca foi atualizado) e coloca essa
@@ -133,7 +134,14 @@ const datasDosRoteiros = new Map([
 // nova guia e data-* para o GA4 medir affiliate_click com placement.
 // Como rede de segurança, URL conhecida de afiliado sem título também
 // recebe sponsored/data-*, para uma edição/retradução não apagar a marca.
-function rehypeLinksAfiliados() {
+//
+// Astro 7 renderiza Markdown/MDX com o processador Sätteri, não com
+// remark/rehype: `markdown.rehypePlugins` exige o pacote
+// @astrojs/markdown-remark (não instalado) e derruba o build na
+// validação da config. Por isso o plugin é um hastPlugin do Sätteri:
+// objeto com visitor filtrado em <a>, mutação só via ctx.setProperty
+// (o node é somente leitura; atribuir direto é descartado).
+function pluginLinksAfiliados() {
   const parceiros = new Set(['getyourguide', 'awin', 'mercadolivre', 'amazon', 'outro']);
   const inferirParceiro = (href) => {
     try {
@@ -146,35 +154,37 @@ function rehypeLinksAfiliados() {
     } catch {}
     return '';
   };
-  const visitar = (node) => {
-    if (!node || typeof node !== 'object') return;
-    if (node.type === 'element' && node.tagName === 'a') {
-      node.properties ||= {};
-      const titulo = String(node.properties.title || '');
-      let parceiro = '';
-      let posicao = 'inline';
-      let item = '';
-      if (titulo.startsWith('dicasrio-afiliado|')) {
-        const partes = titulo.split('|');
-        parceiro = parceiros.has(partes[1]) ? partes[1] : 'outro';
-        posicao = /^[a-z-]+$/.test(partes[2] || '') ? partes[2] : 'inline';
-        item = partes.slice(3).join(' ').slice(0, 100);
-        delete node.properties.title;
-      } else {
-        parceiro = inferirParceiro(String(node.properties.href || ''));
-      }
-      if (parceiro) {
-        node.properties.target = '_blank';
-        node.properties.rel = ['noopener', 'noreferrer', 'sponsored'];
-        node.properties['data-afiliado'] = true;
-        node.properties['data-parceiro'] = parceiro;
-        node.properties['data-posicao'] = posicao;
-        if (item) node.properties['data-item'] = item;
-      }
-    }
-    for (const filho of node.children || []) visitar(filho);
+  return {
+    name: 'dicasrio-links-afiliados',
+    element: {
+      filter: ['a'],
+      visit(node, ctx) {
+        const propriedades = node.properties || {};
+        const titulo = String(propriedades.title || '');
+        let parceiro = '';
+        let posicao = 'inline';
+        let item = '';
+        if (titulo.startsWith('dicasrio-afiliado|')) {
+          const partes = titulo.split('|');
+          parceiro = parceiros.has(partes[1]) ? partes[1] : 'outro';
+          posicao = /^[a-z-]+$/.test(partes[2] || '') ? partes[2] : 'inline';
+          item = partes.slice(3).join(' ').slice(0, 100);
+        } else {
+          parceiro = inferirParceiro(String(propriedades.href || ''));
+        }
+        if (!parceiro) return;
+        if (titulo.startsWith('dicasrio-afiliado|')) {
+          ctx.setProperty(node, 'title', null);
+        }
+        ctx.setProperty(node, 'target', '_blank');
+        ctx.setProperty(node, 'rel', 'noopener noreferrer sponsored');
+        ctx.setProperty(node, 'dataAfiliado', 'true');
+        ctx.setProperty(node, 'dataParceiro', parceiro);
+        ctx.setProperty(node, 'dataPosicao', posicao);
+        if (item) ctx.setProperty(node, 'dataItem', item);
+      },
+    },
   };
-  return (tree) => visitar(tree);
 }
 
 export default defineConfig({
@@ -207,7 +217,7 @@ export default defineConfig({
     '/zh/arpoador-rio-por-do-sol': '/zh/arpoador-rio-sunset/',
   },
   markdown: {
-    rehypePlugins: [rehypeLinksAfiliados],
+    processor: satteri({ hastPlugins: [pluginLinksAfiliados()] }),
   },
   vite: {
     plugins: [tailwindcss()],
