@@ -92,7 +92,7 @@ export const UI: Record<Lang, any> = {
       natureza: 'Natureza',
     },
     service: {
-      heading: 'Serviço Rápido',
+      heading: 'Informações práticas',
       address: 'Endereço',
       hours: 'Horário',
       ticket: 'Ingresso',
@@ -170,7 +170,7 @@ export const UI: Record<Lang, any> = {
       natureza: 'Nature',
     },
     service: {
-      heading: 'Quick Info',
+      heading: 'Practical info',
       address: 'Address',
       hours: 'Hours',
       ticket: 'Admission',
@@ -248,7 +248,7 @@ export const UI: Record<Lang, any> = {
       natureza: 'Naturaleza',
     },
     service: {
-      heading: 'Datos Rápidos',
+      heading: 'Información práctica',
       address: 'Dirección',
       hours: 'Horario',
       ticket: 'Entrada',
