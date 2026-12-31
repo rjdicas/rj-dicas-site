@@ -6,6 +6,7 @@ import CartaoServico from './CartaoServico.astro';
 import EmbedReel from './EmbedReel.astro';
 import InstagramCarrossel from './InstagramCarrossel.astro';
 import CombineBloco from './CombineBloco.astro';
+import LateralGuiaExtra from './LateralGuiaExtra.astro';
 import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
 import slugsPorIdioma from '../data/slugs-por-idioma.json';
 
@@ -778,6 +779,13 @@ const SIMBOLOS_ACESSIBILIDADE: Record<string, string> = {
             lateral, um embaixo do outro e na mesma largura. */}
           <div class="hidden lg:block">
             <CombineBloco relacionadas={relacionadas} lang={lang} />
+          </div>
+          {/* Abaixo do Combine, só no computador: calendário de
+            hoje/amanhã, roteiros e canal do WhatsApp, ocupando o
+            espaço vazio da lateral em guias longos. No celular,
+            nada muda. */}
+          <div class="mt-4 hidden lg:block">
+            <LateralGuiaExtra lang={lang} />
           </div>
         </div>
         <script is:inline>
