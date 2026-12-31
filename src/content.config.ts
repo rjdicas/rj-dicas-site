@@ -76,6 +76,9 @@ const dicas = defineCollection({
         mapsUrl: optionalUrl,
       }),
       reelUrl: optionalUrl,
+      // Guia sem bloco de Instagram: no computador, os cards de
+      // afiliados compactos ocupam esse espaço na lateral.
+      semInstagram: z.boolean().optional(),
       // Evento com data marcada (opcional): preenchidos no /publicar,
       // fazem o guia ganhar o selo de evento do Google (schema Event).
       // Sem os dois campos, o guia é um lugar comum, como sempre foi.

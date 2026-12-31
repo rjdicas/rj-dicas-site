@@ -652,9 +652,14 @@ const hrefFaixa = getLocalizedPath(faixaSazonal.href, lang);
             if (!parceiro) {
               try { parceiro = new URL(destino).hostname; } catch (e) { parceiro = ''; }
             }
+            var partesIdioma = window.location.pathname.split('/').filter(Boolean);
+            var idioma = ['en', 'es', 'fr', 'ja', 'zh'].indexOf(partesIdioma[0]) !== -1
+              ? partesIdioma[0] : 'pt';
             window.gtag('event', 'affiliate_click', Object.assign({}, comum, {
               partner: parceiro,
               item_name: (link.getAttribute('data-item') || '').slice(0, 100),
+              placement: link.getAttribute('data-posicao') || 'card',
+              language: idioma,
             }));
             return;
           }

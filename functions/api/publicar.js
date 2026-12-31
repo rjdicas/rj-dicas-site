@@ -246,23 +246,48 @@ async function hashSenha(salt, senha) {
     .join('');
 }
 
-function githubEnv(env) {
+function branchPadrao(request) {
+  try {
+    const host = new URL(request.url).hostname;
+    return host === 'dicasrio.com.br' || host.endsWith('.dicasrio.com.br') ? 'main' : 'desenv';
+  } catch {
+    return 'main';
+  }
+}
+
+function githubEnv(env, request) {
   return {
-    owner: textoObrigatorio(env.GITHUB_OWNER, 'GITHUB_OWNER', 100),
+    owner: textoObrigatorio(env.GITHUB_OWNER || 'rjdicas', 'GITHUB_OWNER', 100),
     repo: textoObrigatorio(env.GITHUB_REPO || 'rj-dicas-site', 'GITHUB_REPO', 100),
-    branch: textoObrigatorio(env.GITHUB_BRANCH || 'main', 'GITHUB_BRANCH', 100),
+    branch: textoObrigatorio(env.GITHUB_BRANCH || branchPadrao(request), 'GITHUB_BRANCH', 100),
     token: textoObrigatorio(env.GITHUB_TOKEN, 'GITHUB_TOKEN', 500),
   };
 }
 
-async function lerUsuarios(env) {
-  const { owner, repo, branch, token } = githubEnv(env);
-  const response = await fetch(
-    `https://api.github.com/repos/${owner}/${repo}/contents/src/data/usuarios.json?ref=${encodeURIComponent(branch)}`,
-    { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'DicasRio-Admin' } }
-  );
-  if (response.status === 404) return [];
-  if (!response.ok) throw new HttpError('Não foi possível ler os usuários.', 400);
+async function lerUsuarios(env, request) {
+  const { owner, repo, branch, token } = githubEnv(env, request);
+  let response;
+  try {
+    response = await fetch(
+      `https://api.github.com/repos/${owner}/${repo}/contents/src/data/usuarios.json?ref=${encodeURIComponent(branch)}`,
+      {
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'DicasRio-Admin' },
+        signal: AbortSignal.timeout(8000),
+      }
+    );
+  } catch (error) {
+    const motivo = error && (error.name === 'TimeoutError' || error.name === 'AbortError')
+      ? 'o GitHub demorou mais de 8 segundos para responder'
+      : 'falha de rede ao falar com o GitHub';
+    throw new HttpError(`Não foi possível ler os usuários (branch ${branch}): ${motivo}. Confira o GITHUB_TOKEN no Cloudflare.`, 502);
+  }
+  if (response.status === 404) {
+    throw new HttpError(`Arquivo de usuários não encontrado em ${owner}/${repo} na branch ${branch}. Confira GITHUB_OWNER, GITHUB_REPO e GITHUB_BRANCH no Cloudflare.`, 502);
+  }
+  if (response.status === 401 || response.status === 403) {
+    throw new HttpError(`GitHub recusou a leitura dos usuários (branch ${branch}, erro ${response.status}). O GITHUB_TOKEN do Cloudflare pode estar vencido ou sem permissão.`, 502);
+  }
+  if (!response.ok) throw new HttpError(`Não foi possível ler os usuários (branch ${branch}, erro ${response.status} do GitHub).`, 502);
   const dados = await response.json();
   const texto = new TextDecoder().decode(
     Uint8Array.from(atob(dados.content.replace(/\n/g, '')), (c) => c.charCodeAt(0))
@@ -271,8 +296,8 @@ async function lerUsuarios(env) {
   return Array.isArray(lista.usuarios) ? lista.usuarios : [];
 }
 
-async function salvarUsuarios(env, usuarios, mensagem) {
-  const { owner, repo, branch, token } = githubEnv(env);
+async function salvarUsuarios(env, usuarios, mensagem, request) {
+  const { owner, repo, branch, token } = githubEnv(env, request);
   await criarCommitAtomico({
     owner, repo, branch, token,
     files: [{ path: 'src/data/usuarios.json', contentBase64: toBase64Utf8(JSON.stringify({ usuarios }, null, 2) + '\n') }],
@@ -409,12 +434,96 @@ function booleano(value, nome) {
   return value;
 }
 
+function converterAncorasSegurasParaMarkdown(texto) {
+  // Pacotes antigos traziam link de afiliado inline como HTML:
+  // <a href="..." data-afiliado data-parceiro="..." ...>texto</a>
+  // Isso é convertido para Markdown puro com metadado no título:
+  // [texto](url "dicasrio-afiliado|parceiro|inline|item")
+  // O site (rehypeLinksAfiliados no astro.config) restaura
+  // rel="sponsored", target e data-* na renderização. Só âncora
+  // estrita entra: href https ou interno, atributos da lista abaixo,
+  // sem evento, sem estilo, sem aninhamento. Qualquer outra HTML
+  // continua proibida na validação seguinte.
+  const atributosPermitidos = new Set([
+    'href',
+    'target',
+    'rel',
+    'data-afiliado',
+    'data-parceiro',
+    'data-posicao',
+    'data-item',
+  ]);
+
+  return texto.replace(
+    /<a\s+([^<>]+)>([^<>]+)<\/a>/gi,
+    (original, atributosTexto, rotulo) => {
+      const atributos = {};
+      const resto = atributosTexto.replace(
+        /([a-zA-Z-]+)(?:\s*=\s*"([^"]*)")?/g,
+        (_trecho, nome, valor) => {
+          atributos[nome.toLowerCase()] = valor ?? '';
+          return '';
+        }
+      );
+
+      if (
+        resto.trim() ||
+        Object.keys(atributos).some(
+          (nome) => !atributosPermitidos.has(nome)
+        ) ||
+        !atributos.href ||
+        /[\s()[\]{}<>"]/.test(atributos.href) ||
+        /[[\]{}<>]/.test(rotulo)
+      ) {
+        return original;
+      }
+
+      const href = atributos.href;
+      const interno = href.startsWith('/') && !href.startsWith('//');
+      let externoSeguro = false;
+      try {
+        externoSeguro = new URL(href).protocol === 'https:';
+      } catch {}
+
+      if (!interno && !externoSeguro) return original;
+
+      const textoLink = rotulo.trim();
+      if (!textoLink) return original;
+
+      if ('data-afiliado' in atributos) {
+        const parceiro = atributos['data-parceiro'] || '';
+        const posicao = atributos['data-posicao'] || 'inline';
+        const item = (atributos['data-item'] || '')
+          .replace(/[|"{}\\]/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 100);
+
+        if (
+          interno ||
+          !PARCEIROS.has(parceiro) ||
+          !/^[a-z-]+$/.test(posicao)
+        ) {
+          return original;
+        }
+
+        return `[${textoLink}](${href} "dicasrio-afiliado|${parceiro}|${posicao}|${item}")`;
+      }
+
+      // Âncora comum segura vira link Markdown simples.
+      return `[${textoLink}](${href})`;
+    }
+  );
+}
+
 function validarMarkdownSeguro(markdown, idioma) {
-  const texto = textoObrigatorio(
+  const textoOriginal = textoObrigatorio(
     markdown,
     `Artigo (${idioma})`,
     50000
   );
+
+  const texto = converterAncorasSegurasParaMarkdown(textoOriginal);
 
   // MDX permite executar código e incorporar componentes.
   // O publicador aceita Markdown editorial, não código executável.
@@ -2452,7 +2561,7 @@ export async function onRequestPost(context) {
         );
       }
 
-      const usuarios = await lerUsuarios(env);
+      const usuarios = await lerUsuarios(env, request);
       const usuario = usuarios.find((u) => u.login === loginUsuario);
 
       if (
@@ -2516,11 +2625,12 @@ export async function onRequestPost(context) {
         return jsonResponse({ error: 'Só o administrador gerencia usuários.' }, 403);
       }
 
-      const usuarios = await lerUsuarios(env);
+      const usuarios = await lerUsuarios(env, request);
 
       if (body.action === 'usuarios_listar') {
         return jsonResponse({
           ok: true,
+          branch: githubEnv(env, request).branch,
           usuarios: usuarios.map((u) => ({ login: u.login, nome: u.nome })),
         });
       }
@@ -2537,7 +2647,7 @@ export async function onRequestPost(context) {
         const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)))
           .map((b) => b.toString(16).padStart(2, '0')).join('');
         usuarios.push({ login, nome, salt, hash: await hashSenha(salt, senha) });
-        await salvarUsuarios(env, usuarios, `Adiciona usuario editor ${login}`);
+        await salvarUsuarios(env, usuarios, `Adiciona usuario editor ${login}`, request);
         return jsonResponse({ ok: true });
       }
 
@@ -2545,7 +2655,7 @@ export async function onRequestPost(context) {
         const login = textoObrigatorio(body.login, 'Login', 40).toLowerCase();
         const restantes = usuarios.filter((u) => u.login !== login);
         if (restantes.length === usuarios.length) throw new HttpError('Usuário não encontrado.', 404);
-        await salvarUsuarios(env, restantes, `Remove usuario editor ${login}`);
+        await salvarUsuarios(env, restantes, `Remove usuario editor ${login}`, request);
         return jsonResponse({ ok: true });
       }
 
@@ -2558,7 +2668,7 @@ export async function onRequestPost(context) {
         usuario.salt = Array.from(crypto.getRandomValues(new Uint8Array(16)))
           .map((b) => b.toString(16).padStart(2, '0')).join('');
         usuario.hash = await hashSenha(usuario.salt, senha);
-        await salvarUsuarios(env, usuarios, `Redefine senha do usuario ${login}`);
+        await salvarUsuarios(env, usuarios, `Redefine senha do usuario ${login}`, request);
         return jsonResponse({ ok: true });
       }
 
@@ -2585,7 +2695,7 @@ export async function onRequestPost(context) {
       if (!files.length) {
         throw new HttpError('Envie a logo, a imagem de compartilhamento ou as duas.');
       }
-      const { owner, repo, branch, token } = githubEnv(env);
+      const { owner, repo, branch, token } = githubEnv(env, request);
       await criarCommitAtomico({
         owner, repo, branch, token, files,
         message: 'Atualiza identidade visual do site (logo/compartilhamento)',
@@ -2664,7 +2774,7 @@ export async function onRequestPost(context) {
           return saida;
         });
       }
-      const { owner, repo, branch, token } = githubEnv(env);
+      const { owner, repo, branch, token } = githubEnv(env, request);
       await criarCommitAtomico({
         owner, repo, branch, token,
         files: [{
@@ -2876,9 +2986,9 @@ ${roteiroBruto}`;
     }
 
     if (body.action === 'salvar_eventos') {
-      const owner = textoObrigatorio(env.GITHUB_OWNER, 'GITHUB_OWNER', 100);
+      const owner = textoObrigatorio(env.GITHUB_OWNER || 'rjdicas', 'GITHUB_OWNER', 100);
       const repo = textoObrigatorio(env.GITHUB_REPO || 'rj-dicas-site', 'GITHUB_REPO', 100);
-      const branch = textoObrigatorio(env.GITHUB_BRANCH || 'main', 'GITHUB_BRANCH', 100);
+      const branch = textoObrigatorio(env.GITHUB_BRANCH || branchPadrao(request), 'GITHUB_BRANCH', 100);
       const token = textoObrigatorio(env.GITHUB_TOKEN, 'GITHUB_TOKEN', 500);
 
       if (!Array.isArray(body.eventos) || body.eventos.length > 200) {
@@ -2967,7 +3077,7 @@ ${roteiroBruto}`;
     }
 
     const owner = textoObrigatorio(
-      env.GITHUB_OWNER,
+      env.GITHUB_OWNER || 'rjdicas',
       'GITHUB_OWNER',
       100
     );
@@ -2979,7 +3089,7 @@ ${roteiroBruto}`;
     );
 
     const branch = textoObrigatorio(
-      env.GITHUB_BRANCH || 'main',
+      env.GITHUB_BRANCH || branchPadrao(request),
       'GITHUB_BRANCH',
       100
     );
