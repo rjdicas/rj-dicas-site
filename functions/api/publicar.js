@@ -266,12 +266,28 @@ function githubEnv(env, request) {
 
 async function lerUsuarios(env, request) {
   const { owner, repo, branch, token } = githubEnv(env, request);
-  const response = await fetch(
-    `https://api.github.com/repos/${owner}/${repo}/contents/src/data/usuarios.json?ref=${encodeURIComponent(branch)}`,
-    { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'DicasRio-Admin' } }
-  );
-  if (response.status === 404) return [];
-  if (!response.ok) throw new HttpError('Não foi possível ler os usuários.', 400);
+  let response;
+  try {
+    response = await fetch(
+      `https://api.github.com/repos/${owner}/${repo}/contents/src/data/usuarios.json?ref=${encodeURIComponent(branch)}`,
+      {
+        headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'DicasRio-Admin' },
+        signal: AbortSignal.timeout(8000),
+      }
+    );
+  } catch (error) {
+    const motivo = error && (error.name === 'TimeoutError' || error.name === 'AbortError')
+      ? 'o GitHub demorou mais de 8 segundos para responder'
+      : 'falha de rede ao falar com o GitHub';
+    throw new HttpError(`Não foi possível ler os usuários (branch ${branch}): ${motivo}. Confira o GITHUB_TOKEN no Cloudflare.`, 502);
+  }
+  if (response.status === 404) {
+    throw new HttpError(`Arquivo de usuários não encontrado em ${owner}/${repo} na branch ${branch}. Confira GITHUB_OWNER, GITHUB_REPO e GITHUB_BRANCH no Cloudflare.`, 502);
+  }
+  if (response.status === 401 || response.status === 403) {
+    throw new HttpError(`GitHub recusou a leitura dos usuários (branch ${branch}, erro ${response.status}). O GITHUB_TOKEN do Cloudflare pode estar vencido ou sem permissão.`, 502);
+  }
+  if (!response.ok) throw new HttpError(`Não foi possível ler os usuários (branch ${branch}, erro ${response.status} do GitHub).`, 502);
   const dados = await response.json();
   const texto = new TextDecoder().decode(
     Uint8Array.from(atob(dados.content.replace(/\n/g, '')), (c) => c.charCodeAt(0))
@@ -2614,6 +2630,7 @@ export async function onRequestPost(context) {
       if (body.action === 'usuarios_listar') {
         return jsonResponse({
           ok: true,
+          branch: githubEnv(env, request).branch,
           usuarios: usuarios.map((u) => ({ login: u.login, nome: u.nome })),
         });
       }
