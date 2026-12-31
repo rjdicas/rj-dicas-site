@@ -246,17 +246,26 @@ async function hashSenha(salt, senha) {
     .join('');
 }
 
-function githubEnv(env) {
+function branchPadrao(request) {
+  try {
+    const host = new URL(request.url).hostname;
+    return host === 'dicasrio.com.br' || host.endsWith('.dicasrio.com.br') ? 'main' : 'desenv';
+  } catch {
+    return 'main';
+  }
+}
+
+function githubEnv(env, request) {
   return {
-    owner: textoObrigatorio(env.GITHUB_OWNER, 'GITHUB_OWNER', 100),
+    owner: textoObrigatorio(env.GITHUB_OWNER || 'rjdicas', 'GITHUB_OWNER', 100),
     repo: textoObrigatorio(env.GITHUB_REPO || 'rj-dicas-site', 'GITHUB_REPO', 100),
-    branch: textoObrigatorio(env.GITHUB_BRANCH || 'main', 'GITHUB_BRANCH', 100),
+    branch: textoObrigatorio(env.GITHUB_BRANCH || branchPadrao(request), 'GITHUB_BRANCH', 100),
     token: textoObrigatorio(env.GITHUB_TOKEN, 'GITHUB_TOKEN', 500),
   };
 }
 
-async function lerUsuarios(env) {
-  const { owner, repo, branch, token } = githubEnv(env);
+async function lerUsuarios(env, request) {
+  const { owner, repo, branch, token } = githubEnv(env, request);
   const response = await fetch(
     `https://api.github.com/repos/${owner}/${repo}/contents/src/data/usuarios.json?ref=${encodeURIComponent(branch)}`,
     { headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'User-Agent': 'DicasRio-Admin' } }
@@ -271,8 +280,8 @@ async function lerUsuarios(env) {
   return Array.isArray(lista.usuarios) ? lista.usuarios : [];
 }
 
-async function salvarUsuarios(env, usuarios, mensagem) {
-  const { owner, repo, branch, token } = githubEnv(env);
+async function salvarUsuarios(env, usuarios, mensagem, request) {
+  const { owner, repo, branch, token } = githubEnv(env, request);
   await criarCommitAtomico({
     owner, repo, branch, token,
     files: [{ path: 'src/data/usuarios.json', contentBase64: toBase64Utf8(JSON.stringify({ usuarios }, null, 2) + '\n') }],
@@ -2452,7 +2461,7 @@ export async function onRequestPost(context) {
         );
       }
 
-      const usuarios = await lerUsuarios(env);
+      const usuarios = await lerUsuarios(env, request);
       const usuario = usuarios.find((u) => u.login === loginUsuario);
 
       if (
@@ -2516,7 +2525,7 @@ export async function onRequestPost(context) {
         return jsonResponse({ error: 'Só o administrador gerencia usuários.' }, 403);
       }
 
-      const usuarios = await lerUsuarios(env);
+      const usuarios = await lerUsuarios(env, request);
 
       if (body.action === 'usuarios_listar') {
         return jsonResponse({
@@ -2537,7 +2546,7 @@ export async function onRequestPost(context) {
         const salt = Array.from(crypto.getRandomValues(new Uint8Array(16)))
           .map((b) => b.toString(16).padStart(2, '0')).join('');
         usuarios.push({ login, nome, salt, hash: await hashSenha(salt, senha) });
-        await salvarUsuarios(env, usuarios, `Adiciona usuario editor ${login}`);
+        await salvarUsuarios(env, usuarios, `Adiciona usuario editor ${login}`, request);
         return jsonResponse({ ok: true });
       }
 
@@ -2545,7 +2554,7 @@ export async function onRequestPost(context) {
         const login = textoObrigatorio(body.login, 'Login', 40).toLowerCase();
         const restantes = usuarios.filter((u) => u.login !== login);
         if (restantes.length === usuarios.length) throw new HttpError('Usuário não encontrado.', 404);
-        await salvarUsuarios(env, restantes, `Remove usuario editor ${login}`);
+        await salvarUsuarios(env, restantes, `Remove usuario editor ${login}`, request);
         return jsonResponse({ ok: true });
       }
 
@@ -2558,7 +2567,7 @@ export async function onRequestPost(context) {
         usuario.salt = Array.from(crypto.getRandomValues(new Uint8Array(16)))
           .map((b) => b.toString(16).padStart(2, '0')).join('');
         usuario.hash = await hashSenha(usuario.salt, senha);
-        await salvarUsuarios(env, usuarios, `Redefine senha do usuario ${login}`);
+        await salvarUsuarios(env, usuarios, `Redefine senha do usuario ${login}`, request);
         return jsonResponse({ ok: true });
       }
 
@@ -2585,7 +2594,7 @@ export async function onRequestPost(context) {
       if (!files.length) {
         throw new HttpError('Envie a logo, a imagem de compartilhamento ou as duas.');
       }
-      const { owner, repo, branch, token } = githubEnv(env);
+      const { owner, repo, branch, token } = githubEnv(env, request);
       await criarCommitAtomico({
         owner, repo, branch, token, files,
         message: 'Atualiza identidade visual do site (logo/compartilhamento)',
@@ -2664,7 +2673,7 @@ export async function onRequestPost(context) {
           return saida;
         });
       }
-      const { owner, repo, branch, token } = githubEnv(env);
+      const { owner, repo, branch, token } = githubEnv(env, request);
       await criarCommitAtomico({
         owner, repo, branch, token,
         files: [{
@@ -2876,9 +2885,9 @@ ${roteiroBruto}`;
     }
 
     if (body.action === 'salvar_eventos') {
-      const owner = textoObrigatorio(env.GITHUB_OWNER, 'GITHUB_OWNER', 100);
+      const owner = textoObrigatorio(env.GITHUB_OWNER || 'rjdicas', 'GITHUB_OWNER', 100);
       const repo = textoObrigatorio(env.GITHUB_REPO || 'rj-dicas-site', 'GITHUB_REPO', 100);
-      const branch = textoObrigatorio(env.GITHUB_BRANCH || 'main', 'GITHUB_BRANCH', 100);
+      const branch = textoObrigatorio(env.GITHUB_BRANCH || branchPadrao(request), 'GITHUB_BRANCH', 100);
       const token = textoObrigatorio(env.GITHUB_TOKEN, 'GITHUB_TOKEN', 500);
 
       if (!Array.isArray(body.eventos) || body.eventos.length > 200) {
@@ -2967,7 +2976,7 @@ ${roteiroBruto}`;
     }
 
     const owner = textoObrigatorio(
-      env.GITHUB_OWNER,
+      env.GITHUB_OWNER || 'rjdicas',
       'GITHUB_OWNER',
       100
     );
@@ -2979,7 +2988,7 @@ ${roteiroBruto}`;
     );
 
     const branch = textoObrigatorio(
-      env.GITHUB_BRANCH || 'main',
+      env.GITHUB_BRANCH || branchPadrao(request),
       'GITHUB_BRANCH',
       100
     );
