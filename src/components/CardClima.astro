@@ -36,7 +36,10 @@ const idUnico = `clima-${Math.random().toString(36).slice(2, 9)}`;
     <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-amber-700">
       ☀ {r.titulo} · {nomeLocal}
     </h2>
-    <span class="shrink-0 text-[9px] font-bold text-slate-400">{r.fonte}</span>
+    <span class="flex shrink-0 flex-col items-end leading-tight">
+      <span class="text-[9px] font-bold text-slate-400">{r.fonte}</span>
+      <span data-clima-atualizado class="text-[9px] font-semibold text-slate-400"></span>
+    </span>
   </div>
   <div data-clima-corpo class="mt-2 animate-pulse" aria-hidden="true">
     <div class="h-10 w-32 rounded-lg bg-amber-100"></div>
@@ -72,6 +75,8 @@ const idUnico = `clima-${Math.random().toString(36).slice(2, 9)}`;
       .then(function (d) {
         var corpo = card.querySelector('[data-clima-corpo]');
         if (!corpo) return;
+        var atualizado = card.querySelector('[data-clima-atualizado]');
+        if (atualizado && d.atualizadoEm) atualizado.textContent = r.atualizado + ' ' + hora(d.atualizadoEm);
         corpo.classList.remove('animate-pulse');
         corpo.removeAttribute('aria-hidden');
         var calorForte = (d.sensacao != null && d.sensacao >= 38) || (d.indiceCalor != null && d.indiceCalor >= 38);
@@ -99,8 +104,7 @@ const idUnico = `clima-${Math.random().toString(36).slice(2, 9)}`;
               (d.amanha.condicao ? ' · ' + d.amanha.condicao : '') + '</p>'
             : '') +
           '<p class="mt-1.5 text-xs leading-relaxed lg:mt-2 ' + (aviso ? 'font-bold text-red-700' : 'text-slate-600') + '">' +
-            (aviso || r.conselho) + '</p>' +
-          (d.atualizadoEm ? '<p class="mt-1 text-right text-[9px] font-semibold text-slate-400">' + r.atualizado + ' ' + hora(d.atualizadoEm) + '</p>' : '');
+            (aviso || r.conselho) + '</p>';
       })
       .catch(function () { card.remove(); });
   })();
