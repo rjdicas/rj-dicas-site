@@ -249,8 +249,12 @@ interface Evento {
   link?: string; gratis?: boolean; acessivel?: boolean; criancas?: boolean;
   guia?: string; destaque?: boolean; manual?: boolean;
 }
+const inicioMin = (hora?: string) => {
+  const m = (hora || '').match(/(\d{1,2})h(\d{2})?/);
+  return m ? (+m[1]) * 60 + (+(m[2] || 0)) : 0;
+};
 const eventos = (dados.eventos as Evento[]).slice()
-  .sort((a, b) => (a.data + (a.hora || '')).localeCompare(b.data + (b.hora || '')));
+  .sort((a, b) => a.data.localeCompare(b.data) || inicioMin(a.hora) - inicioMin(b.hora));
 const destaque = eventos.find((e) => e.destaque);
 
 const nomeEvento = (e: Evento) => e.traducoes?.[lang]?.nome || e.nome;
