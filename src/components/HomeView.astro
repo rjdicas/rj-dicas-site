@@ -103,13 +103,13 @@ const atalhosRapidos = [
   { rotulo: rd.criancas, href: getLocalizedPath('/rio-com-criancas', lang), destaque: false },
 ];
 
-const rotulosClimaHome: Record<Lang, { agora: string; sensacao: string; chuva: string; porDoSol: string; amanha: string }> = {
-  pt: { agora: 'Agora no Rio', sensacao: 'sensação', chuva: 'chuva', porDoSol: 'pôr do sol', amanha: 'amanhã' },
-  en: { agora: 'Now in Rio', sensacao: 'feels like', chuva: 'rain', porDoSol: 'sunset', amanha: 'tomorrow' },
-  es: { agora: 'Ahora en Río', sensacao: 'sensación', chuva: 'lluvia', porDoSol: 'puesta de sol', amanha: 'mañana' },
-  fr: { agora: 'En ce moment à Rio', sensacao: 'ressenti', chuva: 'pluie', porDoSol: 'coucher de soleil', amanha: 'demain' },
-  ja: { agora: 'リオの今', sensacao: '体感', chuva: '雨', porDoSol: '日の入り', amanha: '明日' },
-  zh: { agora: '里约现在', sensacao: '体感', chuva: '降雨', porDoSol: '日落', amanha: '明天' },
+const rotulosClimaHome: Record<Lang, { agora: string; sensacao: string; chuva: string; porDoSol: string; amanha: string; atualizado: string }> = {
+  pt: { atualizado: 'atualizado às', agora: 'Agora no Rio', sensacao: 'sensação', chuva: 'chuva', porDoSol: 'pôr do sol', amanha: 'amanhã' },
+  en: { atualizado: 'updated at', agora: 'Now in Rio', sensacao: 'feels like', chuva: 'rain', porDoSol: 'sunset', amanha: 'tomorrow' },
+  es: { atualizado: 'actualizado a las', agora: 'Ahora en Río', sensacao: 'sensación', chuva: 'lluvia', porDoSol: 'puesta de sol', amanha: 'mañana' },
+  fr: { atualizado: 'mis à jour à', agora: 'En ce moment à Rio', sensacao: 'ressenti', chuva: 'pluie', porDoSol: 'coucher de soleil', amanha: 'demain' },
+  ja: { atualizado: '更新', agora: 'リオの今', sensacao: '体感', chuva: '雨', porDoSol: '日の入り', amanha: '明日' },
+  zh: { atualizado: '更新于', agora: '里约现在', sensacao: '体感', chuva: '降雨', porDoSol: '日落', amanha: '明天' },
 };
 const rc = rotulosClimaHome[lang];
 
@@ -320,7 +320,8 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
           .then(function (d) {
             var chuva = d.chuvaProbabilidade != null ? ' · ' + r.chuva + ' ' + Math.round(d.chuvaProbabilidade) + '%' : '';
             if (linha) {
-              linha.textContent = '☀ ' + grau(d.temperatura) + ' · ' + r.sensacao + ' ' + grau(d.sensacao) + chuva + ' · ' + r.porDoSol + ' ' + hora(d.porDoSol);
+              linha.innerHTML = '☀ ' + grau(d.temperatura) + ' · ' + r.sensacao + ' ' + grau(d.sensacao) + chuva + ' · ' + r.porDoSol + ' ' + hora(d.porDoSol) +
+                (d.atualizadoEm ? ' <span class="text-[10px] font-semibold text-blue-200/80">· ' + r.atualizado + ' ' + hora(d.atualizadoEm) + '</span>' : '');
               linha.classList.remove('hidden');
               linha.classList.add('block');
             }
@@ -338,7 +339,8 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
                   caixa(d.uv != null ? 'UV ' + Math.round(d.uv) : '—', 'UV') +
                   caixa(hora(d.porDoSol), r.porDoSol) +
                   caixa(d.amanha && d.amanha.maxima != null ? grau(d.amanha.minima) + '–' + grau(d.amanha.maxima) : '—', r.amanha) +
-                '</div>';
+                '</div>' +
+                (d.atualizadoEm ? '<p class="mt-1.5 text-right text-[9px] font-semibold text-blue-200/80">' + r.atualizado + ' ' + hora(d.atualizadoEm) + '</p>' : '');
             }
           })
           .catch(function () { if (card) card.remove(); if (linha) linha.remove(); });
