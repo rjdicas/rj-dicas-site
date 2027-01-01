@@ -280,9 +280,9 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
         <p data-clima-home-linha data-lang={lang} data-rotulos={JSON.stringify(rc)} class="mt-2 hidden text-[13px] font-bold text-amber-200 lg:hidden" aria-live="polite"></p>
       </div>
       <aside data-clima-home-card data-lang={lang} data-rotulos={JSON.stringify(rc)} class="hidden w-[340px] shrink-0 rounded-2xl border border-white/25 bg-white/10 p-4 backdrop-blur-sm lg:block" aria-label={rc.agora}>
-        <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center justify-between gap-2">
           <span class="text-[11px] font-extrabold uppercase tracking-widest text-blue-100">☀ {rc.agora}</span>
-          <span class="flex shrink-0 flex-col items-end leading-tight">
+          <span class="flex shrink-0 items-baseline gap-1 whitespace-nowrap leading-tight">
             <span class="text-[10px] font-bold text-blue-200">Google Weather</span>
             <span data-clima-home-atualizado class="text-[9px] font-semibold text-blue-200/80"></span>
           </span>
@@ -332,7 +332,7 @@ const hrefFaixaDeslizante = getLocalizedPath(faixaDeslizante.href, lang);
               var corpo = card.querySelector('[data-clima-home-corpo]');
               if (!corpo) return;
               var atualizado = card.querySelector('[data-clima-home-atualizado]');
-              if (atualizado && d.atualizadoEm) atualizado.textContent = r.atualizado + ' ' + hora(d.atualizadoEm);
+              if (atualizado && d.atualizadoEm) atualizado.textContent = '· ' + r.atualizado + ' ' + hora(d.atualizadoEm);
               corpo.classList.remove('animate-pulse');
               corpo.removeAttribute('aria-hidden');
               corpo.innerHTML =
