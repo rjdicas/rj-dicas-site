@@ -10,6 +10,10 @@
 
 const CACHE_SEGUNDOS = 3600;
 
+// Idiomas do site -> BCP-47 que o Google entende. Sem languageCode
+// o Google responde a condição em inglês (Mostly cloudy etc.).
+const IDIOMAS_GOOGLE = { pt: 'pt-BR', en: 'en', es: 'es', fr: 'fr', ja: 'ja', zh: 'zh-CN' };
+
 function json(dados, status = 200) {
   return new Response(JSON.stringify(dados), {
     status,
@@ -54,15 +58,17 @@ export async function onRequestGet(context) {
     return json({ erro: 'coordenadas inválidas' }, 400);
   }
   // Arredonda para o cache ser compartilhado entre guias próximos.
+  const lang = IDIOMAS_GOOGLE[url.searchParams.get('lang')] ? url.searchParams.get('lang') : 'pt';
+  const idiomaGoogle = IDIOMAS_GOOGLE[lang];
   const lat = Math.round(latBruta * 100) / 100;
   const lng = Math.round(lngBruta * 100) / 100;
 
   const cache = caches.default;
-  const chaveCache = new Request(`${url.origin}/api/clima?lat=${lat}&lng=${lng}`);
+  const chaveCache = new Request(`${url.origin}/api/clima?lat=${lat}&lng=${lng}&lang=${lang}`);
   const emCache = await cache.match(chaveCache);
   if (emCache) return emCache;
 
-  const base = `key=${encodeURIComponent(chave)}&location.latitude=${lat}&location.longitude=${lng}&unitsSystem=METRIC`;
+  const base = `key=${encodeURIComponent(chave)}&location.latitude=${lat}&location.longitude=${lng}&unitsSystem=METRIC&languageCode=${idiomaGoogle}`;
   try {
     const [atual, dias, alertas, ar] = await Promise.all([
       buscarJson(`https://weather.googleapis.com/v1/currentConditions:lookup?${base}`),
@@ -74,7 +80,7 @@ export async function onRequestGet(context) {
         body: JSON.stringify({
           location: { latitude: lat, longitude: lng },
           extraComputations: ['LOCAL_AQI'],
-          languageCode: 'pt-BR',
+          languageCode: idiomaGoogle,
         }),
       }).catch(() => null),
     ]);
@@ -112,6 +118,7 @@ export async function onRequestGet(context) {
         condicao:
           texto(amanha.daytimeForecast?.weatherCondition?.description) ||
           texto(amanha.daytimeForecast?.weatherCondition?.type),
+        tipoCondicao: texto(amanha.daytimeForecast?.weatherCondition?.type),
       },
       atualizadoEm: atual.currentTime ?? new Date().toISOString(),
     };
