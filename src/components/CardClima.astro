@@ -68,7 +68,7 @@ const idUnico = `clima-${Math.random().toString(36).slice(2, 9)}`;
     function caixa(valor, rotulo) {
       return '<div class="rounded-xl border border-amber-100 bg-white px-1.5 py-1.5 text-center lg:px-2 lg:py-2">' +
         '<b class="block text-[13px] text-slate-900 lg:text-sm">' + valor + '</b>' +
-        '<span class="text-[10px] font-bold text-slate-500">' + rotulo + '</span></div>';
+        (rotulo ? '<span class="text-[10px] font-bold text-slate-500">' + rotulo + '</span>' : '') + '</div>';
     }
     fetch('/api/clima?lat=' + card.getAttribute('data-lat') + '&lng=' + card.getAttribute('data-lng') + '&lang=' + (card.getAttribute('data-lang') || 'pt'))
       .then(function (resp) { if (!resp.ok) throw new Error('sem clima'); return resp.json(); })
@@ -82,7 +82,7 @@ const idUnico = `clima-${Math.random().toString(36).slice(2, 9)}`;
         var calorForte = (d.sensacao != null && d.sensacao >= 38) || (d.indiceCalor != null && d.indiceCalor >= 38);
         var aviso = d.alerta || (calorForte ? r.calor : null);
         var ar = d.qualidadeAr && d.qualidadeAr.aqi != null
-          ? caixa(Math.round(d.qualidadeAr.aqi) + (d.qualidadeAr.categoria ? ' · ' + d.qualidadeAr.categoria : ''), r.ar)
+          ? caixa(Math.round(d.qualidadeAr.aqi) + ' · ' + (d.qualidadeAr.categoria || r.ar), '')
           : '';
         corpo.innerHTML =
           '<div class="flex items-center gap-3">' +
