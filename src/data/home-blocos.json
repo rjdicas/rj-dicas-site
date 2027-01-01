@@ -1,26 +1,6 @@
 {
   "emAlta": [
     {
-      "slug": "arvore-de-natal-lagoa-rodrigo-de-freitas-2026",
-      "href": "/natal-no-rio",
-      "linhas": {
-        "pt": "Árvore da Lagoa acesa até 6 de janeiro · grátis",
-        "en": "Lagoa Christmas tree lit until January 6 · free",
-        "es": "Árbol de la Lagoa encendido hasta el 6 de enero · gratis",
-        "fr": "Sapin de la Lagoa illuminé jusqu'au 6 janvier · gratuit",
-        "ja": "ラゴアのクリスマスツリーは1月6日まで点灯 · 無料",
-        "zh": "拉戈阿圣诞树亮灯至1月6日 · 免费"
-      },
-      "titulos": {
-        "pt": "Natal no Rio 2026",
-        "en": "Christmas in Rio 2026",
-        "es": "Navidad en Río 2026",
-        "fr": "Noël à Rio 2026",
-        "ja": "リオのクリスマス2026",
-        "zh": "里约2026圣诞节"
-      }
-    },
-    {
       "slug": "carnaval-2027-rio-de-janeiro",
       "linhas": {
         "pt": "Blocos desde 16/1 · Grupo Especial de 7 a 9/2 na Sapucaí",
@@ -37,6 +17,26 @@
         "fr": "Carnaval 2027 à Rio",
         "ja": "リオのカーニバル2027",
         "zh": "里约2027狂欢节"
+      }
+    },
+    {
+      "slug": "como-fugir-do-calor-no-rio-de-janeiro",
+      "href": "/natal-no-rio",
+      "linhas": {
+        "pt": "Árvore da Lagoa acesa até 6 de janeiro · grátis",
+        "en": "Lagoa Christmas tree lit until January 6 · free",
+        "es": "Árbol de la Lagoa encendido hasta el 6 de enero · gratis",
+        "fr": "Sapin de la Lagoa illuminé jusqu'au 6 janvier · gratuit",
+        "ja": "ラゴアのクリスマスツリーは1月6日まで点灯 · 無料",
+        "zh": "拉戈阿圣诞树亮灯至1月6日 · 免费"
+      },
+      "titulos": {
+        "pt": "Natal no Rio 2026",
+        "en": "Christmas in Rio 2026",
+        "es": "Navidad en Río 2026",
+        "fr": "Noël à Rio 2026",
+        "ja": "リオのクリスマス2026",
+        "zh": "里约2026圣诞节"
       }
     }
   ],
