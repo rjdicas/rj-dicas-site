@@ -62,9 +62,11 @@ export async function onRequestGet(context) {
   const idiomaGoogle = IDIOMAS_GOOGLE[lang];
   const lat = Math.round(latBruta * 100) / 100;
   const lng = Math.round(lngBruta * 100) / 100;
+  // Calendário pede 7 dias; home/guias seguem com 2 (hoje + amanhã).
+  const diasPedidos = Math.min(7, Math.max(2, Number(url.searchParams.get('dias')) || 2));
 
   const cache = caches.default;
-  const chaveCache = new Request(`${url.origin}/api/clima?lat=${lat}&lng=${lng}&lang=${lang}`);
+  const chaveCache = new Request(`${url.origin}/api/clima?lat=${lat}&lng=${lng}&lang=${lang}&dias=${diasPedidos}`);
   const emCache = await cache.match(chaveCache);
   if (emCache) return emCache;
 
@@ -72,7 +74,7 @@ export async function onRequestGet(context) {
   try {
     const [atual, dias, alertas, ar] = await Promise.all([
       buscarJson(`https://weather.googleapis.com/v1/currentConditions:lookup?${base}`),
-      buscarJson(`https://weather.googleapis.com/v1/forecast/days:lookup?${base}&days=2&pageSize=2`),
+      buscarJson(`https://weather.googleapis.com/v1/forecast/days:lookup?${base}&days=${diasPedidos}&pageSize=${diasPedidos}`),
       buscarJson(`https://weather.googleapis.com/v1/publicAlerts:lookup?${base}`).catch(() => null),
       buscarJson(`https://airquality.googleapis.com/v1/currentConditions:lookup?key=${encodeURIComponent(chave)}`, {
         method: 'POST',
@@ -120,6 +122,23 @@ export async function onRequestGet(context) {
           texto(amanha.daytimeForecast?.weatherCondition?.type),
         tipoCondicao: texto(amanha.daytimeForecast?.weatherCondition?.type),
       },
+      dias: (dias.forecastDays ?? []).map((dia) => {
+        const dt = dia.displayDate ?? {};
+        const previsao = dia.daytimeForecast ?? {};
+        return {
+          data: dt.year ? `${dt.year}-${String(dt.month).padStart(2, '0')}-${String(dt.day).padStart(2, '0')}` : null,
+          minima: numero(dia.minTemperature),
+          maxima: numero(dia.maxTemperature),
+          condicao: texto(previsao.weatherCondition?.description) || texto(previsao.weatherCondition?.type),
+          tipoCondicao: texto(previsao.weatherCondition?.type),
+          chuvaProbabilidade: numero(previsao.precipitation?.probability?.percent),
+          chuvaMm: numero(previsao.precipitation?.qpf?.quantity),
+          ventoKmh: numero(previsao.wind?.speed),
+          uv: numero(previsao.uvIndex) ?? numero(previsao.maxUvIndex) ?? numero(dia.maxUvIndex),
+          nascerDoSol: dia.sunEvents?.sunriseTime ?? null,
+          porDoSol: dia.sunEvents?.sunsetTime ?? null,
+        };
+      }),
       atualizadoEm: atual.currentTime ?? new Date().toISOString(),
     };
 
