@@ -27,6 +27,7 @@ const idUnico = `clima-${Math.random().toString(36).slice(2, 9)}`;
   data-card-clima
   data-lat={lat}
   data-lng={lng}
+  data-lang={lang}
   data-rotulos={JSON.stringify(r)}
   class={`min-h-[188px] rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-4 shadow-sm ${classe}`}
   aria-label={`${r.titulo} — ${nomeLocal}`}
@@ -66,7 +67,7 @@ const idUnico = `clima-${Math.random().toString(36).slice(2, 9)}`;
         '<b class="block text-sm text-slate-900">' + valor + '</b>' +
         '<span class="text-[10px] font-bold text-slate-500">' + rotulo + '</span></div>';
     }
-    fetch('/api/clima?lat=' + card.getAttribute('data-lat') + '&lng=' + card.getAttribute('data-lng'))
+    fetch('/api/clima?lat=' + card.getAttribute('data-lat') + '&lng=' + card.getAttribute('data-lng') + '&lang=' + (card.getAttribute('data-lang') || 'pt'))
       .then(function (resp) { if (!resp.ok) throw new Error('sem clima'); return resp.json(); })
       .then(function (d) {
         var corpo = card.querySelector('[data-clima-corpo]');
