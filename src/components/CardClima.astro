@@ -1,0 +1,111 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lat: number;
+  lng: number;
+  nomeLocal: string;
+  lang?: Lang;
+  class?: string;
+}
+const { lat, lng, nomeLocal, lang = 'pt', class: classe = '' } = Astro.props;
+
+const rotulos: Record<Lang, Record<string, string>> = {
+  pt: { atualizado: 'atualizado às', titulo: 'Tempo hoje', fonte: 'Fonte: Google Weather', sensacao: 'sensação', chuva: 'chuva', porDoSol: 'pôr do sol', ar: 'qualidade do ar', amanha: 'Amanhã', calor: '⚠️ Calor excessivo: água, protetor e sombra no começo da tarde.', conselho: 'Água, protetor e sombra no começo da tarde.' },
+  en: { atualizado: 'updated at', titulo: 'Weather today', fonte: 'Source: Google Weather', sensacao: 'feels like', chuva: 'rain', porDoSol: 'sunset', ar: 'air quality', amanha: 'Tomorrow', calor: '⚠️ Excessive heat: water, sunscreen and shade in the early afternoon.', conselho: 'Water, sunscreen and shade in the early afternoon.' },
+  es: { atualizado: 'actualizado a las', titulo: 'Tiempo hoy', fonte: 'Fuente: Google Weather', sensacao: 'sensación', chuva: 'lluvia', porDoSol: 'puesta de sol', ar: 'calidad del aire', amanha: 'Mañana', calor: '⚠️ Calor excesivo: agua, protector y sombra a primera hora de la tarde.', conselho: 'Agua, protector y sombra a primera hora de la tarde.' },
+  fr: { atualizado: 'mis à jour à', titulo: 'Météo aujourd’hui', fonte: 'Source : Google Weather', sensacao: 'ressenti', chuva: 'pluie', porDoSol: 'coucher de soleil', ar: 'qualité de l’air', amanha: 'Demain', calor: '⚠️ Chaleur excessive : eau, crème solaire et ombre en début d’après-midi.', conselho: 'Eau, crème solaire et ombre en début d’après-midi.' },
+  ja: { atualizado: '更新', titulo: '今日の天気', fonte: '出典：Google Weather', sensacao: '体感', chuva: '雨', porDoSol: '日の入り', ar: '空気の質', amanha: '明日', calor: '⚠️ 猛暑です：水分、日焼け止め、午後の早い時間は日陰を。', conselho: '水分、日焼け止め、午後の早い時間は日陰を。' },
+  zh: { atualizado: '更新于', titulo: '今日天气', fonte: '来源：Google Weather', sensacao: '体感', chuva: '降雨', porDoSol: '日落', ar: '空气质量', amanha: '明天', calor: '⚠️ 高温警报：多喝水、涂防晒，下午早些时候待在阴凉处。', conselho: '多喝水、涂防晒，下午早些时候待在阴凉处。' },
+};
+const r = rotulos[lang];
+const idUnico = `clima-${Math.random().toString(36).slice(2, 9)}`;
+---
+
+<section
+  id={idUnico}
+  data-card-clima
+  data-lat={lat}
+  data-lng={lng}
+  data-lang={lang}
+  data-rotulos={JSON.stringify(r)}
+  class={`min-h-[128px] rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-3 lg:min-h-[188px] lg:p-4 shadow-sm ${classe}`}
+  aria-label={`${r.titulo} — ${nomeLocal}`}
+>
+  <div class="flex items-start justify-between gap-2">
+    <h2 class="text-[11px] font-extrabold uppercase tracking-widest text-amber-700">
+      ☀ {r.titulo} · {nomeLocal}
+    </h2>
+    <span class="flex shrink-0 flex-col items-end leading-tight">
+      <span class="text-[9px] font-bold text-slate-400">{r.fonte}</span>
+      <span data-clima-atualizado class="text-[9px] font-semibold text-slate-400"></span>
+    </span>
+  </div>
+  <div data-clima-corpo class="mt-2 animate-pulse" aria-hidden="true">
+    <div class="h-10 w-32 rounded-lg bg-amber-100"></div>
+    <div class="mt-2 grid grid-cols-3 gap-1.5 lg:mt-3 lg:gap-2">
+      <div class="h-12 rounded-xl bg-white/80"></div>
+      <div class="h-12 rounded-xl bg-white/80"></div>
+      <div class="h-12 rounded-xl bg-white/80"></div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ idUnico }}>
+  (function () {
+    var card = document.getElementById(idUnico);
+    if (!card) return;
+    var r = JSON.parse(card.getAttribute('data-rotulos') || '{}');
+    function grau(v) { return v == null ? '—' : Math.round(v) + '°'; }
+    function hora(iso) {
+      if (!iso) return '—';
+      try {
+        return new Intl.DateTimeFormat(document.documentElement.lang || 'pt-BR', {
+          hour: '2-digit', minute: '2-digit', timeZone: 'America/Sao_Paulo',
+        }).format(new Date(iso));
+      } catch (e) { return '—'; }
+    }
+    function caixa(valor, rotulo) {
+      return '<div class="rounded-xl border border-amber-100 bg-white px-1.5 py-1.5 text-center lg:px-2 lg:py-2">' +
+        '<b class="block text-[13px] text-slate-900 lg:text-sm">' + valor + '</b>' +
+        (rotulo ? '<span class="text-[10px] font-bold text-slate-500">' + rotulo + '</span>' : '') + '</div>';
+    }
+    fetch('/api/clima?lat=' + card.getAttribute('data-lat') + '&lng=' + card.getAttribute('data-lng') + '&lang=' + (card.getAttribute('data-lang') || 'pt'))
+      .then(function (resp) { if (!resp.ok) throw new Error('sem clima'); return resp.json(); })
+      .then(function (d) {
+        var corpo = card.querySelector('[data-clima-corpo]');
+        if (!corpo) return;
+        var atualizado = card.querySelector('[data-clima-atualizado]');
+        if (atualizado && d.atualizadoEm) atualizado.textContent = r.atualizado + ' ' + hora(d.atualizadoEm);
+        corpo.classList.remove('animate-pulse');
+        corpo.removeAttribute('aria-hidden');
+        var calorForte = (d.sensacao != null && d.sensacao >= 38) || (d.indiceCalor != null && d.indiceCalor >= 38);
+        var aviso = d.alerta || (calorForte ? r.calor : null);
+        var ar = d.qualidadeAr && d.qualidadeAr.aqi != null
+          ? caixa(Math.round(d.qualidadeAr.aqi) + ' · ' + (d.qualidadeAr.categoria || r.ar), '')
+          : '';
+        corpo.innerHTML =
+          '<div class="flex items-center gap-3">' +
+            '<span class="text-3xl font-black lg:text-4xl tracking-tight text-slate-900">' + grau(d.temperatura) + '</span>' +
+            '<span class="text-xs font-bold leading-snug text-slate-700">' + (d.condicao || '') +
+              '<br><span class="font-semibold text-slate-500">' + grau(d.minima) + ' – ' + grau(d.maxima) +
+              (d.chuvaProbabilidade != null ? ' · ' + r.chuva + ' ' + Math.round(d.chuvaProbabilidade) + '%' : '') +
+              '</span></span></div>' +
+          '<div class="mt-3 grid grid-cols-3 gap-2">' +
+            caixa(grau(d.sensacao), r.sensacao) +
+            caixa(d.uv != null ? 'UV ' + Math.round(d.uv) : '—', 'UV') +
+            caixa(hora(d.porDoSol), r.porDoSol) +
+          '</div>' +
+          (ar ? '<div class="mt-1.5 grid grid-cols-1 gap-1.5 lg:mt-2 lg:gap-2">' + ar + '</div>' : '') +
+          (d.amanha && d.amanha.maxima != null
+            ? '<p class="mt-2 text-xs font-semibold lg:mt-3 text-slate-600"><b class="text-slate-900">' + r.amanha + ':</b> ' +
+              grau(d.amanha.minima) + ' – ' + grau(d.amanha.maxima) +
+              (d.amanha.chuvaProbabilidade != null ? ' · ' + r.chuva + ' ' + Math.round(d.amanha.chuvaProbabilidade) + '%' : '') +
+              (d.amanha.condicao ? ' · ' + d.amanha.condicao : '') + '</p>'
+            : '') +
+          '<p class="mt-1.5 text-xs leading-relaxed lg:mt-2 ' + (aviso ? 'font-bold text-red-700' : 'text-slate-600') + '">' +
+            (aviso || r.conselho) + '</p>';
+      })
+      .catch(function () { card.remove(); });
+  })();
+</script>
