@@ -11,12 +11,12 @@ interface Props {
 const { lat, lng, nomeLocal, lang = 'pt', class: classe = '' } = Astro.props;
 
 const rotulos: Record<Lang, Record<string, string>> = {
-  pt: { titulo: 'Tempo hoje', fonte: 'Fonte: Google Weather', sensacao: 'sensação', chuva: 'chuva', porDoSol: 'pôr do sol', ar: 'qualidade do ar', amanha: 'Amanhã', calor: '⚠️ Calor excessivo: água, protetor e sombra no começo da tarde.', conselho: 'Água, protetor e sombra no começo da tarde.' },
-  en: { titulo: 'Weather today', fonte: 'Source: Google Weather', sensacao: 'feels like', chuva: 'rain', porDoSol: 'sunset', ar: 'air quality', amanha: 'Tomorrow', calor: '⚠️ Excessive heat: water, sunscreen and shade in the early afternoon.', conselho: 'Water, sunscreen and shade in the early afternoon.' },
-  es: { titulo: 'Tiempo hoy', fonte: 'Fuente: Google Weather', sensacao: 'sensación', chuva: 'lluvia', porDoSol: 'puesta de sol', ar: 'calidad del aire', amanha: 'Mañana', calor: '⚠️ Calor excesivo: agua, protector y sombra a primera hora de la tarde.', conselho: 'Agua, protector y sombra a primera hora de la tarde.' },
-  fr: { titulo: 'Météo aujourd’hui', fonte: 'Source : Google Weather', sensacao: 'ressenti', chuva: 'pluie', porDoSol: 'coucher de soleil', ar: 'qualité de l’air', amanha: 'Demain', calor: '⚠️ Chaleur excessive : eau, crème solaire et ombre en début d’après-midi.', conselho: 'Eau, crème solaire et ombre en début d’après-midi.' },
-  ja: { titulo: '今日の天気', fonte: '出典：Google Weather', sensacao: '体感', chuva: '雨', porDoSol: '日の入り', ar: '空気の質', amanha: '明日', calor: '⚠️ 猛暑です：水分、日焼け止め、午後の早い時間は日陰を。', conselho: '水分、日焼け止め、午後の早い時間は日陰を。' },
-  zh: { titulo: '今日天气', fonte: '来源：Google Weather', sensacao: '体感', chuva: '降雨', porDoSol: '日落', ar: '空气质量', amanha: '明天', calor: '⚠️ 高温警报：多喝水、涂防晒，下午早些时候待在阴凉处。', conselho: '多喝水、涂防晒，下午早些时候待在阴凉处。' },
+  pt: { atualizado: 'atualizado às', titulo: 'Tempo hoje', fonte: 'Fonte: Google Weather', sensacao: 'sensação', chuva: 'chuva', porDoSol: 'pôr do sol', ar: 'qualidade do ar', amanha: 'Amanhã', calor: '⚠️ Calor excessivo: água, protetor e sombra no começo da tarde.', conselho: 'Água, protetor e sombra no começo da tarde.' },
+  en: { atualizado: 'updated at', titulo: 'Weather today', fonte: 'Source: Google Weather', sensacao: 'feels like', chuva: 'rain', porDoSol: 'sunset', ar: 'air quality', amanha: 'Tomorrow', calor: '⚠️ Excessive heat: water, sunscreen and shade in the early afternoon.', conselho: 'Water, sunscreen and shade in the early afternoon.' },
+  es: { atualizado: 'actualizado a las', titulo: 'Tiempo hoy', fonte: 'Fuente: Google Weather', sensacao: 'sensación', chuva: 'lluvia', porDoSol: 'puesta de sol', ar: 'calidad del aire', amanha: 'Mañana', calor: '⚠️ Calor excesivo: agua, protector y sombra a primera hora de la tarde.', conselho: 'Agua, protector y sombra a primera hora de la tarde.' },
+  fr: { atualizado: 'mis à jour à', titulo: 'Météo aujourd’hui', fonte: 'Source : Google Weather', sensacao: 'ressenti', chuva: 'pluie', porDoSol: 'coucher de soleil', ar: 'qualité de l’air', amanha: 'Demain', calor: '⚠️ Chaleur excessive : eau, crème solaire et ombre en début d’après-midi.', conselho: 'Eau, crème solaire et ombre en début d’après-midi.' },
+  ja: { atualizado: '更新', titulo: '今日の天気', fonte: '出典：Google Weather', sensacao: '体感', chuva: '雨', porDoSol: '日の入り', ar: '空気の質', amanha: '明日', calor: '⚠️ 猛暑です：水分、日焼け止め、午後の早い時間は日陰を。', conselho: '水分、日焼け止め、午後の早い時間は日陰を。' },
+  zh: { atualizado: '更新于', titulo: '今日天气', fonte: '来源：Google Weather', sensacao: '体感', chuva: '降雨', porDoSol: '日落', ar: '空气质量', amanha: '明天', calor: '⚠️ 高温警报：多喝水、涂防晒，下午早些时候待在阴凉处。', conselho: '多喝水、涂防晒，下午早些时候待在阴凉处。' },
 };
 const r = rotulos[lang];
 const idUnico = `clima-${Math.random().toString(36).slice(2, 9)}`;
@@ -99,7 +99,8 @@ const idUnico = `clima-${Math.random().toString(36).slice(2, 9)}`;
               (d.amanha.condicao ? ' · ' + d.amanha.condicao : '') + '</p>'
             : '') +
           '<p class="mt-2 text-xs leading-relaxed ' + (aviso ? 'font-bold text-red-700' : 'text-slate-600') + '">' +
-            (aviso || r.conselho) + '</p>';
+            (aviso || r.conselho) + '</p>' +
+          (d.atualizadoEm ? '<p class="mt-1 text-right text-[9px] font-semibold text-slate-400">' + r.atualizado + ' ' + hora(d.atualizadoEm) + '</p>' : '');
       })
       .catch(function () { card.remove(); });
   })();
