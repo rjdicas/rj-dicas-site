@@ -7,6 +7,8 @@ import EmbedReel from './EmbedReel.astro';
 import InstagramCarrossel from './InstagramCarrossel.astro';
 import CombineBloco from './CombineBloco.astro';
 import LateralGuiaExtra from './LateralGuiaExtra.astro';
+import CardClima from './CardClima.astro';
+import { localClimaDe } from '../data/clima-locais';
 import { UI, DEFAULT_LANG, type Lang } from '../i18n/ui';
 import slugsPorIdioma from '../data/slugs-por-idioma.json';
 
@@ -108,6 +110,10 @@ const alternatePaths = mapaSlugs
     ) as Partial<Record<Lang, string>>)
   : undefined;
 const tituloCurto = dica.data.title.split(':')[0];
+// Card de clima: temperatura do lugar do guia (lat/lng do
+// frontmatter quando houver, senão mapa por slug canônico).
+const slugCanonicoClima = mapaSlugs?.pt ?? slugBreadcrumb;
+const localClima = dica.data.clima ?? localClimaDe(slugCanonicoClima);
 const schemaBreadcrumb = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -569,6 +575,7 @@ const SIMBOLOS_ACESSIBILIDADE: Record<string, string> = {
     {/* Serviço rápido compacto no topo (celular/tablet): endereço,
         horário e preço sem precisar rolar. No computador, o cartão
         completo fica na lateral fixa. */}
+    <CardClima lat={localClima.lat} lng={localClima.lng} nomeLocal={localClima.nome} lang={lang} class="mb-4 lg:hidden" />
     <section class="mb-6 rounded-2xl border border-amber-300 bg-amber-50 p-4 shadow-sm lg:hidden" aria-label={t.service.heading}>
       <h2 class="text-sm font-extrabold uppercase tracking-wide text-blue-950">{t.service.heading}</h2>
       <dl class="mt-2 space-y-1.5 text-sm text-slate-800">
@@ -770,6 +777,7 @@ const SIMBOLOS_ACESSIBILIDADE: Record<string, string> = {
           data-lateral-guia
           class="[&>aside]:mt-0 lg:sticky lg:top-[min(6rem,calc(100vh-84rem))] lg:z-[5]"
         >
+          <CardClima lat={localClima.lat} lng={localClima.lng} nomeLocal={localClima.nome} lang={lang} class="mb-4" />
           <CartaoServico
             {...dica.data.servico}
             titulo={dica.data.title}
