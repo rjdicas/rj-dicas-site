@@ -460,7 +460,7 @@ const schema = {
 
     <div class="min-w-0 max-w-full">
   {destaque && (
-    <section data-evento data-local={destaque.local || ''} data-data={destaque.data} data-gratis={String(Boolean(destaque.gratis))} data-acessivel={String(Boolean(destaque.acessivel))} data-criancas={String(Boolean(destaque.criancas))} class="mb-6 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
+    <section data-evento data-local={destaque.local || ''} data-data={destaque.data} data-hora={destaque.hora || ''} data-gratis={String(Boolean(destaque.gratis))} data-acessivel={String(Boolean(destaque.acessivel))} data-criancas={String(Boolean(destaque.criancas))} class="mb-6 rounded-2xl border-2 border-amber-400 bg-amber-50 p-5">
       <p class="text-[11px] font-extrabold uppercase tracking-wide text-amber-700">{t.destaque}</p>
       <h2 class="mt-1 text-lg font-extrabold text-blue-950">{nomeEvento(destaque)}</h2>
       <p class="text-sm text-slate-600">{destaque.data.split('-').reverse().join('/')} · {destaque.hora} · {destaque.local} · {precoEvento(destaque)}</p>
@@ -476,7 +476,7 @@ const schema = {
         <h2 class="mb-3 text-xl font-extrabold capitalize text-blue-950">{tituloDia(dia)}</h2>
         <div class="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
         {eventos.filter((e) => !e.destaque && e.data === dia).map((e) => (
-          <article data-evento data-local={e.local || ''} data-data={e.data} data-gratis={String(Boolean(e.gratis))} data-acessivel={String(Boolean(e.acessivel))} data-criancas={String(Boolean(e.criancas))} class="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <article data-evento data-local={e.local || ''} data-data={e.data} data-hora={e.hora || ''} data-gratis={String(Boolean(e.gratis))} data-acessivel={String(Boolean(e.acessivel))} data-criancas={String(Boolean(e.criancas))} class="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <h3 class="font-extrabold leading-snug text-blue-950 [overflow-wrap:anywhere]">{e.hora ? `${e.hora} · ` : ''}{nomeEvento(e)}</h3>
             <p class="mt-1 text-sm leading-snug text-slate-600 [overflow-wrap:anywhere]">{[e.local, precoEvento(e)].filter(Boolean).join(' · ')}</p>
             {(e.gratis || e.acessivel || e.criancas) && (
@@ -595,16 +595,39 @@ const schema = {
     botao.classList.toggle('border-slate-300', !ativo);
     botao.classList.toggle('text-blue-950', !ativo);
   }
+  // Evento some depois do horário de término (fuso do Rio) e os
+  // próximos sobem. Sem horário de término no campo hora, fica até
+  // o fim do dia. Faixa que vira a madrugada (ex.: 22h às 7h)
+  // termina no dia seguinte.
+  const agoraRioMs = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Sao_Paulo', hourCycle: 'h23',
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+    }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+  };
+  const fimEventoMs = (data: string, hora: string) => {
+    const [ano, mes, dia] = data.split('-').map(Number);
+    const base = Date.UTC(ano, mes - 1, dia);
+    const faixa = (hora || '').match(/(\d{1,2})h(\d{2})?\s*(?:às|as|-|–|—)\s*(\d{1,2})h(\d{2})?/i);
+    if (!faixa) return base + 86400000;
+    const ini = (+faixa[1]) * 60 + (+(faixa[2] || 0));
+    let fim = (+faixa[3]) * 60 + (+(faixa[4] || 0));
+    if (fim <= ini) fim += 1440;
+    return base + fim * 60000;
+  };
   function atualizar() {
+    const agora = agoraRioMs();
     let visiveis = 0;
     cards.forEach((card) => {
       const data = card.dataset.data || '';
-      const passou = data < hojeIso;
+      const passou = agora >= fimEventoMs(data, card.dataset.hora || '');
       const batePeriodo = periodoAtivo === 'todos'
-        || (periodoAtivo === 'hoje' && data === hojeIso)
-        || (periodoAtivo === 'fimdesemana' && data >= sabadoIso && data <= domingoIso)
-        || (periodoAtivo === '7dias' && data >= hojeIso && data <= daquiA(7))
-        || (periodoAtivo === '14dias' && data >= hojeIso && data <= daquiA(14));
+        || (periodoAtivo === 'hoje' && data <= hojeIso)
+        || (periodoAtivo === 'fimdesemana' && data <= domingoIso && (data >= sabadoIso || !passou))
+        || (periodoAtivo === '7dias' && data <= daquiA(7))
+        || (periodoAtivo === '14dias' && data <= daquiA(14));
       const bateAtributos = [...atributosAtivos].every((a) => card.dataset[a] === 'true');
       const localNormalizado = normalizar(card.dataset.local || '');
       const bateBairro = !bairroDigitado
@@ -721,6 +744,7 @@ const schema = {
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   });
   atualizar();
+  setInterval(atualizar, 60000);
 </script>
 
 <script>
