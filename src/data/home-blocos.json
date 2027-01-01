@@ -21,22 +21,22 @@
       }
     },
     {
-      "slug": "reveillon-de-copacabana",
+      "slug": "carnaval-2027-rio-de-janeiro",
       "linhas": {
-        "pt": "Fogos de 19 balsas · metrô só com passaporte de R$ 15,80",
-        "en": "Fireworks from 19 barges · metro only with the R$15.80 pass",
-        "es": "Fuegos desde 19 barcazas · metro solo con el pase de R$ 15,80",
-        "fr": "Feu d'artifice depuis 19 barges · métro uniquement avec le pass à 15,80 R$",
-        "ja": "19隻の台船から花火 · 地下鉄は15.80レアルのパス必須",
-        "zh": "19艘驳船烟花 · 地铁需15.80雷亚尔通票"
+        "pt": "Blocos desde 16/1 · Grupo Especial de 7 a 9/2 na Sapucaí",
+        "en": "Street parties from Jan 16 · Special Group Feb 7–9 at the Sambadrome",
+        "es": "Blocos desde el 16/1 · Grupo Especial del 7 al 9/2 en la Sapucaí",
+        "fr": "Blocos dès le 16/1 · Groupe Spécial du 7 au 9/2 au Sambodrome",
+        "ja": "ブロコは1月16日から · スペシャルグループは2月7〜9日にサンボードロモで",
+        "zh": "街头派对1月16日起 · 特别组2月7日至9日在桑巴大道"
       },
       "titulos": {
-        "pt": "Réveillon 2027 em Copacabana",
-        "en": "New Year's Eve 2027 in Copacabana",
-        "es": "Año Nuevo 2027 en Copacabana",
-        "fr": "Nouvel An 2027 à Copacabana",
-        "ja": "コパカバーナで年越し2027",
-        "zh": "科帕卡巴纳2027跨年"
+        "pt": "Carnaval 2027 no Rio",
+        "en": "Rio Carnival 2027",
+        "es": "Carnaval 2027 en Río",
+        "fr": "Carnaval 2027 à Rio",
+        "ja": "リオのカーニバル2027",
+        "zh": "里约2027狂欢节"
       }
     }
   ],
