@@ -79,6 +79,11 @@ const dicas = defineCollection({
       // Guia sem bloco de Instagram: no computador, os cards de
       // afiliados compactos ocupam esse espaço na lateral.
       semInstagram: z.boolean().optional(),
+      // Local do card de clima (opcional): sem isto, vale o mapa
+      // de coordenadas por slug em src/data/clima-locais.ts.
+      clima: z
+        .object({ lat: z.number(), lng: z.number(), nome: z.string() })
+        .optional(),
       // Evento com data marcada (opcional): preenchidos no /publicar,
       // fazem o guia ganhar o selo de evento do Google (schema Event).
       // Sem os dois campos, o guia é um lugar comum, como sempre foi.
